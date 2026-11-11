@@ -2,12 +2,15 @@ extends RefCounted
 const UI = preload("res://src/ui/ui_theme.gd")
 const Court = preload("res://src/ui/court_view.gd")
 const Cheer = preload("res://src/domain/cheer_resolver.gd")
+const Skill = preload("res://src/domain/skill_service.gd")
+const Story = preload("res://src/domain/story_resolver.gd")
 const Rules = preload("res://src/domain/match_rules.gd")
 
 static func build(app, body: VBoxContainer) -> void:
 	var s: Dictionary = app.session.state
-	UI.label(body, "春の練習試合", 28)
-	UI.label(body, "汐風 × 夕凪 · シングルス\n11点・2点差、3ゲーム先取。夏の公式成績には加算しません。", 16, UI.MUTED)
+	var doubles: bool = Story.date(s, app.master) == app.master.annual.dates.doubles_exchange
+	UI.label(body, "夕凪との練習試合", 28)
+	UI.label(body, ("汐風 × 夕凪 · ダブルス" if doubles else "汐風 × 夕凪 · シングルス") + "\n11点・2点差、3ゲーム先取。夏の公式成績には加算しません。", 16, UI.MUTED)
 	if s.phase == "match_ready":
 		var court := Court.new()
 		court.match_mode = true
@@ -25,7 +28,7 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.button(body, "結果を見る", "ShowMatchResult", func(): app.navigate("result"))
 		return
 	var m: Dictionary = s.match
-	var names := [app.master.display_name(m.home_id), app.master.display_name(m.away_id)]
+	var names := ["・".join(m.home_pair.map(func(id): return app.master.display_name(id))), "・".join(m.away_pair.map(func(id): return app.master.display_name(id)))]
 	var score_row := UI.row(body)
 	for side in range(2):
 		var side_column := UI.column(score_row)
@@ -65,6 +68,18 @@ static func build(app, body: VBoxContainer) -> void:
 			UI.label(body, error if error != "" else effect.description, 16, UI.MUTED)
 	if not m.active_cheer.is_empty():
 		UI.label(body, "%s · あと%d得点" % [m.active_cheer.name, int(m.active_cheer.remaining)], 16)
+	for owner in ["C05", "C24"]:
+		if not s.skills[owner].learned: continue
+		var reason := Skill.unavailable(s, owner, app.master)
+		var cmd: Dictionary = app.session.command("skill", {"owner_id":owner})
+		var button := UI.button(body, app.master.find("skills", "SK" + owner.substr(1)).name_proposal + "（2CP）", "Skill_" + owner, func():
+			app.auto_play = false
+			app.send(cmd))
+		button.disabled = reason != ""
+		if reason != "": UI.label(body, reason, 16, UI.MUTED)
+	if not m.skill_history.is_empty():
+		var used: Dictionary = m.skill_history.back()
+		UI.label(body, app.master.display_name(used.owner_id) + "が奥義を発動。" + used.observation, 16)
 	var point_cmd: Dictionary = app.session.command("point")
 	UI.button(body, "次の1得点", "NextPoint", func():
 		app.auto_play = false

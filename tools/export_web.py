@@ -25,18 +25,25 @@ def main():
     (ROOT/'reports/web_export.log').write_text(run.stdout)
     required=['index.html','index.js','index.wasm','index.pck']
     passed=run.returncode==0 and 'SCRIPT ERROR' not in run.stdout and all((target/name).is_file() for name in required)
+    probe_command=[ENGINE,'--headless','--main-pack',str(target/'index.pck'),'--script',str(ROOT/'tools/godot_pck_probe.gd')]
+    probe=subprocess.run(probe_command,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=60) if passed else None
+    (ROOT/'reports/web_package_probe.log').write_text(probe.stdout if probe else 'NOT_RUN: export failed\n')
+    package_pass=probe is not None and probe.returncode==0 and 'PACKAGE_CONTENT_PASS' in probe.stdout and 'SCRIPT ERROR' not in probe.stdout
+    passed=passed and package_pass
     files={p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(target.iterdir()) if p.is_file()}
     result={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':command,'exit_code':run.returncode,'status':'PASS' if passed else 'FAIL',
+            'export_inputs':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['game/export_presets.cfg','tools/export_web.py','tools/godot_pck_probe.gd']},
             'template':str(template),'template_sha256':hashlib.sha256(template.read_bytes()).hexdigest(),
             'template_version':(template_dir/'version.txt').read_text().strip(),
-            'single_threaded':True,'files':files,'total_bytes':sum(v['bytes'] for v in files.values()),'browser_game_test':'BLOCKED_ENVIRONMENT'}
+            'single_threaded':True,'files':files,'total_bytes':sum(v['bytes'] for v in files.values()),'browser_game_test':'BLOCKED_ENVIRONMENT',
+            'package_content_probe':{'status':'PASS' if package_pass else 'FAIL','command':probe_command,'exit_code':probe.returncode if probe else None,'log':'reports/web_package_probe.log','scope':'native headless load of exported PCK, not a browser test'}}
     if passed:
         release=ROOT/'release'
         release.mkdir(exist_ok=True)
-        archive=release/'table-tennis-m1-web.zip'
+        archive=release/'table-tennis-m2-web.zip'
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as output:
             for name in files:
-                info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,11,0,0,0))
+                info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,12,0,0,0))
                 info.compress_type=zipfile.ZIP_DEFLATED
                 info.external_attr=0o100644 << 16
                 output.writestr(info,(target/name).read_bytes())

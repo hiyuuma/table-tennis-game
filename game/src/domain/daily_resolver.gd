@@ -1,5 +1,6 @@
 extends RefCounted
 const Training = preload("res://src/domain/training_resolver.gd")
+const Annual = preload("res://src/domain/annual_service.gd")
 
 static func validate_actions(actions: Array, night: String, day: Dictionary, master) -> String:
 	if actions.size() != int(day.major_slots):
@@ -41,6 +42,10 @@ static func resolve(state: Dictionary, master) -> String:
 	if error != "":
 		return error
 	var bonus := float(master.rules.prepared_support_bonus) if state.prepared_support else 0.0
+	var manager_bonus := 0.0
+	if state.skills.C24.learned and state.year.support_prepared and "TR_REVIEW" in [state.plan.training.primary, state.plan.training.secondary]:
+		manager_bonus = float(master.annual.manager_training_bonus)
+		bonus += manager_bonus
 	if "coach" in state.plan.actions:
 		bonus += float(master.rules.coaching_bonus)
 	var action_log: Array = []
@@ -62,11 +67,11 @@ static func resolve(state: Dictionary, master) -> String:
 	state.prepared_support = state.plan.night == "prepare"
 	state.coach.fatigue = maxf(0.0, state.coach.fatigue - float(master.balance.recovery.overnight_fatigue_reduction))
 	state.daily_history.append({"transaction_id": transaction, "day": state.day, "date": day.id,
-		"actions": action_log, "night": state.plan.night, "training": state.plan.training.duplicate(true), "growth": growth})
+		"actions": action_log, "night": state.plan.night, "training": state.plan.training.duplicate(true), "growth": growth, "manager_bonus": manager_bonus})
 	state.day_transactions[transaction] = true
 	state.last_plan = state.plan.duplicate(true)
 	state.phase = "match_ready" if day.practice else "daily_result"
-	return ""
+	return Annual.after_training(state, master)
 
 static func apply_action(coach: Dictionary, action: Dictionary) -> void:
 	coach[action.stat] = minf(100.0, float(coach[action.stat]) + float(action.gain))

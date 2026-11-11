@@ -4,6 +4,8 @@ const Daily = preload("res://src/domain/daily_resolver.gd")
 const Match = preload("res://src/domain/match_simulator.gd")
 const Cheer = preload("res://src/domain/cheer_resolver.gd")
 const Ledger = preload("res://src/domain/result_ledger.gd")
+const Story = preload("res://src/domain/story_resolver.gd")
+const Skill = preload("res://src/domain/skill_service.gd")
 var master
 var state: Dictionary
 
@@ -38,6 +40,31 @@ func _apply(kind: String, payload: Dictionary) -> String:
 	if kind in planning_commands and state.phase != "planning":
 		return "計画を選べるのは朝です。"
 	match kind:
+		"select_route":
+			return Story.select_route(state, str(payload.get("owner_id", "")), str(payload.get("mode", "")), master)
+		"advance_event": return Story.advance(state, master)
+		"choose_event": return Story.choose(state, str(payload.get("choice_id", "")), master)
+		"defer_event":
+			if state.phase != "event" or state.story.active.stage != "lines" or state.story.active.index != 0: return "会話の開始時に保留できます。"
+			var id: String = state.story.active.event_id
+			if master.events[id].type == "ending": return "年度の結末を読んでから進んでください。"
+			state.pending_events.append(id)
+			state.story.deferrals.append({"event_id": id, "day": state.day, "reason": "本人との会話を翌日へ保留"})
+			state.story.active = {}
+			state.phase = state.story.resume_phase
+		"request_friendship":
+			if state.phase != "planning" or state.route_mode != "romance" or Story.date(state, master) > master.annual.reconsider_deadline: return "友情の見直しは恋愛ルートの12月31日までです。"
+			if state.relationships[state.focus_character_id].trust < 50: return "見直しには信頼50と本人の同意が必要です。"
+			state.story.flags[state.focus_character_id + "_reconsider_requested"] = true
+		"personal_entry":
+			if state.phase != "planning" or Story.date(state, master) >= master.annual.dates.singles or not payload.get("enter") is bool: return "個人戦の参加希望は5月19日までに選べます。"
+			state.year.personal_entry = payload.enter
+		"support_attendance":
+			if state.phase != "planning" or not payload.get("attend") is bool: return "同行は朝に決めます。"
+			state.year.support_attending = payload.attend
+		"skill":
+			if state.phase != "match": return "試合中ではありません。"
+			return Skill.apply(state, str(payload.get("owner_id", "")), master)
 		"plan_actions":
 			if not payload.get("actions") is Array or not payload.get("night") is String:
 				return "行動の形式が不正です。"
@@ -66,15 +93,19 @@ func _apply(kind: String, payload: Dictionary) -> String:
 			state.day = int(state.day) + 1
 			state.plan = State.empty_plan()
 			state.match = {}
-			state.phase = "week_complete" if int(state.day) >= int(master.rules.playable_days) else "planning"
+			state.phase = "year_complete" if int(state.day) >= int(master.rules.playable_days) else "planning"
+			state.game_year = "Y2" if state.day >= 275 else "Y1"
 			if state.weekly_plans.has(str(state.day)):
 				state.plan.training = state.weekly_plans[str(state.day)].duplicate(true)
 		"start_match":
 			if state.phase != "match_ready": return "練習試合の日ではありません。"
-			for id in [master.rules.practice_home_id, master.rules.practice_away_id]:
+			var entrants: Array = ["C05", "C10", "C14", "C15"] if Story.date(state, master) == master.annual.dates.doubles_exchange else [master.rules.practice_home_id, master.rules.practice_away_id]
+			for id in entrants:
 				if state.players[id].activity != "active" or state.players[id].fatigue >= master.balance.recovery.activity_restriction_threshold:
 					return "活動制限のため試合に出られません。欠場として記録できます。"
 			state.match = Match.create(state, master)
+			if Story.date(state, master) == master.annual.dates.doubles_exchange:
+				state.match = Match.create_pairs(state, master, ["C05", "C10"], ["C14", "C15"])
 			state.phase = "match"
 		"absent_match":
 			if state.phase != "match_ready": return "試合開始前のみ欠場できます。"
@@ -82,22 +113,27 @@ func _apply(kind: String, payload: Dictionary) -> String:
 			var error := Ledger.add_competition(state, entry, master)
 			if error != "": return error
 			state.phase = "daily_result"
+			Story.begin_pending(state, master)
 		"point":
 			if state.phase != "match": return "試合中ではありません。"
 			var error := Match.point(state, master)
 			if error != "": return error
 			if state.match.phase == "finished":
 				for side in range(2):
-					var ids := [str(state.match.home_id), str(state.match.away_id)]
-					var result := "win" if side == int(state.match.winner) else "loss"
-					var entry := practice_entry(ids[side], "played", result, [ids[1 - side]])
-					entry["games"] = state.match.games.duplicate()
-					entry["completed_games"] = state.match.completed_games.duplicate(true)
-					entry["cheer_history"] = state.match.cheer_history.duplicate(true)
-					error = Ledger.add_competition(state, entry, master)
-					if error != "": return error
+					var pairs := [state.match.home_pair, state.match.away_pair]
+					for owner in pairs[side]:
+						var result := "win" if side == int(state.match.winner) else "loss"
+						var entry := practice_entry(owner, "played", result, pairs[1 - side])
+						entry.discipline = state.match.kind
+						entry["games"] = state.match.games.duplicate()
+						entry["completed_games"] = state.match.completed_games.duplicate(true)
+						entry["cheer_history"] = state.match.cheer_history.duplicate(true)
+						entry["skill_history"] = state.match.skill_history.duplicate(true)
+						error = Ledger.add_competition(state, entry, master)
+						if error != "": return error
 				state.match.cp = 0
 				state.phase = "match_result"
+				Story.begin_pending(state, master)
 		"cheer":
 			if state.phase != "match": return "試合中ではありません。"
 			return Cheer.apply(state.match, str(payload.get("cheer_id", "")), str(payload.get("target", "")), master)
@@ -112,7 +148,7 @@ func _apply(kind: String, payload: Dictionary) -> String:
 	return ""
 
 func practice_entry(owner: String, entry_status: String, outcome: String, opponents: Array) -> Dictionary:
-	return {"id": "practice:%d:%s" % [state.day, owner], "event_id": "M1_EXCHANGE_0407", "owner_id": owner,
+	return {"id": "practice:%d:%s" % [state.day, owner], "event_id": "M1_EXCHANGE_0407" if state.day == 6 else "M2_EXCHANGE_" + Story.date(state, master).substr(3).replace("-", ""), "owner_id": owner,
 		"school_id": master.person(owner).school_id, "discipline": "singles", "entry_status": entry_status,
 		"outcome": outcome, "opponent_ids": opponents, "actual_wins": 1 if outcome == "win" else 0,
 		"official": false, "season": "practice"}

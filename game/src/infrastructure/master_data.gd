@@ -4,6 +4,8 @@ var tables: Dictionary = {}
 var balance: Dictionary
 var rules: Dictionary
 var manifest: Dictionary
+var events: Dictionary = {}
+var annual: Dictionary
 
 func load_all() -> String:
 	var base := "res://content/master/"
@@ -24,6 +26,15 @@ func load_all() -> String:
 		tables[filename.get_basename()] = doc.items
 	balance = tables.balance_defaults[0]
 	rules = tables.runtime_rules[0]
+	annual = tables.annual_rules[0]
+	for path in manifest.get("story_hashes", {}):
+		var raw := FileAccess.get_file_as_string("res://" + path)
+		if raw.sha256_text() != manifest.story_hashes[path]: return "原稿の版が一致しません: " + path
+		var doc = JSON.parse_string(raw)
+		if not doc is Dictionary or not doc.get("events") is Array: return "原稿形式が不正です。"
+		for event in doc.events:
+			if events.has(event.event_id): return "イベントIDが重複しています。"
+			events[event.event_id] = event
 	return ""
 
 func find(table: String, id: String) -> Dictionary:
@@ -36,7 +47,11 @@ func person(id: String) -> Dictionary:
 	return find("characters", id)
 
 func display_name(id: String) -> String:
+	if id.begins_with("SUP_"): return str(find("support_players", id).get("name", id))
 	return str(person(id).get("name", id))
+
+func competitor(state: Dictionary, id: String) -> Dictionary:
+	return state.players[id] if state.players.has(id) else find("support_players", id).get("player", {})
 
 func home_ids() -> Array:
 	return find("schools", "SCH_SHIOKAZE").named_player_ids

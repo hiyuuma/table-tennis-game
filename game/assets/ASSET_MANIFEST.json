@@ -1,13 +1,86 @@
 {
   "schema_version": "1.0",
-  "scope": "M1 placeholders; no completed production character-art collection",
+  "scope": "M2 placeholders; no completed production art",
   "items": [
-    {"id":"BG_SHIOKAZE_GYM_M1", "status":"placeholder", "source":"game/src/ui/court_view.gd", "method":"original procedural Godot drawing", "description":"体育館・卓球台・ネット。背景画像の完成品ではない", "created":"2026-11-11", "visual_review":"BLOCKED_ENVIRONMENT"},
-    {"id":"C05_M1_FIGURE", "character_id":"C05", "status":"placeholder", "source":"game/src/ui/court_view.gd", "method":"original procedural Godot drawing", "description":"青みの黒髪・白ピン・左手ラケットの仮図。正式立ち絵に算入しない", "visual_review":"BLOCKED_ENVIRONMENT"},
-    {"id":"C14_M1_FIGURE", "character_id":"C14", "status":"placeholder", "source":"game/src/ui/court_view.gd", "method":"original procedural Godot drawing", "description":"赤茶の髪・夕凪色・右手ラケットの仮図。正式立ち絵に算入しない", "visual_review":"BLOCKED_ENVIRONMENT"},
-    {"id":"FONT_CLUBSANS_M1", "status":"integrated_glyphs_checked", "path":"game/assets/fonts/ClubSans.otf", "source":"Noto Sans CJK JP Regular from system TTC", "generator":"tools/build_font.py", "license":"game/assets/fonts/LICENSE.txt", "verification":"reports/font_check.json", "visual_review":"NOT_RUN"}
+    {
+      "id": "BG_SHIOKAZE_GYM_M1",
+      "status": "placeholder",
+      "source": "game/src/ui/court_view.gd",
+      "method": "original procedural Godot drawing",
+      "description": "体育館・卓球台・ネット。背景画像の完成品ではない",
+      "created": "2026-11-11",
+      "visual_review": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "C05_M1_FIGURE",
+      "character_id": "C05",
+      "status": "placeholder",
+      "source": "game/src/ui/court_view.gd",
+      "method": "original procedural Godot drawing",
+      "description": "青みの黒髪・白ピン・左手ラケットの仮図。正式立ち絵に算入しない",
+      "visual_review": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "C14_M1_FIGURE",
+      "character_id": "C14",
+      "status": "placeholder",
+      "source": "game/src/ui/court_view.gd",
+      "method": "original procedural Godot drawing",
+      "description": "赤茶の髪・夕凪色・右手ラケットの仮図。正式立ち絵に算入しない",
+      "visual_review": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "FONT_CLUBSANS_M2",
+      "status": "integrated_glyphs_checked",
+      "path": "game/assets/fonts/ClubSans.otf",
+      "source": "Noto Sans CJK JP Regular from system TTC",
+      "generator": "tools/build_font.py",
+      "license": "game/assets/fonts/LICENSE.txt",
+      "verification": "reports/font_check.json",
+      "visual_review": "NOT_RUN"
+    },
+    {
+      "id": "BG_CODE_GYM",
+      "status": "placeholder",
+      "source": "game/src/ui/story_portrait.gd",
+      "method": "original procedural Godot drawing",
+      "visual_review": "NOT_RUN"
+    },
+    {
+      "id": "C05_STORY_PLACEHOLDER",
+      "character_id": "C05",
+      "expression_id": "placeholder",
+      "status": "placeholder",
+      "source": "game/src/ui/story_portrait.gd",
+      "method": "original procedural Godot drawing",
+      "visual_review": "NOT_RUN"
+    },
+    {
+      "id": "C14_STORY_PLACEHOLDER",
+      "character_id": "C14",
+      "expression_id": "placeholder",
+      "status": "placeholder",
+      "source": "game/src/ui/story_portrait.gd",
+      "method": "original procedural Godot drawing",
+      "visual_review": "NOT_RUN"
+    },
+    {
+      "id": "C24_STORY_PLACEHOLDER",
+      "character_id": "C24",
+      "expression_id": "placeholder",
+      "status": "placeholder",
+      "source": "game/src/ui/story_portrait.gd",
+      "method": "original procedural Godot drawing",
+      "visual_review": "NOT_RUN"
+    }
   ],
-  "not_produced": ["30名の正式プロフィール絵", "対象24名の基本立ち絵・6表情以上", "24奥義演出", "完成背景・CG", "BGM", "効果音"],
+  "not_produced": [
+    "30名の正式プロフィール絵",
+    "対象24名の基本立ち絵・6表情以上",
+    "24奥義演出",
+    "完成背景・CG",
+    "BGM",
+    "効果音"
+  ],
   "cost_or_publication": "none"
 }
-

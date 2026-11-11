@@ -57,9 +57,12 @@ def main():
                       'requires_other_romance': False, 'status': 'structural_foundation_only',
                       'playthrough_verified': False})
     output['route_foundations.json'] = encode({'items': paths, 'status': 'not_playthrough_evidence'})
-    digest = hashlib.sha256(encode(hashes)).hexdigest()
+    story_hashes = {str(p.relative_to(ROOT / 'game')): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in sorted((ROOT / 'game/content/story').glob('*.json'))}
+    digest = hashlib.sha256(encode({'data': hashes, 'story': story_hashes})).hexdigest()
     output['manifest.json'] = encode({'generator': 'tools/sync_data.py', 'content_version': digest,
                                      'source_hashes': hashes,
+                                     'story_hashes': story_hashes,
                                      'output_hashes': {k: hashlib.sha256(v).hexdigest() for k,v in output.items()},
                                      'counts': {k: len(v) for k,v in masters.items()}})
     stale = []

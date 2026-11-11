@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "source_document": {
+    "path": "docs/02_technical_contract.md"
+  },
+  "status": "M2_runtime_proposal",
+  "items": [
+    {
+      "id": "SK05",
+      "owner_id": "C05",
+      "kind": "singles",
+      "bond": 60,
+      "trust": 50,
+      "task": {
+        "training_menu": "TR_TACTICS",
+        "minimum_days": 5
+      },
+      "conditions": {
+        "server_only": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "bonuses": {
+        "drive": 0.16,
+        "finish": 0.12
+      },
+      "max_uses": 1
+    },
+    {
+      "id": "SK14",
+      "owner_id": "C14",
+      "kind": "doubles",
+      "bond": 60,
+      "trust": 50,
+      "task": {
+        "rival_training_days": 5
+      },
+      "conditions": {
+        "minimum_coordination": 50,
+        "agreement_required": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "bonuses": {
+        "adapt": 0.16,
+        "tactics": 0.12
+      },
+      "max_uses": 1
+    },
+    {
+      "id": "SK24",
+      "owner_id": "C24",
+      "kind": "support",
+      "bond": 60,
+      "trust": 50,
+      "task": {
+        "verified_reports": 2
+      },
+      "conditions": {
+        "observed_points": 4,
+        "prepared_required": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "bonuses": {
+        "tactics": 0.1,
+        "adapt": 0.08
+      },
+      "max_uses": 1
+    }
+  ]
+}

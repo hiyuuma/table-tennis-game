@@ -103,7 +103,7 @@ func run() -> void:
 			await settle()
 			check(app.session.state.phase == "match_result", "automatic match finishes through UI controller")
 		await click("NextDay")
-	check(app.session.state.phase == "week_complete", "pointer path completes seven days")
+	check(app.session.state.phase == "planning", "pointer path completes seven days; year continues")
 	var final_state: Dictionary = app.session.state.duplicate(true)
 	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(1280,720),Vector2i(844,390)]:
 		viewport.size = dimensions

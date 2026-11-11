@@ -325,7 +325,7 @@ func run() -> void:
 			run_match(session,4)
 		days.append({"day":session.state.day,"date":master.tables.calendar[int(session.state.day)].id,"phase":session.state.phase,"transactions":session.state.day_transactions.size()})
 		send(session,"next_day")
-	check(session.state.day == 7 and session.state.phase == "week_complete", "seven days completed")
+	check(session.state.day == 7 and session.state.phase == "planning", "first seven days completed; year continues")
 	check(session.state.daily_history.size() == 7 and session.state.day_transactions.size() == 7, "exactly seven daily transactions")
 	check(session.state.daily_history[3].actions.size() == 2 and session.state.daily_history[4].actions.size() == 2,"weekend major slots")
 	check(repo.decode(Save.encode(session.state)).ok,"week completion saves")

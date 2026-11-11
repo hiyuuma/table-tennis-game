@@ -1,0 +1,4188 @@
+{
+  "schema_version": "2.0",
+  "source_document": "docs/03_story_and_content_guide.md",
+  "status": "integrated",
+  "owner_id": "C05",
+  "events": [
+    {
+      "event_id": "EV_C05_COMMON_01",
+      "owner_id": "C05",
+      "title": "いつもの球籠",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新しい練習表を貼ると、桜が球籠を台の脇へ運んだ。一毅の分まで持とうとした手が、途中で止まる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "これ、そこに置けばいい？　昔と同じ場所だと思ってた",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今日は少し後ろにしたい。俺が見る位置も変わったから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "そっか。私も、先に言う。今日は左の角度を試したいんだ。前に教わった通りに戻すかは、その後で決めたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は白いヘアピンを押さえて台へ向かった。気づけば一毅は、次に何をするかを先回りして言いかけていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "打ってみて、どうだったか聞かせてくれ。俺も見えたことを言う",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "それなら話が早い。まず三球、見てて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_COMMON_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_COMMON_02",
+      "owner_id": "C05",
+      "title": "止めた映像の先",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_COMMON_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C27",
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "拓海が持ってきた中学時代の試合映像を、三人で見た。画面の一毅が先に動き、桜が半歩遅れて構え直す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "俺、この頃は一毅が動いたら正解だと思ってた。今見ると、俺のコースもあったな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "……私も。ここで自分から打つつもりだったのに、一毅を見ちゃった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "覚えてなかった。あの頃、俺は打てたかどうかしか聞いてなかったな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "今は聞けるでしょ。昔の私ならこうする、って決める前に",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は再生を止めた。桜は続きをせかさず、自分が打ちたかったコースを指でたどった。拓海は別の色で、自分の狙いを書き足した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "三人とも違うね。同じ映像なのに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_COMMON_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_COMMON_03",
+      "owner_id": "C05",
+      "title": "先輩の席",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-20",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_COMMON_02",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C03",
+        "C05",
+        "C10",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "めぐみとの練習後、桜はノートの「次のエース」という文字を消した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "私がいなくなったら、で考えないで。今の私に何を試したいの？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "先に深く送って、返ってくる場所を狭くしたいです。先輩の球を待つだけだと、また後手になるから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "なら、それを練習表に書いて。席を譲る約束はしないけど、相手はする",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "すずも横からノートをのぞいた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C10",
+          "text": "桜先輩が選ばれる理由、私も知りたいです。私の方ができる所もあるので",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "いいよ。私もすずに勝ちたい。幼なじみだから一毅に分かってもらう、じゃ足りないよね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "二人の課題と体調を見て、起用の理由を説明する。先にどちらかを決めておくことはしない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は消した文字の下に、今日試す配球を書いた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_COMMON_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_COMMON_04",
+      "owner_id": "C05",
+      "title": "帰り道の寄り道",
+      "type": "common",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_COMMON_03",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は帰り道の分かれ角で足を止めた。いつもなら一毅が曲がる方へついてくる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "今日はこっち。少し遠回りして帰りたい。練習の話、もう終わったし",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "疲れてない？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "平気。私のことより、自分がどうしたいか答えてよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は笑ってから考え直した。心配する言葉で、自分の返事を省いていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も歩きたい。桜が今日何を考えてたか、まだ聞きたいし",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "じゃあ、そう言って。昔から一緒だから、で全部決めないようにしよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "分かれ角の先へ歩きながら、一毅はこれからの距離を言葉にした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "interest",
+          "label": "昔の話だけでなく、今の桜をもっと知りたい",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "それ、幼なじみだからって済ませないんだね。私も今の一毅と話してみたい",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_interest",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C05",
+              "stat": "affection",
+              "delta": 10
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "friend",
+          "label": "違う意見も言える幼なじみでいたい",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "うん。分かったふりをされたら、ちゃんと言い返す。そっちも遠慮しないで",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_COMMON_05"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_SKILL_01",
+      "owner_id": "C05",
+      "title": "左から入る合図",
+      "type": "skill",
+      "window": {
+        "start": "Y1-05-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 60,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "completed.EV_C05_COMMON_02",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C05.bond",
+                "op": "gte",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜はサーブの後に左足を戻し、次の球を待った。一毅が声をかけると、打ち始める時機がずれた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "助けようとしてくれたのは分かる。でも今の声だと、私の決めた一球が遅れる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "先に狙いを聞いて、準備ができたときに短く呼ぶのはどうだろう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。角度は私が作る。配球の練習を重ねてから、合図が邪魔にならないか確かめよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ノートには「サーブから自分で先手を選ぶ」と書いた。年間の目標とは別に、奥義の習得課題が始まった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "skill_task",
+          "owner_id": "C05",
+          "value": "in_progress"
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 5
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_SKILL_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_SKILL_02",
+      "owner_id": "C05",
+      "title": "桜花の先手",
+      "type": "skill",
+      "window": {
+        "start": "Y1-06-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 70,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_SKILL_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C10",
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "配球練習の記録を確認してから、桜がサーブを出した。すずが返した球へ左から入り、一毅の短い声にうなずく。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C10",
+          "text": "今の角度は厄介です。でも次は読めます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "読まれたら、また私が選ぶ。必ず決まる球じゃないしね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "合図がなくても選べていた。声はその準備を確かめるために使おう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "名前を付けるなら、桜花の先手。私が始める一球だから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は自分のサーブから先手を取る技を習得した。コーチとの関係が恋愛でも友情でも、使う条件と効果は同じだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "learn",
+          "owner_id": "C05"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "learn": true
+    },
+    {
+      "event_id": "EV_C05_COMMON_05",
+      "owner_id": "C05",
+      "title": "夏のノートを閉じる前に",
+      "type": "common",
+      "window": {
+        "start": "Y1-09-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_COMMON_04",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夏の記録を閉じようとした桜が、団体と個人のページの間に指を挟んだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "一緒にまとめると、自分がどこまでできたか分からなくなるね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "汐風の結果と、桜の個人戦を分けて読もう。俺が先に意味を決めないように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "めぐみ先輩は、自分の記録を見てから次を決めなって言ってた。すずの練習も気になるけど、今日は自分の番",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は赤いペンを置いた。桜が話し始めるまで待ち、本人の言葉で振り返りを残した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_COMMON_06"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_COMMON_06",
+      "owner_id": "C05",
+      "title": "新しい紹介文",
+      "type": "common",
+      "window": {
+        "start": "Y2-01-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_COMMON_05",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新入部員向けの紹介文を見て、桜が首をかしげた。「学生コーチの幼なじみ」の一文に線を引く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "嘘じゃないけど、最初に書くことかな。左から先に攻めるのが好き、でいいんじゃない？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "その後に、練習で試したいことを聞いてもらおう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。蓮花とも、次期エースって呼ばれるとまだ誰かの後ろにいる気がするって話したんだ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は紹介文に自分の言葉を書き足した。佳乃から預かった差し入れは、名前の順に机へ置く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "佳乃さんには、私からお礼を言うね。一毅に頼んだ方が早いけど、私が食べるんだから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分かった。母さんも話を聞けた方がうれしいと思う",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が手を出す前に、桜は封筒を自分の鞄にしまった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C05_R_01",
+      "owner_id": "C05",
+      "title": "約束の理由",
+      "type": "romance",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "休みの日の予定を聞くと、桜はすぐ返事をしなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "卓球の相談？　だったらノートを持っていくけど",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "相談じゃない。桜と二人で出かけたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "……そういう聞き方、初めてだね。私も行きたい。けど練習を減らす理由にはしないよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、指導の予定と混ぜたくない。空いている時間を二人で決めよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "予定帳を見比べるだけなのに、いつもより時間がかかった。桜は自分の予定を書いてから、一毅の返事を待った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "affection",
+          "delta": 20
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 8
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_R_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_R_02",
+      "owner_id": "C05",
+      "title": "隣にいる日の決め方",
+      "type": "romance",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "放課後の約束と桜の自主練習が重なった。一毅は「いつも通り俺に合わせて」と言いかけ、口をつぐんだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "すずと練習するって、私から言ったんだ。前なら断って一毅の方へ行ってたかもしれない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今日はそっちへ行きたい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。でも、一毅と会う約束も軽くしたくない。別の日にしてって言うと、勝手かな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅の腕を気にして、桜が目を伏せた。支えてくれた時間を理由にすれば、彼女を引き止められる。その考えが浮かんだことを一毅は恥ずかしく思った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺は今日会えなくて残念だ。でも、桜が選んだ練習まで俺の都合にしたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "残念って言ってくれてよかった。平気だって先に言われると、私も何も言えなくなるから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "次の空いている日を決めるか、今日は話を終えるか。一毅は自分の希望を隠さずに選んだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "respect",
+          "label": "練習を尊重し、別の日を二人で決める",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "土曜の午後なら俺も空いてる。桜はどう？",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C05",
+              "text": "行ける。私が選び直した約束だから、忘れない",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_R_key",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C05",
+              "stat": "affection",
+              "delta": 20
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "postpone",
+          "label": "別の日の約束は、まだ決めない",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "分かった。でも私が離れていくって、勝手に決めないで。次に話せるときに聞いて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_R_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_R_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_R_03",
+      "owner_id": "C05",
+      "title": "昔から、の続き",
+      "type": "romance",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y1-12-31",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_R_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "練習帰りの分かれ角で、桜が一毅の袖を軽くつまんだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "この前の約束、楽しかった。昔から一緒だったから、で片づけたくないくらい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も。今の桜とまた会いたいって思った",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私、練習で違う意見を言うよ。起用に納得できなかったら理由も聞く。それでも、放課後は一緒にいたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は袖から手を離した。断るなら今だと、相手にも分かる距離を取った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "言ってくれてありがとう。俺からも、今の気持ちを話したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "confess",
+          "label": "桜が好きだ。恋人として付き合いたい",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "私も一毅が好き。幼なじみの続きだからじゃなくて、今の私がそう思う",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C01",
+              "text": "ありがとう。コーチとしては、明日もみんなに理由を説明するよ",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C05",
+              "text": "うん。それとこれは、どっちも大事にしよう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C05",
+              "value": "accepted"
+            }
+          ],
+          "requires": {
+            "all": [
+              {
+                "fact": "flag.C05_R_key",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C05.trust",
+                "op": "gte",
+                "value": 60
+              },
+              {
+                "fact": "relation.C05.affection",
+                "op": "gte",
+                "value": 40
+              }
+            ]
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "今は恋人になる返事ができない",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "分かった。言わなかったことにはしない。でも、今までの全部が消えるとも思わない",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C05",
+              "value": "declined"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_R_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_R_04",
+      "owner_id": "C05",
+      "title": "それぞれの練習表",
+      "type": "romance",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_R_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C05.romance_status",
+                "op": "eq",
+                "value": "accepted"
+              },
+              {
+                "fact": "completed.EV_C05_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新学年の練習案を作る日、桜は自分で選んだ課題を一毅へ渡した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "まずこれを試す。うまくいかなかったら聞いて。恋人だから先に正解をもらえる、とは思ってないから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も同じだ。桜なら察してくれるって説明を飛ばさないようにする",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "それで、練習が終わったら一緒に帰りたい。これは競技と関係ない私の希望",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は指導用の予定表を閉じ、個人の予定を開いた。桜は笑って隣の椅子を引く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "二つともあると、ちゃんと言えるね。自分の名前で立つことも、一毅の隣にいたいことも",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C05",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C05_F_01",
+      "owner_id": "C05",
+      "title": "三人で見直す",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C27",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "拓海を交え、昔の練習メモを持ち寄った。桜は一毅の書いた答えだけを隠して、自分の予想を書こうと言った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "幼なじみだから話さなくても通じる、って便利だった。でも間違ってても確かめなかったよね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "俺も一毅の返事を先に見ない方が考えられるな。外れたら笑うのは禁止で",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺が外すこともあるぞ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "そのときはちゃんと言う。友達なら分かってくれる、じゃなくて、分からないことを聞ける三人にしよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三枚の紙には違うコースが描かれた。桜は一枚も消さず、次の練習で比べる順番を決めた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C05",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_F_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_F_02",
+      "owner_id": "C05",
+      "title": "答えを伏せる勇気",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05",
+        "C10"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "すずとの練習に向け、桜が自分で作戦を組んだ。一毅には最初の案から別の展開が見えていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "そこからは、もっと早く攻められると思う",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "そうかも。でも今日は私が組んだ順で試したい。結果を見た後で、どこが違ったか聞きたいんだ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "昔なら、桜は一毅の見立てをそのまま採った。今は紙を手放さず、一毅の答えを待っている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C10",
+          "text": "私はどっちの案でも相手をします。でも、桜先輩が何を試すのかは先に知りたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私の案を試す。それが駄目なら一毅に聞く。今言えたのに、幼なじみの前だとまだ迷うんだね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "口を出さずにいるだけでは、後で一緒に振り返れるとは限らない。友達としてどこまで付き合うか、一毅は答えることにした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "review_together",
+          "label": "桜の案で試し、失敗も含めて三人で振り返る",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "先に答えは見せない。終わったら桜の感想から聞かせて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C05",
+              "text": "うん。外しても私の案だって言う。一毅も、違うと思った所を遠慮しないで",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_F_key",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "leave_alone",
+          "label": "今回は一人で考える時間を取る",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "分かった。自分で試すよ。ただ、一人でできるまで話しちゃいけないとは思わないでほしい",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_F_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_F_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_F_03",
+      "owner_id": "C05",
+      "title": "負けた案も持ってくる",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_F_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "flag.C05_F_key",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C27",
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三人の練習メモが増えた。拓海はうまくいかなかった案も捨てずに持ってきた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "次に見せるの、成功したやつだけにしないか迷った。でもそれじゃ前と同じだな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私も。すずに読まれた所、残してある。一毅に見られるの、ちょっと悔しいけど",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も説明が伝わらなかった所を書いた。選手の頃の話でごまかさない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "じゃあ次の年も、出来た分と出来なかった分を持って集まろう。誰か一人が答えを配る会にはしない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "promise",
+          "label": "次の年も、三人それぞれの記録を持ち寄る",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "約束ね。私が勝手に一毅の分まで決めたら、拓海も止めて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C27",
+              "text": "了解。俺の分も勝手に決めるなよ",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "friendship",
+              "owner_id": "C05",
+              "value": "promised"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "続け方はまだ決めずにおく",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "じゃあ、約束にしたふりはしない。また三人で話そう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C05_F_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C05_F_04",
+      "owner_id": "C05",
+      "title": "名前を書いた練習案",
+      "type": "friendship",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C05_F_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C05.friendship_status",
+                "op": "eq",
+                "value": "promised"
+              },
+              {
+                "fact": "completed.EV_C05_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新しい練習案の担当欄に、桜は自分の名前を書いた。一毅への確認は、その後だった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "この日は私が説明する。分からなかったら止めてね。幼なじみだから分かるはず、は無しで",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "それを俺にも言ってくれ。次の説明は、俺が自分の言葉でやる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "もちろん。拓海にも案を見せる。三人で同じ道へ戻るためじゃなくて、違うことをしてても話せるように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜はすずに声をかけ、練習順の相談を始めた。一毅は答えを用意する前に、二人が何を試したいのかを聞いた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C05",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C05_RECONSIDER",
+      "owner_id": "C05",
+      "title": "友達として話し直す",
+      "type": "message",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-12-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C05"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "fact": "flag.C05_reconsider_requested",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は分かれ角で立ち止まり、一毅の申し出を聞いた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "恋人としての話を、無かったことにはしたくない。友達なら簡単に戻れるとも思わないよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "うん。今の気持ちを聞いて、友達としての約束を作り直したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私もそれなら話せる。拓海も含めた時間や、互いに意見を言うことを、これから確かめよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "consent",
+          "label": "友達として、一から約束を作る",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "同意する。友達の話は最初からしよう。前に伝えた気持ちは、その時の私の言葉として残してね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "reconsider",
+              "owner_id": "C05"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        },
+        {
+          "choice_id": "wait",
+          "label": "今日は結論を出さない",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "うん。今日の返事を急がせないでくれてありがとう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の約束と信頼60・好意40を確かめてください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C05_END_R",
+      "owner_id": "C05",
+      "title": "二人で迎える春",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C05"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C05_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C05_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C05.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C05.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月の体育館で、桜は新入部員向けの練習案を並べた。担当欄には自分の名前があり、一毅の名前は別の欄にある。去年なら一枚にまとめていた紙を、二人はそれぞれ手元へ引き寄せた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "左から入るところ、すずに説明してみた。私は自然にやってたけど、足を戻す順が分かりにくいって",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、分かるだろうで飛ばしてた所があった。次は見ている位置から説明してみる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "先に正解を言おうとする癖は、まだ二人に残っていた。桜が一毅の言葉を止め、一毅が桜に理由を聞く。そのたびに練習は少し止まるが、黙って従っていた頃より、終わった後に話すことが増えた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "一毅が選手だった頃の話、今でも好きだよ。でも、その頃の隣へ戻りたいわけじゃない。今日の私が決めたことを聞いてほしい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "聞きたい。俺がこれからどう競技に関わるかも、決まっているみたいに話さず、自分で考えて伝えるよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜はうなずいた。怪我からの回復の時期を二人だけで決めることはできない。それでも、今日会うか、何を話すか、練習を終えてどちらの道を歩くかは、一つずつ選べた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "恋人になってからも、練習では言い合うね。すずに、前より長く議論してるって言われた",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺が分かったふりをすると、すぐ気づくからな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "幼なじみの得意なところ。そこは残しておく",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は笑い、紹介文の最後を読み上げた。自分の名前で全国を目指す。その言葉を一毅への気持ちで薄めずに書けたことを、本人がうれしそうに確かめた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "今日は一緒に帰りたい。明日の練習の相談は、明日でいい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "いいよ。俺も今日は二人で歩きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は別々の鞄を持って体育館を出た。分かれ角に着くと桜が行きたい道を指し、一毅は自分の返事をした。慣れた道でも、隣にいる理由を省かなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C05_R_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C05_END_R_OPEN",
+      "owner_id": "C05",
+      "title": "まだ話していないこと",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C05"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C05_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C05_R_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C05.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C05.romance_status",
+                      "op": "eq",
+                      "value": "accepted"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月の練習を終え、桜は書きかけの予定を手元へ戻した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "競技の記録は残った。でも、私たちがこれからどう話すかは、まだ全部決めていないね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "決めていないことまで、できたことにはしない。次に話すときも桜の返事を聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。幼なじみだからって、先に答えないで。私も自分で考えてくる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は次に話したいことを別々のノートへ書いた。交際や友情の約束を完成したことにはせず、今年の記録を閉じた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C05_R_OPEN",
+      "success": false
+    },
+    {
+      "event_id": "EV_C05_END_F",
+      "owner_id": "C05",
+      "title": "次の春の約束",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C05"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C05_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C05_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C05.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C05.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C27",
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月の午後、拓海が練習ノートを抱えて体育館へ来た。桜は三枚の紙を並べ、先に一毅の案を伏せた。答えを知らないまま話し始めるのが、三人の集まりの決まりになっていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "今日は俺から。成功した案だけじゃないから、最後まで聞いてくれ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "それ、私も言おうと思ってた。すずに読まれた配球、まだ直してる途中なんだ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺は説明の順番。二人の感想を聞く前に、また結論から言ってしまった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "拓海は一毅の紙に疑問を書き、桜は自分の紙をすずにも見せたいと言った。一人の答えをなぞっていた三人が、今は違う意見を持ち寄る。違う練習をしてきたから、持ち寄るものも違っていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "昔の映像、もう消さなくていいね。あの頃の私が一毅を見てたことも、今は自分で選びたいことも、両方残しておける",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "昔の俺が遅れて動いてる所は、できれば見逃してほしいけどな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "そこも見る。今の拓海と比べたいから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三人は笑った。一毅が選手に戻る日を約束したわけではない。桜がエースになると決まったわけでもない。来年もそれぞれの記録を持って集まることだけを、誰も代わりに決めずに確かめた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "次は俺が場所を相談する。予定が合わなかったら、勝手に二人の分まで決めない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私は新しい練習案を持ってくる。良いところだけ褒める会にしないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C27",
+          "text": "桜もだぞ。遠慮なく聞くから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は二人の返事を聞いてから、次の集まりを予定帳に書いた。彼女の練習案には本人の名前がある。幼なじみという紹介がなくても説明できるようになったことを、一毅は紙を読みながら実感した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "分かったつもりになったら、またあの映像を止めよう。今なら、三人とも別のことを言うと思う",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "球籠を片づけるとき、桜は一毅に置き場所を尋ねた。一年前と同じ問いに、今度は一毅も理由を添えて答えた。昔からの友達だからこそ、何度でも聞き直せた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C05_F_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C05_END_F_OPEN",
+      "owner_id": "C05",
+      "title": "まだ話していないこと",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C05"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C05_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C05_F_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C05.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C05.friendship_status",
+                      "op": "eq",
+                      "value": "promised"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C05",
+        "C01"
+      ],
+      "relationship_ids": [
+        "r03",
+        "r15",
+        "r18",
+        "r48",
+        "r51",
+        "r52"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月の練習を終え、桜は書きかけの予定を手元へ戻した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "競技の記録は残った。でも、私たちがこれからどう話すかは、まだ全部決めていないね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "決めていないことまで、できたことにはしない。次に話すときも桜の返事を聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。幼なじみだからって、先に答えないで。私も自分で考えてくる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は次に話したいことを別々のノートへ書いた。交際や友情の約束を完成したことにはせず、今年の記録を閉じた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は夏の県上位へ届かなかった。部の練習を見直したい。でも、その一言だけで私の個人戦まで片づけないでほしい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "うん。チームで変える所と、桜が続けたいことを別に書こう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風は県上位まで進んだけど、全国の枠は取れなかった。誰か一人が埋めれば済む差だったとは思わない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次のチームで試すことを、みんなの意見から決めよう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "次の練習にも、一人ずつ聞く時間を残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "チームの喜びも、その希望も一緒に残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は、中間目標の県ベスト16へ届いていない。人の名前の後ろに戻る理由にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は目標の欄を消さず、次に試したい配球を隣へ書いた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト16の目標を満たした。ベスト4には届かなかったけど、ここまでの記録は私のものだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は中間目標に印を付け、挑戦目標は次のページへ残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C05",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "私の夏の個人戦は県ベスト4の目標まで届いた。誰かの幼なじみとして一行添えられるより、この記録を自分で話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "桜は結果の欄に自分の名前を書き、次に試す配球も書き足した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦には出ていない。打っていない試合を負けた記憶にはしたくない。次の参加は自分で考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "順位と実戦の数は分けて残そう。不戦で進んだ分も記録に必要だね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C05",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "夏の個人戦は棄権した記録を残そう。出られる状態で次の準備をしたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "公式個人戦の記録には、順位と実際の対戦を別々に残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C05_F_OPEN",
+      "success": false
+    }
+  ]
+}

@@ -4,15 +4,16 @@ const Court = preload("res://src/ui/court_view.gd")
 
 static func build(app, body: VBoxContainer) -> void:
 	var s: Dictionary = app.session.state
-	if s.phase == "week_complete":
-		UI.label(body, "1週間の記録", 28)
-		UI.label(body, "4月1日から7日までの育成が終わりました。能力と練習試合の記録を確認できます。")
+	if s.phase == "year_complete":
+		UI.label(body, "一年の記録", 28)
+		UI.label(body, "4月1日から翌3月31日までの活動を終えました。読んだ結末と夏・秋冬の記録を確認できます。")
 		var court := Court.new()
 		body.add_child(court)
-		UI.label(body, "この試作には4月8日以降の物語・大会はまだありません。24名の恋愛・友達ルートと年間進行は制作を続けます。", 16, UI.MUTED)
+		UI.label(body, "この版の個別本文は桜・茜・楓子の恋愛と友達です。残り21人の物語は制作を続けます。", 16, UI.MUTED)
+		UI.button(body, "結末と成績の記録", "OpenRecords", func(): app.navigate("records"), true)
 		UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"), true)
 		UI.button(body, "保存して振り返る", "OpenSaveEnd", func(): app.navigate("save"))
-		UI.button(body, "新しい1週間を始める", "NewWeek", func(): app.confirm("今の進行を残す場合は先に保存してください。新しい1週間を始めます。", func():
+		UI.button(body, "新しい一年を始める", "NewWeek", func(): app.confirm("今の進行を残す場合は先に保存してください。新しい一年を始めます。", func():
 			app.session = app.Session.new(app.master)
 			app.reset_drafts()
 			app.navigate("home")))
@@ -20,7 +21,7 @@ static func build(app, body: VBoxContainer) -> void:
 	var day: Dictionary = app.master.tables.calendar[int(s.day)]
 	var weekdays := ["月", "火", "水", "木", "金", "土", "日"]
 	UI.label(body, "%d月%d日（%s）" % [day.month, day.day, weekdays[int(day.weekday)]], 28)
-	UI.label(body, "新体制 · %d日目 / 7日" % (int(s.day) + 1), 16, UI.MUTED)
+	UI.label(body, "%d日目 / 365日" % (int(s.day) + 1), 16, UI.MUTED)
 	var area: Container = UI.row(body) if app.wide else UI.column(body)
 	var scene := UI.column(area)
 	var court := Court.new()
@@ -30,13 +31,13 @@ static func build(app, body: VBoxContainer) -> void:
 	if s.day == 0:
 		UI.label(scene, "高瀬一毅、高校2年。今日から学生コーチとして、顧問の篠宮先生と12人の練習を支える。")
 	else:
-		UI.label(scene, "4月7日　夕凪との練習試合\n" + app.master.display_name("C05") + " 対 " + app.master.display_name("C14"), 16)
+		UI.label(scene, app.RouteScreen.next_schedule(s, app.master), 16)
 	var plan := UI.column(area)
 	UI.label(plan, "今日の計画", 22)
 	if s.phase != "planning":
-		var destination := "match" if s.phase in ["match_ready", "match"] else "result"
+		var destination := "event" if s.phase == "event" else ("match" if s.phase in ["match_ready", "match"] else "result")
 		UI.label(plan, "今日の行動と練習は実行済みです。")
-		UI.button(plan, "試合へ戻る" if destination == "match" else "今日の記録へ", "ContinueDay", func(): app.navigate(destination), true)
+		UI.button(plan, "会話へ戻る" if destination == "event" else ("試合へ戻る" if destination == "match" else "今日の記録へ"), "ContinueDay", func(): app.navigate(destination), true)
 	else:
 		UI.button(plan, "主人公の行動", "OpenActions", func(): app.navigate("actions"))
 		var action_names: Array = []
@@ -50,3 +51,5 @@ static func build(app, body: VBoxContainer) -> void:
 		execute.disabled = not ready
 		if not ready: UI.label(plan, "行動と練習を確定すると進められます。", 16, UI.MUTED)
 	UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"))
+	UI.button(body, "交流と主要ルート", "OpenRoutes", func(): app.navigate("routes"))
+	UI.button(body, "大会と活動の記録", "OpenRecords", func(): app.navigate("records"))

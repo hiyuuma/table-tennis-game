@@ -1,70 +1,77 @@
-# 第1ランの最終状態
+# 第2ラン M2 最終状態
 
-更新: 2026-11-11 UTC。実装・共有API・検証・統合責任者はCodex。全ファイルを単独で担当し、委任・マージ待ちはない。対象はM0とM1。公衆公開・push・新規支出は行っていない。
+M2の指定範囲（3名6系統）の本体・本文・自動検証を完了。実描画の検収は司令塔待ち。**コミット待ち**。.git読取り専用の確認を引き継ぎ、commit・push・公開は行っていない。実装・共有API変更・最終統合の責任者はCodex。CODEX_RUN2_PROMPT.mdとrun2.logは保持した。
 
-## ゲート判定
+## 検証版
 
-| 段階・条件 | 結果 | 証拠と限界 |
+- Godot 4.7.2、ゲーム0.2.0、保存schema 2。
+- 最終チェック実行時刻（環境のUTC時計）: `2026-11-11T22:58:31.139599+00:00`。
+- ソースdigest: `741aea3ac467aa640e49bc1e49992d63ace3ce6941c84a71942a97aac6620a61`（game/data/toolsのファイル別SHAはreports/checks.json）。
+- コンテンツ版: `045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341`。
+- 旧M1の状態記録はreports/m1_state_at_m2_start.md、旧M1 ZIPも保持。
+
+## M2ゲート
+
+| 条件 | 判定 | 証拠 |
 |---|---|---|
-| M0 入力数・ID・環境の利用可否 | PASS（完了） | 人物30、対象24、48系統、53関係、24奥義所有者、24成果基準。`reports/input_validation.json`、`reports/environment.json` |
-| M1 独立入力と1週間の日次、二重実行防止 | PASS | 日次前後全状態、コマンド再送・古いrevision、7日分の合法操作、合成ポインター操作 |
-| M1 デュース・3ゲーム先取・声援CP | PASS | 得点・サーブ・第5ゲーム境界、CP不足・対象・間隔・効果期限・重複・タイムアウト |
-| M1 決定性と保存復帰 | PASS | seed 4351の同一コマンドを1/4/100件単位で送信、17得点後のJSON復元、全状態とハッシュ一致。追加12seedも確認 |
-| M1 T/P・出場状態の記録分離 | PASS（記録API） | 合成した合法根拠によるT/P独立性と8/31固定の検査。24名の人物別成果判定器・年間到達の検査ではない |
-| M1 最小UIとWeb生成 | 実装済み・構造検査PASS | 日本語5画面＋部員・保存、仮図形素材。UI91状態/437 assertions、単一スレッドWeb書出しexit 0 |
-| M1 動作画面の目視証拠 | BLOCKED | ブラウザポリシー・HTTP待受・X11の制限で実描画を確認できない |
-| **M1総合** | **保留** | 計算上のゲートは満たした。docs/05が要求する動作画面の目視証拠が未取得のため、M1全項目完了とはしない |
-| M2 | 未着手 | M1総合ゲート通過前なので、任意のM2下準備へ進んでいない |
+| イベント条件・効果・優先・保留、人物別原稿 | PASS | story_resolver、64イベント、reports/story_validation.json。未知参照・前提循環0 |
+| 主要ルート・告白・友情見直しの分離 | PASS | 5/1〜9/30、1人1系統、12/31同意の境界。reports/m2_tests.json |
+| 3名の恋愛・友情6系統の本文と独立した重要選択・結末 | PASS | reports/content_ledger.json、story_review/review.md、playthrough_RT*.json |
+| 365日の実プレイ到達・読了、結末後の年度終了 | PASS | reports/m2_playthroughs.json。新規Sessionへ通常コマンドのみ、6系統とも3/25読了・3/31後にyear_complete |
+| 共通交流と奥義習得・実発動 | PASS（3名） | 各共通6・奥義2。SK05/14/24の課題・条件・所有者・同性能、実カレンダー試合のskill_history |
+| T/Pの自動判定・途中と最終差分 | PASS（3名） | RP05/14の個人順位、RP24の職務成果。180表示条件の合法な合成状態比較、reports/m2_result_variants.json |
+| 他校・マネ成果の分離 | PASS（最小実装） | 夕凪の独立育成・学校別大会・AI奥義。楓子の検証/説明/試行、育成補助と支援。競技成績なし |
+| 結末解決 | PASS（6系統） | 成功6・未完6・通常1。reports/ending_ledger.jsonで72枠の本文定義と実到達6経路を区別 |
+| ネイティブ保存と既存コアの維持 | PASS | 24保存往復（6×台詞/選択肢/応答/年度末）、乱数・全状態・次操作一致。M1 1,886項目 |
+| yomiyasuの推敲・記録・最終照合 | 実施済 | 原稿4ファイル。lint候補10→7、全てinfo。採否・誤字修正・ハッシュ一致をreports/story_reviewへ保持 |
+| tools/run_checks.py全段階 | PASS | 入力・同期・原稿・import・M1・UI・M2の7段階。M2 757項目、失敗0 |
+| 撮影スクリプトの状態指定と正規遷移 | PASS | 主要8画面+6代表イベント、通常コマンドのみ、390×844配置、横はみ出し0。capture_preparation.json |
+| M2実描画のPNG取得 | BLOCKED | Xvfb/X11でもDisplayServer作成失敗。capture_rendering.json、screenshots/home_render.log。迂回なし |
 
-## 実ファイルと実装範囲
+T/P比較は**条件判定の検査**。合成した合法順位・職務成果から自動評価し、Tだけ/Pだけを変更した文を比較した。180年度の到達証拠には数えない。全576名目枠のうち本文定義は72、残り504は未制作。未試行の到達可否を不可と断定していない。
 
-- `game/project.godot`、`game/export_presets.cfg`、`game/scenes/main.tscn`: Godot 4.7.2 / GDScript / Compatibility / Web単一スレッド。
-- `tools/sync_data.py`、`game/content/master/`: `data/`を正として12個の生成JSONへ変換。ハッシュと再生成一致を検証。氏名で結合しない。365日カレンダーと48系統の参照・連絡経路の下地を含む。
-- `game/src/domain/`: 状態、日次、成長、Park-Miller乱数、得点・サーブ、CP、T/P記録を分割。24名のG・奥義課題・交際状態と夏のT/P、秋冬記録は別領域。コーチの指導効果は恋愛状態を参照しない。
-- `game/src/application/game_session.gd`: ID・日付・revision付き原子的コマンド。無効入力は元状態を保持し、連打・再送は重複適用しない。
-- `game/src/infrastructure/`: マスター読込み、保存状態の型・範囲・ID・版検証、2MB上限、手動20枠/auto3枠/quick API、前世代・破損元の保持、全精度JSON。
-- `game/src/ui/`: ホーム、主人公行動、チーム練習、試合、結果、部員、保存。休日2行動＋夜、12名の個別重点・休養、7日予約・前日複製、声援選択中の停止、通常/2倍/4倍/残り自動計算。文字拡大、縦スクロール。打球を直接操作しない。
-- 4/1〜4/7のみプレイ可能。最終日に青木桜C05と桐谷茜C14の練習試合。実際の対戦者だけに記録し、練習試合をT/Pへ算入しない。7日完了後は保存・部員確認・新規開始ができる。
-- `game/src/ui/court_view.gd`、`game/assets/ASSET_MANIFEST.json`: 体育館・卓球台・2名をコードで描く仮素材。画面にも仮素材と表示。正式人物絵に算入しない。
-- `game/assets/fonts/ClubSans.otf`、`LICENSE.txt`: 日本語フォントとOFL。文言/正データの字形包含を確認。
-- `game/README.md`: コマンドAPI、状態境界、T/P記録APIの範囲、後続変更の契約。
-- `release/table-tennis-m1-web.zip`、`release/README.md`: 配布候補と操作説明。`tools/package_source.py`でソース・証拠を `release/table-tennis-m1-source.zip` に梱包済み。ゲーム・データ・試験・素材72ファイルの検証済み版との一致、およびZIP整合性はPASS。公開はしていない。
+## 実装済み・検証済み
 
-## 検証済み
+青木桜C05、桐谷茜C14、黒柳楓子C24の計6系統を統合。各21イベント+通常年度末1の64件。独立した友情の重要選択と成功最終章を持つ。恋愛と友情で奥義性能を変えない。既存のannual_service / skill_service / story_resolverとruntimeデータを継続して完成させた。
 
-`python3 tools/run_checks.py` は入力検査、生成物一致、Godot import、コア試験、UI試験を順に実行し全PASS。コアは10分類・**1,884 assertions / failures 0**、UIは**91状態・437 assertions / failures 0**。詳細は `reports/m1_tests.log`・`.json`、`reports/ui_tests.log`・`.json`、`reports/checks.json`。
+年間は5月個人、6月県団体、8月全国・夏固定、11月交流/秋冬、1月終盤、3月結末まで進む。公式大会は32枠の自動進行、団体3勝打切り。匿名補助選手はSUP名前空間で、原要件の人物30・対象24・48系統・53関係・本人固有奥義24の正本を削減していない。
 
-UIは360×800、390×844、430×932、1280×720、844×390を標準文字と拡大文字で検査。SubViewportの実Controlに合成ポインター入力を送り、7日と試合・声援を操作した。本文16相当以上・操作域44相当以上・横あふれなしを構造検査した。これはブラウザ画面や実タッチの検査ではない。
+保存schema 2は年間・物語を追加。十進JSONでの1 ULP差を実測して、小数を$f64の8バイト表現で保持するよう修正。上限8 MiB、最大往復検査値1,539,755 bytes。旧schema 1は推測移行せず保持・拒否。M1とは別の保存先を使用する。
 
-テスト済みソースのハッシュ集約は `81ce14d82986530e7edb492a4143533e99f74457b80f6aa95ff10298e90a6601`。コミットが作れないため `reports/checks.json` のファイル別SHA256で版を特定する。最終梱包はゲーム・データ・試験・素材がこの版から変わっていないことを照合し、`reports/source_archive.json`へ記録する。後から更新したのは文書・環境確認・梱包手順で、テスト済みゲームロジックは変更していない。
+日本語フォントは原稿を含む1,235文字の集合を検査し、欠字0。既存UIの5サイズ・文字拡大91状態437項目、追加14状態の配置はPASS。これは実描画・実タッチの検証とは別。
 
-Web書出しはPASS、exit 0。展開ファイル合計40,716,239 bytes、Web ZIP 10,839,179 bytes、SHA256 `6e7fe445e26a961c054201649d6d2561b36739b5f02fa0608597e1cefe069349`。`reports/web_export.json`に本体コマンド・テンプレート・各ファイルの版を記録した。
+## 未検証・未制作
 
-字形欠落0、フォント再生成2回のSHA256一致、テーマ色8組の最低コントラスト5.32以上を確認。`reports/font_check.json`、`font_reproducibility.log`、`contrast_check.json`。UIスキルのスキャナーはGDScript非対応で対象0ファイルだったので、`ui_style_scan.log`を合格証拠には使わない。
+- 実描画: M1 home_390x844.pngは司令塔が取得済みの証拠。M2の新規PNGと残り主要画面は本サンドボックスでBLOCKED。司令塔が同じcapture_screens.gdで代替撮影する。
+- M1総合判定: コアPASSと司令塔のホーム画像、今回14状態の準備結果を検収材料として整理済み。**最終判定は司令塔**。ここではPASSへ繰り上げない。
+- ブラウザの保存永続性、HTTPでのWeb実操作、iPhone/Android実機、実負荷・描画速度は未検証。Webの出力成功で代替しない。
+- **残り21名42系統は本文未制作**。21技能の詳細、21成果自動評価、他4校の固有年間AI、手動大会登録・オーダー・交代などはM3。通常進行の夏P評価範囲は3名で、残り21名はnull。
+- 完成絵・表情・CG・音、全文回想・既読スキップ・周回プロフィールは未制作。図形の仮絵を完成素材と数えない。
+- 高3の引退状態は実装したが、4名の個別ルート・進路・卒業本文は未制作。全53関係の本文収録も未完。
 
-## 未検証・阻害要因
+## 再現・成果物
 
-実描画・字形の目視・スクリーンショット、HTTP経由のWeb起動、ブラウザ保存の永続性と再起動、Webでの外部JSON入出力、容量不足、iPhone/Androidの実タッチ・セーフエリア・キーボード、ブラウザ速度差、FPS・応答時間・オフライン通信検査は未実施。`docs/ENVIRONMENT.md`に実測した制約とコマンドを記載した。
+`python3 tools/run_checks.py`、`python3 tools/capture_m2.py --prepare-only`、`python3 tools/build_content_ledger.py`。初期入力seedは20261111（Park-Millerの保存初期状態20261112）。実行引数・全コマンド・選択・読了本文をreportsへ保存した。
 
-ブラウザは `Hatch WebGL domain policy is required for browser startup` でexit 13、HTTP待受は `Operation not permitted`、X11表示も不可。環境制約を迂回していない。import/exportにTCP待受エラーが残るが、最終スクリプトコンパイルエラーは0。実行したロジック検査で既知の失敗はない。実描画の不具合が無いとはまだ判定できない。
+表示可能な環境では `GODOT_BIN=/absolute/path/to/godot python3 tools/capture_m2.py`。個別指定はgame/README.md、撮影範囲はreports/screenshots/README.md。
 
-**ローカルコミット未実施**: `git add -- .gitignore` が `.git/index.lock: Read-only file system` でexit 128。本実行環境では `.git` が読み取り専用。Gitメタデータを迂回せず、ソースとログを保存して終了する。pushはしていない。書込みを許された通常のシェルから次を実行する（本ランでは未実行）:
+ローカル成果物: release/table-tennis-m2-web.zip（10,971,091 bytes）、release/table-tennis-m2-source.zip。ハッシュと照合結果はreports/web_export.json、reports/source_archive.json。ブラウザ実行と公開は行っていない。
 
-```bash
-git add -- .
-git commit -m "Implement M0 environment checks and M1 Godot training match prototype"
-```
+## M3への具体的な3件
 
-## 未制作・未実装
+1. dataの原プロフィール・outlineを保ち、残る21名の本文/技能/成果評価を人物別に追加する。担当範囲はgame/content/story、data/*runtime、reports/content_ledger。まず3役割を小分けに統合し、48系統全体の完走ボットへ広げる。
+2. 大会の手動登録・オーダー・欠員/交代と他校4校の進行、引退後交流/卒業を拡張する。年間のT/P凍結・所属分離・コマンド原子性・乱数・保存を維持し、双方全国不出場などの実到達経路を追加する。
+3. 司令塔の実描画検収後、全文回想/既読スキップ/プロフィール、完成素材とモバイル実機をM3/M4へ接続する。ブラウザ保存永続性は対象環境で別検証し、未確認をPASSにしない。
 
-完成シナリオ0系統、固有最終章0本。入力の48件のoutlineを完成本文として数えない。384イベント設計単位、全48系統、告白・友情の選択と成立、24固有奥義の習得/発動、全24成果目標の自動判定、他校の年間AI、マネ支援、公式大会/団体/ダブルス/オーダー、4月〜翌3月の実進行、引退・卒業、回想・周回・既読、イベント優先/保留/期限は後続。quick保存はAPIのみ。正式な30名絵・24名立ち絵と6表情以上・背景CG・24奥義絵・BGM/SEは未制作。
+ユーザーの追加決定が必要な事項はない。全変更の所有者はCodex、作業ツリーは司令塔のコミット待ち。
 
-M1にあるC05との短い練習振り返りは操作用の小規模共通行動であり、完成した個別物語ではない。48系統の構造検査、夏のT/Pへ直接投入した合成根拠、空のイベント保存領域を、年間実到達や会話保存の検証と混同しない。
+7段階の検証後に、Webの本文JSONを明示的に含めるexport設定と梱包補助だけを更新した。本体GDScript・本文・dataは検証時と同一。変更したexport設定は実際の書出しとPCKの読込み（64イベント、日次から会話、schema 2）で検証し、reports/web_export.jsonのexport_inputsとweb_package_probe.logへ記録。ソース梱包ではこの1設定だけを追加証拠と照合し、未検証の本体変更は拒否する。
 
-## 次に実行する3件
+作業中、別作業で追加されたreports/art_samples/（ART_DIRECTION.mdを含む）とreports/screenshots/sample_*.pngを確認した。上書き・削除せず参考資料として保持・ソースZIPへ同梱する。M2本体には未統合で、当ランの生成・実描画検証の証拠には算入しない。次の素材担当はART_DIRECTION.mdを引き継ぐ。
 
-1. 描画とHTTPが許可された環境で `release/README.md` に従いWebを起動し、5主要画面と狭幅のスクリーンショット、7日＋声援＋保存復帰を記録する。担当: 次回Codex、対象: `game/src/ui/`、`reports/`。M1総合ゲートの残証拠を埋める。
-2. ブラウザ保存の再起動・外部JSON往復・破損時復元を確認し、結果を台帳へ反映する。書込み可能なGit環境で上記ローカルコミットも完了する。担当: 統合責任者、対象: `game/src/infrastructure/`、`docs/`、`reports/`、`.git`。
-3. M1総合PASS後、C05・C14・C24を対象にM2のイベント形式、各恋愛/友情、他校・マネの成果判定と奥義を実装する。担当: 次回統合責任者、対象: `data/`、`game/content/story/`（未作成）、domain。全24名・48系統等の核は維持する。
+## 司令塔検収記録（2026-11-12、Muse）
 
-新しい仕様決定を求める保留事項はない。必要なのは実描画・Git書込みが許可された実行環境での残検証とコミットである。
+- `tools/run_checks.py` を司令塔が再実行し、7段階すべてPASS（exit 0）を独立に確認。
+- 実描画：`tools/capture_m2.py` を Xvfb/X11 実描画で司令塔が実行し、主要8画面＋イベント6画面すべて PASS（reports/capture_rendering.json、PNG 14枚）。イベント画面の本文・選択肢・仮素材注記まで描画を確認。よって M2_rendering は PASS に繰り上げ、M1_visual の不足分（主要画面）もここで充足。
+- M1総合判定：コア＋実描画の材料が揃ったため司令塔判定で PASS とする。ただしブラウザ保存の永続性は未検証のまま最終ランへ持ち越す（Web出力の成功で代替しない）。
+- M2ゲート：PASS（3名6系統）として検収完了。残り21名42系統の本文、残り21奥義・成果評価の全員分は M3／本文ランへ。

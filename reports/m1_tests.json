@@ -1,5 +1,5 @@
 {
-	"assertions": 1884,
+	"assertions": 1886,
 	"cases": [
 		"M0_MASTER_COUNTS_AND_IDENTITIES",
 		"M1_48_ROUTE_STRUCTURAL_FOUNDATIONS_NOT_PLAYTHROUGHS",
@@ -15,10 +15,10 @@
 	"engine": "4.7.2-stable (official)",
 	"evidence": {
 		"comparison_hashes": [
-			"890fd96092a26bd92b1d899b262fc0fcb53551ba737eb543276e4f4f3618adfb",
-			"890fd96092a26bd92b1d899b262fc0fcb53551ba737eb543276e4f4f3618adfb",
-			"890fd96092a26bd92b1d899b262fc0fcb53551ba737eb543276e4f4f3618adfb",
-			"890fd96092a26bd92b1d899b262fc0fcb53551ba737eb543276e4f4f3618adfb"
+			"012eac2a5ea501a8b422c53f589bb1281f993a8e1585440b0039be42897ceb79",
+			"012eac2a5ea501a8b422c53f589bb1281f993a8e1585440b0039be42897ceb79",
+			"012eac2a5ea501a8b422c53f589bb1281f993a8e1585440b0039be42897ceb79",
+			"012eac2a5ea501a8b422c53f589bb1281f993a8e1585440b0039be42897ceb79"
 		],
 		"daily_after": {
 			"activity_records": [],
@@ -32,7 +32,7 @@
 				"reflection": 0.0
 			},
 			"competition_records": [],
-			"content_version": "2356b575fe31901b27faec3d4e23d36426384322f9dd69c677f462b8a889863d",
+			"content_version": "045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341",
 			"daily_history": [
 				{
 					"actions": [
@@ -294,6 +294,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -311,7 +312,7 @@
 			},
 			"event_history": [],
 			"focus_character_id": "",
-			"game_version": "0.1.0",
+			"game_version": "0.2.0",
 			"game_year": "Y1",
 			"last_plan": {
 				"actions": [
@@ -602,18 +603,18 @@
 				"C14": {
 					"activity": "active",
 					"attributes": {
-						"adapt": 77.0,
+						"adapt": 77.278425,
 						"block": 72.0,
-						"calm": 63.0,
+						"calm": 63.09975,
 						"cut": 30.0,
 						"drive": 76.0,
 						"finish": 79.0,
 						"focus": 77.0,
-						"footwork": 83.0,
-						"receive": 72.0,
+						"footwork": 83.161875,
+						"receive": 72.21,
 						"serve": 74.0,
 						"stamina": 76.0,
-						"tactics": 71.0
+						"tactics": 71.368725
 					},
 					"character_id": "C14",
 					"condition": "normal",
@@ -624,18 +625,18 @@
 				"C15": {
 					"activity": "active",
 					"attributes": {
-						"adapt": 66.0,
+						"adapt": 66.34965,
 						"block": 62.0,
-						"calm": 70.0,
+						"calm": 70.0875,
 						"cut": 33.0,
 						"drive": 78.0,
 						"finish": 66.0,
 						"focus": 75.0,
-						"footwork": 64.0,
-						"receive": 67.0,
+						"footwork": 64.245,
+						"receive": 67.231875,
 						"serve": 72.0,
 						"stamina": 70.0,
-						"tactics": 78.0
+						"tactics": 78.31605
 					},
 					"character_id": "C15",
 					"condition": "normal",
@@ -1030,7 +1031,7 @@
 				"state": 20261112
 			},
 			"route_mode": "unselected",
-			"save_schema_version": 1,
+			"save_schema_version": 2,
 			"skills": {
 				"C02": {
 					"learned": false,
@@ -1153,8 +1154,20 @@
 					"skill_task": "not_started"
 				}
 			},
+			"story": {
+				"active": {},
+				"completed": {},
+				"deferrals": [],
+				"ending": {},
+				"ending_read": false,
+				"flags": {},
+				"resume_phase": "daily_result",
+				"route_history": [],
+				"selection_closed": false
+			},
 			"summer": {
 				"T": null,
+				"evaluated_owners": [],
 				"frozen": false,
 				"frozen_date": "",
 				"personal": {
@@ -1287,7 +1300,31 @@
 				"seed": 20261129,
 				"state": 20261129
 			},
-			"weekly_plans": {}
+			"weekly_plans": {},
+			"year": {
+				"analysis_reports": [],
+				"analysis_stage": 0,
+				"explanations": [],
+				"personal_entry": true,
+				"processed": {},
+				"rival_log": [
+					{
+						"day": 0,
+						"public_notice": "夕凪は相棒の返答を待つ展開を練習中。夏には号令の実演を予定。",
+						"school_id": "SCH_A",
+						"training_days": 1
+					}
+				],
+				"rival_training_days": 1,
+				"school_results": [],
+				"support_attending": true,
+				"support_prepared": false,
+				"tournaments": [],
+				"training_days": {
+					"TR_BASIC": 1,
+					"TR_REVIEW": 1
+				}
+			}
 		},
 		"daily_before": {
 			"activity_records": [],
@@ -1301,13 +1338,13 @@
 				"reflection": 0.0
 			},
 			"competition_records": [],
-			"content_version": "2356b575fe31901b27faec3d4e23d36426384322f9dd69c677f462b8a889863d",
+			"content_version": "045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341",
 			"daily_history": [],
 			"day": 0,
 			"day_transactions": {},
 			"event_history": [],
 			"focus_character_id": "",
-			"game_version": "0.1.0",
+			"game_version": "0.2.0",
 			"game_year": "Y1",
 			"last_plan": {},
 			"match": {},
@@ -2009,7 +2046,7 @@
 				"state": 20261112
 			},
 			"route_mode": "unselected",
-			"save_schema_version": 1,
+			"save_schema_version": 2,
 			"skills": {
 				"C02": {
 					"learned": false,
@@ -2132,8 +2169,20 @@
 					"skill_task": "not_started"
 				}
 			},
+			"story": {
+				"active": {},
+				"completed": {},
+				"deferrals": [],
+				"ending": {},
+				"ending_read": false,
+				"flags": {},
+				"resume_phase": "daily_result",
+				"route_history": [],
+				"selection_closed": false
+			},
 			"summer": {
 				"T": null,
+				"evaluated_owners": [],
 				"frozen": false,
 				"frozen_date": "",
 				"personal": {
@@ -2266,7 +2315,21 @@
 				"seed": 20261129,
 				"state": 20261129
 			},
-			"weekly_plans": {}
+			"weekly_plans": {},
+			"year": {
+				"analysis_reports": [],
+				"analysis_stage": 0,
+				"explanations": [],
+				"personal_entry": true,
+				"processed": {},
+				"rival_log": [],
+				"rival_training_days": 0,
+				"school_results": [],
+				"support_attending": true,
+				"support_prepared": false,
+				"tournaments": [],
+				"training_days": {}
+			}
 		},
 		"replay": {
 			"activity_records": [],
@@ -2280,18 +2343,27 @@
 				"reflection": 0.0
 			},
 			"competition_records": [],
-			"content_version": "2356b575fe31901b27faec3d4e23d36426384322f9dd69c677f462b8a889863d",
+			"content_version": "045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341",
 			"daily_history": [],
 			"day": 0,
 			"day_transactions": {},
 			"event_history": [],
 			"focus_character_id": "",
-			"game_version": "0.1.0",
+			"game_version": "0.2.0",
 			"game_year": "Y1",
 			"last_plan": {},
 			"match": {
 				"active_cheer": {},
+				"active_skills": [],
+				"agreed": [
+					true,
+					true
+				],
+				"away_cp": 5,
 				"away_id": "C14",
+				"away_pair": [
+					"C14"
+				],
 				"cheer_history": [
 					{
 						"cp_after": 2,
@@ -2346,6 +2418,10 @@
 						12
 					]
 				],
+				"coordination": [
+					50.0,
+					50.0
+				],
 				"cp": 0,
 				"first_server": 0,
 				"games": [
@@ -2353,6 +2429,9 @@
 					3
 				],
 				"home_id": "C05",
+				"home_pair": [
+					"C05"
+				],
 				"id": "practice:0",
 				"kind": "singles",
 				"log": [
@@ -2371,6 +2450,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.537545856185035,
 						"point_index": 1,
@@ -2401,6 +2484,7 @@
 							76.26
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2418,6 +2502,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5375279019499021,
 						"point_index": 2,
@@ -2448,6 +2536,7 @@
 							76.2233952
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2465,6 +2554,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4526875731706444,
 						"point_index": 3,
@@ -2495,6 +2588,7 @@
 							77.00600320000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2512,6 +2606,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.452710169120053,
 						"point_index": 4,
@@ -2542,6 +2640,7 @@
 							76.96900480000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2559,6 +2658,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128890105846141,
 						"point_index": 5,
@@ -2589,6 +2692,7 @@
 							76.1135808
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2606,6 +2710,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128828147025732,
 						"point_index": 6,
@@ -2636,6 +2744,7 @@
 							76.076976
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2653,6 +2762,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4527779581373487,
 						"point_index": 7,
@@ -2683,6 +2796,7 @@
 							76.8580096
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2700,6 +2814,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4528005548658327,
 						"point_index": 8,
@@ -2730,6 +2848,7 @@
 							76.82101119999999
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2747,6 +2866,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128642270327043,
 						"point_index": 9,
@@ -2777,6 +2900,7 @@
 							75.96716160000001
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -2794,6 +2918,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128580311348387,
 						"point_index": 10,
@@ -2824,6 +2952,7 @@
 							75.9305568
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2841,6 +2970,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4528683462181585,
 						"point_index": 11,
@@ -2871,6 +3004,7 @@
 							76.710016
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2888,6 +3022,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4528909437242535,
 						"point_index": 12,
@@ -2918,6 +3056,7 @@
 							76.67301760000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2935,6 +3074,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128394434175405,
 						"point_index": 13,
@@ -2965,6 +3108,7 @@
 							75.8207424
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -2982,6 +3126,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128332475038805,
 						"point_index": 14,
@@ -3012,6 +3160,7 @@
 							75.7841376
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3029,6 +3178,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45295873740721876,
 						"point_index": 15,
@@ -3059,6 +3212,7 @@
 							76.56202240000002
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3076,6 +3230,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4529813356894624,
 						"point_index": 16,
@@ -3106,6 +3264,7 @@
 							76.525024
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3123,6 +3282,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5128146597392446,
 						"point_index": 17,
@@ -3153,6 +3316,7 @@
 							75.6743232
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3170,6 +3334,10 @@
 						"games_after": [
 							0,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.51280846380982,
 						"point_index": 18,
@@ -3200,6 +3368,7 @@
 							75.6377184
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3217,6 +3386,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4765220460424349,
 						"point_index": 19,
@@ -3247,6 +3420,7 @@
 							76.4140288
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3264,6 +3438,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.476533396972103,
 						"point_index": 20,
@@ -3294,6 +3472,7 @@
 							76.3770304
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3311,6 +3490,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45309433000597477,
 						"point_index": 21,
@@ -3341,6 +3524,7 @@
 							76.340032
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3358,6 +3542,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127836800527799,
 						"point_index": 22,
@@ -3388,6 +3576,7 @@
 							75.49129919999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3405,6 +3594,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127774841036927,
 						"point_index": 23,
@@ -3435,6 +3628,7 @@
 							75.4546944
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3452,6 +3646,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4531621289168237,
 						"point_index": 24,
@@ -3482,6 +3680,7 @@
 							76.2290368
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3499,6 +3698,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4531847289400483,
 						"point_index": 25,
@@ -3529,6 +3732,7 @@
 							76.1920384
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3546,6 +3750,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127588962328802,
 						"point_index": 26,
@@ -3576,6 +3784,7 @@
 							75.34487999999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3593,6 +3802,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127527002680976,
 						"point_index": 27,
@@ -3623,6 +3836,7 @@
 							75.3082752
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3640,6 +3854,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4532525301672641,
 						"point_index": 28,
@@ -3670,6 +3888,7 @@
 							76.08104320000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3687,6 +3906,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4532751309618792,
 						"point_index": 29,
@@ -3717,6 +3940,7 @@
 							76.0440448
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3734,6 +3958,10 @@
 						"games_after": [
 							1,
 							0
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127341123502435,
 						"point_index": 30,
@@ -3764,6 +3992,7 @@
 							75.19846079999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3781,6 +4010,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.512727916369796,
 						"point_index": 31,
@@ -3811,6 +4044,7 @@
 							75.161856
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3828,6 +4062,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127217203854371,
 						"point_index": 32,
@@ -3858,6 +4096,7 @@
 							75.1252512
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3875,6 +4114,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5127155243971682,
 						"point_index": 33,
@@ -3905,6 +4148,7 @@
 							75.08864639999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -3922,6 +4166,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4533881378224019,
 						"point_index": 34,
@@ -3952,6 +4200,7 @@
 							75.8590528
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -3969,6 +4218,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4534107397713553,
 						"point_index": 35,
@@ -3999,6 +4252,7 @@
 							75.8220544
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4016,6 +4270,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126969364089231,
 						"point_index": 36,
@@ -4046,6 +4304,7 @@
 							74.978832
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4063,6 +4322,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5368994427329087,
 						"point_index": 37,
@@ -4093,6 +4356,7 @@
 							74.9422272
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4110,6 +4374,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.476737717840135,
 						"point_index": 38,
@@ -4140,6 +4408,7 @@
 							75.71105920000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4157,6 +4426,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45350114948695003,
 						"point_index": 39,
@@ -4187,6 +4460,7 @@
 							75.6740608
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4204,6 +4478,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.512672152369977,
 						"point_index": 40,
@@ -4234,6 +4512,7 @@
 							74.83241279999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4251,6 +4530,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126659563504993,
 						"point_index": 41,
@@ -4281,6 +4564,7 @@
 							74.795808
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4298,6 +4582,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45356895878685083,
 						"point_index": 42,
@@ -4328,6 +4616,7 @@
 							75.5630656
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4345,6 +4634,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4535915622697969,
 						"point_index": 43,
@@ -4375,6 +4668,7 @@
 							75.5260672
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4392,6 +4686,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126473682687196,
 						"point_index": 44,
@@ -4422,6 +4720,7 @@
 							74.68599359999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4439,6 +4738,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126411722336832,
 						"point_index": 45,
@@ -4469,6 +4772,7 @@
 							74.6493888
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4486,6 +4790,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45365937386629157,
 						"point_index": 46,
@@ -4516,6 +4824,7 @@
 							75.415072
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4533,6 +4842,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4536819781140363,
 						"point_index": 47,
@@ -4563,6 +4876,7 @@
 							75.3780736
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4580,6 +4894,10 @@
 						"games_after": [
 							1,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126225841052726,
 						"point_index": 48,
@@ -4610,6 +4928,7 @@
 							74.53957439999999
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4627,6 +4946,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5126163880547082,
 						"point_index": 49,
@@ -4657,6 +4980,7 @@
 							74.5029696
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4674,6 +4998,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45374979200272847,
 						"point_index": 50,
@@ -4704,6 +5032,7 @@
 							75.2670784
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4721,6 +5050,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45377239701380645,
 						"point_index": 51,
@@ -4751,6 +5084,7 @@
 							75.23008
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4768,6 +5102,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125977998797582,
 						"point_index": 52,
@@ -4798,6 +5136,7 @@
 							74.3931552
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4815,6 +5154,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125916038136958,
 						"point_index": 53,
@@ -4845,6 +5188,7 @@
 							74.35655040000002
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4862,6 +5206,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45384021319030005,
 						"point_index": 54,
@@ -4892,6 +5240,7 @@
 							75.1190848
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -4909,6 +5258,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.47693069469935306,
 						"point_index": 55,
@@ -4939,6 +5292,7 @@
 							75.08208640000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -4956,6 +5310,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5365582299300353,
 						"point_index": 56,
@@ -4986,6 +5344,7 @@
 							74.246736
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5003,6 +5362,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125668195107683,
 						"point_index": 57,
@@ -5033,6 +5396,7 @@
 							74.2101312
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5050,6 +5414,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45393063742314416,
 						"point_index": 58,
@@ -5080,6 +5448,7 @@
 							74.9710912
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5097,6 +5466,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45395324395649184,
 						"point_index": 59,
@@ -5127,6 +5500,7 @@
 							74.9340928
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5144,6 +5518,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125482312430139,
 						"point_index": 60,
@@ -5174,6 +5552,7 @@
 							74.1003168
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5191,6 +5570,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125420351460468,
 						"point_index": 61,
@@ -5221,6 +5604,7 @@
 							74.06371200000001
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5238,6 +5622,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45402106469539744,
 						"point_index": 62,
@@ -5268,6 +5656,7 @@
 							74.8230976
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5285,6 +5674,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.454043671987681,
 						"point_index": 63,
@@ -5315,6 +5708,7 @@
 							74.7860992
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5332,6 +5726,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125234468320274,
 						"point_index": 64,
@@ -5362,6 +5760,7 @@
 							73.9538976
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5379,6 +5778,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5125172507196541,
 						"point_index": 65,
@@ -5409,6 +5812,7 @@
 							73.91729279999998
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5426,6 +5830,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4541114950011953,
 						"point_index": 66,
@@ -5456,6 +5864,7 @@
 							74.675104
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5473,6 +5882,10 @@
 						"games_after": [
 							2,
 							1
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45413410305094887,
 						"point_index": 67,
@@ -5503,6 +5916,7 @@
 							74.6381056
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5520,6 +5934,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5124986623594601,
 						"point_index": 68,
@@ -5550,6 +5968,7 @@
 							73.8074784
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5567,6 +5986,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.51249246623171,
 						"point_index": 69,
@@ -5597,6 +6020,7 @@
 							73.77087360000002
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5614,6 +6038,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5124862701001215,
 						"point_index": 70,
@@ -5644,6 +6072,7 @@
 							73.7342688
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5661,6 +6090,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4542245371404313,
 						"point_index": 71,
@@ -5691,6 +6124,7 @@
 							74.49011199999998
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5708,6 +6142,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4542471461349597,
 						"point_index": 72,
@@ -5738,6 +6176,7 @@
 							74.45311360000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5755,6 +6194,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.536252905233958,
 						"point_index": 73,
@@ -5785,6 +6228,7 @@
 							73.6244544
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5802,6 +6246,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5362349441090007,
 						"point_index": 74,
@@ -5832,6 +6280,7 @@
 							73.58784960000001
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5849,6 +6298,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45431497425026063,
 						"point_index": 75,
@@ -5879,6 +6332,7 @@
 							74.3421184
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5896,6 +6350,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4543375839989599,
 						"point_index": 76,
@@ -5926,6 +6384,7 @@
 							74.30512
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -5943,6 +6402,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.512442897071659,
 						"point_index": 77,
@@ -5973,6 +6436,7 @@
 							73.47803520000001
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -5990,6 +6454,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5124367009094247,
 						"point_index": 78,
@@ -6020,6 +6488,7 @@
 							73.4414304
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6037,6 +6506,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45440541437457177,
 						"point_index": 79,
@@ -6067,6 +6540,7 @@
 							74.1941248
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6084,6 +6558,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4544280248759748,
 						"point_index": 80,
@@ -6114,6 +6592,7 @@
 							74.15712640000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6131,6 +6610,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5124181123997953,
 						"point_index": 81,
@@ -6161,6 +6644,7 @@
 							73.331616
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6178,6 +6662,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5124119162222831,
 						"point_index": 82,
@@ -6208,6 +6696,7 @@
 							73.2950112
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6225,6 +6714,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.45449585750749766,
 						"point_index": 83,
@@ -6255,6 +6748,7 @@
 							74.04613119999999
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6272,6 +6766,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4545184687601369,
 						"point_index": 84,
@@ -6302,6 +6800,7 @@
 							74.0091328
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6319,6 +6818,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5123933276668675,
 						"point_index": 85,
@@ -6349,6 +6852,7 @@
 							73.1851968
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6366,6 +6870,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5123871314741089,
 						"point_index": 86,
@@ -6396,6 +6904,7 @@
 							73.14859200000001
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6413,6 +6922,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4545863036431684,
 						"point_index": 87,
@@ -6443,6 +6956,7 @@
 							73.8981376
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 0
 					},
 					{
@@ -6460,6 +6974,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4546089156455776,
 						"point_index": 88,
@@ -6490,6 +7008,7 @@
 							73.8611392
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6507,6 +7026,10 @@
 						"games_after": [
 							2,
 							2
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.5123685428729985,
 						"point_index": 89,
@@ -6537,6 +7060,7 @@
 							73.03877760000002
 						],
 						"server": 0,
+						"skill_ids": [],
 						"winner": 1
 					},
 					{
@@ -6554,6 +7078,10 @@
 						"games_after": [
 							2,
 							3
+						],
+						"hitting_order": [
+							"C05",
+							"C14"
 						],
 						"home_probability": 0.4546541402119429,
 						"point_index": 90,
@@ -6584,6 +7112,7 @@
 							73.78714240000001
 						],
 						"server": 1,
+						"skill_ids": [],
 						"winner": 1
 					}
 				],
@@ -6595,6 +7124,9 @@
 					10,
 					12
 				],
+				"skill_history": [],
+				"skill_used": {},
+				"support_used": false,
 				"timeouts_left": 1,
 				"winner": 1
 			},
@@ -7150,7 +7682,7 @@
 					],
 					"discipline": "singles",
 					"entry_status": "played",
-					"event_id": "M1_EXCHANGE_0407",
+					"event_id": "M2_EXCHANGE_0401",
 					"games": [
 						2,
 						3
@@ -7163,7 +7695,8 @@
 					"outcome": "loss",
 					"owner_id": "C05",
 					"school_id": "SCH_SHIOKAZE",
-					"season": "practice"
+					"season": "practice",
+					"skill_history": []
 				},
 				{
 					"actual_wins": 1,
@@ -7223,7 +7756,7 @@
 					],
 					"discipline": "singles",
 					"entry_status": "played",
-					"event_id": "M1_EXCHANGE_0407",
+					"event_id": "M2_EXCHANGE_0401",
 					"games": [
 						2,
 						3
@@ -7236,7 +7769,8 @@
 					"outcome": "win",
 					"owner_id": "C14",
 					"school_id": "SCH_A",
-					"season": "practice"
+					"season": "practice",
+					"skill_history": []
 				}
 			],
 			"prepared_support": false,
@@ -7539,7 +8073,7 @@
 				"state": 1766442581
 			},
 			"route_mode": "unselected",
-			"save_schema_version": 1,
+			"save_schema_version": 2,
 			"skills": {
 				"C02": {
 					"learned": false,
@@ -7662,8 +8196,20 @@
 					"skill_task": "not_started"
 				}
 			},
+			"story": {
+				"active": {},
+				"completed": {},
+				"deferrals": [],
+				"ending": {},
+				"ending_read": false,
+				"flags": {},
+				"resume_phase": "daily_result",
+				"route_history": [],
+				"selection_closed": false
+			},
 			"summer": {
 				"T": null,
+				"evaluated_owners": [],
 				"frozen": false,
 				"frozen_date": "",
 				"personal": {
@@ -7796,7 +8342,21 @@
 				"seed": 4369,
 				"state": 4369
 			},
-			"weekly_plans": {}
+			"weekly_plans": {},
+			"year": {
+				"analysis_reports": [],
+				"analysis_stage": 0,
+				"explanations": [],
+				"personal_entry": true,
+				"processed": {},
+				"rival_log": [],
+				"rival_training_days": 0,
+				"school_results": [],
+				"support_attending": true,
+				"support_prepared": false,
+				"tournaments": [],
+				"training_days": {}
+			}
 		},
 		"replay_seed": 4351,
 		"result_test_scope": "Synthetic record/evaluation fixtures only. Full objective predicates and summer calendar gameplay are not implemented.",
@@ -7813,7 +8373,7 @@
 				"reflection": 0.0
 			},
 			"competition_records": [],
-			"content_version": "2356b575fe31901b27faec3d4e23d36426384322f9dd69c677f462b8a889863d",
+			"content_version": "045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341",
 			"daily_history": [
 				{
 					"actions": [
@@ -8075,6 +8635,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -8345,6 +8906,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -8615,6 +9177,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -8886,6 +9449,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -9157,6 +9721,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -9427,6 +9992,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -9697,6 +10263,7 @@
 							"restricted": false
 						}
 					],
+					"manager_bonus": 0.0,
 					"night": "journal",
 					"training": {
 						"focus": {},
@@ -9720,7 +10287,7 @@
 			},
 			"event_history": [],
 			"focus_character_id": "",
-			"game_version": "0.1.0",
+			"game_version": "0.2.0",
 			"game_year": "Y1",
 			"last_plan": {
 				"actions": [
@@ -9737,7 +10304,7 @@
 			},
 			"match": {},
 			"pending_events": [],
-			"phase": "week_complete",
+			"phase": "planning",
 			"plan": {
 				"actions": [],
 				"night": "",
@@ -10011,18 +10578,18 @@
 				"C14": {
 					"activity": "active",
 					"attributes": {
-						"adapt": 77.0,
+						"adapt": 79.12826023646107,
 						"block": 72.0,
-						"calm": 63.0,
+						"calm": 63.694594860761846,
 						"cut": 30.0,
 						"drive": 76.0,
 						"finish": 79.0,
-						"focus": 77.0,
-						"footwork": 83.0,
-						"receive": 72.0,
+						"focus": 77.56190946020507,
+						"footwork": 83.64326316124922,
+						"receive": 72.83450356053955,
 						"serve": 74.0,
 						"stamina": 76.0,
-						"tactics": 71.0
+						"tactics": 73.89133524241274
 					},
 					"character_id": "C14",
 					"condition": "normal",
@@ -10033,18 +10600,18 @@
 				"C15": {
 					"activity": "active",
 					"attributes": {
-						"adapt": 66.0,
+						"adapt": 68.67269890160225,
 						"block": 62.0,
-						"calm": 70.0,
+						"calm": 70.60929373751038,
 						"cut": 33.0,
 						"drive": 78.0,
 						"finish": 66.0,
-						"focus": 75.0,
-						"footwork": 64.0,
-						"receive": 67.0,
+						"focus": 75.58804478393554,
+						"footwork": 64.97358748729614,
+						"receive": 67.92143101476242,
 						"serve": 72.0,
 						"stamina": 70.0,
-						"tactics": 78.0
+						"tactics": 80.47828735063953
 					},
 					"character_id": "C15",
 					"condition": "normal",
@@ -10297,7 +10864,8 @@
 					"outcome": "loss",
 					"owner_id": "C05",
 					"school_id": "SCH_SHIOKAZE",
-					"season": "practice"
+					"season": "practice",
+					"skill_history": []
 				},
 				{
 					"actual_wins": 1,
@@ -10366,7 +10934,8 @@
 					"outcome": "win",
 					"owner_id": "C14",
 					"school_id": "SCH_A",
-					"season": "practice"
+					"season": "practice",
+					"skill_history": []
 				}
 			],
 			"prepared_support": false,
@@ -10683,7 +11252,7 @@
 				"state": 1460316368
 			},
 			"route_mode": "unselected",
-			"save_schema_version": 1,
+			"save_schema_version": 2,
 			"skills": {
 				"C02": {
 					"learned": false,
@@ -10806,8 +11375,20 @@
 					"skill_task": "not_started"
 				}
 			},
+			"story": {
+				"active": {},
+				"completed": {},
+				"deferrals": [],
+				"ending": {},
+				"ending_read": false,
+				"flags": {},
+				"resume_phase": "daily_result",
+				"route_history": [],
+				"selection_closed": false
+			},
 			"summer": {
 				"T": null,
+				"evaluated_owners": [],
 				"frozen": false,
 				"frozen_date": "",
 				"personal": {
@@ -10940,7 +11521,31 @@
 				"seed": 870,
 				"state": 870
 			},
-			"weekly_plans": {}
+			"weekly_plans": {},
+			"year": {
+				"analysis_reports": [],
+				"analysis_stage": 0,
+				"explanations": [],
+				"personal_entry": true,
+				"processed": {},
+				"rival_log": [
+					{
+						"day": 0,
+						"public_notice": "夕凪は相棒の返答を待つ展開を練習中。夏には号令の実演を予定。",
+						"school_id": "SCH_A",
+						"training_days": 1
+					}
+				],
+				"rival_training_days": 7,
+				"school_results": [],
+				"support_attending": true,
+				"support_prepared": false,
+				"tournaments": [],
+				"training_days": {
+					"TR_BASIC": 7,
+					"TR_REVIEW": 7
+				}
+			}
 		},
 		"seven_day_path": [
 			{

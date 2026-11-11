@@ -1,23 +1,60 @@
 extends RefCounted
 const Validator = preload("res://src/infrastructure/state_validator.gd")
-const MAX_BYTES := 2 * 1024 * 1024
+const MAX_BYTES := 8 * 1024 * 1024
 var master
 var directory: String
+var codec_error := false
 
 func _init(master_data, save_directory: String = "user://saves") -> void:
 	master = master_data
 	directory = save_directory
 
 static func encode(state: Dictionary) -> String:
-	return JSON.stringify(state, "", true, true)
+	return JSON.stringify(pack_numbers(state), "", true, true)
+
+static func pack_numbers(value):
+	# Godot's decimal parser can drift one ULP after repeated round trips.
+	# Schema 2 keeps fractional IEEE-754 bits in an allowlisted JSON value.
+	if value is float:
+		if not is_finite(value): return null
+		if value == floor(value) and absf(value) < 9007199254740992.0: return int(value)
+		var bytes := PackedByteArray()
+		bytes.resize(8)
+		bytes.encode_double(0, value)
+		return {"$f64":bytes.hex_encode()}
+	if value is Dictionary:
+		var result := {}
+		for key in value: result[key] = pack_numbers(value[key])
+		return result
+	if value is Array: return value.map(pack_numbers)
+	return value
+
+func unpack_numbers(value):
+	if value is Dictionary:
+		if value.has("$f64"):
+			if value.size() != 1 or not value["$f64"] is String or value["$f64"].length() != 16 or not value["$f64"].is_valid_hex_number(false):
+				codec_error = true
+				return null
+			var bytes: PackedByteArray = value["$f64"].hex_decode()
+			var number := bytes.decode_double(0)
+			if not is_finite(number): codec_error = true
+			return number
+		var result := {}
+		for key in value: result[key] = unpack_numbers(value[key])
+		return result
+	if value is Array: return value.map(unpack_numbers)
+	return value
 
 func decode(raw: String) -> Dictionary:
-	if raw.to_utf8_buffer().size() > MAX_BYTES: return {"ok": false, "error": "保存データが2MBを超えています。"}
+	if raw.to_utf8_buffer().size() > MAX_BYTES: return {"ok": false, "error": "保存データが8MBを超えています。"}
 	var json := JSON.new()
 	if json.parse(raw) != OK: return {"ok": false, "error": "保存データが破損しています。前世代を選んでください。"}
-	var error := Validator.validate(json.data, master)
+	codec_error = false
+	var decoded = unpack_numbers(json.data)
+	if codec_error: return {"ok":false, "error":"保存数値の表現が不正です。"}
+	var error := Validator.validate(decoded, master)
 	if error != "": return {"ok": false, "error": error}
-	return {"ok": true, "state": json.data}
+	return {"ok": true, "state": decoded}
 
 func slot_path(slot: String) -> String:
 	var allowed: Array = ["auto0", "auto1", "auto2", "quick"]
@@ -62,5 +99,5 @@ func read(slot: String, backup: bool = false) -> Dictionary:
 	if not FileAccess.file_exists(path): return {"ok": false, "error": "この枠には保存がありません。"}
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null: return {"ok": false, "error": "保存を読み込めません。"}
-	if file.get_length() > MAX_BYTES: return {"ok": false, "error": "保存データが2MBを超えています。"}
+	if file.get_length() > MAX_BYTES: return {"ok": false, "error": "保存データが8MBを超えています。"}
 	return decode(file.get_as_text())

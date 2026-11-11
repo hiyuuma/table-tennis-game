@@ -2,11 +2,13 @@
 
 **用途：Manus、Claude Code等へ、要件定義に加えて渡す開発用の入力一式。**
 
-## 第1ランの実装（2026-11-11）
+## 第2ランの実装（2026-11-12）
 
-`game/` にGodot 4.7.2の1週間試作を追加しました。起動・操作・再ビルドは [release/README.md](release/README.md)、実装と検証の現在地は [docs/STATE.md](docs/STATE.md) を参照してください。全24名48系統の完成版ではありません。以下は元の入力パックの説明を保持したものです。
+`game/` にGodot 4.7.2のM2試作があります。C05青木桜・C14桐谷茜・C24黒柳楓子の恋愛と友達、計6系統を翌3月まで実装。残り21名42系統は本文未制作です。起動・操作・再ビルドは [release/README.md](release/README.md)、証拠と引継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
 
-配布候補は `release/table-tennis-m1-web.zip` と `release/table-tennis-m1-source.zip`。本ランのハッシュは `reports/web_export.json`・`reports/source_archive.json`、検証版は `reports/checks.json` で特定します。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。実描画検証とローカルコミットには環境上の未完があり、詳細をSTATEへ記録しています。
+M2のローカル成果物は `release/table-tennis-m2-web.zip` と `release/table-tennis-m2-source.zip`。生成結果・ハッシュは `reports/web_export.json`・`reports/source_archive.json`、自動検証版は `reports/checks.json`。旧M1 ZIPは前ランの成果物として保持します。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。実描画・ブラウザ保存・実機の未確認を完成扱いにはしません。コミット待ち、push・公開なし。
+
+以下は元の入力パックの説明を保持したものです。
 
 人物表反映版v1.0の要件定義書を原文のまま同梱。対象は高校生の卓球部を1年間育て、24名の恋愛・友達48系統と成績分岐を持つゲーム。このパック自体は完成ゲームではない。
 

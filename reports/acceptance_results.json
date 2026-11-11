@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-11-11T12:56:44.703136+00:00",
-  "scope": "Full original criteria; M1 evidence is reported separately, not a full-game acceptance claim",
+  "updated_utc": "2026-11-11T22:58:31.139599+00:00",
+  "scope": "Original FR35/AC39 kept in full. M2 verified scope is three owners/six routes, not full 24/48 acceptance.",
   "source_document": {
     "path": "docs/00_requirements.md",
     "sha256": "4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41",
@@ -9,9 +9,11 @@
   "gates": {
     "M0": "PASS",
     "M1_logic": "PASS",
-    "M1_visual": "BLOCKED",
-    "M1_overall": "PENDING",
-    "M2": "NOT_STARTED"
+    "M1_visual": "PARTIAL_COMMANDER_HOME_ONLY",
+    "M1_overall": "PENDING_COMMANDER_REVIEW",
+    "M2": "PASS_THREE_OWNERS_SIX_ROUTES",
+    "M2_rendering": "BLOCKED_X11",
+    "M2_browser_persistence": "NOT_RUN"
   },
   "items": [
     {
@@ -41,15 +43,25 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "53関係・ID・氏名/読みを原データから保持。フォント要求字形欠落0",
-      "remaining_or_limits": "全イベント参照と旧名非表示、実際の字形の目視は未完",
+      "remaining_or_limits": "全53関係の本文収録、全人物の完成絵・実表示はM3/M4",
       "evidence_files": [
         "data/relationships.json",
         "game/src/infrastructure/master_data.gd",
         "reports/font_check.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "本文話者ID・指定氏名、3名の口調レビュー、要求1,235文字の欠字0",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR03",
@@ -60,14 +72,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "365日のカレンダーデータ、4/1〜4/7進行を実装",
-      "remaining_or_limits": "公式大会・引退・卒業・3月末の年度結末は未実装",
+      "remaining_or_limits": "全24対象の年度進行・進路/卒業の全原稿はM3",
       "evidence_files": [
         "game/content/master/calendar.json",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "6系統が365日の通常操作で読了し年度末へ。9/1に高3を引退状態へ",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR04",
@@ -140,7 +158,7 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "曜日の主要枠数、未入力理由、試合前の活動制限と欠場を実装 / M1固定1対戦の活動可否のみ確認 / 保留イベントの状態領域のみ用意",
-      "remaining_or_limits": "大会・外出・遠方・場所の競合と代替枠は未実装 / 大会別登録、S/D重複、ペア、オーダー、代替選手は未実装 / イベント優先・繰越・最終期限は未実装",
+      "remaining_or_limits": "全大会の登録・外出/遠方/場所の競合解決はM3",
       "evidence_files": [
         "game/src/domain/daily_resolver.gd",
         "game/src/application/game_session.gd",
@@ -148,8 +166,14 @@
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
         "reports/m1_tests.json",
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "会話の保留・翌日再開、固定大会の後の会話、次の期間を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR08",
@@ -181,13 +205,19 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "10対10・2対2ゲーム・第5ゲーム・サーブの境界はPASS",
-      "remaining_or_limits": "団体3勝打切りと未実施対戦は未実装",
+      "remaining_or_limits": "大会別手動オーダー、全種目の登録はM3",
       "evidence_files": [
         "game/src/domain/match_rules.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "自動32枠大会と団体3勝打切り、未実施数を保存・検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR10",
@@ -198,13 +228,19 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "M1固定1対戦の活動可否のみ確認",
-      "remaining_or_limits": "大会別登録、S/D重複、ペア、オーダー、代替選手は未実装",
+      "remaining_or_limits": "手動登録、交代・大会別欠員処理はM3",
       "evidence_files": [
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "M2固定S/Dと5人の自動編成、交流の参加者活動可否を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR11",
@@ -235,14 +271,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "相手校への声援と故意敗戦コマンドを拒否する検査PASS",
-      "remaining_or_limits": "他校AI奥義と試合後の個別物語・継続は未実装",
+      "remaining_or_limits": "残り他校9名の物語・年間AIはM3",
       "evidence_files": [
         "game/src/domain/cheer_resolver.gd",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C14への手動発動は拒否、夕凪AI奥義と両ルートの継続を検証",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR13",
@@ -272,14 +314,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "24所有者と固有技能ID・状態を保持",
-      "remaining_or_limits": "全24技能の発動・効果は未実装",
+      "remaining_or_limits": "残り21種の性能・習得イベントは未制作",
       "evidence_files": [
         "data/skills.json",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "SK05/SK14/SK24の所有者・習得・条件・実発動を検証",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR15",
@@ -290,14 +338,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "G・奥義課題・交際は別状態。技術指導の成長が恋愛状態で変化しない検査PASS",
-      "remaining_or_limits": "習得イベントと3経路での同性能発動は未実装",
+      "remaining_or_limits": "残り21名の共通/友情/恋愛の習得到達は未制作",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/domain/training_resolver.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "3名の恋愛/友情で実習得・発動、同条件R/F/未選択の効果一致",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR16",
@@ -308,14 +362,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "マネ2名に競技能力を生成せず、競技成績を拒否。活動P記録を別保存する検査PASS",
-      "remaining_or_limits": "職務成果の目標判定と支援発動・上限は未実装",
+      "remaining_or_limits": "C25の成果・支援奥義は未制作",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C24の報告・事後検証・選手への説明/試行/確認でP判定、支援・成長補助を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR17",
@@ -326,11 +386,17 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "他校10名を自校と別IDで保持",
-      "remaining_or_limits": "他校年間AI・公開成長情報・奥義進行は未実装",
+      "remaining_or_limits": "他4校の固有年間AIと全公開成長画面はM3",
       "evidence_files": [
         "game/src/domain/game_state.gd",
-        "data/characters.json"
-      ]
+        "data/characters.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "夕凪の独立育成・学校別大会・学校内習得・AI発動",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR18",
@@ -341,14 +407,24 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "48系統の所有者/成果/技能/連絡経路の構造検査PASS",
-      "remaining_or_limits": "48件はoutline。固有重要選択・変化・最終章は未制作、実到達0",
+      "remaining_or_limits": "残り21名42系統はoutlineのみ、本文未制作",
       "evidence_files": [
         "data/routes.json",
         "game/content/master/route_foundations.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "C05/C14/C24の6系統を通読。固有重要選択と恋愛/友情の別最終章",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR19",
@@ -359,14 +435,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "主対象・系統・交際を別領域として保存",
-      "remaining_or_limits": "確認UIと主対象/系統の確定コマンドは未実装",
+      "remaining_or_limits": "選択対象の本文範囲は3名。残り21名は未制作",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "5/1〜9/30の明示選択、1人1系統、告白と独立、UI条件理由",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR20",
@@ -377,10 +459,16 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "友情と恋愛の成立状態を別保存",
-      "remaining_or_limits": "告白不成立、本人同意の友情見直し、年間未完進行は未実装",
+      "remaining_or_limits": "残り21名の未完・見直し本文はM3",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "不成立は自動友情にならず、本人同意の見直しは12/31まで。個別未完エンドを検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR21",
@@ -391,13 +479,19 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "他校10名の勝敗非依存の導線定義を構造検査",
-      "remaining_or_limits": "会話・合宿・再会の実進行と両系統完走は未実装",
+      "remaining_or_limits": "他校9名の本文・双方不出場の実プレイ網羅はM3",
       "evidence_files": [
         "game/content/master/route_foundations.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C14は所属校・汐風の勝敗を到達条件にしない。両系統を年間読了",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR22",
@@ -408,14 +502,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "T/P独立記録と8/31固定、所属・種目分離の合成入力試験PASS",
-      "remaining_or_limits": "夏/秋/結末の本文反映と年間の成果確定は未実装",
+      "remaining_or_limits": "12組合せの比較は合法な合成状態。全組合せの実プレイ到達を意味しない。残り21名は未制作",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "T/Pの独立評価・8/31固定・3名180条件表示を検証。夏/秋/終章の差分",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR23",
@@ -426,15 +526,21 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "目標プロフィールを保持・部員欄へ表示。P2優先の記録APIを検査",
-      "remaining_or_limits": "全24目標の根拠からの評価器とマネ成果再計算は未実装",
+      "remaining_or_limits": "残り21プロフィールの自動評価は未実装、P=nullを保持",
       "evidence_files": [
         "data/result_profiles.json",
         "game/src/domain/result_ledger.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "RP05/RP14の順位、RP24の職務成果から自動評価し基準を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR24",
@@ -445,14 +551,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "控え/欠場/未出場/実戦/不戦/棄権を分離。未出場の勝敗・架空相手・マネ競技を拒否",
-      "remaining_or_limits": "実記録は練習試合のみ。成績に応じた物語選択は未制作",
+      "remaining_or_limits": "全大会での欠員/棄権/控えの通常操作と全文はM3",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "実プレイの個人順位・活動記録、特別な出場区分の本文、マネ競技拒否",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR25",
@@ -463,13 +575,19 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "記録境界で未対戦の競技成績を拒否",
-      "remaining_or_limits": "有効/不可能な結末全枠の台帳・本文・一意解決は未制作",
+      "remaining_or_limits": "全48系統×12名目枠の到達可能/不可台帳はM3",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "6成功エンドと6未完、通常1。成功/未完の一意解決とT/P本文差分",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR26",
@@ -480,14 +598,20 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "夏固定と秋冬の別保存APIを合成入力で確認",
-      "remaining_or_limits": "夏予選/全国敗退後から3月への実進行は未実装",
+      "remaining_or_limits": "全対象・各敗退経路の実年度網羅はM3",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/domain/result_ledger.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "365日進行、秋冬大会と夏の分離・凍結維持を6年度で確認",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR27",
@@ -498,11 +622,17 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "高3の人物・プロフィールは原データを保持",
-      "remaining_or_limits": "引退後の出場制御・交流・卒業は未実装",
+      "remaining_or_limits": "高3対象の個別交流・進路・卒業の本文は未制作",
       "evidence_files": [
         "data/characters.json",
-        "game/content/master/calendar.json"
-      ]
+        "game/content/master/calendar.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "高3の引退状態を9/1に設定し通常編成から外す",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR28",
@@ -513,15 +643,21 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "朝計画・日次結果・得点間の全状態/乱数の往復、重複防止、保存20/auto3を検査PASS",
-      "remaining_or_limits": "会話/ルート確定は未実装。Webダウンロード/貼付復元/IndexedDBは未検証",
+      "remaining_or_limits": "ブラウザ永続性・容量不足・実ダウンロード/貼付復元は未検証",
       "evidence_files": [
         "game/src/infrastructure/save_repository.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "schema 2で6系統×台詞/選択肢/応答/年度末24回のネイティブ往復と次操作一致",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR29",
@@ -532,14 +668,20 @@
       ],
       "verification_status": "PASS",
       "m1_verified_scope": "ローカル保存の破損/版違い/不正ID/型/範囲/上限/パス拒否、正常世代・破損元保持を検査",
-      "remaining_or_limits": "ブラウザでの容量不足と永続性は未検証",
+      "remaining_or_limits": "旧版は移行せず保持・拒否。ブラウザ永続性・容量不足は未検証",
       "evidence_files": [
         "game/src/infrastructure/save_repository.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "既存破損保持に加え会話位置・未知イベント・学校枠矛盾を検証。数値$f64で完全往復",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR30",
@@ -550,10 +692,16 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "イベント/履歴の保存領域のみ用意",
-      "remaining_or_limits": "会話履歴・既読・回想・周回プロフィールは未実装",
+      "remaining_or_limits": "全文回想・既読スキップ・周回プロフィールは未制作",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "会話の読了日・タイトル・選択・本文位置を保存",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR31",
@@ -564,13 +712,23 @@
       ],
       "verification_status": "BLOCKED",
       "m1_verified_scope": "5サイズ/文字拡大のControl構造と合成ポインター7日操作PASS",
-      "remaining_or_limits": "ブラウザと実タッチは環境制約。大会オーダーUIは未実装",
+      "remaining_or_limits": "headlessの構造のみ。X11/ブラウザ/実タッチ未検証",
       "evidence_files": [
         "game/src/ui/main.gd",
         "game/tests/ui_runner.gd",
         "reports/ui_tests.json",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json"
+      ],
+      "m2_verified_scope": "既存5サイズと文字拡大の91状態、追加14状態390×844の横境界を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR32",
@@ -581,10 +739,16 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "保留イベントの状態領域のみ用意",
-      "remaining_or_limits": "イベント優先・繰越・最終期限は未実装",
+      "remaining_or_limits": "全48系統の同日競合・代替配置網羅はM3",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "優先度、先頭保留、理由、翌日再開、期限と未完結末を実装・検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR33",
@@ -595,14 +759,24 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "日次未入力・制限・CP等の理由、次の操作、12選手の目標を表示",
-      "remaining_or_limits": "絆/ルート条件全体と本文のネタバレ制御は未実装、実表示も未検証",
+      "remaining_or_limits": "実描画は司令塔検収待ち。残り21名の手掛かりは未制作",
       "evidence_files": [
         "game/src/ui/home_screen.gd",
         "game/src/ui/match_screen.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/ui_runner.gd",
-        "reports/ui_tests.json"
-      ]
+        "reports/ui_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json"
+      ],
+      "m2_verified_scope": "ルート・奥義の条件と使えない理由、次のイベント時期、3名の成果基準を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR34",
@@ -613,7 +787,7 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "原データID/参照、生成ハッシュ、48構造、要求字形、仮素材台帳を検査",
-      "remaining_or_limits": "全イベント循環/rID収録/結末/完成素材の検査・原稿レビューは未実施",
+      "remaining_or_limits": "全48原稿・53関係収録・完成素材は未制作",
       "evidence_files": [
         "tools/validate_inputs.py",
         "tools/sync_data.py",
@@ -621,8 +795,18 @@
         "game/assets/ASSET_MANIFEST.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "64イベントの話者・rID・条件・効果・素材参照・前提循環、yomiyasuレビュー、6実到達",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "FR35",
@@ -633,7 +817,7 @@
       ],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "無音のM1、文字拡大/速度別コマンド処理で得点・進行の一致を検査",
-      "remaining_or_limits": "会話・奥義演出・音量/簡略設定と実描画は未実装または未検証",
+      "remaining_or_limits": "音源・音量/演出簡略の完成設定と実描画はM4",
       "evidence_files": [
         "game/src/ui/main.gd",
         "game/src/ui/ui_theme.gd",
@@ -641,8 +825,14 @@
         "reports/m1_tests.log",
         "reports/m1_tests.json",
         "game/tests/ui_runner.gd",
-        "reports/ui_tests.json"
-      ]
+        "reports/ui_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "無音で会話と奥義情報を表示、通常/高速の論理再現と6年度を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC01",
@@ -667,15 +857,25 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "53関係・ID・氏名/読みを原データから保持。フォント要求字形欠落0",
-      "remaining_or_limits": "全イベント参照と旧名非表示、実際の字形の目視は未完",
+      "remaining_or_limits": "全53関係の本文収録、全人物の完成絵・実表示はM3/M4",
       "evidence_files": [
         "data/relationships.json",
         "game/src/infrastructure/master_data.gd",
         "reports/font_check.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "本文話者ID・指定氏名、3名の口調レビュー、要求1,235文字の欠字0",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC03",
@@ -684,14 +884,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "365日のカレンダーデータ、4/1〜4/7進行を実装",
-      "remaining_or_limits": "公式大会・引退・卒業・3月末の年度結末は未実装",
+      "remaining_or_limits": "全24対象の年度進行・進路/卒業の全原稿はM3",
       "evidence_files": [
         "game/content/master/calendar.json",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "6系統が365日の通常操作で読了し年度末へ。9/1に高3を引退状態へ",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC04",
@@ -754,15 +960,21 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "曜日の主要枠数、未入力理由、試合前の活動制限と欠場を実装",
-      "remaining_or_limits": "大会・外出・遠方・場所の競合と代替枠は未実装",
+      "remaining_or_limits": "全大会の登録・外出/遠方/場所の競合解決はM3",
       "evidence_files": [
         "game/src/domain/daily_resolver.gd",
         "game/src/application/game_session.gd",
         "game/src/ui/home_screen.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "会話の保留・翌日再開、固定大会の後の会話、次の期間を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC08",
@@ -790,13 +1002,19 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "10対10・2対2ゲーム・第5ゲーム・サーブの境界はPASS",
-      "remaining_or_limits": "団体3勝打切りと未実施対戦は未実装",
+      "remaining_or_limits": "大会別手動オーダー、全種目の登録はM3",
       "evidence_files": [
         "game/src/domain/match_rules.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "自動32枠大会と団体3勝打切り、未実施数を保存・検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC10",
@@ -805,13 +1023,19 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "M1固定1対戦の活動可否のみ確認",
-      "remaining_or_limits": "大会別登録、S/D重複、ペア、オーダー、代替選手は未実装",
+      "remaining_or_limits": "手動登録、交代・大会別欠員処理はM3",
       "evidence_files": [
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "M2固定S/Dと5人の自動編成、交流の参加者活動可否を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC11",
@@ -838,14 +1062,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "相手校への声援と故意敗戦コマンドを拒否する検査PASS",
-      "remaining_or_limits": "他校AI奥義と試合後の個別物語・継続は未実装",
+      "remaining_or_limits": "残り他校9名の物語・年間AIはM3",
       "evidence_files": [
         "game/src/domain/cheer_resolver.gd",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C14への手動発動は拒否、夕凪AI奥義と両ルートの継続を検証",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC13",
@@ -871,14 +1101,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "24所有者と固有技能ID・状態を保持",
-      "remaining_or_limits": "全24技能の発動・効果は未実装",
+      "remaining_or_limits": "残り21種の性能・習得イベントは未制作",
       "evidence_files": [
         "data/skills.json",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "SK05/SK14/SK24の所有者・習得・条件・実発動を検証",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC15",
@@ -887,14 +1123,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "G・奥義課題・交際は別状態。技術指導の成長が恋愛状態で変化しない検査PASS",
-      "remaining_or_limits": "習得イベントと3経路での同性能発動は未実装",
+      "remaining_or_limits": "残り21名の共通/友情/恋愛の習得到達は未制作",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/domain/training_resolver.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "3名の恋愛/友情で実習得・発動、同条件R/F/未選択の効果一致",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC16",
@@ -903,14 +1145,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "マネ2名に競技能力を生成せず、競技成績を拒否。活動P記録を別保存する検査PASS",
-      "remaining_or_limits": "職務成果の目標判定と支援発動・上限は未実装",
+      "remaining_or_limits": "C25の成果・支援奥義は未制作",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C24の報告・事後検証・選手への説明/試行/確認でP判定、支援・成長補助を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC17",
@@ -919,11 +1167,17 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "他校10名を自校と別IDで保持",
-      "remaining_or_limits": "他校年間AI・公開成長情報・奥義進行は未実装",
+      "remaining_or_limits": "他4校の固有年間AIと全公開成長画面はM3",
       "evidence_files": [
         "game/src/domain/game_state.gd",
-        "data/characters.json"
-      ]
+        "data/characters.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "夕凪の独立育成・学校別大会・学校内習得・AI発動",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC18",
@@ -932,14 +1186,24 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "48系統の所有者/成果/技能/連絡経路の構造検査PASS",
-      "remaining_or_limits": "48件はoutline。固有重要選択・変化・最終章は未制作、実到達0",
+      "remaining_or_limits": "残り21名42系統はoutlineのみ、本文未制作",
       "evidence_files": [
         "data/routes.json",
         "game/content/master/route_foundations.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "C05/C14/C24の6系統を通読。固有重要選択と恋愛/友情の別最終章",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC19",
@@ -948,14 +1212,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "主対象・系統・交際を別領域として保存",
-      "remaining_or_limits": "確認UIと主対象/系統の確定コマンドは未実装",
+      "remaining_or_limits": "選択対象の本文範囲は3名。残り21名は未制作",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "5/1〜9/30の明示選択、1人1系統、告白と独立、UI条件理由",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC20",
@@ -964,10 +1234,16 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "友情と恋愛の成立状態を別保存",
-      "remaining_or_limits": "告白不成立、本人同意の友情見直し、年間未完進行は未実装",
+      "remaining_or_limits": "残り21名の未完・見直し本文はM3",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "不成立は自動友情にならず、本人同意の見直しは12/31まで。個別未完エンドを検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC21",
@@ -976,13 +1252,19 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "他校10名の勝敗非依存の導線定義を構造検査",
-      "remaining_or_limits": "会話・合宿・再会の実進行と両系統完走は未実装",
+      "remaining_or_limits": "他校9名の本文・双方不出場の実プレイ網羅はM3",
       "evidence_files": [
         "game/content/master/route_foundations.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "C14は所属校・汐風の勝敗を到達条件にしない。両系統を年間読了",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC22",
@@ -991,14 +1273,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "T/P独立記録と8/31固定、所属・種目分離の合成入力試験PASS",
-      "remaining_or_limits": "夏/秋/結末の本文反映と年間の成果確定は未実装",
+      "remaining_or_limits": "12組合せの比較は合法な合成状態。全組合せの実プレイ到達を意味しない。残り21名は未制作",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/domain/game_state.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "T/Pの独立評価・8/31固定・3名180条件表示を検証。夏/秋/終章の差分",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC23",
@@ -1007,15 +1295,21 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "目標プロフィールを保持・部員欄へ表示。P2優先の記録APIを検査",
-      "remaining_or_limits": "全24目標の根拠からの評価器とマネ成果再計算は未実装",
+      "remaining_or_limits": "残り21プロフィールの自動評価は未実装、P=nullを保持",
       "evidence_files": [
         "data/result_profiles.json",
         "game/src/domain/result_ledger.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "RP05/RP14の順位、RP24の職務成果から自動評価し基準を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC24",
@@ -1024,14 +1318,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "控え/欠場/未出場/実戦/不戦/棄権を分離。未出場の勝敗・架空相手・マネ競技を拒否",
-      "remaining_or_limits": "実記録は練習試合のみ。成績に応じた物語選択は未制作",
+      "remaining_or_limits": "全大会での欠員/棄権/控えの通常操作と全文はM3",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/src/application/game_session.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "実プレイの個人順位・活動記録、特別な出場区分の本文、マネ競技拒否",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC25",
@@ -1040,13 +1340,19 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "記録境界で未対戦の競技成績を拒否",
-      "remaining_or_limits": "有効/不可能な結末全枠の台帳・本文・一意解決は未制作",
+      "remaining_or_limits": "全48系統×12名目枠の到達可能/不可台帳はM3",
       "evidence_files": [
         "game/src/domain/result_ledger.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "6成功エンドと6未完、通常1。成功/未完の一意解決とT/P本文差分",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC26",
@@ -1055,14 +1361,20 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "夏固定と秋冬の別保存APIを合成入力で確認",
-      "remaining_or_limits": "夏予選/全国敗退後から3月への実進行は未実装",
+      "remaining_or_limits": "全対象・各敗退経路の実年度網羅はM3",
       "evidence_files": [
         "game/src/domain/game_state.gd",
         "game/src/domain/result_ledger.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "365日進行、秋冬大会と夏の分離・凍結維持を6年度で確認",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC27",
@@ -1071,11 +1383,17 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "高3の人物・プロフィールは原データを保持",
-      "remaining_or_limits": "引退後の出場制御・交流・卒業は未実装",
+      "remaining_or_limits": "高3対象の個別交流・進路・卒業の本文は未制作",
       "evidence_files": [
         "data/characters.json",
-        "game/content/master/calendar.json"
-      ]
+        "game/content/master/calendar.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "高3の引退状態を9/1に設定し通常編成から外す",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC28",
@@ -1084,15 +1402,21 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "朝計画・日次結果・得点間の全状態/乱数の往復、重複防止、保存20/auto3を検査PASS",
-      "remaining_or_limits": "会話/ルート確定は未実装。Webダウンロード/貼付復元/IndexedDBは未検証",
+      "remaining_or_limits": "ブラウザ永続性・容量不足・実ダウンロード/貼付復元は未検証",
       "evidence_files": [
         "game/src/infrastructure/save_repository.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "schema 2で6系統×台詞/選択肢/応答/年度末24回のネイティブ往復と次操作一致",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC29",
@@ -1101,14 +1425,20 @@
       "related": [],
       "verification_status": "PASS",
       "m1_verified_scope": "ローカル保存の破損/版違い/不正ID/型/範囲/上限/パス拒否、正常世代・破損元保持を検査",
-      "remaining_or_limits": "ブラウザでの容量不足と永続性は未検証",
+      "remaining_or_limits": "旧版は移行せず保持・拒否。ブラウザ永続性・容量不足は未検証",
       "evidence_files": [
         "game/src/infrastructure/save_repository.gd",
         "game/src/infrastructure/state_validator.gd",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "既存破損保持に加え会話位置・未知イベント・学校枠矛盾を検証。数値$f64で完全往復",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC30",
@@ -1117,10 +1447,16 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "イベント/履歴の保存領域のみ用意",
-      "remaining_or_limits": "会話履歴・既読・回想・周回プロフィールは未実装",
+      "remaining_or_limits": "全文回想・既読スキップ・周回プロフィールは未制作",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "会話の読了日・タイトル・選択・本文位置を保存",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC31",
@@ -1129,13 +1465,23 @@
       "related": [],
       "verification_status": "BLOCKED",
       "m1_verified_scope": "5サイズ/文字拡大のControl構造と合成ポインター7日操作PASS",
-      "remaining_or_limits": "ブラウザと実タッチは環境制約。大会オーダーUIは未実装",
+      "remaining_or_limits": "headlessの構造のみ。X11/ブラウザ/実タッチ未検証",
       "evidence_files": [
         "game/src/ui/main.gd",
         "game/tests/ui_runner.gd",
         "reports/ui_tests.json",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json"
+      ],
+      "m2_verified_scope": "既存5サイズと文字拡大の91状態、追加14状態390×844の横境界を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC32",
@@ -1144,10 +1490,16 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "保留イベントの状態領域のみ用意",
-      "remaining_or_limits": "イベント優先・繰越・最終期限は未実装",
+      "remaining_or_limits": "全48系統の同日競合・代替配置網羅はM3",
       "evidence_files": [
-        "game/src/domain/game_state.gd"
-      ]
+        "game/src/domain/game_state.gd",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "優先度、先頭保留、理由、翌日再開、期限と未完結末を実装・検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC33",
@@ -1156,14 +1508,24 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "日次未入力・制限・CP等の理由、次の操作、12選手の目標を表示",
-      "remaining_or_limits": "絆/ルート条件全体と本文のネタバレ制御は未実装、実表示も未検証",
+      "remaining_or_limits": "実描画は司令塔検収待ち。残り21名の手掛かりは未制作",
       "evidence_files": [
         "game/src/ui/home_screen.gd",
         "game/src/ui/match_screen.gd",
         "game/src/ui/records_screen.gd",
         "game/tests/ui_runner.gd",
-        "reports/ui_tests.json"
-      ]
+        "reports/ui_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json",
+        "reports/capture_preparation.json",
+        "reports/capture_rendering.json"
+      ],
+      "m2_verified_scope": "ルート・奥義の条件と使えない理由、次のイベント時期、3名の成果基準を表示",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC34",
@@ -1172,7 +1534,7 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "原データID/参照、生成ハッシュ、48構造、要求字形、仮素材台帳を検査",
-      "remaining_or_limits": "全イベント循環/rID収録/結末/完成素材の検査・原稿レビューは未実施",
+      "remaining_or_limits": "全48原稿・53関係収録・完成素材は未制作",
       "evidence_files": [
         "tools/validate_inputs.py",
         "tools/sync_data.py",
@@ -1180,8 +1542,18 @@
         "game/assets/ASSET_MANIFEST.json",
         "game/tests/test_runner.gd",
         "reports/m1_tests.log",
-        "reports/m1_tests.json"
-      ]
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json",
+        "reports/story_review/review.md",
+        "reports/story_validation.json"
+      ],
+      "m2_verified_scope": "64イベントの話者・rID・条件・効果・素材参照・前提循環、yomiyasuレビュー、6実到達",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC35",
@@ -1190,7 +1562,7 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "無音のM1、文字拡大/速度別コマンド処理で得点・進行の一致を検査",
-      "remaining_or_limits": "会話・奥義演出・音量/簡略設定と実描画は未実装または未検証",
+      "remaining_or_limits": "音源・音量/演出簡略の完成設定と実描画はM4",
       "evidence_files": [
         "game/src/ui/main.gd",
         "game/src/ui/ui_theme.gd",
@@ -1198,8 +1570,14 @@
         "reports/m1_tests.log",
         "reports/m1_tests.json",
         "game/tests/ui_runner.gd",
-        "reports/ui_tests.json"
-      ]
+        "reports/ui_tests.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "無音で会話と奥義情報を表示、通常/高速の論理再現と6年度を検査",
+      "m2_scope_status": "PASS"
     },
     {
       "id": "AC36",
@@ -1208,14 +1586,20 @@
       "related": [],
       "verification_status": "BLOCKED",
       "m1_verified_scope": "91状態で本文16相当以上・主要44相当以上・横あふれなし、テーマ色8組4.5以上",
-      "remaining_or_limits": "実画面・実タッチ・OS文字拡大・セーフエリアは未検証",
+      "remaining_or_limits": "headless配置の検査。実描画・色以外の識別の目視・実タッチは司令塔検収待ち",
       "evidence_files": [
         "game/src/ui/ui_theme.gd",
         "reports/contrast_check.json",
         "game/tests/ui_runner.gd",
         "reports/ui_tests.json",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "既存UI91状態で主要ボタン44以上・本文16以上、M2追加14状態で横はみ出し0",
+      "m2_scope_status": "PARTIAL"
     },
     {
       "id": "AC37",
@@ -1224,11 +1608,17 @@
       "related": [],
       "verification_status": "BLOCKED",
       "m1_verified_scope": "Web生成物の合計40,716,239 bytesのみ実測",
-      "remaining_or_limits": "基準ブラウザ起動不可。100操作/30日/10試合の応答・FPS計測は未実施",
+      "remaining_or_limits": "スマートフォンの実負荷測定は未実施",
       "evidence_files": [
         "reports/web_export.json",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "実装範囲の計算・読了・保存を自動検査",
+      "m2_scope_status": "PARTIAL"
     },
     {
       "id": "AC38",
@@ -1237,12 +1627,18 @@
       "related": [],
       "verification_status": "BLOCKED",
       "m1_verified_scope": "ローカルファイル・自己完結PCKを実装",
-      "remaining_or_limits": "HTTP/ブラウザ起動不可。通信断と保存継続、未取得素材時挙動は未検証",
+      "remaining_or_limits": "Webの通信断・未取得素材の再試行・代替表示は未検証",
       "evidence_files": [
         "game/export_presets.cfg",
         "reports/environment.json",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "仮図形・本文・フォントはローカル同梱。ネイティブで進行と保存を検査",
+      "m2_scope_status": "PARTIAL"
     },
     {
       "id": "AC39",
@@ -1251,12 +1647,19 @@
       "related": [],
       "verification_status": "NOT_RUN",
       "m1_verified_scope": "外部アカウント/LLM API/個人情報入力を要求する実装なし",
-      "remaining_or_limits": "ブラウザ通信の実測は未実施。公衆公開・外部送信は本ランで行っていない",
+      "remaining_or_limits": "公開なし。ブラウザでの通信監視は未実施",
       "evidence_files": [
         "game/src/ui/main.gd",
         "game/export_presets.cfg",
-        "reports/browser_probe.json"
-      ]
+        "reports/browser_probe.json",
+        "reports/m2_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m2_result_variants.json",
+        "reports/content_ledger.json"
+      ],
+      "m2_verified_scope": "実行時の外部アカウント・LLM API・個人情報要求なし。本文は同梱JSON",
+      "m2_scope_status": "PARTIAL"
     }
-  ]
+  ],
+  "verified_source_digest": "741aea3ac467aa640e49bc1e49992d63ace3ce6941c84a71942a97aac6620a61"
 }

@@ -1,84 +1,82 @@
-# 要件・受入条件の対応表（第1ラン最終）
+# 要件対応表（第2ラン M2）
 
-FR01〜35 / AC01〜39の原文を保持する。以下の判定は原条件全体に対するもの。PASSにもM1・ローカル検査の範囲を明記し、未制作部分の完成を意味させない。NOT_RUNには未実装により全条件を実行できないものを含む。BLOCKEDは実測した環境制約。部分的に合格した検査は別列に記す。
+FR35件・AC39件の原要件を維持する。全体判定と、今回の3名6系統で検証した範囲を区別する。M1総合は司令塔の実描画検収待ち。検証版はreports/checks.json。詳細な証拠パスはreports/acceptance_results.json。
 
-M0 PASS、M1計算ゲートPASS、実描画証拠BLOCKEDにつきM1総合は保留。M2未着手。39条件すべての完成版受入を合格とはしていない。
+| ID | 原要件 | 全体状態 | M2またはM1で検証済みの範囲 | 残課題 |
+|---|---|---|---|---|
+| FR01 | 30名の人物と24名の対象範囲を保持する | PASS | 全30名、対象24名＝自校12/他校10/マネ2をマスター読込み後に確認 | 完成物語・全員の画面登場は別要件 |
+| FR02 | 53関係、指定読み・字形、候補と成立の区別を保持する | NOT_RUN | 本文話者ID・指定氏名、3名の口調レビュー、要求1,235文字の欠字0 | 全53関係の本文収録、全人物の完成絵・実表示はM3/M4 |
+| FR03 | 4月〜翌3月の年度進行と固定日程を管理する | NOT_RUN | 6系統が365日の通常操作で読了し年度末へ。9/1に高3を引退状態へ | 全24対象の年度進行・進路/卒業の全原稿はM3 |
+| FR04 | 主人公行動とチーム練習を別に決め、日次を1回だけ確定する | PASS | 分析とチーム基礎練習の独立入力、連打/再送/古いrevision拒否、1日進行を検査 | ブラウザでの実クリックは別途未検証 |
+| FR05 | 12名の個別重点、負荷、休養、計画再利用を設定できる | PASS | 12名の個別休養・重点、7日予約・日別上書き・前日複製を検査 | 年間の計画予算はM3 |
+| FR06 | 能力・疲労・体調・戦型が練習と実効能力に反映される | PASS | balance_defaultsの小数成長、疲労/体調/戦型、強負荷と制限時休養を比較 | 長期バランスと難易度調整は未検証 |
+| FR07 | 予定衝突・場所・欠員・期限を事前検証し、行動不能で詰まない | NOT_RUN | 会話の保留・翌日再開、固定大会の後の会話、次の期間を表示 | 全大会の登録・外出/遠方/場所の競合解決はM3 |
+| FR08 | 打球操作なしで能力・相性・状態に基づき試合を進める | PASS | 自動得点から3ゲーム先取まで完走。能力/戦型/疲労/確率/乱数/得点理由ログを保存 | M1のシングルス1対戦。実描画の自動進行は未検証 |
+| FR09 | 得点・ゲーム・団体の決着と未実施対戦を正しく確定する | NOT_RUN | 自動32枠大会と団体3勝打切り、未実施数を保存・検査 | 大会別手動オーダー、全種目の登録はM3 |
+| FR10 | 大会別の登録・重複・ペア・オーダー条件を検証する | NOT_RUN | M2固定S/Dと5人の自動編成、交流の参加者活動可否を検査 | 手動登録、交代・大会別欠員処理はM3 |
+| FR11 | CP、対象、間隔、タイムアウトに従い声援を実行する | NOT_RUN | M1得点間のCP0〜5、対象、間隔2、効果期限、無効時不消費、重複/timeoutはPASS | 得点は原子的に処理。打球段階を持つラリー中予約は未実装 |
+| FR12 | 汐風との対戦中に他校へ操作介入せず、他校交流を継続できる | NOT_RUN | C14への手動発動は拒否、夕凪AI奥義と両ルートの継続を検証 | 残り他校9名の物語・年間AIはM3 |
+| FR13 | 速度・スキップ・中断後も同じ入力と乱数で結果を再現する | PASS | 同seed/同コマンドを1/4/100件単位で解決し、17得点後復帰も全状態一致 | 速度はコマンド間隔のみ。ブラウザの実描画速度比較は未検証 |
+| FR14 | 対象24名に本人固有の奥義を実装する | NOT_RUN | SK05/SK14/SK24の所有者・習得・条件・実発動を検証 | 残り21種の性能・習得イベントは未制作 |
+| FR15 | 絆・固有課題による奥義習得を恋愛・友情・共通交流で同等にする | NOT_RUN | 3名の恋愛/友情で実習得・発動、同条件R/F/未選択の効果一致 | 残り21名の共通/友情/恋愛の習得到達は未制作 |
+| FR16 | マネージャーの職務成果と支援奥義を競技能力から分離する | NOT_RUN | C24の報告・事後検証・選手への説明/試行/確認でP判定、支援・成長補助を検査 | C25の成果・支援奥義は未制作 |
+| FR17 | 他校の育成・大会・奥義を自律進行させる | NOT_RUN | 夕凪の独立育成・学校別大会・学校内習得・AI発動 | 他4校の固有年間AIと全公開成長画面はM3 |
+| FR18 | 24名全員に固有の恋愛・友情の2系統を用意する | NOT_RUN | C05/C14/C24の6系統を通読。固有重要選択と恋愛/友情の別最終章 | 残り21名42系統はoutlineのみ、本文未制作 |
+| FR19 | 主対象と系統を明示操作で確定し、交際成立を別に管理する | NOT_RUN | 5/1〜9/30の明示選択、1人1系統、告白と独立、UI条件理由 | 選択対象の本文範囲は3名。残り21名は未制作 |
+| FR20 | 告白不成立・友情への見直し・個別未完を明示して進行する | NOT_RUN | 不成立は自動友情にならず、本人同意の見直しは12/31まで。個別未完エンドを検査 | 残り21名の未完・見直し本文はM3 |
+| FR21 | 大会結果に依存しない他校10名の交流・到達経路を用意する | NOT_RUN | C14は所属校・汐風の勝敗を到達条件にしない。両系統を年間読了 | 他校9名の本文・双方不出場の実プレイ網羅はM3 |
+| FR22 | 夏のTとPを独立して確定し、途中の物語と結末へ反映する | NOT_RUN | T/Pの独立評価・8/31固定・3名180条件表示を検証。夏/秋/終章の差分 | 12組合せの比較は合法な合成状態。全組合せの実プレイ到達を意味しない。残り21名は未制作 |
+| FR23 | 人物別の成績基準を事前表示し、公式結果・活動成果から判定する | NOT_RUN | RP05/RP14の順位、RP24の職務成果から自動評価し基準を表示 | 残り21プロフィールの自動評価は未実装、P=nullを保持 |
+| FR24 | 未出場・不戦・棄権・通常敗退・役割を区別する | NOT_RUN | 実プレイの個人順位・活動記録、特別な出場区分の本文、マネ競技拒否 | 全大会での欠員/棄権/控えの通常操作と全文はM3 |
+| FR25 | 有効な分岐に結末を1つ選び、不可能な戦績を語らない | NOT_RUN | 6成功エンドと6未完、通常1。成功/未完の一意解決とT/P本文差分 | 全48系統×12名目枠の到達可能/不可台帳はM3 |
+| FR26 | 予選・全国敗退後も年度末へ進み、秋冬実績を別保存する | NOT_RUN | 365日進行、秋冬大会と夏の分離・凍結維持を6年度で確認 | 全対象・各敗退経路の実年度網羅はM3 |
+| FR27 | 高3引退後も本人の個別ルート・進路・卒業を継続する | NOT_RUN | 高3の引退状態を9/1に設定し通常編成から外す | 高3対象の個別交流・進路・卒業の本文は未制作 |
+| FR28 | 日次・試合・会話・分岐の保存と復元、外部書出しを行う | NOT_RUN | schema 2で6系統×台詞/選択肢/応答/年度末24回のネイティブ往復と次操作一致 | ブラウザ永続性・容量不足・実ダウンロード/貼付復元は未検証 |
+| FR29 | 破損・非互換・不正な読込みで既存の正常保存を失わない | PASS | 既存破損保持に加え会話位置・未知イベント・学校枠矛盾を検証。数値$f64で完全往復 | 旧版は移行せず保持・拒否。ブラウザ永続性・容量不足は未検証 |
+| FR30 | 会話履歴、既読スキップ、回想、周回プロフィールを管理する | NOT_RUN | 会話の読了日・タイトル・選択・本文位置を保存 | 全文回想・既読スキップ・周回プロフィールは未制作 |
+| FR31 | スマートフォンで全主要操作をタップのみで完了できる | BLOCKED | 既存5サイズと文字拡大の91状態、追加14状態390×844の横境界を検査 | headlessの構造のみ。X11/ブラウザ/実タッチ未検証 |
+| FR32 | 同日イベントの優先・保留・繰越・期限を管理する | NOT_RUN | 優先度、先頭保留、理由、翌日再開、期限と未完結末を実装・検査 | 全48系統の同日競合・代替配置網羅はM3 |
+| FR33 | 状況、利用不可理由、目標と次の手掛かりを表示する | NOT_RUN | ルート・奥義の条件と使えない理由、次のイベント時期、3名の成果基準を表示 | 実描画は司令塔検収待ち。残り21名の手掛かりは未制作 |
+| FR34 | 人物・イベント・ルート・結末・素材の参照と到達性を検査する | NOT_RUN | 64イベントの話者・rID・条件・効果・素材参照・前提循環、yomiyasuレビュー、6実到達 | 全48原稿・53関係収録・完成素材は未制作 |
+| FR35 | 無音・演出簡略・速度変更でも情報と進行を保持する | NOT_RUN | 無音で会話と奥義情報を表示、通常/高速の論理再現と6年度を検査 | 音源・音量/演出簡略の完成設定と実描画はM4 |
+| AC01 | C01〜C30が30名、対象はC02〜C25の24名、自校12・他校10・マネ2となる。 | PASS | 全30名、対象24名＝自校12/他校10/マネ2をマスター読込み後に確認 | 完成物語・全員の画面登場は別要件 |
+| AC02 | 指定の氏名・読みが一致し、r01〜r53の53件を保持。旧名は移行・履歴以外へ表示されず、候補ペア等を初期の確定事項にしない。 | NOT_RUN | 本文話者ID・指定氏名、3名の口調レビュー、要求1,235文字の欠字0 | 全53関係の本文収録、全人物の完成絵・実表示はM3/M4 |
+| AC03 | 大会・引退・卒業の順が成立し、翌3月末に一度だけ年度の結末が出る。 | NOT_RUN | 6系統が365日の通常操作で読了し年度末へ。9/1に高3を引退状態へ | 全24対象の年度進行・進路/卒業の全原稿はM3 |
+| AC04 | 両方が1回実行され、日付は1日だけ進む。 | PASS | 分析とチーム基礎練習の独立入力、連打/再送/古いrevision拒否、1日進行を検査 | ブラウザでの実クリックは別途未検証 |
+| AC05 | 対象だけ休養し、予約を日次で編集でき、全員へ誤った負荷を一括適用しない。 | PASS | 12名の個別休養・重点、7日予約・日別上書き・前日複製を検査 | 年間の計画予算はM3 |
+| AC06 | 定義された疲労・戦型補正が適用され、負荷増加が常に得になる挙動にしない。 | PASS | balance_defaultsの小数成長、疲労/体調/戦型、強負荷と制限時休養を比較 | 長期バランスと難易度調整は未検証 |
+| AC07 | 空き枠・場所・競合を示し、代替枠や選び直しにより日付を進められる。 | NOT_RUN | 会話の保留・翌日再開、固定大会の後の会話、次の期間を表示 | 全大会の登録・外出/遠方/場所の競合解決はM3 |
+| AC08 | 打球操作なしで試合が終了し、得点理由と能力・相性を参照したログが残る。 | PASS | 自動得点から3ゲーム先取まで完走。能力/戦型/疲労/確率/乱数/得点理由ログを保存 | M1のシングルス1対戦。実描画の自動進行は未検証 |
+| AC09 | 2点差、3ゲーム先取、団体3勝を正しく判定。3勝後の対戦を未実施とし、全対戦の勝敗を捏造しない。 | NOT_RUN | 自動32枠大会と団体3勝打切り、未実施数を保存・検査 | 大会別手動オーダー、全種目の登録はM3 |
+| AC10 | 違反箇所を示し、代替選手または規定の棄権へ進める。合法なSとDの重複は許可する。 | NOT_RUN | M2固定S/Dと5人の自動編成、交流の参加者活動可否を検査 | 手動登録、交代・大会別欠員処理はM3 |
+| AC11 | 無効時はコストを消費せず、有効な次の得点間で1回だけ実行。CPは0〜5、効果時間と使用回数を守る。 | NOT_RUN | M1得点間のCP0〜5、対象、間隔2、効果期限、無効時不消費、重複/timeoutはPASS | 得点は原子的に処理。打球段階を持つラリー中予約は未実装 |
+| AC12 | 操作先は汐風のみ。相手のAI奥義と試合後交流は有効で、関係ルートが自動中断しない。 | NOT_RUN | C14への手動発動は拒否、夕凪AI奥義と両ルートの継続を検証 | 残り他校9名の物語・年間AIはM3 |
+| AC13 | 得点、勝敗、資源、疲労が一致。重複得点や乱数の引き直しがない。 | PASS | 同seed/同コマンドを1/4/100件単位で解決し、17得点後復帰も全状態一致 | 速度はコマンド間隔のみ。ブラウザの実描画速度比較は未検証 |
+| AC14 | 本人固有の奥義が各1種以上あり、役割と効果・発動条件が一致する。 | NOT_RUN | SK05/SK14/SK24の所有者・習得・条件・実発動を検証 | 残り21種の性能・習得イベントは未制作 |
+| AC15 | 同じ性能の奥義を習得でき、告白成功や主対象固定を要求しない。 | NOT_RUN | 3名の恋愛/友情で実習得・発動、同条件R/F/未選択の効果一致 | 残り21名の共通/友情/恋愛の習得到達は未制作 |
+| AC16 | Pが適切に変化。勝利数を代用せず、支援の人数・回数上限を守り、非選手が打球しない。 | NOT_RUN | C24の報告・事後検証・選手への説明/試行/確認でP判定、支援・成長補助を検査 | C25の成果・支援奥義は未制作 |
+| AC17 | 各校AIが育成・出場・奥義を進め、データが自校へコピーされず、公開情報で成長を知れる。 | NOT_RUN | 夕凪の独立育成・学校別大会・学校内習得・AI発動 | 他4校の固有年間AIと全公開成長画面はM3 |
+| AC18 | 48系統に固有の重要選択・関係の変化・最終章があり、名前だけの差し替えにならない。 | NOT_RUN | C05/C14/C24の6系統を通読。固有重要選択と恋愛/友情の別最終章 | 残り21名42系統はoutlineのみ、本文未制作 |
+| AC19 | 確認した1名・1系統が保存され、最高値の人物へ自動変更しない。恋愛選択だけで交際済みにしない。 | NOT_RUN | 5/1〜9/30の明示選択、1人1系統、告白と独立、UI条件理由 | 選択対象の本文範囲は3名。残り21名は未制作 |
+| AC20 | 自動で友情クリアにしない。本人同意と友情側条件がある場合のみ移行し、未完でも年間進行する。 | NOT_RUN | 不成立は自動友情にならず、本人同意の見直しは12/31まで。個別未完エンドを検査 | 残り21名の未完・見直し本文はM3 |
+| AC21 | 全員に勝敗非依存の連絡・合宿・再会導線があり、選択した1名の両系統を完走できる。 | NOT_RUN | C14は所属校・汐風の勝敗を到達条件にしない。両系統を年間読了 | 他校9名の本文・双方不出場の実プレイ網羅はM3 |
+| AC22 | 3箇所すべてに当該成績の意味が反映される。所属校・種目を混同しない。 | NOT_RUN | T/Pの独立評価・8/31固定・3名180条件表示を検証。夏/秋/終章の差分 | 12組合せの比較は合法な合成状態。全組合せの実プレイ到達を意味しない。残り21名は未制作 |
+| AC23 | P2優先でP1/P0が重複せず、目標は事前表示どおり。マネ成果も記録から再計算可能。 | NOT_RUN | RP05/RP14の順位、RP24の職務成果から自動評価し基準を表示 | 残り21プロフィールの自動評価は未実装、P=nullを保持 |
+| AC24 | 元の状態を区別し、未出場の敗北・実戦0勝の初勝利等を語らない。 | NOT_RUN | 実プレイの個人順位・活動記録、特別な出場区分の本文、マネ競技拒否 | 全大会での欠員/棄権/控えの通常操作と全文はM3 |
+| AC25 | 有効な状態には適切な結末が1つ。未定義0件。同種目の両校優勝、未対戦の敗戦回想が0件。 | NOT_RUN | 6成功エンドと6未完、通常1。成功/未完の一意解決とT/P本文差分 | 全48系統×12名目枠の到達可能/不可台帳はM3 |
+| AC26 | ゲームを早期終了せず、夏のT/Pを保持して秋冬実績を別保存する。 | NOT_RUN | 365日進行、秋冬大会と夏の分離・凍結維持を6年度で確認 | 全対象・各敗退経路の実年度網羅はM3 |
+| AC27 | 公式主力から退いてもプロフィール・実績・個別ルートが残る。 | NOT_RUN | 高3の引退状態を9/1に設定し通常編成から外す | 高3対象の個別交流・進路・卒業の本文は未制作 |
+| AC28 | 全状態と乱数・保留イベントが一致し、反映済み効果が二重加算されない。 | NOT_RUN | schema 2で6系統×台詞/選択肢/応答/年度末24回のネイティブ往復と次操作一致 | ブラウザ永続性・容量不足・実ダウンロード/貼付復元は未検証 |
+| AC29 | 理由を表示し、正常世代と元データを保持。不正内容を実行しない。 | PASS | 既存破損保持に加え会話位置・未知イベント・学校枠矛盾を検証。数値$f64で完全往復 | 旧版は移行せず保持・拒否。ブラウザ永続性・容量不足は未検証 |
+| AC30 | 未読を無断で飛ばさず、回想が現行の能力・日付・成績へ影響しない。閲覧履歴だけ引き継ぐ。 | NOT_RUN | 会話の読了日・タイトル・選択・本文位置を保存 | 全文回想・既読スキップ・周回プロフィールは未制作 |
+| AC31 | タップ・通常クリックのみで完了でき、主要ボタンが画面外へ欠けず、ホバーが不要。 | BLOCKED | 既存5サイズと文字拡大の91状態、追加14状態390×844の横境界を検査 | headlessの構造のみ。X11/ブラウザ/実タッチ未検証 |
+| AC32 | 優先順に処理。必要な場面は保留され、次の適切な枠で読める。最終期限に黙って消さない。 | NOT_RUN | 優先度、先頭保留、理由、翌日再開、期限と未完結末を実装・検査 | 全48系統の同日競合・代替配置網羅はM3 |
+| AC33 | 不可理由と次にできる行動・条件が分かり、未来の結末本文は先に表示しない。 | NOT_RUN | ルート・奥義の条件と使えない理由、次のイベント時期、3名の成果基準を表示 | 実描画は司令塔検収待ち。残り21名の手掛かりは未制作 |
+| AC34 | ID重複・参照切れ・条件循環・未収録rID・表示旧名・欠字・素材欠落が0件。 | NOT_RUN | 64イベントの話者・rID・条件・効果・素材参照・前提循環、yomiyasuレビュー、6実到達 | 全48原稿・53関係収録・完成素材は未制作 |
+| AC35 | 重要情報・得点・選択肢が分かり、設定によって勝敗や進行が変わらない。 | NOT_RUN | 無音で会話と奥義情報を表示、通常/高速の論理再現と6年度を検査 | 音源・音量/演出簡略の完成設定と実描画はM4 |
+| AC36 | 主要領域44相当以上、本文16相当以上を確認し、色以外の状態表現とスクロール導線がある。 | BLOCKED | 既存UI91状態で主要ボタン44以上・本文16以上、M2追加14状態で横はみ出し0 | headless配置の検査。実描画・色以外の識別の目視・実タッチは司令塔検収待ち |
+| AC37 | 95%応答200ms・日次1秒・通常30fps等の目標に対する実測と未達理由を報告する。 | BLOCKED | 実装範囲の計算・読了・保存を自動検査 | スマートフォンの実負荷測定は未実施 |
+| AC38 | 進行と保存が継続。未取得素材では再試行または明示した代替を表示する。 | BLOCKED | 仮図形・本文・フォントはローカル同梱。ネイティブで進行と保存を検査 | Webの通信断・未取得素材の再試行・代替表示は未検証 |
+| AC39 | 個人情報・外部アカウント・LLM APIが不要で、初期仕様の範囲外の外部送信がない。 | NOT_RUN | 実行時の外部アカウント・LLM API・個人情報要求なし。本文は同梱JSON | 公開なし。ブラウザでの通信監視は未実施 |
 
-`data/feature_traceability.json`は原要件定義で、その作成時のverification_statusを実績へ書き換えない。本ランの機械可読結果は `reports/acceptance_results.json`。コア証拠は `reports/m1_tests.log` と `reports/m1_tests.json`、UI構造・合成ポインター証拠は `reports/ui_tests.json`。表中の証拠は既存ファイルのみ。
-
-| ID | 原要件・受入条件 | 関連 | 判定 | M1の実装・検証範囲 | 実ファイル・証拠 | 未実装・未検証・限界 |
-|---|---|---|---|---|---|---|
-| FR01 | 30名の人物と24名の対象範囲を保持する | AC01 | PASS | 全30名、対象24名＝自校12/他校10/マネ2をマスター読込み後に確認 | `data/characters.json`、`game/src/infrastructure/master_data.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 完成物語・全員の画面登場は別要件 |
-| FR02 | 53関係、指定読み・字形、候補と成立の区別を保持する | AC02 | NOT_RUN | 53関係・ID・氏名/読みを原データから保持。フォント要求字形欠落0 | `data/relationships.json`、`game/src/infrastructure/master_data.gd`、`reports/font_check.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全イベント参照と旧名非表示、実際の字形の目視は未完 |
-| FR03 | 4月〜翌3月の年度進行と固定日程を管理する | AC03 | NOT_RUN | 365日のカレンダーデータ、4/1〜4/7進行を実装 | `game/content/master/calendar.json`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 公式大会・引退・卒業・3月末の年度結末は未実装 |
-| FR04 | 主人公行動とチーム練習を別に決め、日次を1回だけ確定する | AC04 | PASS | 分析とチーム基礎練習の独立入力、連打/再送/古いrevision拒否、1日進行を検査 | `game/src/domain/daily_resolver.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | ブラウザでの実クリックは別途未検証 |
-| FR05 | 12名の個別重点、負荷、休養、計画再利用を設定できる | AC05 | PASS | 12名の個別休養・重点、7日予約・日別上書き・前日複製を検査 | `game/src/domain/training_resolver.gd`、`game/src/application/game_session.gd`、`game/src/ui/planning_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 年間の計画予算はM3 |
-| FR06 | 能力・疲労・体調・戦型が練習と実効能力に反映される | AC06 | PASS | balance_defaultsの小数成長、疲労/体調/戦型、強負荷と制限時休養を比較 | `game/src/domain/training_resolver.gd`、`game/src/domain/match_simulator.gd`、`data/balance_defaults.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 長期バランスと難易度調整は未検証 |
-| FR07 | 予定衝突・場所・欠員・期限を事前検証し、行動不能で詰まない | AC07・AC10・AC32 | NOT_RUN | 曜日の主要枠数、未入力理由、試合前の活動制限と欠場を実装 / M1固定1対戦の活動可否のみ確認 / 保留イベントの状態領域のみ用意 | `game/src/domain/daily_resolver.gd`、`game/src/application/game_session.gd`、`game/src/ui/home_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/src/domain/game_state.gd` | 大会・外出・遠方・場所の競合と代替枠は未実装 / 大会別登録、S/D重複、ペア、オーダー、代替選手は未実装 / イベント優先・繰越・最終期限は未実装 |
-| FR08 | 打球操作なしで能力・相性・状態に基づき試合を進める | AC08 | PASS | 自動得点から3ゲーム先取まで完走。能力/戦型/疲労/確率/乱数/得点理由ログを保存 | `game/src/domain/match_simulator.gd`、`game/src/domain/match_rules.gd`、`game/src/ui/match_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | M1のシングルス1対戦。実描画の自動進行は未検証 |
-| FR09 | 得点・ゲーム・団体の決着と未実施対戦を正しく確定する | AC09 | NOT_RUN | 10対10・2対2ゲーム・第5ゲーム・サーブの境界はPASS | `game/src/domain/match_rules.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 団体3勝打切りと未実施対戦は未実装 |
-| FR10 | 大会別の登録・重複・ペア・オーダー条件を検証する | AC10 | NOT_RUN | M1固定1対戦の活動可否のみ確認 | `game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 大会別登録、S/D重複、ペア、オーダー、代替選手は未実装 |
-| FR11 | CP、対象、間隔、タイムアウトに従い声援を実行する | AC11 | NOT_RUN | M1得点間のCP0〜5、対象、間隔2、効果期限、無効時不消費、重複/timeoutはPASS | `game/src/domain/cheer_resolver.gd`、`game/src/ui/match_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 得点は原子的に処理。打球段階を持つラリー中予約は未実装 |
-| FR12 | 汐風との対戦中に他校へ操作介入せず、他校交流を継続できる | AC12 | NOT_RUN | 相手校への声援と故意敗戦コマンドを拒否する検査PASS | `game/src/domain/cheer_resolver.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 他校AI奥義と試合後の個別物語・継続は未実装 |
-| FR13 | 速度・スキップ・中断後も同じ入力と乱数で結果を再現する | AC13 | PASS | 同seed/同コマンドを1/4/100件単位で解決し、17得点後復帰も全状態一致 | `game/src/domain/seeded_rng.gd`、`game/src/domain/match_simulator.gd`、`game/src/ui/main.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 速度はコマンド間隔のみ。ブラウザの実描画速度比較は未検証 |
-| FR14 | 対象24名に本人固有の奥義を実装する | AC14 | NOT_RUN | 24所有者と固有技能ID・状態を保持 | `data/skills.json`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全24技能の発動・効果は未実装 |
-| FR15 | 絆・固有課題による奥義習得を恋愛・友情・共通交流で同等にする | AC15 | NOT_RUN | G・奥義課題・交際は別状態。技術指導の成長が恋愛状態で変化しない検査PASS | `game/src/domain/game_state.gd`、`game/src/domain/training_resolver.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 習得イベントと3経路での同性能発動は未実装 |
-| FR16 | マネージャーの職務成果と支援奥義を競技能力から分離する | AC16 | NOT_RUN | マネ2名に競技能力を生成せず、競技成績を拒否。活動P記録を別保存する検査PASS | `game/src/domain/result_ledger.gd`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 職務成果の目標判定と支援発動・上限は未実装 |
-| FR17 | 他校の育成・大会・奥義を自律進行させる | AC17 | NOT_RUN | 他校10名を自校と別IDで保持 | `game/src/domain/game_state.gd`、`data/characters.json` | 他校年間AI・公開成長情報・奥義進行は未実装 |
-| FR18 | 24名全員に固有の恋愛・友情の2系統を用意する | AC18 | NOT_RUN | 48系統の所有者/成果/技能/連絡経路の構造検査PASS | `data/routes.json`、`game/content/master/route_foundations.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 48件はoutline。固有重要選択・変化・最終章は未制作、実到達0 |
-| FR19 | 主対象と系統を明示操作で確定し、交際成立を別に管理する | AC19 | NOT_RUN | 主対象・系統・交際を別領域として保存 | `game/src/domain/game_state.gd`、`game/src/infrastructure/state_validator.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 確認UIと主対象/系統の確定コマンドは未実装 |
-| FR20 | 告白不成立・友情への見直し・個別未完を明示して進行する | AC20 | NOT_RUN | 友情と恋愛の成立状態を別保存 | `game/src/domain/game_state.gd` | 告白不成立、本人同意の友情見直し、年間未完進行は未実装 |
-| FR21 | 大会結果に依存しない他校10名の交流・到達経路を用意する | AC21 | NOT_RUN | 他校10名の勝敗非依存の導線定義を構造検査 | `game/content/master/route_foundations.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 会話・合宿・再会の実進行と両系統完走は未実装 |
-| FR22 | 夏のTとPを独立して確定し、途中の物語と結末へ反映する | AC22 | NOT_RUN | T/P独立記録と8/31固定、所属・種目分離の合成入力試験PASS | `game/src/domain/result_ledger.gd`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 夏/秋/結末の本文反映と年間の成果確定は未実装 |
-| FR23 | 人物別の成績基準を事前表示し、公式結果・活動成果から判定する | AC23 | NOT_RUN | 目標プロフィールを保持・部員欄へ表示。P2優先の記録APIを検査 | `data/result_profiles.json`、`game/src/domain/result_ledger.gd`、`game/src/ui/records_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全24目標の根拠からの評価器とマネ成果再計算は未実装 |
-| FR24 | 未出場・不戦・棄権・通常敗退・役割を区別する | AC24 | NOT_RUN | 控え/欠場/未出場/実戦/不戦/棄権を分離。未出場の勝敗・架空相手・マネ競技を拒否 | `game/src/domain/result_ledger.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 実記録は練習試合のみ。成績に応じた物語選択は未制作 |
-| FR25 | 有効な分岐に結末を1つ選び、不可能な戦績を語らない | AC25 | NOT_RUN | 記録境界で未対戦の競技成績を拒否 | `game/src/domain/result_ledger.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 有効/不可能な結末全枠の台帳・本文・一意解決は未制作 |
-| FR26 | 予選・全国敗退後も年度末へ進み、秋冬実績を別保存する | AC26 | NOT_RUN | 夏固定と秋冬の別保存APIを合成入力で確認 | `game/src/domain/game_state.gd`、`game/src/domain/result_ledger.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 夏予選/全国敗退後から3月への実進行は未実装 |
-| FR27 | 高3引退後も本人の個別ルート・進路・卒業を継続する | AC27 | NOT_RUN | 高3の人物・プロフィールは原データを保持 | `data/characters.json`、`game/content/master/calendar.json` | 引退後の出場制御・交流・卒業は未実装 |
-| FR28 | 日次・試合・会話・分岐の保存と復元、外部書出しを行う | AC28 | NOT_RUN | 朝計画・日次結果・得点間の全状態/乱数の往復、重複防止、保存20/auto3を検査PASS | `game/src/infrastructure/save_repository.gd`、`game/src/infrastructure/state_validator.gd`、`game/src/ui/records_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 会話/ルート確定は未実装。Webダウンロード/貼付復元/IndexedDBは未検証 |
-| FR29 | 破損・非互換・不正な読込みで既存の正常保存を失わない | AC29 | PASS | ローカル保存の破損/版違い/不正ID/型/範囲/上限/パス拒否、正常世代・破損元保持を検査 | `game/src/infrastructure/save_repository.gd`、`game/src/infrastructure/state_validator.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | ブラウザでの容量不足と永続性は未検証 |
-| FR30 | 会話履歴、既読スキップ、回想、周回プロフィールを管理する | AC30 | NOT_RUN | イベント/履歴の保存領域のみ用意 | `game/src/domain/game_state.gd` | 会話履歴・既読・回想・周回プロフィールは未実装 |
-| FR31 | スマートフォンで全主要操作をタップのみで完了できる | AC31 | BLOCKED | 5サイズ/文字拡大のControl構造と合成ポインター7日操作PASS | `game/src/ui/main.gd`、`game/tests/ui_runner.gd`、`reports/ui_tests.json`、`reports/browser_probe.json` | ブラウザと実タッチは環境制約。大会オーダーUIは未実装 |
-| FR32 | 同日イベントの優先・保留・繰越・期限を管理する | AC32 | NOT_RUN | 保留イベントの状態領域のみ用意 | `game/src/domain/game_state.gd` | イベント優先・繰越・最終期限は未実装 |
-| FR33 | 状況、利用不可理由、目標と次の手掛かりを表示する | AC33 | NOT_RUN | 日次未入力・制限・CP等の理由、次の操作、12選手の目標を表示 | `game/src/ui/home_screen.gd`、`game/src/ui/match_screen.gd`、`game/src/ui/records_screen.gd`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 絆/ルート条件全体と本文のネタバレ制御は未実装、実表示も未検証 |
-| FR34 | 人物・イベント・ルート・結末・素材の参照と到達性を検査する | AC34 | NOT_RUN | 原データID/参照、生成ハッシュ、48構造、要求字形、仮素材台帳を検査 | `tools/validate_inputs.py`、`tools/sync_data.py`、`reports/font_check.json`、`game/assets/ASSET_MANIFEST.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全イベント循環/rID収録/結末/完成素材の検査・原稿レビューは未実施 |
-| FR35 | 無音・演出簡略・速度変更でも情報と進行を保持する | AC35 | NOT_RUN | 無音のM1、文字拡大/速度別コマンド処理で得点・進行の一致を検査 | `game/src/ui/main.gd`、`game/src/ui/ui_theme.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 会話・奥義演出・音量/簡略設定と実描画は未実装または未検証 |
-| AC01 | C01〜C30が30名、対象はC02〜C25の24名、自校12・他校10・マネ2となる。 | — | PASS | 全30名、対象24名＝自校12/他校10/マネ2をマスター読込み後に確認 | `data/characters.json`、`game/src/infrastructure/master_data.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 完成物語・全員の画面登場は別要件 |
-| AC02 | 指定の氏名・読みが一致し、r01〜r53の53件を保持。旧名は移行・履歴以外へ表示されず、候補ペア等を初期の確定事項にしない。 | — | NOT_RUN | 53関係・ID・氏名/読みを原データから保持。フォント要求字形欠落0 | `data/relationships.json`、`game/src/infrastructure/master_data.gd`、`reports/font_check.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全イベント参照と旧名非表示、実際の字形の目視は未完 |
-| AC03 | 大会・引退・卒業の順が成立し、翌3月末に一度だけ年度の結末が出る。 | — | NOT_RUN | 365日のカレンダーデータ、4/1〜4/7進行を実装 | `game/content/master/calendar.json`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 公式大会・引退・卒業・3月末の年度結末は未実装 |
-| AC04 | 両方が1回実行され、日付は1日だけ進む。 | — | PASS | 分析とチーム基礎練習の独立入力、連打/再送/古いrevision拒否、1日進行を検査 | `game/src/domain/daily_resolver.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | ブラウザでの実クリックは別途未検証 |
-| AC05 | 対象だけ休養し、予約を日次で編集でき、全員へ誤った負荷を一括適用しない。 | — | PASS | 12名の個別休養・重点、7日予約・日別上書き・前日複製を検査 | `game/src/domain/training_resolver.gd`、`game/src/application/game_session.gd`、`game/src/ui/planning_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 年間の計画予算はM3 |
-| AC06 | 定義された疲労・戦型補正が適用され、負荷増加が常に得になる挙動にしない。 | — | PASS | balance_defaultsの小数成長、疲労/体調/戦型、強負荷と制限時休養を比較 | `game/src/domain/training_resolver.gd`、`game/src/domain/match_simulator.gd`、`data/balance_defaults.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 長期バランスと難易度調整は未検証 |
-| AC07 | 空き枠・場所・競合を示し、代替枠や選び直しにより日付を進められる。 | — | NOT_RUN | 曜日の主要枠数、未入力理由、試合前の活動制限と欠場を実装 | `game/src/domain/daily_resolver.gd`、`game/src/application/game_session.gd`、`game/src/ui/home_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 大会・外出・遠方・場所の競合と代替枠は未実装 |
-| AC08 | 打球操作なしで試合が終了し、得点理由と能力・相性を参照したログが残る。 | — | PASS | 自動得点から3ゲーム先取まで完走。能力/戦型/疲労/確率/乱数/得点理由ログを保存 | `game/src/domain/match_simulator.gd`、`game/src/domain/match_rules.gd`、`game/src/ui/match_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | M1のシングルス1対戦。実描画の自動進行は未検証 |
-| AC09 | 2点差、3ゲーム先取、団体3勝を正しく判定。3勝後の対戦を未実施とし、全対戦の勝敗を捏造しない。 | — | NOT_RUN | 10対10・2対2ゲーム・第5ゲーム・サーブの境界はPASS | `game/src/domain/match_rules.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 団体3勝打切りと未実施対戦は未実装 |
-| AC10 | 違反箇所を示し、代替選手または規定の棄権へ進める。合法なSとDの重複は許可する。 | — | NOT_RUN | M1固定1対戦の活動可否のみ確認 | `game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 大会別登録、S/D重複、ペア、オーダー、代替選手は未実装 |
-| AC11 | 無効時はコストを消費せず、有効な次の得点間で1回だけ実行。CPは0〜5、効果時間と使用回数を守る。 | — | NOT_RUN | M1得点間のCP0〜5、対象、間隔2、効果期限、無効時不消費、重複/timeoutはPASS | `game/src/domain/cheer_resolver.gd`、`game/src/ui/match_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 得点は原子的に処理。打球段階を持つラリー中予約は未実装 |
-| AC12 | 操作先は汐風のみ。相手のAI奥義と試合後交流は有効で、関係ルートが自動中断しない。 | — | NOT_RUN | 相手校への声援と故意敗戦コマンドを拒否する検査PASS | `game/src/domain/cheer_resolver.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 他校AI奥義と試合後の個別物語・継続は未実装 |
-| AC13 | 得点、勝敗、資源、疲労が一致。重複得点や乱数の引き直しがない。 | — | PASS | 同seed/同コマンドを1/4/100件単位で解決し、17得点後復帰も全状態一致 | `game/src/domain/seeded_rng.gd`、`game/src/domain/match_simulator.gd`、`game/src/ui/main.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 速度はコマンド間隔のみ。ブラウザの実描画速度比較は未検証 |
-| AC14 | 本人固有の奥義が各1種以上あり、役割と効果・発動条件が一致する。 | — | NOT_RUN | 24所有者と固有技能ID・状態を保持 | `data/skills.json`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全24技能の発動・効果は未実装 |
-| AC15 | 同じ性能の奥義を習得でき、告白成功や主対象固定を要求しない。 | — | NOT_RUN | G・奥義課題・交際は別状態。技術指導の成長が恋愛状態で変化しない検査PASS | `game/src/domain/game_state.gd`、`game/src/domain/training_resolver.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 習得イベントと3経路での同性能発動は未実装 |
-| AC16 | Pが適切に変化。勝利数を代用せず、支援の人数・回数上限を守り、非選手が打球しない。 | — | NOT_RUN | マネ2名に競技能力を生成せず、競技成績を拒否。活動P記録を別保存する検査PASS | `game/src/domain/result_ledger.gd`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 職務成果の目標判定と支援発動・上限は未実装 |
-| AC17 | 各校AIが育成・出場・奥義を進め、データが自校へコピーされず、公開情報で成長を知れる。 | — | NOT_RUN | 他校10名を自校と別IDで保持 | `game/src/domain/game_state.gd`、`data/characters.json` | 他校年間AI・公開成長情報・奥義進行は未実装 |
-| AC18 | 48系統に固有の重要選択・関係の変化・最終章があり、名前だけの差し替えにならない。 | — | NOT_RUN | 48系統の所有者/成果/技能/連絡経路の構造検査PASS | `data/routes.json`、`game/content/master/route_foundations.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 48件はoutline。固有重要選択・変化・最終章は未制作、実到達0 |
-| AC19 | 確認した1名・1系統が保存され、最高値の人物へ自動変更しない。恋愛選択だけで交際済みにしない。 | — | NOT_RUN | 主対象・系統・交際を別領域として保存 | `game/src/domain/game_state.gd`、`game/src/infrastructure/state_validator.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 確認UIと主対象/系統の確定コマンドは未実装 |
-| AC20 | 自動で友情クリアにしない。本人同意と友情側条件がある場合のみ移行し、未完でも年間進行する。 | — | NOT_RUN | 友情と恋愛の成立状態を別保存 | `game/src/domain/game_state.gd` | 告白不成立、本人同意の友情見直し、年間未完進行は未実装 |
-| AC21 | 全員に勝敗非依存の連絡・合宿・再会導線があり、選択した1名の両系統を完走できる。 | — | NOT_RUN | 他校10名の勝敗非依存の導線定義を構造検査 | `game/content/master/route_foundations.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 会話・合宿・再会の実進行と両系統完走は未実装 |
-| AC22 | 3箇所すべてに当該成績の意味が反映される。所属校・種目を混同しない。 | — | NOT_RUN | T/P独立記録と8/31固定、所属・種目分離の合成入力試験PASS | `game/src/domain/result_ledger.gd`、`game/src/domain/game_state.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 夏/秋/結末の本文反映と年間の成果確定は未実装 |
-| AC23 | P2優先でP1/P0が重複せず、目標は事前表示どおり。マネ成果も記録から再計算可能。 | — | NOT_RUN | 目標プロフィールを保持・部員欄へ表示。P2優先の記録APIを検査 | `data/result_profiles.json`、`game/src/domain/result_ledger.gd`、`game/src/ui/records_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全24目標の根拠からの評価器とマネ成果再計算は未実装 |
-| AC24 | 元の状態を区別し、未出場の敗北・実戦0勝の初勝利等を語らない。 | — | NOT_RUN | 控え/欠場/未出場/実戦/不戦/棄権を分離。未出場の勝敗・架空相手・マネ競技を拒否 | `game/src/domain/result_ledger.gd`、`game/src/application/game_session.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 実記録は練習試合のみ。成績に応じた物語選択は未制作 |
-| AC25 | 有効な状態には適切な結末が1つ。未定義0件。同種目の両校優勝、未対戦の敗戦回想が0件。 | — | NOT_RUN | 記録境界で未対戦の競技成績を拒否 | `game/src/domain/result_ledger.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 有効/不可能な結末全枠の台帳・本文・一意解決は未制作 |
-| AC26 | ゲームを早期終了せず、夏のT/Pを保持して秋冬実績を別保存する。 | — | NOT_RUN | 夏固定と秋冬の別保存APIを合成入力で確認 | `game/src/domain/game_state.gd`、`game/src/domain/result_ledger.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 夏予選/全国敗退後から3月への実進行は未実装 |
-| AC27 | 公式主力から退いてもプロフィール・実績・個別ルートが残る。 | — | NOT_RUN | 高3の人物・プロフィールは原データを保持 | `data/characters.json`、`game/content/master/calendar.json` | 引退後の出場制御・交流・卒業は未実装 |
-| AC28 | 全状態と乱数・保留イベントが一致し、反映済み効果が二重加算されない。 | — | NOT_RUN | 朝計画・日次結果・得点間の全状態/乱数の往復、重複防止、保存20/auto3を検査PASS | `game/src/infrastructure/save_repository.gd`、`game/src/infrastructure/state_validator.gd`、`game/src/ui/records_screen.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 会話/ルート確定は未実装。Webダウンロード/貼付復元/IndexedDBは未検証 |
-| AC29 | 理由を表示し、正常世代と元データを保持。不正内容を実行しない。 | — | PASS | ローカル保存の破損/版違い/不正ID/型/範囲/上限/パス拒否、正常世代・破損元保持を検査 | `game/src/infrastructure/save_repository.gd`、`game/src/infrastructure/state_validator.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | ブラウザでの容量不足と永続性は未検証 |
-| AC30 | 未読を無断で飛ばさず、回想が現行の能力・日付・成績へ影響しない。閲覧履歴だけ引き継ぐ。 | — | NOT_RUN | イベント/履歴の保存領域のみ用意 | `game/src/domain/game_state.gd` | 会話履歴・既読・回想・周回プロフィールは未実装 |
-| AC31 | タップ・通常クリックのみで完了でき、主要ボタンが画面外へ欠けず、ホバーが不要。 | — | BLOCKED | 5サイズ/文字拡大のControl構造と合成ポインター7日操作PASS | `game/src/ui/main.gd`、`game/tests/ui_runner.gd`、`reports/ui_tests.json`、`reports/browser_probe.json` | ブラウザと実タッチは環境制約。大会オーダーUIは未実装 |
-| AC32 | 優先順に処理。必要な場面は保留され、次の適切な枠で読める。最終期限に黙って消さない。 | — | NOT_RUN | 保留イベントの状態領域のみ用意 | `game/src/domain/game_state.gd` | イベント優先・繰越・最終期限は未実装 |
-| AC33 | 不可理由と次にできる行動・条件が分かり、未来の結末本文は先に表示しない。 | — | NOT_RUN | 日次未入力・制限・CP等の理由、次の操作、12選手の目標を表示 | `game/src/ui/home_screen.gd`、`game/src/ui/match_screen.gd`、`game/src/ui/records_screen.gd`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 絆/ルート条件全体と本文のネタバレ制御は未実装、実表示も未検証 |
-| AC34 | ID重複・参照切れ・条件循環・未収録rID・表示旧名・欠字・素材欠落が0件。 | — | NOT_RUN | 原データID/参照、生成ハッシュ、48構造、要求字形、仮素材台帳を検査 | `tools/validate_inputs.py`、`tools/sync_data.py`、`reports/font_check.json`、`game/assets/ASSET_MANIFEST.json`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json` | 全イベント循環/rID収録/結末/完成素材の検査・原稿レビューは未実施 |
-| AC35 | 重要情報・得点・選択肢が分かり、設定によって勝敗や進行が変わらない。 | — | NOT_RUN | 無音のM1、文字拡大/速度別コマンド処理で得点・進行の一致を検査 | `game/src/ui/main.gd`、`game/src/ui/ui_theme.gd`、`game/tests/test_runner.gd`、`reports/m1_tests.log`、`reports/m1_tests.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json` | 会話・奥義演出・音量/簡略設定と実描画は未実装または未検証 |
-| AC36 | 主要領域44相当以上、本文16相当以上を確認し、色以外の状態表現とスクロール導線がある。 | — | BLOCKED | 91状態で本文16相当以上・主要44相当以上・横あふれなし、テーマ色8組4.5以上 | `game/src/ui/ui_theme.gd`、`reports/contrast_check.json`、`game/tests/ui_runner.gd`、`reports/ui_tests.json`、`reports/browser_probe.json` | 実画面・実タッチ・OS文字拡大・セーフエリアは未検証 |
-| AC37 | 95%応答200ms・日次1秒・通常30fps等の目標に対する実測と未達理由を報告する。 | — | BLOCKED | Web生成物の合計40,716,239 bytesのみ実測 | `reports/web_export.json`、`reports/browser_probe.json` | 基準ブラウザ起動不可。100操作/30日/10試合の応答・FPS計測は未実施 |
-| AC38 | 進行と保存が継続。未取得素材では再試行または明示した代替を表示する。 | — | BLOCKED | ローカルファイル・自己完結PCKを実装 | `game/export_presets.cfg`、`reports/environment.json`、`reports/browser_probe.json` | HTTP/ブラウザ起動不可。通信断と保存継続、未取得素材時挙動は未検証 |
-| AC39 | 個人情報・外部アカウント・LLM APIが不要で、初期仕様の範囲外の外部送信がない。 | — | NOT_RUN | 外部アカウント/LLM API/個人情報入力を要求する実装なし | `game/src/ui/main.gd`、`game/export_presets.cfg`、`reports/browser_probe.json` | ブラウザ通信の実測は未実施。公衆公開・外部送信は本ランで行っていない |
+M2の条件比較は実到達と別記。reports/m2_result_variants.jsonの180表示条件は、合法な合成順位・職務成果から判定した差分であり、180年度を遊んだ証拠ではない。実際の6年度はreports/m2_playthroughs.jsonとplaythrough_RT*.json。

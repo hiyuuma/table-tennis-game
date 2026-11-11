@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run reproducible M0/M1 checks, preserving output and exact return codes."""
+"""Run reproducible M0/M1/M2 checks, preserving output and exact return codes."""
 from pathlib import Path
 import datetime
 import hashlib
@@ -28,7 +28,7 @@ def run(name, args, timeout=120):
     if name == 'godot_import':
         errors = [line for line in output.splitlines() if line.startswith('ERROR:')]
         passed = code == 0 and 'SCRIPT ERROR' not in output and all('_sock == -1' in line or 'err != OK' in line for line in errors)
-    if name in ('m1_tests','ui_tests'):
+    if name in ('m1_tests','ui_tests','m2_tests'):
         passed = passed and ('RESULT PASS' in output)
     item = {'name':name,'command':args,'started_utc':started,'exit_code':code,
             'status':'PASS' if passed else 'FAIL','log':f'reports/{name}.log'}
@@ -41,13 +41,15 @@ def main():
     commands = [
         ('input_validation_run',[sys.executable,'tools/validate_inputs.py']),
         ('data_sync_check',[sys.executable,'tools/sync_data.py','--check']),
+        ('story_validation',[sys.executable,'tools/validate_story.py']),
         ('godot_import',[ENGINE,'--headless','--path','game','--editor','--import']),
         ('m1_tests',[ENGINE,'--headless','--path','game','--script','res://tests/test_runner.gd']),
         ('ui_tests',[ENGINE,'--headless','--path','game','--script','res://tests/ui_runner.gd']),
+        ('m2_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m2_runner.gd']),
     ]
     results=[]
     for name,args in commands:
-        results.append(run(name,args))
+        results.append(run(name,args,timeout=1800 if name == 'm2_tests' else 240))
     files={}
     for directory in ('game','data','tools'):
         for path in sorted((ROOT/directory).rglob('*')):

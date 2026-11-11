@@ -33,7 +33,7 @@ static func validate_competition(record: Dictionary, master) -> String:
 	if record.entry_status == "withdrawn" and record.outcome != "withdrawn":
 		return "棄権を通常の敗戦にできません。"
 	for id in record.opponent_ids:
-		if not id is String or id == record.owner_id or master.person(id).get("group", "") not in ["home_player", "rival_player"]:
+		if not id is String or id == record.owner_id or (master.person(id).get("group", "") not in ["home_player", "rival_player"] and master.find("support_players", id).is_empty()):
 			return "対戦相手が不正です。"
 	if record.season == "practice" and record.official:
 		return "練習試合は公式戦に加算できません。"
@@ -109,15 +109,17 @@ static func record_personal_evaluation(state: Dictionary, owner: String, evaluat
 	state.summer.personal[owner] = {"P": p, "profile_id": profile.id, "evidence": evaluation.evidence.duplicate(true)}
 	return ""
 
-static func freeze_summer(state: Dictionary, date_id: String) -> String:
+static func freeze_summer(state: Dictionary, date_id: String, owners: Array = []) -> String:
 	if date_id != "Y1-08-31" or state.summer.frozen:
 		return "夏の結果は8月31日に一度だけ固定します。"
 	if state.summer.T == null:
 		return "団体結果が未判定です。"
-	for owner in state.summer.personal:
+	var scope: Array = state.summer.personal.keys() if owners.is_empty() else owners
+	for owner in scope:
 		if state.summer.personal[owner].P == null:
 			return "本人の成果が未判定です: " + str(owner)
 	state.summer.frozen = true
 	state.summer.frozen_date = date_id
+	state.summer.evaluated_owners = scope.duplicate()
 	return ""
 

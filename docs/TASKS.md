@@ -1,23 +1,25 @@
-# 第1ランの作業台帳（最終）
+# 第2ラン M2作業台帳
 
-全ファイルの担当・共有API変更・最終統合: Codex。委任・並行編集・マージ待ちなし。通常の可逆な判断は依頼の範囲で実施した。
+担当・共有API変更・最終統合はCodex。既存annual_service / skill_service / story_resolverを継続。委任・競合編集・マージ待ちなし。コミットは司令塔が行う。第1ランの記録は `reports/m1_state_at_m2_start.md` と既存M1 ZIPへ保持。
 
-| 作業 | 状態 | 変更範囲・証拠 | 完了条件・残り |
-|---|---|---|---|
-| M0入力・環境 | 完了 / PASS | tools/probe_environment.py、reports/environment*.json、docs/ENVIRONMENT.md | 指定数・IDの一致、実行可能/不可を明記 |
-| 正データ変換 | 完了 / PASS | data/runtime_rules.json、tools/sync_data.py、game/content/master/ | 原データを保持、生成物ハッシュ一致 |
-| 状態・日次・成長 | 完了 / PASS | game/src/domain/ | 独立入力・二重防止・小数成長・個別重点/休養/7日予約 |
-| 自動試合・声援 | 完了 / PASS | domain/seeded_rng・match_simulator・match_rules・cheer_resolver | 得点間CP、デュース、3先取、同入力の再現 |
-| コマンド統合 | 完了 / PASS | game/src/application/game_session.gd | revision・日付・ID、失敗原状維持、7日合法進行 |
-| 記録分離 | M1記録API完了 / PASS | domain/result_ledger.gd | T/P独立、出場区分、マネ競技拒否。全24成果評価はM2以降 |
-| 保存・読込み | M1ローカル処理完了 / PASS | game/src/infrastructure/ | 全状態・乱数往復、2MB、版/ID/型/範囲、前世代・破損保持 |
-| 日本語UI・仮素材 | 実装済 / 構造PASS、実描画BLOCKED | game/src/ui/、assets/、tests/ui_runner.gd | 91状態・437 assertions。実画面の目視証拠待ち |
-| フォント・権利台帳 | 実装・字形検査完了 | tools/build_font.py、game/assets/fonts/、ASSET_MANIFEST.json | 欠字0・再生成一致、実表示未検証 |
-| ロジック試験 | 完了 / PASS | game/tests/test_runner.gd、reports/m1_tests.* | 10分類・1,884 assertions、0失敗 |
-| import・Web出力 | 完了 / PASS | tools/run_checks.py、tools/export_web.py、reports/ | 本体4.7.2、単一スレッド、exit 0、配布ZIP |
-| ブラウザ・実機・実描画 | BLOCKED | reports/browser_probe.json、native_render_initial.log | ポリシー/HTTP/X11の環境制限。未実施をPASSにしない |
-| 最終台帳・対応表・納品 | 完了 | docs/STATE・TASKS・TRACEABILITY・DECISIONS、reports/verification_summary.md、release/ | FR35/AC39維持、実装/検証/未検証/未制作を分離 |
-| ソース配布候補 | 完了 / PASS | release/table-tennis-m1-source.zip、reports/source_archive.json | ゲーム・データ・試験・素材72ファイルが最終試験版とSHA一致、ZIP整合確認 |
-| ローカルgit commit | BLOCKED | reports/git_commit.log | .gitが読み取り専用。書込み可能な通常シェルでadd/commitが必要。pushなし |
-| M1総合ゲート | 保留 | docs/STATE.md | 計算条件PASS、動作画面の証拠取得後に再判定 |
-| M2以降 | 今回範囲外・未着手 | シナリオ、イベント、公式大会、24成果判定、奥義、年間、完成素材 | M1総合ゲートPASSが依存条件 |
+| 作業 | 状態 | 証拠・実装範囲 |
+|---|---|---|
+| 原データ数・ID・変換 | 実装済、検証済 | 30名/24対象/48系統/53関係/24奥義維持。16生成表と本文ハッシュ。input_validation、data_sync_check |
+| イベント基盤・ルート | 実装済、検証済 | 条件/効果/優先/保留/既読/同意。5/1〜9/30、12/31の境界。story_resolver、m2_tests |
+| 3名6系統の本文 | 統合済、通読検証済 | 64イベント。6成功エンド、6未完、通常1。content_ledger、playthrough_RT*.json |
+| 日本語レビュー | 実施済 | yomiyasu lint/check/verify、4原稿。story_review/review.md。保持候補に理由あり |
+| 3固有奥義 | 実装済、検証済 | 所有者/課題/種目/CP/観測/回数、恋愛・友情で同じ効果。実カレンダー試合で発動 |
+| 夏T/Pと秋冬分離 | 3名分実装済、検証済 | result_profilesに基づく評価、8/31固定。180表示条件の比較。m2_result_variants |
+| 夕凪の年間進行 | 最小実装済、検証済 | 独立育成、学校別大会、AI奥義、他校操作拒否。全校AIはM3 |
+| 楓子の支援・分析 | 実装済、検証済 | 提出/事後検証/説明/試行、成長補助、4得点観測後の支援。競技成績なし |
+| 365日・年度末解決 | 実装済、検証済 | 新規Sessionから6系統の成功読了・年度終了。未完条件も別途検査 |
+| schema 2保存 | 実装済、検証済 | 6系統×台詞/選択肢/応答/年度末の24往復。8 MiB、$f64、M1旧版は保持して拒否 |
+| M1回帰 | 検証済 | コマンド/乱数/日次/試合/保存。7日後は年間継続へ更新。既存UI91状態 |
+| 撮影スクリプト | 実装済、状態準備検証済 | APIのみで主要8画面+6代表イベントへ到達。390×844の横はみ出し0 |
+| 実描画の取得 | BLOCKED | X11接続失敗。M1 home画像は司令塔取得済み。M1総合は司令塔検収待ち |
+| ブラウザ保存・実タッチ | 未検証 | 今回ユーザー了承の留保。実機対応PASSにはしない |
+| Web/ソースローカル梱包 | Web生成・PCK読込み・ソースZIP照合PASS | 実行結果とハッシュはweb_export/source_archive。push・公開なし |
+| 残り21名42系統・21技能詳細・21成果評価 | 未制作 | outline・所有者・原要件を維持。M3担当が追加する |
+| 完成絵・音、全文回想等 | 未制作 | 仮図形・無音。M3/M4 |
+
+最終の自動ゲート結果は `reports/checks.json`、全体の区別と次の3件は `docs/STATE.md` を正とする。詳細な制作状態は `reports/content_ledger.json`。

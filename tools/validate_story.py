@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""M2 authored content contract. This is not a reachability test."""
+from pathlib import Path
+import hashlib
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def read(path):
+    return json.loads((ROOT / path).read_text())
+
+def main():
+    people = {x['id'] for x in read('data/characters.json')['items']}
+    relations = {x['id'] for x in read('data/relationships.json')['items']}
+    days = {x['id'] for x in read('game/content/master/calendar.json')['items']}
+    assets = {x['id'] for x in read('game/assets/ASSET_MANIFEST.json')['items']}
+    events, files, errors = {}, {}, []
+    def require(ok, message):
+        if not ok: errors.append(message)
+    for path in sorted((ROOT / 'game/content/story').glob('*.json')):
+        doc = json.loads(path.read_text())
+        files[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+        for e in doc['events']:
+            require(e['event_id'] not in events, 'duplicate ' + e['event_id'])
+            require(e['owner_id'] == doc['owner_id'], 'file owner ' + e['event_id'])
+            events[e['event_id']] = e
+    def condition(c):
+        if 'all' in c or 'any' in c:
+            for child in c.get('all', c.get('any')): condition(child)
+        elif 'not' in c: condition(c['not'])
+        else:
+            require(c.get('op') in ['eq','ne','gte','lte','in','exists'], 'unknown operator ' + str(c))
+            fact = c.get('fact', '')
+            require(bool(re.fullmatch(r'(completed\.EV_[A-Z0-9_]+|flag\.[A-Za-z0-9_]+|relation\.C\d{2}\.(bond|trust|affection|growth_status|romance_status|friendship_status)|skill\.C\d{2}\.(learned|skill_task)|route\.(owner|mode)|summer\.(T|frozen|P\.C\d{2})|year\.[a-z_]+|entry\.C\d{2}|school\.SCH_A_qualified)', fact)), 'unknown fact ' + fact)
+            if fact.startswith('completed.'): require(fact[10:] in events, 'missing predecessor ' + fact)
+    def lines(items, eid):
+        require(bool(items), 'empty text ' + eid)
+        for line in items:
+            require(line['speaker_id'] in people | {'NARRATOR'}, 'speaker ' + eid)
+            require(bool(line['text'].strip()), 'empty line ' + eid)
+            require(line['background_id'] in assets, 'missing background ' + eid)
+            require(line.get('expression_id') == 'placeholder', 'unregistered expression ' + eid)
+    def effects(items):
+        for effect in items:
+            require(effect['op'] in ['relationship','flag','growth','romance','friendship','skill_task','learn','reconsider'], 'effect allowlist ' + str(effect))
+            if effect['op'] != 'flag': require(effect.get('owner_id') in ['C05','C14','C24'], 'effect owner')
+    counts = {}
+    for eid,e in events.items():
+        require(e['content_status'] == 'integrated', 'status ' + eid)
+        require(e['window']['start'] in days and e['window']['end'] in days and e['window']['start'] <= e['window']['end'], 'window ' + eid)
+        require(e['slot'] in ['major','fixed'], 'slot ' + eid)
+        require(set(e['characters']) <= people and set(e['relationship_ids']) <= relations, 'character/rID ' + eid)
+        condition(e['requires']); lines(e['lines'], eid); effects(e['effects'])
+        ids = [c['choice_id'] for c in e['choices']]
+        require(len(set(ids)) == len(ids), 'duplicate choice ' + eid)
+        for c in e['choices']:
+            condition(c['requires']); lines(c['response_lines'], eid); effects(c['effects'])
+            require(c['next'] == 'complete', 'unsupported next ' + eid)
+        for group in e.get('result_variants', []):
+            for variant in group['variants']:
+                condition(variant['requires']); lines(variant['lines'], eid)
+        for nxt in e['completion']['next_candidates']: require(nxt in events, 'dangling next ' + eid)
+        require(e['completion'].get('mark_completed', eid) == eid and not e['completion']['repeatable'], 'completion ' + eid)
+        counts[eid] = sum(len(l['text']) for l in e['lines'])
+    for owner in ['C05','C14','C24']:
+        for kind,n in [('COMMON',6),('R',4),('F',4),('SKILL',2)]:
+            for i in range(1,n+1): require(f'EV_{owner}_{kind}_{i:02}' in events, 'missing design unit')
+        r,f = events[f'EV_{owner}_END_R'],events[f'EV_{owner}_END_F']
+        require(r['lines'] != f['lines'], 'friendship ending must be independent')
+        require(events[f'EV_{owner}_R_02']['choices'] != events[f'EV_{owner}_F_02']['choices'], 'important choice must be independent')
+    # Predecessor references must have no cycles.
+    visiting, done = set(), set()
+    def predecessors(value):
+        found = []
+        if isinstance(value, dict):
+            if value.get('fact','').startswith('completed.') and value.get('value') is True:
+                found.append(value['fact'][10:])
+            for child in value.values(): found.extend(predecessors(child))
+        elif isinstance(value,list):
+            for child in value: found.extend(predecessors(child))
+        return found
+    def visit(eid):
+        if eid in visiting: errors.append('predecessor cycle ' + eid); return
+        if eid in done or eid not in events: return
+        visiting.add(eid)
+        for pred in predecessors(events[eid]['requires']): visit(pred)
+        visiting.remove(eid); done.add(eid)
+    for eid in events: visit(eid)
+    ledger = read('reports/content_ledger.json')['routes']
+    require(len(ledger) == 48 and sum(x['status']=='integrated' for x in ledger) == 6, '48 ledger / six integrated')
+    result = {'status':'FAIL' if errors else 'PASS','scope':'content/reference/schema checks, not playthroughs','event_count':len(events),'integrated_routes':6,'remaining_outline_routes':42,'files':files,'base_text_characters':counts,'relationship_ids_used':sorted(set(r for e in events.values() for r in e['relationship_ids'])),'errors':errors}
+    (ROOT/'reports/story_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    print(result['status'],len(events),'events;',len(errors),'errors')
+    for error in errors: print(error)
+    return bool(errors)
+
+if __name__ == '__main__':
+    raise SystemExit(main())

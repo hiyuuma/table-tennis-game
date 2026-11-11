@@ -2,6 +2,7 @@ extends RefCounted
 const State = preload("res://src/domain/game_state.gd")
 const Daily = preload("res://src/domain/daily_resolver.gd")
 const Ledger = preload("res://src/domain/result_ledger.gd")
+const M2 = preload("res://src/infrastructure/m2_state_validator.gd")
 
 static func number(value, low: float, high: float) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high
@@ -17,16 +18,16 @@ static func validate(data, master) -> String:
 	var s: Dictionary = data
 	var template: Dictionary = State.create(master)
 	if not same_keys(s, template): return "保存データの必須項目が不足、または未知の項目があります。"
-	if s.save_schema_version != 1 or s.content_version != master.manifest.content_version or s.game_version != "0.1.0":
+	if s.save_schema_version != 2 or s.content_version != master.manifest.content_version or s.game_version != "0.2.0":
 		return "保存版・コンテンツ版が異なります。元データは保持されます。"
 	for key in template:
 		if template[key] is Dictionary and not s[key] is Dictionary: return "辞書形式が不正です: " + key
 		if template[key] is Array and not s[key] is Array: return "一覧形式が不正です: " + key
 		if template[key] is String and not s[key] is String: return "文字列形式が不正です: " + key
 	if not integer(s.day, 0, int(master.rules.playable_days)) or not integer(s.revision, 0, 1000000): return "日付・更新番号が範囲外です。"
-	if s.phase not in ["planning", "daily_result", "match_ready", "match", "match_result", "week_complete"]: return "処理段階が不正です。"
-	if (s.phase == "week_complete") != (s.day == master.rules.playable_days): return "週の終了状態が不整合です。"
-	if s.game_year != "Y1": return "この試作のゲーム年度が不正です。"
+	if s.phase not in ["planning", "daily_result", "match_ready", "match", "match_result", "event", "year_complete"]: return "処理段階が不正です。"
+	if (s.phase == "year_complete") != (s.day == master.rules.playable_days): return "年度の終了状態が不整合です。"
+	if s.game_year != ("Y2" if s.day >= 275 else "Y1"): return "ゲーム年度が不正です。"
 	if not s.prepared_support is bool: return "準備状態が不正です。"
 	if s.focus_character_id != "" and not template.relationships.has(s.focus_character_id): return "主対象IDが不正です。"
 	if s.route_mode not in ["unselected", "romance", "friendship"]: return "系統が不正です。"
@@ -55,7 +56,7 @@ static func validate(data, master) -> String:
 		if stream.get("algorithm") != "park_miller_48271_v1" or not integer(stream.get("state"), 1, 2147483646) or not integer(stream.get("seed"), 1, 2147483646) or not integer(stream.get("position"), 0, 10000000): return "乱数状態が不正です。"
 	if not same_keys(s.plan, template.plan) or not s.plan.actions is Array or not s.plan.night is String or not s.plan.training is Dictionary: return "朝の計画が不正です。"
 	if not s.plan.actions.is_empty():
-		var day: Dictionary = master.tables.calendar[int(s.day)]
+		var day: Dictionary = master.tables.calendar[mini(int(s.day), 364)]
 		var error := Daily.validate_actions(s.plan.actions, s.plan.night, day, master)
 		if error != "": return error
 	if not s.plan.training.is_empty():
@@ -76,7 +77,7 @@ static func validate(data, master) -> String:
 	if s.daily_history.size() != s.day_transactions.size() or s.daily_history.size() > int(master.rules.playable_days): return "日次履歴が不整合です。"
 	for entry in s.daily_history:
 		if not entry is Dictionary or not entry.get("growth") is Array or not s.day_transactions.has(entry.get("transaction_id", "")): return "日次履歴の形式が不正です。"
-		if not integer(entry.get("day"), 0, 6) or not entry.get("actions") is Array or not entry.get("night") is String: return "日次の行動記録が不正です。"
+		if not integer(entry.get("day"), 0, 364) or not entry.get("actions") is Array or not entry.get("night") is String: return "日次の行動記録が不正です。"
 		var calendar: Dictionary = master.tables.calendar[int(entry.day)]
 		if entry.get("date") != calendar.id or entry.transaction_id != "daily:" + str(calendar.id): return "日次の日付が不整合です。"
 		var action_error := Daily.validate_actions(entry.actions, entry.night, calendar, master)
@@ -107,19 +108,20 @@ static func validate(data, master) -> String:
 				if error != "": return error
 	if s.summer.frozen:
 		if s.summer.frozen_date != "Y1-08-31" or s.summer.T == null: return "夏の確定記録が不正です。"
-		for p in s.summer.personal.values():
-			if p.P == null: return "夏の本人結果が未判定です。"
+		if not s.summer.evaluated_owners is Array or s.summer.evaluated_owners.is_empty(): return "成果判定の範囲がありません。"
+		for owner in s.summer.evaluated_owners:
+			if not s.summer.personal.has(owner) or s.summer.personal[owner].P == null: return "夏の本人結果が未判定です。"
 	if not s.match.is_empty():
 		var error := validate_match(s.match, master)
 		if error != "": return error
 	elif s.phase in ["match", "match_result"]: return "試合状態がありません。"
-	return ""
+	return M2.validate(s, master)
 
 static func validate_match(m: Dictionary, master) -> String:
 	var required := ["id", "home_id", "away_id", "official", "kind", "phase", "points", "games", "completed_games", "first_server", "point_index", "winner", "cp", "next_cheer_point", "active_cheer", "timeouts_left", "cheer_history", "log"]
 	if not required.all(func(key): return m.has(key)): return "試合の必須項目が不足しています。"
 	if not m.id is String or not m.official is bool: return "試合ID・公式区分が不正です。"
-	if m.home_id != master.rules.practice_home_id or m.away_id != master.rules.practice_away_id or m.kind != "singles" or m.official != false: return "M1の対戦参加者・種目が不正です。"
+	if m.home_id != master.rules.practice_home_id or m.away_id != master.rules.practice_away_id or m.kind not in ["singles", "doubles"] or m.official != false: return "交流試合の参加者・種目が不正です。"
 	if m.phase not in ["between_points", "finished"]: return "試合段階が不正です。"
 	if not integer(m.first_server, 0, 1) or not integer(m.winner, -1, 1): return "サーバー・勝者が不正です。"
 	for pair in [m.points, m.games]:
@@ -141,5 +143,5 @@ static func validate_match(m: Dictionary, master) -> String:
 			if m.active_cheer.get(key) != effect[key]: return "声援の定義が不正です。"
 	for cheer in m.cheer_history:
 		if not cheer is Dictionary or not cheer.get("id") is String or master.option("cheers", cheer.id).is_empty() or cheer.get("target") != m.home_id or not integer(cheer.get("point"), 0, 10000): return "声援履歴が不正です。"
-	return ""
+	return M2.validate_match(m, master)
 

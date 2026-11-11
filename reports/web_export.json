@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-11T12:45:22.553295+00:00",
+  "timestamp_utc": "2026-11-11T22:59:49.150800+00:00",
   "command": [
     "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
     "--headless",
@@ -11,6 +11,11 @@
   ],
   "exit_code": 0,
   "status": "PASS",
+  "export_inputs": {
+    "game/export_presets.cfg": "cba375890de933c6328f1c4c581e221a4a79dda64e48f0d3dfddd4a1e4522ae0",
+    "tools/export_web.py": "547efca61474fd4e4c5d13de4c39b333ba3123ee0a85382b05ecfd3876b0609e",
+    "tools/godot_pck_probe.gd": "1824a65ab160d211131196c2258ba1d4772fcc197de627dea43cc6091efa0644"
+  },
   "template": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip",
   "template_sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0",
   "template_version": "4.7.2.stable",
@@ -25,16 +30,16 @@
       "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
     },
     "index.html": {
-      "bytes": 5436,
-      "sha256": "7df0b99d6c4ba7f846f6c76ba87dc835ec25d30d730c8b80e7cb520d03def49e"
+      "bytes": 5434,
+      "sha256": "a94de4b1ea43f5022cf442ef3e54cc48dbb61838f048ea7f3cc65cd2e6fe11d3"
     },
     "index.js": {
       "bytes": 279815,
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     "index.pck": {
-      "bytes": 884520,
-      "sha256": "9c0babe341a62c5784954c82132d62d04cc688698b685927363d3b4efc8e0d53"
+      "bytes": 1508224,
+      "sha256": "b6392de69ba96715c2c7098784906dc36cd361bf1885e80299e764c09b3c59e7"
     },
     "index.png": {
       "bytes": 21443,
@@ -45,11 +50,25 @@
       "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     }
   },
-  "total_bytes": 40716239,
+  "total_bytes": 41339941,
   "browser_game_test": "BLOCKED_ENVIRONMENT",
+  "package_content_probe": {
+    "status": "PASS",
+    "command": [
+      "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--main-pack",
+      "/home/hatch/workspace/table-tennis-game/build/web/index.pck",
+      "--script",
+      "/home/hatch/workspace/table-tennis-game/tools/godot_pck_probe.gd"
+    ],
+    "exit_code": 0,
+    "log": "reports/web_package_probe.log",
+    "scope": "native headless load of exported PCK, not a browser test"
+  },
   "archive": {
-    "path": "release/table-tennis-m1-web.zip",
-    "bytes": 10839179,
-    "sha256": "6e7fe445e26a961c054201649d6d2561b36739b5f02fa0608597e1cefe069349"
+    "path": "release/table-tennis-m2-web.zip",
+    "bytes": 10971091,
+    "sha256": "7b5d41163d8ce43544fca49d495855657193ceb613cafecd6b61b46fd92c3948"
   }
 }

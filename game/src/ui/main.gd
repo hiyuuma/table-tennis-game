@@ -8,6 +8,8 @@ const Home = preload("res://src/ui/home_screen.gd")
 const Planning = preload("res://src/ui/planning_screen.gd")
 const MatchScreen = preload("res://src/ui/match_screen.gd")
 const Records = preload("res://src/ui/records_screen.gd")
+const StoryScreen = preload("res://src/ui/story_screen.gd")
+const RouteScreen = preload("res://src/ui/route_screen.gd")
 var master = Master.new()
 var session
 var saves
@@ -18,6 +20,7 @@ var night_draft := "journal"
 var training_draft: Dictionary = {}
 var show_individuals := false
 var selected_member := "C05"
+var selected_contact := "C05"
 var save_slot := "manual1"
 var auto_play := false
 var speed := 1.0
@@ -51,7 +54,7 @@ func _ready() -> void:
 func reset_drafts() -> void:
 	action_draft = session.state.plan.actions.duplicate()
 	if action_draft.is_empty():
-		for i in range(int(master.tables.calendar[int(session.state.day)].major_slots)):
+		for i in range(int(master.tables.calendar[mini(int(session.state.day), 364)].major_slots)):
 			action_draft.append("analyze" if i == 0 else "rest")
 	night_draft = session.state.plan.night if session.state.plan.night != "" else "journal"
 	training_draft = session.state.plan.training.duplicate(true) if not session.state.plan.training.is_empty() else State.training_plan()
@@ -71,7 +74,7 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 	else:
 		notice = ""
 		if response.get("duplicate", false): return
-		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match"]:
+		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match", "advance_event", "choose_event", "select_route", "skill"]:
 			var saved: Dictionary = saves.save("auto%d" % (int(session.state.day) % 3), session.state)
 			if not saved.ok:
 				notice = "自動保存に失敗しました。" + str(saved.error)
@@ -80,7 +83,8 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 		if destination != "": page = destination
 		if session.state.phase in ["daily_result", "match_result"]: page = "result"
 		if session.state.phase in ["match_ready", "match"]: page = "match"
-		if session.state.phase == "week_complete": page = "home"
+		if session.state.phase == "year_complete": page = "home"
+		if session.state.phase == "event": page = "event"
 		if session.state.phase != "match": auto_play = false
 	render()
 
@@ -104,6 +108,7 @@ func finish_without_cheers() -> void:
 			break
 		count += 1
 	if session.state.phase == "match_result": page = "result"
+	if session.state.phase == "event": page = "event"
 	var saved: Dictionary = saves.save("auto%d" % (int(session.state.day) % 3), session.state)
 	if not saved.ok: notice = saved.error
 	render()
@@ -139,6 +144,7 @@ func restore(restored: Dictionary) -> void:
 	page = "home"
 	if session.state.phase in ["match", "match_ready"]: page = "match"
 	if session.state.phase in ["daily_result", "match_result"]: page = "result"
+	if session.state.phase == "event": page = "event"
 	notice = "保存した状態を復元しました。"
 	auto_play = false
 	render()
@@ -173,7 +179,7 @@ func render() -> void:
 	var save_button := UI.button(header, "保存", "OpenSave", func(): navigate("save"))
 	save_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	save_button.custom_minimum_size.x = 64
-	UI.label(content, "1週間の試作 · 絵は仮素材", 16, UI.MUTED)
+	UI.label(content, "3人の物語 · 絵は仮素材", 16, UI.MUTED)
 	if page != "home":
 		UI.button(content, "ホームへ", "BackHome", func(): navigate("home"))
 	if notice != "": UI.label(content, notice, 16, UI.WARM)
@@ -185,6 +191,9 @@ func render() -> void:
 		"result": Records.result(self, content)
 		"members": Records.members(self, content)
 		"save": Records.save_screen(self, content)
+		"event": StoryScreen.build(self, content)
+		"routes": RouteScreen.build(self, content)
+		"records": RouteScreen.records(self, content)
 	rendering = false
 	if auto_play and page == "match" and session.state.phase == "match":
 		timer.start(1.2 / speed)

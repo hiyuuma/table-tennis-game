@@ -10,14 +10,14 @@ static func result(app, body: VBoxContainer) -> void:
 		return
 	if not s.match.is_empty() and s.match.phase == "finished":
 		var m: Dictionary = s.match
-		var winner_id: String = m.home_id if m.winner == 0 else m.away_id
+		var winner_pair: Array = m.home_pair if m.winner == 0 else m.away_pair
 		UI.label(body, "練習試合　%d − %d" % [int(m.games[0]), int(m.games[1])], 26)
-		UI.label(body, app.master.display_name(winner_id) + "の勝利")
+		UI.label(body, "・".join(winner_pair.map(func(id): return app.master.display_name(id))) + "の勝利")
 		var scores: Array = []
 		for pair in m.completed_games: scores.append("%d−%d" % [int(pair[0]), int(pair[1])])
 		UI.label(body, "各ゲーム：" + " / ".join(scores), 16, UI.MUTED)
 		UI.label(body, "声援%d回 · %d得点を自動計算" % [m.cheer_history.size(), m.log.size()], 16)
-		UI.label(body, "この結果は練習試合の記録です。夏の団体Tと本人の成果Pはまだ未確定です。", 16, UI.MUTED)
+		UI.label(body, "この練習試合は、夏の団体Tと本人の成果Pには加算しません。", 16, UI.MUTED)
 	elif s.day == app.master.rules.practice_day_index and not s.practice_records.is_empty():
 		UI.label(body, "練習試合：欠場。勝敗は記録していません。", 18)
 	var last: Dictionary = s.daily_history.back()
@@ -27,7 +27,7 @@ static func result(app, body: VBoxContainer) -> void:
 	UI.label(body, "夜：" + app.master.option("night_actions", last.night).name, 16)
 	if "talk" in last.actions:
 		UI.label(body, app.master.display_name("C05") + "\n「今の一本、足を戻すところから見てほしい。私がどう動いたか、一緒に確かめよう。」", 16)
-		UI.label(body, "M1交流の短い試作 · 絆+2、信頼+1（同日1回）", 16, UI.MUTED)
+		UI.label(body, "練習の振り返り · 絆+2、信頼+1（同日1回）", 16, UI.MUTED)
 	UI.label(body, "練習後の変化", 22)
 	for entry in last.growth:
 		var total := 0.0
@@ -35,7 +35,7 @@ static func result(app, body: VBoxContainer) -> void:
 		var status := "休養" if entry.resting else "能力合計 +%.2f" % total
 		UI.label(body, "%s　%s\n疲労 %.1f → %.1f" % [app.master.display_name(entry.character_id), status, entry.before_fatigue, entry.after_fatigue], 16)
 	var cmd: Dictionary = app.session.command("next_day")
-	UI.button(body, "1週間のまとめへ" if int(s.day) == 6 else "翌日へ", "NextDay", func(): app.send(cmd, "home"), true)
+	UI.button(body, "年度の記録へ" if int(s.day) == 364 else "翌日へ", "NextDay", func(): app.send(cmd, "home"), true)
 
 static func members(app, body: VBoxContainer) -> void:
 	UI.label(body, "部員と能力", 28)
@@ -58,9 +58,11 @@ static func members(app, body: VBoxContainer) -> void:
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	UI.label(body, "派生安定性　%.2f" % Training.stability(player.attributes), 16, UI.MUTED)
 	var profile: Dictionary = app.master.find("result_profiles", "RP" + app.selected_member.substr(1))
-	UI.label(body, "夏の本人目標（初期案）", 22)
+	UI.label(body, "夏の本人目標", 22)
 	UI.label(body, "P1：" + profile.P1_text + "\nP2：" + profile.P2_text, 16)
-	UI.label(body, "現在のT・P：未確定\n公式大会・目標判定は後続の制作範囲です。", 16, UI.MUTED)
+	var result: Dictionary = app.session.state.summer.personal[app.selected_member]
+	UI.label(body, "本人の成果：" + (str(result.P) if result.P != null else "未判定"), 16, UI.MUTED)
+	if app.selected_member not in app.master.annual.owners: UI.label(body, "この人物の成果判定と個別本文は、次の制作範囲です。", 16, UI.MUTED)
 
 static func save_screen(app, body: VBoxContainer) -> void:
 	UI.label(body, "保存・復元", 28)
@@ -74,7 +76,7 @@ static func save_screen(app, body: VBoxContainer) -> void:
 		app.render())
 	var existing: Dictionary = app.saves.read(app.save_slot)
 	if existing.ok:
-		var day: Dictionary = app.master.tables.calendar[int(existing.state.day)]
+		var day: Dictionary = app.master.tables.calendar[mini(int(existing.state.day), 364)]
 		UI.label(body, "保存内容：%d月%d日 · %s" % [day.month, day.day, phase_name(existing.state.phase)], 16)
 	else:
 		UI.label(body, existing.error, 16, UI.MUTED)
@@ -123,4 +125,4 @@ static func save_screen(app, body: VBoxContainer) -> void:
 		UI.label(body, "ブラウザの保存領域が消去される場合に備え、JSONも書き出して保管できます。", 16, UI.MUTED)
 
 static func phase_name(value: String) -> String:
-	return {"planning":"朝の計画", "daily_result":"日次結果", "match_ready":"試合前", "match":"得点間", "match_result":"試合結果", "week_complete":"1週間終了"}.get(value, value)
+	return {"planning":"朝の計画", "daily_result":"日次結果", "match_ready":"試合前", "match":"得点間", "match_result":"試合結果", "week_complete":"1週間終了", "event":"会話の途中", "year_complete":"年度終了"}.get(value, value)

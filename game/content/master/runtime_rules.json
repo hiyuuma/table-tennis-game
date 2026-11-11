@@ -49,6 +49,38 @@
           "id": "rest",
           "name": "自分のケア・休息",
           "stat": "reflection"
+        },
+        {
+          "description": "部活後の対話。読める個別イベントを主要1枠で進める。",
+          "fatigue": 1.0,
+          "gain": 1.0,
+          "id": "visit_C05",
+          "name": "桜と話す",
+          "stat": "communication"
+        },
+        {
+          "description": "近隣校の交流と連絡。大会出場を必要としない。",
+          "fatigue": 1.0,
+          "gain": 1.0,
+          "id": "visit_C14",
+          "name": "茜と連絡・交流",
+          "stat": "communication"
+        },
+        {
+          "description": "分析会と放課後の対話。仕事の実績は分析活動で記録する。",
+          "fatigue": 1.0,
+          "gain": 1.0,
+          "id": "visit_C24",
+          "name": "楓子と話す",
+          "stat": "communication"
+        },
+        {
+          "description": "報告2件の提出と翌日以降の検証、桜・つむぎへの説明と試行を順に進める。練習は映像共有を含める。",
+          "fatigue": 1.0,
+          "gain": 1.0,
+          "id": "analysis_work",
+          "name": "楓子と分析・検証",
+          "stat": "observation"
         }
       ],
       "attribute_names": {
@@ -183,7 +215,7 @@
           "stat": "reflection"
         }
       ],
-      "playable_days": 7,
+      "playable_days": 365,
       "point_fatigue": 0.12,
       "practice_away_id": "C14",
       "practice_day_index": 6,
@@ -209,5 +241,5 @@
   "source_document": {
     "path": "docs/02_technical_contract.md"
   },
-  "status": "M1_proposal_unbalanced"
+  "status": "M2_proposal_unbalanced"
 }

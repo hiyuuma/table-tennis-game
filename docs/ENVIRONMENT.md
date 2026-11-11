@@ -45,3 +45,16 @@ python3 tools/package_source.py
 import/exportではエディター補助機能のTCP作成エラー（`_sock == -1` / `err != OK`）が記録された。これを無かったことにはせず、スクリプトのimport成功・成果物生成成功と分けて扱う。最初のimportログには修正前のコンパイルエラーも残る。最終判定は `reports/godot_import.log` と `reports/checks.json` による。
 
 開始直後、シェル起動前に `/tmp/.git: No space left on device` が2回発生（exit 101）。後続の呼出は成功し、最終確認で空き容量154,540,634,112 bytesを観測した。原因は未特定。環境ファイルの削除、ブラウザポリシー変更、Git制限の迂回は行っていない。
+
+## 第2ランの更新（2026-11-12）
+
+上表は第1ランの履歴。本ランも同じ絶対パスのGodot 4.7.2を使用し、schema 2 / 0.2.0を検証した。ゲーム・原稿の最新の試験版は `reports/checks.json` のsource_digestとファイルハッシュで特定する。M1コアは1,886 assertions、UI91状態437 assertions。M2の現在の件数は `reports/m2_tests.json`、ネイティブ保存24往復と6年度は `reports/m2_playthroughs.json` を参照。
+
+- `python3 tools/capture_m2.py` のXvfb/X11実描画はexit 1。X11 Display is not available / Unable to create DisplayServer。`reports/capture_rendering.json` と `reports/screenshots/home_render.log`。迂回なし。
+- 司令塔が取得済みの `reports/screenshots/home_390x844.png` はM1の実描画証拠として保持。本ランでは新しい実描画画像は取得していない。
+- `python3 tools/capture_m2.py --prepare-only` は14状態を390×844で準備。通常コマンド経路とControl横境界を確認。画像・実タッチ・ブラウザ操作の代替証拠にはしない。
+- 本文をフォントの収録対象へ加え、ClubSans M2として1,235文字を要求し、欠字0。出力607,948 bytes。要求字形の包含確認であり実描画の目視とは別。
+- UIスタイルスキャナーは実行したがGDScriptは対象外で0ファイル。`reports/ui_style_scan_m2.log`。静的検査PASSの根拠にせず、Godotの配置検査を記録する。
+- ブラウザ永続保存はユーザーの指示どおり引き続き未検証。実機・音の聴取も未検証/未制作。
+- .git読取り専用はユーザーが確認済み。本ランはコミットを再試行せず、コミット待ち。push・公開なし。run2.logを保持し、ローカル作業ログとしてignore。
+- Web/ソースのM2出力・サイズ・ハッシュは `reports/web_export.json` / `reports/source_archive.json`。M1 ZIPは前ランの成果物として保持する。
