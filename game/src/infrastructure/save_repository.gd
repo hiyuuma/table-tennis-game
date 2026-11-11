@@ -1,0 +1,66 @@
+extends RefCounted
+const Validator = preload("res://src/infrastructure/state_validator.gd")
+const MAX_BYTES := 2 * 1024 * 1024
+var master
+var directory: String
+
+func _init(master_data, save_directory: String = "user://saves") -> void:
+	master = master_data
+	directory = save_directory
+
+static func encode(state: Dictionary) -> String:
+	return JSON.stringify(state, "", true, true)
+
+func decode(raw: String) -> Dictionary:
+	if raw.to_utf8_buffer().size() > MAX_BYTES: return {"ok": false, "error": "保存データが2MBを超えています。"}
+	var json := JSON.new()
+	if json.parse(raw) != OK: return {"ok": false, "error": "保存データが破損しています。前世代を選んでください。"}
+	var error := Validator.validate(json.data, master)
+	if error != "": return {"ok": false, "error": error}
+	return {"ok": true, "state": json.data}
+
+func slot_path(slot: String) -> String:
+	var allowed: Array = ["auto0", "auto1", "auto2", "quick"]
+	for i in range(1, 21): allowed.append("manual%d" % i)
+	return directory.path_join(slot + ".json") if slot in allowed else ""
+
+func save(slot: String, state: Dictionary) -> Dictionary:
+	var path := slot_path(slot)
+	if path == "": return {"ok": false, "error": "保存枠が不正です。"}
+	var payload := encode(state)
+	var checked := decode(payload)
+	if not checked.ok: return checked
+	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory)) != OK:
+		return {"ok": false, "error": "保存先を作成できません。"}
+	var temp := path + ".tmp"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null: return {"ok": false, "error": "保存先に書き込めません。空き容量と権限を確認してください。"}
+	file.store_string(payload)
+	file.flush()
+	var write_error := file.get_error()
+	file.close()
+	if write_error != OK or FileAccess.get_file_as_string(temp) != payload:
+		return {"ok": false, "error": "書込みの検証に失敗しました。元の保存は保持されています。"}
+	var previous := path + ".bak"
+	var moved := false
+	if FileAccess.file_exists(path):
+		# Never replace the last good backup with a corrupt current file.
+		if not read(slot).ok: previous = path + ".corrupt"
+		var code := DirAccess.rename_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(previous))
+		if code != OK: return {"ok": false, "error": "前世代を保持できませんでした。保存を中止しました。"}
+		moved = true
+	var code := DirAccess.rename_absolute(ProjectSettings.globalize_path(temp), ProjectSettings.globalize_path(path))
+	if code != OK:
+		if moved: DirAccess.rename_absolute(ProjectSettings.globalize_path(previous), ProjectSettings.globalize_path(path))
+		return {"ok": false, "error": "保存の切替に失敗しました。元の保存へ戻しました。"}
+	return {"ok": true, "path": path}
+
+func read(slot: String, backup: bool = false) -> Dictionary:
+	var path := slot_path(slot)
+	if path == "": return {"ok": false, "error": "保存枠が不正です。"}
+	if backup: path += ".bak"
+	if not FileAccess.file_exists(path): return {"ok": false, "error": "この枠には保存がありません。"}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null: return {"ok": false, "error": "保存を読み込めません。"}
+	if file.get_length() > MAX_BYTES: return {"ok": false, "error": "保存データが2MBを超えています。"}
+	return decode(file.get_as_text())

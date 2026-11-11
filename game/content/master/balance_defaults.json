@@ -1,0 +1,758 @@
+{
+  "items": [
+    {
+      "attribute_keys": [
+        "serve",
+        "receive",
+        "drive",
+        "block",
+        "cut",
+        "finish",
+        "footwork",
+        "stamina",
+        "tactics",
+        "adapt",
+        "focus",
+        "calm"
+      ],
+      "attribute_range": [
+        0,
+        100
+      ],
+      "cheer": {
+        "active_normal_limit": 1,
+        "cp_per_finished_game": 1,
+        "doubles_min_link": 50,
+        "max_cp": 5,
+        "normal_cooldown_points": 2,
+        "normal_cost": 1,
+        "same_attribute_bonus_cap_fraction": 0.2,
+        "signature_cost": 2,
+        "signature_per_owner_per_match": 1,
+        "starting_cp": 3,
+        "timeout_per_match": 1
+      },
+      "growth": {
+        "base_gain": 2.0,
+        "diminishing_divisor": 120,
+        "freshness_fatigue_divisor": 140,
+        "freshness_floor": 0.25,
+        "learning_bonus_cap": 0.2,
+        "secondary_menu_multiplier": 0.4,
+        "store_fractional_growth": true
+      },
+      "growth_tasks": {
+        "growth_status_separate": true,
+        "romance_required": false,
+        "skill_bond_min": 60,
+        "skill_trust_min": 50
+      },
+      "id": "BALANCE_INITIAL",
+      "intensity": {
+        "light": {
+          "fatigue": 0.6,
+          "growth": 0.7
+        },
+        "normal": {
+          "fatigue": 1.0,
+          "growth": 1.0
+        },
+        "strong": {
+          "fatigue": 1.8,
+          "growth": 1.25
+        }
+      },
+      "match": {
+        "logistic_scale": 12,
+        "point_probability_max": 0.97,
+        "point_probability_min": 0.03,
+        "rally_phase_weight": 0.6,
+        "serve_phase_weight": 0.4,
+        "style_weights": {
+          "allround": {
+            "adapt": 0.1,
+            "block": 0.15,
+            "drive": 0.2,
+            "finish": 0.15,
+            "focus": 0.1,
+            "receive": 0.15,
+            "tactics": 0.15
+          },
+          "attack": {
+            "drive": 0.3,
+            "finish": 0.3,
+            "focus": 0.15,
+            "footwork": 0.15,
+            "tactics": 0.1
+          },
+          "beginner": {
+            "block": 0.2,
+            "calm": 0.1,
+            "drive": 0.15,
+            "focus": 0.2,
+            "footwork": 0.15,
+            "receive": 0.2
+          },
+          "block": {
+            "adapt": 0.15,
+            "block": 0.4,
+            "calm": 0.15,
+            "receive": 0.15,
+            "tactics": 0.15
+          },
+          "chop": {
+            "adapt": 0.15,
+            "calm": 0.1,
+            "cut": 0.35,
+            "footwork": 0.1,
+            "receive": 0.15,
+            "stamina": 0.15
+          },
+          "counter": {
+            "adapt": 0.15,
+            "block": 0.25,
+            "calm": 0.1,
+            "finish": 0.15,
+            "focus": 0.15,
+            "receive": 0.2
+          },
+          "endurance": {
+            "drive": 0.25,
+            "focus": 0.15,
+            "footwork": 0.2,
+            "receive": 0.15,
+            "stamina": 0.25
+          },
+          "front_drive": {
+            "adapt": 0.15,
+            "drive": 0.3,
+            "finish": 0.2,
+            "focus": 0.15,
+            "footwork": 0.2
+          },
+          "front_pips": {
+            "adapt": 0.2,
+            "block": 0.2,
+            "finish": 0.25,
+            "focus": 0.15,
+            "footwork": 0.2
+          },
+          "mid_drive": {
+            "drive": 0.3,
+            "finish": 0.15,
+            "focus": 0.15,
+            "footwork": 0.2,
+            "stamina": 0.2
+          },
+          "pen_attack": {
+            "adapt": 0.15,
+            "drive": 0.25,
+            "finish": 0.3,
+            "focus": 0.1,
+            "footwork": 0.2
+          },
+          "power": {
+            "calm": 0.1,
+            "drive": 0.2,
+            "finish": 0.4,
+            "focus": 0.15,
+            "footwork": 0.15
+          },
+          "serve_attack": {
+            "drive": 0.15,
+            "finish": 0.2,
+            "focus": 0.15,
+            "serve": 0.25,
+            "tactics": 0.25
+          },
+          "spin_drive": {
+            "adapt": 0.15,
+            "drive": 0.35,
+            "focus": 0.15,
+            "serve": 0.2,
+            "tactics": 0.15
+          }
+        },
+        "visual_rng_separate": true
+      },
+      "menus": [
+        {
+          "attribute_weights": {
+            "adapt": 0.15,
+            "block": 0.25,
+            "drive": 0.25,
+            "receive": 0.35
+          },
+          "base_fatigue": 8,
+          "id": "TR_BASIC"
+        },
+        {
+          "attribute_weights": {
+            "finish": 0.3,
+            "serve": 0.45,
+            "tactics": 0.25
+          },
+          "base_fatigue": 8,
+          "id": "TR_SERVE"
+        },
+        {
+          "attribute_weights": {
+            "adapt": 0.3,
+            "drive": 0.2,
+            "receive": 0.5
+          },
+          "base_fatigue": 8,
+          "id": "TR_RECEIVE"
+        },
+        {
+          "attribute_weights": {
+            "block": 0.4,
+            "calm": 0.2,
+            "cut": 0.4
+          },
+          "base_fatigue": 6,
+          "id": "TR_DEFENSE"
+        },
+        {
+          "attribute_weights": {
+            "footwork": 0.6,
+            "stamina": 0.4
+          },
+          "base_fatigue": 13,
+          "id": "TR_FOOTWORK"
+        },
+        {
+          "attribute_weights": {
+            "adapt": 0.35,
+            "focus": 0.25,
+            "tactics": 0.4
+          },
+          "base_fatigue": 8,
+          "id": "TR_TACTICS"
+        },
+        {
+          "attribute_weights": {
+            "adapt": 0.25,
+            "footwork": 0.25,
+            "receive": 0.25,
+            "tactics": 0.25
+          },
+          "base_fatigue": 8,
+          "id": "TR_DOUBLES"
+        },
+        {
+          "attribute_weights": {
+            "adapt": 0.35,
+            "calm": 0.15,
+            "focus": 0.25,
+            "tactics": 0.25
+          },
+          "base_fatigue": 12,
+          "id": "TR_MATCH"
+        },
+        {
+          "attribute_weights": {
+            "adapt": 0.3,
+            "calm": 0.25,
+            "tactics": 0.45
+          },
+          "base_fatigue": 3,
+          "id": "TR_REVIEW"
+        },
+        {
+          "attribute_weights": {},
+          "base_fatigue": -35,
+          "id": "TR_REST"
+        }
+      ],
+      "not_defined_here": [
+        "試合ログの完全な打球モデル",
+        "各奥義の最終数値効果",
+        "サポート選手の能力値",
+        "カレンダーの各イベント日",
+        "完成シナリオ"
+      ],
+      "player_initials": [
+        {
+          "attributes": {
+            "adapt": 74,
+            "block": 82,
+            "calm": 80,
+            "cut": 45,
+            "drive": 68,
+            "finish": 69,
+            "focus": 82,
+            "footwork": 72,
+            "receive": 75,
+            "serve": 70,
+            "stamina": 77,
+            "tactics": 80
+          },
+          "character_id": "C02",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "counter"
+        },
+        {
+          "attributes": {
+            "adapt": 76,
+            "block": 72,
+            "calm": 75,
+            "cut": 35,
+            "drive": 87,
+            "finish": 87,
+            "focus": 83,
+            "footwork": 79,
+            "receive": 76,
+            "serve": 78,
+            "stamina": 80,
+            "tactics": 79
+          },
+          "character_id": "C03",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "attack"
+        },
+        {
+          "attributes": {
+            "adapt": 74,
+            "block": 75,
+            "calm": 86,
+            "cut": 89,
+            "drive": 53,
+            "finish": 57,
+            "focus": 84,
+            "footwork": 68,
+            "receive": 82,
+            "serve": 61,
+            "stamina": 83,
+            "tactics": 78
+          },
+          "character_id": "C04",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "chop"
+        },
+        {
+          "attributes": {
+            "adapt": 72,
+            "block": 65,
+            "calm": 67,
+            "cut": 30,
+            "drive": 81,
+            "finish": 78,
+            "focus": 76,
+            "footwork": 80,
+            "receive": 70,
+            "serve": 74,
+            "stamina": 73,
+            "tactics": 68
+          },
+          "character_id": "C05",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "front_drive"
+        },
+        {
+          "attributes": {
+            "adapt": 52,
+            "block": 63,
+            "calm": 62,
+            "cut": 37,
+            "drive": 68,
+            "finish": 71,
+            "focus": 76,
+            "footwork": 62,
+            "receive": 70,
+            "serve": 85,
+            "stamina": 66,
+            "tactics": 86
+          },
+          "character_id": "C06",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "serve_attack"
+        },
+        {
+          "attributes": {
+            "adapt": 67,
+            "block": 69,
+            "calm": 58,
+            "cut": 27,
+            "drive": 72,
+            "finish": 79,
+            "focus": 72,
+            "footwork": 77,
+            "receive": 68,
+            "serve": 73,
+            "stamina": 65,
+            "tactics": 65
+          },
+          "character_id": "C07",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "front_pips"
+        },
+        {
+          "attributes": {
+            "adapt": 75,
+            "block": 86,
+            "calm": 77,
+            "cut": 44,
+            "drive": 53,
+            "finish": 53,
+            "focus": 75,
+            "footwork": 63,
+            "receive": 78,
+            "serve": 60,
+            "stamina": 73,
+            "tactics": 72
+          },
+          "character_id": "C08",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "block"
+        },
+        {
+          "attributes": {
+            "adapt": 48,
+            "block": 45,
+            "calm": 67,
+            "cut": 24,
+            "drive": 62,
+            "finish": 65,
+            "focus": 69,
+            "footwork": 88,
+            "receive": 42,
+            "serve": 51,
+            "stamina": 88,
+            "tactics": 43
+          },
+          "character_id": "C09",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "mid_drive"
+        },
+        {
+          "attributes": {
+            "adapt": 70,
+            "block": 76,
+            "calm": 61,
+            "cut": 28,
+            "drive": 82,
+            "finish": 82,
+            "focus": 77,
+            "footwork": 80,
+            "receive": 73,
+            "serve": 76,
+            "stamina": 69,
+            "tactics": 74
+          },
+          "character_id": "C10",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "attack"
+        },
+        {
+          "attributes": {
+            "adapt": 35,
+            "block": 32,
+            "calm": 44,
+            "cut": 20,
+            "drive": 25,
+            "finish": 24,
+            "focus": 61,
+            "footwork": 40,
+            "receive": 30,
+            "serve": 28,
+            "stamina": 51,
+            "tactics": 27
+          },
+          "character_id": "C11",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "beginner"
+        },
+        {
+          "attributes": {
+            "adapt": 79,
+            "block": 64,
+            "calm": 61,
+            "cut": 34,
+            "drive": 68,
+            "finish": 65,
+            "focus": 67,
+            "footwork": 75,
+            "receive": 62,
+            "serve": 67,
+            "stamina": 65,
+            "tactics": 58
+          },
+          "character_id": "C12",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "allround"
+        },
+        {
+          "attributes": {
+            "adapt": 49,
+            "block": 47,
+            "calm": 42,
+            "cut": 22,
+            "drive": 76,
+            "finish": 88,
+            "focus": 63,
+            "footwork": 61,
+            "receive": 49,
+            "serve": 57,
+            "stamina": 72,
+            "tactics": 46
+          },
+          "character_id": "C13",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "power"
+        },
+        {
+          "attributes": {
+            "adapt": 77,
+            "block": 72,
+            "calm": 63,
+            "cut": 30,
+            "drive": 76,
+            "finish": 79,
+            "focus": 77,
+            "footwork": 83,
+            "receive": 72,
+            "serve": 74,
+            "stamina": 76,
+            "tactics": 71
+          },
+          "character_id": "C14",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "front_drive"
+        },
+        {
+          "attributes": {
+            "adapt": 66,
+            "block": 62,
+            "calm": 70,
+            "cut": 33,
+            "drive": 78,
+            "finish": 66,
+            "focus": 75,
+            "footwork": 64,
+            "receive": 67,
+            "serve": 72,
+            "stamina": 70,
+            "tactics": 78
+          },
+          "character_id": "C15",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "spin_drive"
+        },
+        {
+          "attributes": {
+            "adapt": 82,
+            "block": 81,
+            "calm": 91,
+            "cut": 93,
+            "drive": 62,
+            "finish": 66,
+            "focus": 89,
+            "footwork": 75,
+            "receive": 88,
+            "serve": 70,
+            "stamina": 87,
+            "tactics": 86
+          },
+          "character_id": "C16",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "chop"
+        },
+        {
+          "attributes": {
+            "adapt": 69,
+            "block": 72,
+            "calm": 67,
+            "cut": 35,
+            "drive": 84,
+            "finish": 84,
+            "focus": 80,
+            "footwork": 79,
+            "receive": 75,
+            "serve": 76,
+            "stamina": 74,
+            "tactics": 73
+          },
+          "character_id": "C17",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "attack"
+        },
+        {
+          "attributes": {
+            "adapt": 61,
+            "block": 75,
+            "calm": 77,
+            "cut": 42,
+            "drive": 79,
+            "finish": 75,
+            "focus": 83,
+            "footwork": 71,
+            "receive": 79,
+            "serve": 78,
+            "stamina": 73,
+            "tactics": 91
+          },
+          "character_id": "C18",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "allround"
+        },
+        {
+          "attributes": {
+            "adapt": 83,
+            "block": 60,
+            "calm": 62,
+            "cut": 29,
+            "drive": 83,
+            "finish": 85,
+            "focus": 72,
+            "footwork": 76,
+            "receive": 70,
+            "serve": 80,
+            "stamina": 68,
+            "tactics": 71
+          },
+          "character_id": "C19",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "pen_attack"
+        },
+        {
+          "attributes": {
+            "adapt": 73,
+            "block": 71,
+            "calm": 82,
+            "cut": 43,
+            "drive": 86,
+            "finish": 82,
+            "focus": 85,
+            "footwork": 86,
+            "receive": 75,
+            "serve": 72,
+            "stamina": 94,
+            "tactics": 76
+          },
+          "character_id": "C20",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "endurance"
+        },
+        {
+          "attributes": {
+            "adapt": 79,
+            "block": 83,
+            "calm": 66,
+            "cut": 31,
+            "drive": 73,
+            "finish": 78,
+            "focus": 78,
+            "footwork": 82,
+            "receive": 77,
+            "serve": 73,
+            "stamina": 72,
+            "tactics": 83
+          },
+          "character_id": "C21",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "counter"
+        },
+        {
+          "attributes": {
+            "adapt": 91,
+            "block": 90,
+            "calm": 92,
+            "cut": 73,
+            "drive": 94,
+            "finish": 95,
+            "focus": 94,
+            "footwork": 91,
+            "receive": 93,
+            "serve": 93,
+            "stamina": 91,
+            "tactics": 95
+          },
+          "character_id": "C22",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "allround"
+        },
+        {
+          "attributes": {
+            "adapt": 81,
+            "block": 82,
+            "calm": 66,
+            "cut": 24,
+            "drive": 79,
+            "finish": 87,
+            "focus": 80,
+            "footwork": 86,
+            "receive": 79,
+            "serve": 84,
+            "stamina": 76,
+            "tactics": 83
+          },
+          "character_id": "C23",
+          "condition": "normal",
+          "fatigue": 0,
+          "status": "proposal_unbalanced",
+          "style_profile": "front_pips"
+        }
+      ],
+      "proposal_note": "本パックで新たに用意した未検証の試作用初期値。人物設定の確定事実ではない。ゲーム側で採用・改定を記録する。",
+      "recovery": {
+        "activity_restriction_threshold": 90,
+        "effective_attribute_fatigue_coefficient": 0.004,
+        "effective_attribute_floor_factor": 0.55,
+        "fatigue_range": [
+          0,
+          100
+        ],
+        "overnight_fatigue_reduction": 10
+      }
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_document": {
+    "path": "docs/00_requirements.md",
+    "sha256": "4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41"
+  },
+  "status": "proposal_not_game_tested"
+}

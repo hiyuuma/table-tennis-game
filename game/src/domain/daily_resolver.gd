@@ -1,0 +1,74 @@
+extends RefCounted
+const Training = preload("res://src/domain/training_resolver.gd")
+
+static func validate_actions(actions: Array, night: String, day: Dictionary, master) -> String:
+	if actions.size() != int(day.major_slots):
+		return "この日は主要行動を%d件選んでください。" % int(day.major_slots)
+	for id in actions:
+		if not id is String or master.option("actions", id).is_empty():
+			return "主人公行動が不正です。"
+	if master.option("night_actions", night).is_empty():
+		return "夜の行動を選んでください。"
+	return ""
+
+static func validate_training(plan: Dictionary, master) -> String:
+	if not plan.get("primary") is String or master.menu(plan.get("primary", "")).is_empty():
+		return "主メニューを選んでください。"
+	if not plan.get("secondary") is String or (plan.secondary != "" and master.menu(plan.secondary).is_empty()):
+		return "補助メニューが不正です。"
+	if plan.primary == plan.secondary or (plan.primary == "TR_REST" and plan.secondary != ""):
+		return "休養日は補助なし、それ以外は主・補助を分けてください。"
+	if not master.balance.intensity.has(plan.get("intensity", "")):
+		return "負荷を選んでください。"
+	if not plan.get("rest_ids") is Array or not plan.get("focus") is Dictionary:
+		return "個別調整の形式が不正です。"
+	for id in plan.rest_ids:
+		if id not in master.home_ids():
+			return "他校の練習計画は変更できません。"
+	for id in plan.focus:
+		if id not in master.home_ids() or plan.focus[id] not in master.balance.attribute_keys:
+			return "個別重点の人物・能力が不正です。"
+	return ""
+
+static func resolve(state: Dictionary, master) -> String:
+	var day: Dictionary = master.tables.calendar[int(state.day)]
+	var transaction := "daily:" + str(day.id)
+	if state.day_transactions.has(transaction):
+		return "この日は実行済みです。"
+	var error := validate_actions(state.plan.actions, state.plan.night, day, master)
+	if error == "":
+		error = validate_training(state.plan.training, master)
+	if error != "":
+		return error
+	var bonus := float(master.rules.prepared_support_bonus) if state.prepared_support else 0.0
+	if "coach" in state.plan.actions:
+		bonus += float(master.rules.coaching_bonus)
+	var action_log: Array = []
+	for id in state.plan.actions:
+		var action: Dictionary = master.option("actions", id)
+		apply_action(state.coach, action)
+		action_log.append(action.id)
+		if id == "talk":
+			# Same-day repeat cannot farm this one M1 interaction.
+			var effect_id := transaction + ":C05:reflection"
+			if effect_id not in state.event_history:
+				state.relationships.C05.bond = minf(100.0, state.relationships.C05.bond + 2.0)
+				state.relationships.C05.trust = minf(100.0, state.relationships.C05.trust + 1.0)
+				state.event_history.append(effect_id)
+	var growth: Array = []
+	for id in master.home_ids():
+		growth.append(Training.resolve(state.players[id], state.plan.training, bonus, master))
+	apply_action(state.coach, master.option("night_actions", state.plan.night))
+	state.prepared_support = state.plan.night == "prepare"
+	state.coach.fatigue = maxf(0.0, state.coach.fatigue - float(master.balance.recovery.overnight_fatigue_reduction))
+	state.daily_history.append({"transaction_id": transaction, "day": state.day, "date": day.id,
+		"actions": action_log, "night": state.plan.night, "training": state.plan.training.duplicate(true), "growth": growth})
+	state.day_transactions[transaction] = true
+	state.last_plan = state.plan.duplicate(true)
+	state.phase = "match_ready" if day.practice else "daily_result"
+	return ""
+
+static func apply_action(coach: Dictionary, action: Dictionary) -> void:
+	coach[action.stat] = minf(100.0, float(coach[action.stat]) + float(action.gain))
+	coach.fatigue = clampf(float(coach.fatigue) + float(action.fatigue), 0.0, 100.0)
+

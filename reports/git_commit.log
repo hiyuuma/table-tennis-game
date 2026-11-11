@@ -1,0 +1,13 @@
+Observed during Run 1 on 2026-11-11 UTC; working directory:
+/home/hatch/workspace/table-tennis-game
+
+Command executed:
+git add -- .gitignore
+
+Exit code: 128
+fatal: Unable to create '/home/hatch/workspace/table-tennis-game/.git/index.lock': Read-only file system
+
+Environment policy exposes this .git directory read-only. No staging completed,
+no commit was created, and no push was attempted. The restriction was not bypassed.
+All implementation files remain in the working tree. The source archive is a
+delivery fallback, not a Git commit. See docs/STATE.md for completion commands.

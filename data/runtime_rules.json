@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "source_document": {"path": "docs/02_technical_contract.md"},
+  "status": "M1_proposal_unbalanced",
+  "items": [{
+    "id": "M1_RULES",
+    "playable_days": 7,
+    "calendar": {"start_month": 4, "start_weekday": 2, "month_lengths": [31,28,31,30,31,30,31,31,30,31,30,31]},
+    "practice_day_index": 6,
+    "practice_home_id": "C05",
+    "practice_away_id": "C14",
+    "match_rules": {"points_to_win": 11, "deuce_at": 10, "win_margin": 2, "games_to_win": 3, "service_interval": 2},
+    "serve_weights": {"serve": 0.30, "finish": 0.25, "tactics": 0.20, "drive": 0.15, "focus": 0.10},
+    "receive_weights": {"receive": 0.35, "block": 0.25, "adapt": 0.20, "footwork": 0.10, "calm": 0.10},
+    "condition_factors": {"poor": 0.94, "low": 0.97, "normal": 1.0, "good": 1.03, "excellent": 1.06},
+    "point_fatigue": 0.12,
+    "coaching_bonus": 0.12,
+    "prepared_support_bonus": 0.08,
+    "actions": [
+      {"id":"analyze", "name":"映像・戦術分析", "description":"公開映像を整理し、観察力を磨く。チームは選んだ練習を実施する。", "stat":"observation", "gain":2.0, "fatigue":3.0},
+      {"id":"coach", "name":"技術指導", "description":"部員が再現できる説明を考える。この日の練習効率を補助する。", "stat":"coaching", "gain":1.0, "fatigue":6.0},
+      {"id":"talk", "name":"桜の練習を振り返る", "description":"本人が感じた課題を聞き、記録する。M1の短い交流。", "stat":"communication", "gain":1.0, "fatigue":1.0},
+      {"id":"support", "name":"部の運営補助", "description":"練習場所と道具を整える。マネージャー本人の成果とは別に記録する。", "stat":"organization", "gain":2.0, "fatigue":3.0},
+      {"id":"study", "name":"学習・読書", "description":"相手に伝わる言葉を学ぶ。", "stat":"communication", "gain":2.0, "fatigue":1.0},
+      {"id":"rest", "name":"自分のケア・休息", "description":"疲労を軽減する。競技への復帰時期は決めない。", "stat":"reflection", "gain":1.0, "fatigue":-20.0}
+    ],
+    "night_actions": [
+      {"id":"journal", "name":"日誌を書く", "description":"観察力を1伸ばす", "stat":"observation", "gain":1.0, "fatigue":0.0},
+      {"id":"prepare", "name":"練習の準備", "description":"翌日の練習効率を補助", "stat":"organization", "gain":1.0, "fatigue":2.0},
+      {"id":"early_rest", "name":"早めに休む", "description":"疲労をさらに5軽減", "stat":"reflection", "gain":0.0, "fatigue":-5.0}
+    ],
+    "cheers": [
+      {"id":"calm", "name":"落ち着いて一本", "description":"集中・平常心を次の2得点で補助", "duration":2, "bonuses":{"focus":0.12,"calm":0.12}, "extra_fatigue":0.0},
+      {"id":"rhythm", "name":"いつものリズムで", "description":"レシーブ・対応力を次の2得点で補助", "duration":2, "bonuses":{"receive":0.12,"adapt":0.12}, "extra_fatigue":0.0},
+      {"id":"decide", "name":"自分で選んで", "description":"戦術理解・対応力を次の2得点で補助", "duration":2, "bonuses":{"tactics":0.12,"adapt":0.12}, "extra_fatigue":0.0},
+      {"id":"attack", "name":"ここが勝負", "description":"決定力・ドライブを次の1得点で補助、疲労+1", "duration":1, "bonuses":{"finish":0.18,"drive":0.18}, "extra_fatigue":1.0}
+    ],
+    "menu_names": {"TR_BASIC":"基礎・多球","TR_SERVE":"サーブ・3球目","TR_RECEIVE":"回転・レシーブ対応","TR_DEFENSE":"カット・ブロック","TR_FOOTWORK":"フットワーク","TR_TACTICS":"配球・状況練習","TR_DOUBLES":"ダブルスの基礎動作","TR_MATCH":"実戦形式の反復","TR_REVIEW":"映像共有・振り返り","TR_REST":"休養"},
+    "attribute_names": {"serve":"サーブ","receive":"レシーブ","drive":"ドライブ","block":"ブロック","cut":"カット","finish":"決定力","footwork":"フットワーク","stamina":"持久力","tactics":"戦術理解","adapt":"対応力","focus":"集中","calm":"平常心"}
+  }]
+}
+
