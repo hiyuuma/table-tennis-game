@@ -1,0 +1,715 @@
+{
+  "owner_id": "C25",
+  "stage": "design_before_manuscript",
+  "source_characters_sha256": "a4044b0a9e3f2bbbb2d792f5713f8f54a5f952255413df1166cddcf70b8a5734",
+  "intent": "仕事の有用性から独立した恋愛の時間／無理な依頼にも意見を返す友情。夏Pは職務記録、Gは助けを求め自分の企画を提案する変化。未実施・中止を試合の敗北にしない。",
+  "events": [
+    {
+      "event_id": "EV_C25_COMMON_01",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": []
+      },
+      "relationship_ids": [
+        "r28"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_COMMON_02",
+      "window": {
+        "start": "Y1-04-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_COMMON_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r28"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_COMMON_03",
+      "window": {
+        "start": "Y1-04-20",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_COMMON_02",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r25",
+        "r22"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_COMMON_04",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_COMMON_03",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_SKILL_01",
+      "window": {
+        "start": "Y1-05-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "completed.EV_C25_COMMON_02",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C25.bond",
+                "op": "gte",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r28"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_SKILL_02",
+      "window": {
+        "start": "Y1-06-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_SKILL_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r28"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_COMMON_05",
+      "window": {
+        "start": "Y1-09-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_COMMON_04",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r22"
+      ],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_COMMON_06",
+      "window": {
+        "start": "Y2-01-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_COMMON_05",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r25",
+        "r22",
+        "r28"
+      ],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_R_01",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_R_02",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_R_03",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y1-12-31",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_R_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_R_04",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_R_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C25.romance_status",
+                "op": "eq",
+                "value": "accepted"
+              },
+              {
+                "fact": "completed.EV_C25_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_F_01",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_F_02",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_F_03",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_F_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "flag.C25_F_key",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_F_04",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C25_F_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C25"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C25.friendship_status",
+                "op": "eq",
+                "value": "promised"
+              },
+              {
+                "fact": "completed.EV_C25_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_RECONSIDER",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-12-31",
+        "on_expire": "expire_with_notice"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C25"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "fact": "flag.C25_reconsider_requested",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": []
+    },
+    {
+      "event_id": "EV_C25_END_R",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C25"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C25_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C25_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C25.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C25.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r25",
+        "r28"
+      ],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_END_R_OPEN",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C25"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C25_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C25_R_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C25.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C25.romance_status",
+                      "op": "eq",
+                      "value": "accepted"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_END_F",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C25"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C25_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C25_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C25.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C25.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [
+        "r22",
+        "r25",
+        "r28"
+      ],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    },
+    {
+      "event_id": "EV_C25_END_F_OPEN",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C25"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C25_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C25_F_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C25.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C25.friendship_status",
+                      "op": "eq",
+                      "value": "promised"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "relationship_ids": [],
+      "result_groups": [
+        "T",
+        "P",
+        "activity"
+      ]
+    }
+  ]
+}

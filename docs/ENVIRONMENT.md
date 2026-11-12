@@ -1,6 +1,6 @@
 # 実行環境と各ランの確認記録
 
-以下の最初の表は第1ランの記録。最新は末尾「第4ランの確認」と `reports/environment_m4.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
+以下の最初の表は第1ランの記録。最新は末尾「第7ラン M4-4の環境確認」と `reports/environment_m4_4.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
 
 | 対象 | 観測結果 | 証拠・確認方法 |
 |---|---|---|
@@ -98,3 +98,11 @@ M4-2原稿全体の字体をClubSans M4-2へ収録。要求1316文字、欠字0�
 reports/environment_m4_3.jsonで実体・版・ハッシュを再確認。Godot 4.7.2.stable.official.ed1daf0bf、同版web_nothreads_release.zip、ブラウザはMuse Browser 157.0.8103.77の版確認のみ。ゲーム実行・保存永続性は利用者指定で未検証。撮影はprepare-onlyまで、Windows/Linuxプリセット保持、保存schema 3と保存先は維持。コミット待ち。
 
 第6ラン最終確認: `run_checks.py --resume` で同一ソースの11完了段階を保持し、全17段階PASS。Web書出しと実PCKのネイティブ読込み・保存往復はPASS（reports/web_export.json）。新20状態はheadlessの準備まででPNGなし。ブラウザ実行・保存永続性は未検証。
+
+## 第7ラン M4-4の環境確認
+
+reports/environment_m4_4.jsonに実体と版を記録。Godot 4.7.2.stable.official.ed1daf0bf、同版の単一スレッドWebテンプレート、Muse Browser 157.0.8103.77を確認。ブラウザは--versionのみで、ゲーム実行・保存永続性は利用者指定により未検証。撮影はprepare-onlyまで。Windows/Linuxプリセットとschema 3・保存先を維持する。作業日表示は依頼の2026-11-13、実行記録は環境時計のUTC値をそのまま保存する（開始時は2026-11-12を返した）。
+
+第7ランの全本文をClubSans M4-4へ収録。要求1,336文字、欠字0、668,552 bytes、SHA256 `285287f898c2aec061407a42935c960be56e8c05b71afef294eab3f0109c83e7`。字形の包含確認であり、実描画の検収ではない。
+
+第7ラン最終確認: 中断前の11完了段階とソースSHAを保持し、最終の `run_checks.py --resume-completed-m4` で全18段階PASS。M4段階の時間枠変更と三度のランタイム再起動の証拠・出所はSTATEに記録した。42系統・168保存・追加17年度の完了記録を照合して保持し、残り1年度と全21名の条件検査を既存関数で実行した。Web書出し、実PCKのネイティブ読込み・保存往復、ZIP内SHA照合はPASS。新16状態を含む108状態はheadlessの準備までで、新しいPNGは取得していない。ブラウザ実行・保存永続性は未検証。Windows/Linuxプリセットを保持し、正式なネイティブ梱包は最終ラン。コミット待ち。

@@ -1,0 +1,439 @@
+{
+  "content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C21_COMMON_04",
+          "text": "相談が終わっても、二人で話す時間が欲しい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C21_R_02",
+          "text": "会いたい日時と過ごし方を、二人から提案する"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C21_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1835,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C21_END_R",
+        "id": "EN_C21_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C21",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT21_R.json",
+      "manuscript_sha256": "47a38f73d96863ccc02f90f731b8429db814dfa1048231f4eae25ab195e99e37",
+      "read_lines": 111,
+      "route_id": "RT21_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C21_COMMON_04",
+          "text": "互いの希望を話せる友達になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C21_F_02",
+          "text": "別々の案を残し、反対する理由も聞き合う"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C21_F_03",
+          "text": "互いに希望と反対意見を言える友人でいる"
+        }
+      ],
+      "command_count": 1837,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C21_END_F",
+        "id": "EN_C21_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C21",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT21_F.json",
+      "manuscript_sha256": "47a38f73d96863ccc02f90f731b8429db814dfa1048231f4eae25ab195e99e37",
+      "read_lines": 113,
+      "route_id": "RT21_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C21_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は学校間の再会の機会について、一毅と相談した。まだ決まっていない遠征を、二人だけで確定したことにはできない。今選べるのは、連絡する時間と会えた時にしたいことだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "会えたら、練習の相談がない時間にも一緒に歩きたいです。それが今日言いたかったことです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺もそうしたい。まだ決められない日程は、分かってから相談しよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "はい。ただ、会えるまで全部我慢して、何でもいいとは言いたくありません。先輩も希望が違ったら教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は奈穂の希望を聞いた上で、二人がどう予定を決めるかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったんですね。私のシングルスとは別の結果として、先輩の話を聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "夏の指定個人戦で実戦の一勝には届きませんでした。次の起用へ向けて、私が前で決めるために何を試したいか伝えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は実際のシングルス出場を確認し、ペアの役割と公式結果を分けて話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1196556,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_R:lines",
+      "sha256": "6cc2b9902c576213a47821148a0cfe4d633a12d832b64fe64bc928b08d971e14",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C21_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は学校間の再会の機会について、一毅と相談した。まだ決まっていない遠征を、二人だけで確定したことにはできない。今選べるのは、連絡する時間と会えた時にしたいことだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "会えたら、練習の相談がない時間にも一緒に歩きたいです。それが今日言いたかったことです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺もそうしたい。まだ決められない日程は、分かってから相談しよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "はい。ただ、会えるまで全部我慢して、何でもいいとは言いたくありません。先輩も希望が違ったら教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は奈穂の希望を聞いた上で、二人がどう予定を決めるかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったんですね。私のシングルスとは別の結果として、先輩の話を聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "夏の指定個人戦で実戦の一勝には届きませんでした。次の起用へ向けて、私が前で決めるために何を試したいか伝えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は実際のシングルス出場を確認し、ペアの役割と公式結果を分けて話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1196790,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_R:choices",
+      "sha256": "a0e8b7580439819645fa5243aac97d5b108063a7101986c18ef413854526e4c2",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C21_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も誘うし、難しい日はそう言う。瀬戸の希望を聞いてから、一緒に決めたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "私もそうします。先輩が返事をしやすい案だけに直さず、自分の第一希望も伝えます"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1195323,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_R:response",
+      "sha256": "47bff0094d2394b2e1f6428a9ccd658938752fbe784967a5fc0442d4a3c1a509",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2474019,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT21_R:year_complete",
+      "sha256": "2e07423e26730840cbd4e050149ab7f19dbcf6db0e9a18b217cbb215235c7e46",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C21_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人が持ち寄った案は、同じ所を直そうとしていなかった。一毅は共通する部分へまとめようとし、奈穂が止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "そこを合わせると、私の試したいことがなくなります。先輩の案へ反対する理由も聞いてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "聞くよ。俺は一つの答えを急いでいたね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂はひよりとの話を思い出した。周りへの配慮として黙ったつもりでも、相手には賛成したと伝わることがある。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "違う意見でも、相手の予定を無視しない言い方はできます。まず何を試したいか出して、選ぶ理由を話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人の案を残して比べるか、今日は感想にとどめるかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったんですね。私のシングルスとは別の結果として、先輩の話を聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "夏の指定個人戦で実戦の一勝には届きませんでした。次の起用へ向けて、私が前で決めるために何を試したいか伝えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は実際のシングルス出場を確認し、ペアの役割と公式結果を分けて話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1196645,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_F:lines",
+      "sha256": "901b730fe22d879d4c12621cd75ceb1a91eac095c8dae83b38d213e82ce48cd7",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C21_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人が持ち寄った案は、同じ所を直そうとしていなかった。一毅は共通する部分へまとめようとし、奈穂が止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "そこを合わせると、私の試したいことがなくなります。先輩の案へ反対する理由も聞いてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "聞くよ。俺は一つの答えを急いでいたね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂はひよりとの話を思い出した。周りへの配慮として黙ったつもりでも、相手には賛成したと伝わることがある。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "違う意見でも、相手の予定を無視しない言い方はできます。まず何を試したいか出して、選ぶ理由を話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人の案を残して比べるか、今日は感想にとどめるかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったんですね。私のシングルスとは別の結果として、先輩の話を聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "夏の指定個人戦で実戦の一勝には届きませんでした。次の起用へ向けて、私が前で決めるために何を試したいか伝えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "奈穂は実際のシングルス出場を確認し、ペアの役割と公式結果を分けて話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1196908,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_F:choices",
+      "sha256": "6a56a2826698eaa3a7e9172c16a32b1a022d36f527c09d451abe84fa8bb5b11e",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C21_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "結論が同じになるまで直さなくていい。俺も違う所を説明するよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C21",
+            "text": "私も、先輩の案をすぐ直す前に理由を聞きます。採用されない案でも、話したかったことを残したいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1195338,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT21_F:response",
+      "sha256": "ac71358f323cd70f1e18bf65843218717a89ad3be3533e0712d572dc77c4a77a",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2474552,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT21_F:year_complete",
+      "sha256": "ae09e476bf015c8b9a72f5de53027380e54fc87884d7961fb0b99f492dc2e2b0",
+      "source_content_version": "7e0c13451c30e553795f9d723ccc1a4d0e334b58f6a16b0bffb174f42bffc056",
+      "status": "PASS"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ def read(path):
 
 def main():
     owners = read('data/annual_rules.json')['items'][0]['owners']
-    allowed_owners = {'C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16','C17','C18','C19','C20','C24'}
+    allowed_owners = {f'C{i:02}' for i in range(2,26)}
     profiles = {x['id']:x for x in read('data/characters.json')['items']}
     people = set(profiles)
     relations = {x['id'] for x in read('data/relationships.json')['items']}
@@ -21,7 +21,7 @@ def main():
     events, files, errors = {}, {}, []
     def require(ok, message):
         if not ok: errors.append(message)
-    require(len(owners) == len(set(owners)) and set(owners) <= allowed_owners, 'M4-3 integrated owner allowlist')
+    require(len(owners) == len(set(owners)) and set(owners) <= allowed_owners, 'M4-4 integrated owner allowlist')
     for path in sorted((ROOT / 'game/content/story').glob('*.json')):
         doc = json.loads(path.read_text())
         files[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -36,7 +36,7 @@ def main():
         else:
             require(c.get('op') in ['eq','ne','gte','lte','in','exists'], 'unknown operator ' + str(c))
             fact = c.get('fact', '')
-            require(bool(re.fullmatch(r'(completed\.EV_[A-Z0-9_]+|flag\.[A-Za-z0-9_]+|relation\.C\d{2}\.(bond|trust|affection|growth_status|romance_status|friendship_status)|skill\.C\d{2}\.(learned|skill_task)|route\.(owner|mode)|summer\.(T|frozen|P\.C\d{2})|year\.[a-z_]+|student\.C\d{2}\.(status|career|career_stage|interaction)|entry\.C\d{2}|encounter\.C\d{2}\.C\d{2}|school\.SCH_A_qualified)', fact)), 'unknown fact ' + fact)
+            require(bool(re.fullmatch(r'(completed\.EV_[A-Z0-9_]+|flag\.[A-Za-z0-9_]+|relation\.C\d{2}\.(bond|trust|affection|growth_status|romance_status|friendship_status)|skill\.C\d{2}\.(learned|skill_task)|route\.(owner|mode)|summer\.(T|frozen|P\.C\d{2})|year\.[a-z_]+|student\.C\d{2}\.(status|career|career_stage|interaction)|entry\.C\d{2}|encounter\.C\d{2}\.C\d{2}|school\.SCH_[A-E]_qualified)', fact)), 'unknown fact ' + fact)
             if fact.startswith('completed.'): require(fact[10:] in events, 'missing predecessor ' + fact)
     def lines(items, eid):
         require(bool(items), 'empty text ' + eid)
@@ -73,7 +73,7 @@ def main():
         r,f = events[f'EV_{owner}_END_R'],events[f'EV_{owner}_END_F']
         require(r['lines'] != f['lines'], 'friendship ending must be independent')
         require(events[f'EV_{owner}_R_02']['choices'] != events[f'EV_{owner}_F_02']['choices'], 'important choice must be independent')
-        if owner in ['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20']:
+        if owner in allowed_owners:
             used = {rid for e in events.values() if e['owner_id']==owner for rid in e['relationship_ids']}
             require(set(profiles[owner]['relationship_ids']) <= used, 'missing original relationship ' + owner)
     require({e['owner_id'] for e in events.values() if e['owner_id']} == set(owners), 'selectable owners match authored files')

@@ -40,10 +40,10 @@ def main():
     if passed:
         release=ROOT/'release'
         release.mkdir(exist_ok=True)
-        archive=release/'table-tennis-m4-3-web.zip'
+        archive=release/'table-tennis-m4-4-web.zip'
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as output:
             for name in files:
-                info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,12,0,0,0))
+                info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,13,0,0,0))
                 info.compress_type=zipfile.ZIP_DEFLATED
                 info.external_attr=0o100644 << 16
                 output.writestr(info,(target/name).read_bytes())

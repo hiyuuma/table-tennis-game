@@ -1,0 +1,350 @@
+{
+  "method": "headless state preparation only; no pixel evidence",
+  "results": [
+    {
+      "screen": "home",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=home",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/home_preparation.log"
+    },
+    {
+      "screen": "actions",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=actions",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/actions_preparation.log"
+    },
+    {
+      "screen": "training",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=training",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/training_preparation.log"
+    },
+    {
+      "screen": "match",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=match",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/match_preparation.log"
+    },
+    {
+      "screen": "result",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=result",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/result_preparation.log"
+    },
+    {
+      "screen": "members",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=members",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/members_preparation.log"
+    },
+    {
+      "screen": "records",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=records",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/records_preparation.log"
+    },
+    {
+      "screen": "routes",
+      "route": null,
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=routes",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/routes_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT05_R",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT05_R"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT05_R_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT05_F",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT05_F"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT05_F_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT14_R",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT14_R"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT14_R_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT14_F",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT14_F"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT14_F_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT24_R",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT24_R"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT24_R_preparation.log"
+    },
+    {
+      "screen": "event",
+      "route": "RT24_F",
+      "status": "PASS",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--resolution",
+        "390x844",
+        "-s",
+        "res://tests/capture_screens.gd",
+        "--",
+        "--screen=event",
+        "--dry-run",
+        "--route=RT24_F"
+      ],
+      "exit_code": 0,
+      "log": "reports/screenshots/event_RT24_F_preparation.log"
+    }
+  ],
+  "requested_targets": [
+    [
+      "home",
+      null
+    ],
+    [
+      "actions",
+      null
+    ],
+    [
+      "training",
+      null
+    ],
+    [
+      "match",
+      null
+    ],
+    [
+      "result",
+      null
+    ],
+    [
+      "members",
+      null
+    ],
+    [
+      "records",
+      null
+    ],
+    [
+      "routes",
+      null
+    ],
+    [
+      "event",
+      "RT05_R"
+    ],
+    [
+      "event",
+      "RT05_F"
+    ],
+    [
+      "event",
+      "RT14_R"
+    ],
+    [
+      "event",
+      "RT14_F"
+    ],
+    [
+      "event",
+      "RT24_R"
+    ],
+    [
+      "event",
+      "RT24_F"
+    ]
+  ],
+  "commander_m1_home": "reports/screenshots/home_390x844.png (preexisting M1 evidence)"
+}

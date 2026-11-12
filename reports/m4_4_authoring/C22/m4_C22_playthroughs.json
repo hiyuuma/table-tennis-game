@@ -1,0 +1,475 @@
+{
+  "content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C22_COMMON_04",
+          "text": "俺も、二人で日常の話をする時間が欲しい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C22_R_02",
+          "text": "互いの今の選択を聞き、変わった理由も話す"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C22_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1734,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C22_END_R",
+        "id": "EN_C22_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C22",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT22_R.json",
+      "manuscript_sha256": "c4b09c2d1c67b0baec67671403000d907949b7391c2f46203c961b4f416c4b14",
+      "read_lines": 126,
+      "route_id": "RT22_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C22_COMMON_04",
+          "text": "迷ったことも話せる友達になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C22_F_02",
+          "text": "迷いと反対理由を示し、各自で試す案を決める"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C22_F_03",
+          "text": "互いの迷いを聞き、議論を続ける友人でいる"
+        }
+      ],
+      "command_count": 1727,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C22_END_F",
+        "id": "EN_C22_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C22",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT22_F.json",
+      "manuscript_sha256": "c4b09c2d1c67b0baec67671403000d907949b7391c2f46203c961b4f416c4b14",
+      "read_lines": 119,
+      "route_id": "RT22_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C22_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は以前の映像を見直したと話した後、今日は再生しないと言った。一毅の現在と、昔のプレーを比べるために連絡したのではなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "あの映像が、話したいと思ったきっかけなのは本当。でも、今の君が選んだことまで、昔の答えで説明したくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、自分で決めたつもりでも迷うことがある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "それを聞きたい。私も、決めた後に考え直したら話す。変わらない姿を期待するより、変わった理由を聞ける二人でいたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は一毅の返事を待った。通話を重ねたことだけで、この先の約束まで済んだとは考えていなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届かなかった。君たちの経験として、そこで何を考えたか聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "私の夏の指定個人戦は全国優勝。うれしいし、この結果は大切にしたい。それでも次に知らない球へ向き合う時は、また観察して考える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は実際の出場記録を確かめ、個人の順位と、プレーから得た情報を分けて話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "星鳳は夏の団体で全国出場に届いていない。私個人の目標や、汐風の結果と混ぜずに受け止める"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "めぐみさんと実際に打ち合った記録は、まだない。話した配球を、その人に通用したとは書かずに残しておく"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1197283,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_R:lines",
+      "sha256": "e0d239d4480324c6446c9c88f7af4b20504b5bece58a521a83bfa0a6cd9545a3",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C22_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は以前の映像を見直したと話した後、今日は再生しないと言った。一毅の現在と、昔のプレーを比べるために連絡したのではなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "あの映像が、話したいと思ったきっかけなのは本当。でも、今の君が選んだことまで、昔の答えで説明したくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、自分で決めたつもりでも迷うことがある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "それを聞きたい。私も、決めた後に考え直したら話す。変わらない姿を期待するより、変わった理由を聞ける二人でいたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は一毅の返事を待った。通話を重ねたことだけで、この先の約束まで済んだとは考えていなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届かなかった。君たちの経験として、そこで何を考えたか聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "私の夏の指定個人戦は全国優勝。うれしいし、この結果は大切にしたい。それでも次に知らない球へ向き合う時は、また観察して考える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は実際の出場記録を確かめ、個人の順位と、プレーから得た情報を分けて話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "星鳳は夏の団体で全国出場に届いていない。私個人の目標や、汐風の結果と混ぜずに受け止める"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "めぐみさんと実際に打ち合った記録は、まだない。話した配球を、その人に通用したとは書かずに残しておく"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1197575,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_R:choices",
+      "sha256": "afee92e292ae05791ad29510c47c9fd43fecec66e88df842b9c802aa8081ee4f",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C22_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も朝比奈の今日の話を聞きたい。期待どおりの答えを探さず、自分で選んだことを伝える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "私もそうする。分からない所は、分かった顔をせずに聞くね"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1195647,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_R:response",
+      "sha256": "fdd4348a6674011941d53fb6be19fe9208f4021fa912b89f46de1c9945778557",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2474897,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT22_R:year_complete",
+      "sha256": "b79d37becbc076e8f1712eb1efa6af40335ad24a0880e84548181ad23f5e39ae",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C22_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧が持ってきた練習案には、二つの候補が残っていた。一毅にどちらが正しいか尋ねる前に、自分が迷っている理由を話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "人に見せる時には一つにしたくなる。でも、今は二つとも残した理由がある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も結論だけ返すと、朝比奈が何を選びたかったか聞けなくなるね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "君の指導と私の競技を、同じ答えにしなくていい。反対するなら理由を聞きたいし、私も質問を返したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は候補を比べる時の約束について話した。話し合うことで、どちらかの学校の判断をもう一方が引き受けるわけではない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届かなかった。君たちの経験として、そこで何を考えたか聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "私の夏の指定個人戦は全国優勝。うれしいし、この結果は大切にしたい。それでも次に知らない球へ向き合う時は、また観察して考える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は実際の出場記録を確かめ、個人の順位と、プレーから得た情報を分けて話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "星鳳は夏の団体で全国出場に届いていない。私個人の目標や、汐風の結果と混ぜずに受け止める"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "めぐみさんと実際に打ち合った記録は、まだない。話した配球を、その人に通用したとは書かずに残しておく"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1197154,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_F:lines",
+      "sha256": "99f2654572b17e701b8033ecb66bf7794dfaf8ddd0ab74facd21a25059a78f54",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C22_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧が持ってきた練習案には、二つの候補が残っていた。一毅にどちらが正しいか尋ねる前に、自分が迷っている理由を話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "人に見せる時には一つにしたくなる。でも、今は二つとも残した理由がある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も結論だけ返すと、朝比奈が何を選びたかったか聞けなくなるね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "君の指導と私の競技を、同じ答えにしなくていい。反対するなら理由を聞きたいし、私も質問を返したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は候補を比べる時の約束について話した。話し合うことで、どちらかの学校の判断をもう一方が引き受けるわけではない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届かなかった。君たちの経験として、そこで何を考えたか聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "私の夏の指定個人戦は全国優勝。うれしいし、この結果は大切にしたい。それでも次に知らない球へ向き合う時は、また観察して考える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "碧は実際の出場記録を確かめ、個人の順位と、プレーから得た情報を分けて話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "星鳳は夏の団体で全国出場に届いていない。私個人の目標や、汐風の結果と混ぜずに受け止める"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "めぐみさんと実際に打ち合った記録は、まだない。話した配球を、その人に通用したとは書かずに残しておく"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1197446,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_F:choices",
+      "sha256": "b38c2a2615295792ae8deca7cfe1539fb777e273f69f17fdd5641b476b506459",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C22_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も迷っている所を出すよ。採用したかどうかより、何を見て選んだか返そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C22",
+            "text": "うん。私も、試した後に自分の考えが変わったら伝える。君の答えに合わせず話すね"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1195577,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT22_F:response",
+      "sha256": "f5f1f6d2a53ae52c3515a0f138d36731fc4ca8af920b7f23e922335339f292e3",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2474189,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT22_F:year_complete",
+      "sha256": "1d38ce4575c833d5110c94b80cd40291482f02fb6bef026fd16f6c8c1be2a0ad",
+      "source_content_version": "476d1121db36612ae8ec8b951907549122415fe0c3329f2f070f5b9f439bfb06",
+      "status": "PASS"
+    }
+  ]
+}

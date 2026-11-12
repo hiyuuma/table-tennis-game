@@ -1,0 +1,442 @@
+{
+  "content_version": "234ef0ce0921174a6e815cce92061fcae380391618d6fdf49a7c46ae541bd846",
+  "method": "calendar_commands_only; new Session, public commands, save/read only",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C06_COMMON_04",
+          "text": "戦術の相談がなくても、二人で会いたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C06_R_02",
+          "text": "楽しみだと伝え、気持ちは本人に聞き合う"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C06_R_03",
+          "text": "魚崎さんが好きです。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1812,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C06_END_R",
+        "id": "EN_C06_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C06",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT06_R.json",
+      "manuscript_sha256": "a4d2bd23e08bbb9330d92e9bdef7f3dc66dcafdfc97943e059c2528ad1fb39db",
+      "read_lines": 109,
+      "route_id": "RT06_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C06_COMMON_04",
+          "text": "研究も遊びも話せる友達でいたい"
+        },
+        {
+          "choice_id": "commit_trial",
+          "date": "Y1-09-10",
+          "event_id": "EV_C06_F_02",
+          "text": "時刻と見る点を決め、選んだ一案を試す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C06_F_03",
+          "text": "仮説と実行の記録を持ち寄り、率直に検証を続ける"
+        }
+      ],
+      "command_count": 1812,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C06_END_F",
+        "id": "EN_C06_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C06",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT06_F.json",
+      "manuscript_sha256": "a4d2bd23e08bbb9330d92e9bdef7f3dc66dcafdfc97943e059c2528ad1fb39db",
+      "read_lines": 109,
+      "route_id": "RT06_F",
+      "status": "PASS"
+    }
+  ],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C06_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは一毅の返事が短かった日のことを覚えていた。疲れていたのか、誘いが迷惑だったのか、考えた候補を自分で読み上げる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "どれも確かめていないのに、だんだん本当のことに思えてきた"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "あの日は次の予定を気にしていました。でも、全部の短い返事が同じ理由とは限りません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "そうだね。相手を読むのが得意になれば、聞かなくて済むと思っていたのかも"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは候補の紙を伏せた。外れた予想の数を数えるより、今聞きたいことを一つ選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "こうして二人で会うのを、高瀬くんも楽しみにしている？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "汐風は全国へ進んだ。優勝には届かなかったけれど、次に確かめたい条件がある。全国へ行けたことだけで全案を正解にはしない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "夏の個人戦は実対戦の一勝と県ベスト16の目標を満たした。成果として受け取りたい。次の相手にも必ず通じるとは、まだ言わない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは個人戦の実対戦と順位を読み、仮説の紙とは別に記録した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1250070,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_R:lines",
+      "sha256": "c5604cad4eb0e09592c6d18f1bca101e2492734179e21fa562fd2b92de6a2106",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C06_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは一毅の返事が短かった日のことを覚えていた。疲れていたのか、誘いが迷惑だったのか、考えた候補を自分で読み上げる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "どれも確かめていないのに、だんだん本当のことに思えてきた"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "あの日は次の予定を気にしていました。でも、全部の短い返事が同じ理由とは限りません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "そうだね。相手を読むのが得意になれば、聞かなくて済むと思っていたのかも"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは候補の紙を伏せた。外れた予想の数を数えるより、今聞きたいことを一つ選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "こうして二人で会うのを、高瀬くんも楽しみにしている？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "汐風は全国へ進んだ。優勝には届かなかったけれど、次に確かめたい条件がある。全国へ行けたことだけで全案を正解にはしない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "夏の個人戦は実対戦の一勝と県ベスト16の目標を満たした。成果として受け取りたい。次の相手にも必ず通じるとは、まだ言わない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは個人戦の実対戦と順位を読み、仮説の紙とは別に記録した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1250333,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_R:choices",
+      "sha256": "96a953708e4a478bf94e7e656ec824a3800a807c59cf2593857c032ecc579ded",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C06_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "楽しみにしています。俺も分からない時には聞きます。魚崎さんの返事を、予想だけで決めません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "うん。聞かれたら私も答える。まだ言葉にならない時は、そう伝えるね"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1248815,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_R:response",
+      "sha256": "2fbc418f806909049761ea76a0c21c3e8c3284e11f4989647147133a378ea349",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2572187,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT06_R:year_complete",
+      "sha256": "b38b07baaf59abb2e12ffcc6ecb1ba600b20646e7c6e274dffde2d87df28372f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C06_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎが追加の映像を探し始めると、予定していた練習の時刻が近づいていた。千歌音はラケットを置き、今日は何を試すのかと聞く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "もう一つ見れば決められそう。でも、前の映像を見る前も同じことを言っていた"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "始める理由がそろうまで、私は待つしかない？　私の練習時間も決めたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "今の案で確かめられることと、足りないことを分けませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは足りない資料を書き出した後、今日試せる一つを囲んだ。自分の不安だけで、二人の時間を延ばしていたことにも気づいた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "調べるのはここまでにして、この案を試したい。外れても、私が選んだと言っていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "汐風は全国へ進んだ。優勝には届かなかったけれど、次に確かめたい条件がある。全国へ行けたことだけで全案を正解にはしない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "夏の個人戦は実対戦の一勝と県ベスト16の目標を満たした。成果として受け取りたい。次の相手にも必ず通じるとは、まだ言わない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは個人戦の実対戦と順位を読み、仮説の紙とは別に記録した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1250406,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_F:lines",
+      "sha256": "3b852087eea3a21cd68e9499f505d815705d49174c129fdc6cb8329bca1f7d03",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C06_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎが追加の映像を探し始めると、予定していた練習の時刻が近づいていた。千歌音はラケットを置き、今日は何を試すのかと聞く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "もう一つ見れば決められそう。でも、前の映像を見る前も同じことを言っていた"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "始める理由がそろうまで、私は待つしかない？　私の練習時間も決めたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "今の案で確かめられることと、足りないことを分けませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは足りない資料を書き出した後、今日試せる一つを囲んだ。自分の不安だけで、二人の時間を延ばしていたことにも気づいた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "調べるのはここまでにして、この案を試したい。外れても、私が選んだと言っていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "汐風は全国へ進んだ。優勝には届かなかったけれど、次に確かめたい条件がある。全国へ行けたことだけで全案を正解にはしない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "夏の個人戦は実対戦の一勝と県ベスト16の目標を満たした。成果として受け取りたい。次の相手にも必ず通じるとは、まだ言わない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "つむぎは個人戦の実対戦と順位を読み、仮説の紙とは別に記録した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1250669,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_F:choices",
+      "sha256": "da7f4c1989eb5f7d152a8bef11c2de05c0a12db74e0f99b6dc99460c46d795b9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "commit_trial",
+        "event_id": "EV_C06_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "この一案で始めましょう。俺も見る点を決めます。足りない資料は、結果を見てから相談します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C06",
+            "text": "ありがとう。私が決めて打つ。二人の返事も、打った後に聞かせて"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1249066,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT06_F:response",
+      "sha256": "83c4275c4beaea93e2ff9274588c28ae8cd3aaa39ee3c05beb31c27eeb11d902",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2572435,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT06_F:year_complete",
+      "sha256": "d4f503f2b8f416f4a01d310ca930baa400f5c52afd04c9dd81bcd5b5e1263c67",
+      "status": "PASS"
+    }
+  ]
+}

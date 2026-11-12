@@ -1,0 +1,427 @@
+{
+  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C25_COMMON_04",
+          "text": "俺も、二人で話す時間を作りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C25_R_02",
+          "text": "仕事と別に、互いが過ごしたい時間を提案する"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C25_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1847,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C25_END_R",
+        "id": "EN_C25_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C25",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT25_R.json",
+      "manuscript_sha256": "cdce89871ff8d57f8d8dda9e0d175c71ef7e7b15b7e950026b03afe6b5a5850f",
+      "read_lines": 118,
+      "route_id": "RT25_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C25_COMMON_04",
+          "text": "役割の違う友達として、近況を話したい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C25_F_02",
+          "text": "互いに量と期限を出し、断る理由も聞いて分担する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C25_F_03",
+          "text": "無理も希望も話し、相談を返し合う友人でいる"
+        }
+      ],
+      "command_count": 1845,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C25_END_F",
+        "id": "EN_C25_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C25",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT25_F.json",
+      "manuscript_sha256": "cdce89871ff8d57f8d8dda9e0d175c71ef7e7b15b7e950026b03afe6b5a5850f",
+      "read_lines": 116,
+      "route_id": "RT25_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ほのかは一毅と話す日を選ぶ時、部の相談も一緒に済ませられるよう考えていた。途中でペンを止め、今日聞きたかったことは別だったと笑う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "先輩と過ごす時間まで、仕事を終わらせる予定にしようとしていました。今日はただ、一緒に話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、白石へ頼むことがある日だけ誘いたくはないな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私から誘ってもいいし、先輩から誘ってもらってもいい。手伝えることがなくても会いたいと、言えるようにしたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はほのかの希望を聞いた。二人の時間をどう作るか、自分の返事も選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1207729,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_R:lines",
+      "sha256": "2a902308aa076e285fa35d4d8e033603ea1f4ba3da4f886305601c5d4f6f4e42",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ほのかは一毅と話す日を選ぶ時、部の相談も一緒に済ませられるよう考えていた。途中でペンを止め、今日聞きたかったことは別だったと笑う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "先輩と過ごす時間まで、仕事を終わらせる予定にしようとしていました。今日はただ、一緒に話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、白石へ頼むことがある日だけ誘いたくはないな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私から誘ってもいいし、先輩から誘ってもらってもいい。手伝えることがなくても会いたいと、言えるようにしたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はほのかの希望を聞いた。二人の時間をどう作るか、自分の返事も選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1207963,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_R:choices",
+      "sha256": "2e3efa28d5615a48b460b4cc3b0cf0bd1504547e1915232fa3a21dcdea0b3653",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C25_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も自分から誘うよ。部の用事は別に相談して、二人の時間も決めよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私もそうします。空いている所を全部差し出すのではなく、自分が会いたい時間を伝えます"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1206426,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_R:response",
+      "sha256": "4d6f9e35beb51ed9a2a4a47b25582ec6a0b3b8fdd6ee14985994d73d1046b3ae",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2511783,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT25_R:year_complete",
+      "sha256": "77185bc613a7e74c9365bfee5edcc730071380f1685ebef99dde35129eefc5bf",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の案を合わせると、同じ日のほのかの予定だけが長くなった。ほのかは自分の企画を後ろへ移しかけ、手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "このままでは、私が考えたい内容の時間がなくなります。先輩の頼みごとも、全部同じ日にはできません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どれを先にするか、俺も理由を出すよ。白石が順番だけ整える話にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "友達だから頼みやすいのはうれしいです。でも、友達にも無理と言えるようにしたいです。私からの頼みごとにも、難しい時は教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人が何を引き受けるか、期限と量まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1207576,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_F:lines",
+      "sha256": "6a3c824feb5c8d091935d51380990e225539b464657daa9b9900b9fce343e7ac",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の案を合わせると、同じ日のほのかの予定だけが長くなった。ほのかは自分の企画を後ろへ移しかけ、手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "このままでは、私が考えたい内容の時間がなくなります。先輩の頼みごとも、全部同じ日にはできません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どれを先にするか、俺も理由を出すよ。白石が順番だけ整える話にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "友達だから頼みやすいのはうれしいです。でも、友達にも無理と言えるようにしたいです。私からの頼みごとにも、難しい時は教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人が何を引き受けるか、期限と量まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1207810,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_F:choices",
+      "sha256": "7fe2498dd0c0f0d93971c26bd0ed6ea7d6e91952f35d63d459a557fa0d688fee",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も無理な時は言う。引き受けた所は自分で進めて、白石の案を考える時間も残そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私も、相手が断れるように頼みます。引き受けてもらえたことは、終わりまでその人に相談します"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1206293,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT25_F:response",
+      "sha256": "841baea808f8675bdcd53d6cc5ff5d15499a32121f85076bbab92b3935508866",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2511941,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT25_F:year_complete",
+      "sha256": "aef2dfff3736d8172cf221eaa50d2e835646da8414e393de465c6dc9cbb7ea2c",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    }
+  ]
+}

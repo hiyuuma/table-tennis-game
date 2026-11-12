@@ -1,0 +1,729 @@
+[
+  {
+    "event_id": "EV_C21_COMMON_01",
+    "title": "左側からの質問",
+    "window": {
+      "start": "Y1-04-01",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": []
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_COMMON_02",
+    "title": "先輩に渡す球、自分で打つ球",
+    "window": {
+      "start": "Y1-04-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_COMMON_01",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [
+      "r40"
+    ],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_COMMON_03",
+    "title": "譲る前に言う",
+    "window": {
+      "start": "Y1-04-20",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_COMMON_02",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [
+      "r43",
+      "r44"
+    ],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_COMMON_04",
+    "title": "相談の続き",
+    "window": {
+      "start": "Y1-05-01",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_COMMON_03",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_SKILL_01",
+    "title": "つなぐと決めるの手がかり",
+    "window": {
+      "start": "Y1-05-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "completed.EV_C21_COMMON_02",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "relation.C21.bond",
+              "op": "gte",
+              "value": 30
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [
+      "r40"
+    ],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_SKILL_02",
+    "title": "私の決定打",
+    "window": {
+      "start": "Y1-06-01",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_SKILL_01",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_COMMON_05",
+    "title": "夏の二つの記録",
+    "window": {
+      "start": "Y1-09-01",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_COMMON_04",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [
+      "r40",
+      "r43"
+    ],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_COMMON_06",
+    "title": "相棒へ頼む一球",
+    "window": {
+      "start": "Y2-01-05",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_COMMON_05",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [
+      "r40",
+      "r44"
+    ],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_R_01",
+    "title": "第一希望の時間",
+    "window": {
+      "start": "Y1-05-05",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "romance"
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_R_02",
+    "title": "会いたいと伝える日",
+    "window": {
+      "start": "Y1-09-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_R_01",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "romance"
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_R_03",
+    "title": "返事を待つ",
+    "window": {
+      "start": "Y1-11-01",
+      "end": "Y1-12-31",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_R_02",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "romance"
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_R_04",
+    "title": "お願いを言い直す",
+    "window": {
+      "start": "Y2-01-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_R_03",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "romance"
+        },
+        {
+          "all": [
+            {
+              "fact": "relation.C21.romance_status",
+              "op": "eq",
+              "value": "accepted"
+            },
+            {
+              "fact": "completed.EV_C21_COMMON_06",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_F_01",
+    "title": "答えが早すぎる",
+    "window": {
+      "start": "Y1-05-05",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "friendship"
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_F_02",
+    "title": "反対のまま相談する",
+    "window": {
+      "start": "Y1-09-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_F_01",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "friendship"
+        }
+      ]
+    },
+    "relationships": [
+      "r43"
+    ],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_F_03",
+    "title": "言いにくい希望も聞く",
+    "window": {
+      "start": "Y1-11-01",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_F_02",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "friendship"
+        },
+        {
+          "fact": "flag.C21_F_key",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_F_04",
+    "title": "二人分の発表",
+    "window": {
+      "start": "Y2-01-10",
+      "end": "Y2-03-30",
+      "on_expire": "reschedule_equivalent"
+    },
+    "requires": {
+      "all": [
+        {
+          "fact": "completed.EV_C21_F_03",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "route.owner",
+          "op": "eq",
+          "value": "C21"
+        },
+        {
+          "fact": "route.mode",
+          "op": "eq",
+          "value": "friendship"
+        },
+        {
+          "all": [
+            {
+              "fact": "relation.C21.friendship_status",
+              "op": "eq",
+              "value": "promised"
+            },
+            {
+              "fact": "completed.EV_C21_COMMON_06",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [
+      "r44"
+    ],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_RECONSIDER",
+    "title": "今の希望を聞く",
+    "window": {
+      "start": "Y1-05-01",
+      "end": "Y1-12-31",
+      "on_expire": "expire_with_notice"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "route.owner",
+              "op": "eq",
+              "value": "C21"
+            },
+            {
+              "fact": "route.mode",
+              "op": "eq",
+              "value": "romance"
+            },
+            {
+              "fact": "flag.C21_reconsider_requested",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": []
+  },
+  {
+    "event_id": "EV_C21_END_R",
+    "title": "奈穂からの誘い",
+    "window": {
+      "start": "Y2-03-25",
+      "end": "Y2-03-31",
+      "on_expire": "expire_with_notice"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "route.owner",
+              "op": "eq",
+              "value": "C21"
+            },
+            {
+              "fact": "route.mode",
+              "op": "eq",
+              "value": "romance"
+            },
+            {
+              "all": [
+                {
+                  "fact": "completed.EV_C21_COMMON_06",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "completed.EV_C21_R_04",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "relation.C21.growth_status",
+                  "op": "eq",
+                  "value": "reached"
+                },
+                {
+                  "fact": "relation.C21.romance_status",
+                  "op": "eq",
+                  "value": "accepted"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [
+      "r40"
+    ],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_END_R_OPEN",
+    "title": "まだ言えていないこと",
+    "window": {
+      "start": "Y2-03-31",
+      "end": "Y2-03-31",
+      "on_expire": "expire_with_notice"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "route.owner",
+              "op": "eq",
+              "value": "C21"
+            },
+            {
+              "fact": "route.mode",
+              "op": "eq",
+              "value": "romance"
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "fact": "completed.EV_C21_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C21_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C21.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C21.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_END_F",
+    "title": "消さずに持ち寄る",
+    "window": {
+      "start": "Y2-03-25",
+      "end": "Y2-03-31",
+      "on_expire": "expire_with_notice"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "route.owner",
+              "op": "eq",
+              "value": "C21"
+            },
+            {
+              "fact": "route.mode",
+              "op": "eq",
+              "value": "friendship"
+            },
+            {
+              "all": [
+                {
+                  "fact": "completed.EV_C21_COMMON_06",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "completed.EV_C21_F_04",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "relation.C21.growth_status",
+                  "op": "eq",
+                  "value": "reached"
+                },
+                {
+                  "fact": "relation.C21.friendship_status",
+                  "op": "eq",
+                  "value": "promised"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [
+      "r40",
+      "r43",
+      "r44"
+    ],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  },
+  {
+    "event_id": "EV_C21_END_F_OPEN",
+    "title": "書き足せなかった意見",
+    "window": {
+      "start": "Y2-03-31",
+      "end": "Y2-03-31",
+      "on_expire": "expire_with_notice"
+    },
+    "requires": {
+      "all": [
+        {
+          "all": [
+            {
+              "fact": "route.owner",
+              "op": "eq",
+              "value": "C21"
+            },
+            {
+              "fact": "route.mode",
+              "op": "eq",
+              "value": "friendship"
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "fact": "completed.EV_C21_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C21_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C21.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C21.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "relationships": [],
+    "variants": [
+      "T",
+      "P",
+      "entry"
+    ]
+  }
+]

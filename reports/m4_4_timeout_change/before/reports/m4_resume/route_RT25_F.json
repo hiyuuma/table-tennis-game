@@ -1,0 +1,317 @@
+{
+  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C25_COMMON_04",
+          "text": "役割の違う友達として、近況を話したい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C25_F_02",
+          "text": "互いに量と期限を出し、断る理由も聞いて分担する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C25_F_03",
+          "text": "無理も希望も話し、相談を返し合う友人でいる"
+        }
+      ],
+      "command_count": 1845.0,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C25_END_F",
+        "id": "EN_C25_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C25",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT25_F.json",
+      "manuscript_sha256": "cdce89871ff8d57f8d8dda9e0d175c71ef7e7b15b7e950026b03afe6b5a5850f",
+      "read_lines": 116,
+      "reuse": "existing current-content full calendar; actual final-chapter save replayed to year end",
+      "route_id": "RT25_F",
+      "status": "PASS"
+    }
+  ],
+  "runtime_source_hashes": {
+    "res://project.godot": "51c89a99549ebc208071023c901aaaf0038c29292d957ee49636564a14fe5438",
+    "res://scenes/main.tscn": "2db3ca67170d0bf750907c545ee47da3fc5c5e5ad54c6ad32e4d22d772260d4c",
+    "res://src/application/game_session.gd": "013dca06fe2c74ef9096455fdc659bc49fad19cb6d2c84f42bcc75ea2c243420",
+    "res://src/application/game_session.gd.uid": "2cbb087c360e331275573cb9d98ddd62df8a35f40fc9e3650687164b57520f7b",
+    "res://src/domain/annual_service.gd": "8cbe760e566467d04302979ea2e063299607793efc25cf23a4882033c57d9a11",
+    "res://src/domain/annual_service.gd.uid": "2239d98c7e3922d47d55df175521ad7d2722a1402291b3a74f835efe9f8a9bf7",
+    "res://src/domain/cheer_resolver.gd": "e439e46c1baab33b17be91be3d4ea5ce8acb48b3d334daaa8eb0a71a9b7cefc2",
+    "res://src/domain/cheer_resolver.gd.uid": "d8614eb112b08852e1dbab98be55d2556a7b9ddc202e9458edb6e58b22367f5e",
+    "res://src/domain/daily_resolver.gd": "8f9ac80daf0481ef36b9d7d2dbef2cbe9b9704063a195daae5260ceb63ac3093",
+    "res://src/domain/daily_resolver.gd.uid": "a699400350abaa60ce61c5682d9f1495b07f7e6041932eb215dedc3d2d8f7884",
+    "res://src/domain/deterministic_json.gd": "93c29e418a402dfb81260a5170410eb5759f915dab1b889b27b34e51a616396c",
+    "res://src/domain/deterministic_json.gd.uid": "c938d031c02972e7b8116a5fe6f312221da9151ed2c1ca8bd7df367383ec9345",
+    "res://src/domain/game_state.gd": "2753ff81b6b0ab3f7e0d7c99fada6f390e76d1c87a03b59186bb68f06ed787ca",
+    "res://src/domain/game_state.gd.uid": "19044d48ae91e115f25d7ccd902065167b8bf7448d6942ac6e3c01eb01e45028",
+    "res://src/domain/match_rules.gd": "0b93795104bd3a856a4cfa1d4434109a7c22f7440e1a561899c29636c2dd0239",
+    "res://src/domain/match_rules.gd.uid": "d486cc63ad529c07efc4b20a0375e6a5385bece0980bbdffe877bc9f04b525c6",
+    "res://src/domain/match_simulator.gd": "3111b6b2d36ffab3cead60ef5d151a1b19376b2b49cbc110f2cf647008d11fa9",
+    "res://src/domain/match_simulator.gd.uid": "f29109f18fd2431e8d72d53db00bbe90a9a11c624ef618d161799e0c2c373816",
+    "res://src/domain/objective_service.gd": "66e52c3b9707c7e11211e3e54e753510485d298f211a26c87eeee70c35d5ad30",
+    "res://src/domain/objective_service.gd.uid": "ca2d48a9a380766412632c6b7e4a54de57ef8f86fb82cd61e8eecdc108ab7da2",
+    "res://src/domain/profile_service.gd": "39d502c5821a4e348299cde124a45ba69e6e49d12160a64e20f8436d5e27eaa8",
+    "res://src/domain/profile_service.gd.uid": "1f7da2e71f1cd5fcf75fbec20cadb45b3900427033c0c984da026c830c22482c",
+    "res://src/domain/progression_service.gd": "82b9f70f198c712e4c3db0fba15f73390394b54fe3eda2340c79a979ddcca7e0",
+    "res://src/domain/progression_service.gd.uid": "87e66115a70cc8c1dcf4dcf841a3e6e76063ecb5eeccf2cd7ae62862f7211cb5",
+    "res://src/domain/result_ledger.gd": "ccb823dd0ce9b63093c962e5adf7285591d29295a0f2e82ff5b64a4fd1d5e475",
+    "res://src/domain/result_ledger.gd.uid": "949b943bb3f36a77ff8e7e8eb4d1cd6f6f9bfabbac786b11681556951aff4e29",
+    "res://src/domain/seeded_rng.gd": "b83fb21e12d004af5b48b36885b637a664dbc344ed3462ccef92347dbf86bc4d",
+    "res://src/domain/seeded_rng.gd.uid": "4b357670de765af42eafb10204c58df0a1475b13492c34ec5fe38c553b53bba7",
+    "res://src/domain/skill_service.gd": "c875a8df395d27b3da46e2e509abbbffe2625e4220d29d453a5e5e60d7db3c7c",
+    "res://src/domain/skill_service.gd.uid": "d11417b5ae06429ea0f426cbce74924bd35bbf53f97d23eb7fe2c1f777156c71",
+    "res://src/domain/story_resolver.gd": "df30bf3e6d79ea7e2a03911b9d468b3391ea453871b42ce9790f74efc0f1446b",
+    "res://src/domain/story_resolver.gd.uid": "6826b0c7c3007fb6994161e10ef5a0bfc355a59d84fe99be1135a52b47017589",
+    "res://src/domain/tournament_service.gd": "007ddbb2e392d155d9ecc96b4b052b0e0ed1a9b3516579cf8dbb31a7a2dc4c79",
+    "res://src/domain/tournament_service.gd.uid": "1edb5938304edd428bcef0c065579fcb10ef426e7566bde86c151aca21086c91",
+    "res://src/domain/training_resolver.gd": "d771f05dae776d534f443c215bcda7091c6f9eae6628fd254c2aceb3827a2825",
+    "res://src/domain/training_resolver.gd.uid": "453e9ebd0513eb0e9efbd97b4b855abd9788b3c9d49ea1c40254f8cc7197c852",
+    "res://src/infrastructure/m2_state_validator.gd": "337dd1297f2cf4f0a1e835161f422adaecbd6a595d148191895612df402cb2a6",
+    "res://src/infrastructure/m2_state_validator.gd.uid": "27cb3f3d857622d4640744ebed2504d6922a16a8d3176a404bda3953acf0957b",
+    "res://src/infrastructure/m3_state_validator.gd": "326c3688640e5cb8fc82b7d8cadc66eb8466a36f1bf36992460986fb5db96c3f",
+    "res://src/infrastructure/m3_state_validator.gd.uid": "effbfa5c88a706dab23f70a283337ade2dd5f56fc7d04806d329dd953e7ce428",
+    "res://src/infrastructure/master_data.gd": "c65e3b3cda3a48ad7ca65a47aba776a1389bba788776aa00f1712d9ba5d77df0",
+    "res://src/infrastructure/master_data.gd.uid": "734bb5a7fad2a2d8be867064311273cb6b648ed793f51d14e18a35198802918a",
+    "res://src/infrastructure/profile_repository.gd": "fde0ba2e4913e14a4f4ac825dc9031c7e7d4c72b8d2090bb3bf2f4405e8d99d7",
+    "res://src/infrastructure/profile_repository.gd.uid": "5dbfdcc8d808bf381e76055a81962f1d219ccefe9c795fcda1d3ae0a6168a3f4",
+    "res://src/infrastructure/save_repository.gd": "a82b7cd1d337f545471d974e34ff28665bb514b004e7c9f7d83723d3e8f35253",
+    "res://src/infrastructure/save_repository.gd.uid": "67ecf9f26acd394015764648b27a95bb5884cc797a943c9a211d7ac8c9cb6caa",
+    "res://src/infrastructure/state_validator.gd": "0c4e703c2f8f2f27b19ad5024320d37144e23f8822e2eefd1df3fbcec1dbd303",
+    "res://src/infrastructure/state_validator.gd.uid": "67c0531dffdbd50e920f40cd713eb58207ccfeecac40f1e0087d8353d89820bd",
+    "res://src/ui/annual_screen.gd": "e0b2c2137dc48e589a24e0ed009c0248597f21d9f19a85462d858ac4f7a4b4aa",
+    "res://src/ui/annual_screen.gd.uid": "bff80cb6d32460c625599c386af14466516495e54638945751122da0f7d2851b",
+    "res://src/ui/court_view.gd": "9fbe748d3b8a06ef8917cbaaf3d0ec103864ddef6c5c40363110897ec361f343",
+    "res://src/ui/court_view.gd.uid": "f460a419f865caa29638ad29f2484bbf523e1d92544b9cb368416834cf39bfd3",
+    "res://src/ui/home_screen.gd": "f6be9c63790cff71c35cdda50ff84c49ea57aac024857641d109f0a5ada0db18",
+    "res://src/ui/home_screen.gd.uid": "fe52f7f50c3f1ee4d4adb9eb8616086e6a12df666102bfe90785f8f1ce2cacbf",
+    "res://src/ui/main.gd": "a4292ffb1dd9922ab6893d63c47c80ef6d73c77d488c65d484e6d05cc5353941",
+    "res://src/ui/main.gd.uid": "a3bc72a2628d72023722e5a2690cddefccd4e38706b28246d3b1f2cca5e590f5",
+    "res://src/ui/match_screen.gd": "e030aa9872d34ee647422e8e9a307c5f166e4dd2b79616e3bce525dc034b4bf6",
+    "res://src/ui/match_screen.gd.uid": "fc1919e1d06dd3b608c52044f772eef30a06687837b4d570924e66eb0db011bc",
+    "res://src/ui/planning_screen.gd": "51b70c90b8b7a47055cd359dcdc9d3d0e1e8cab8018d5ea5f594149e54516192",
+    "res://src/ui/planning_screen.gd.uid": "70a17e74b5ad9c5bcde0596b7b394ad80e75cfb167cd2bf63bb37d6c39a09dd3",
+    "res://src/ui/records_screen.gd": "01c5dfe48de7874576297c289d7997f19cb535601277894d940a4fa2db915042",
+    "res://src/ui/records_screen.gd.uid": "032efbf29035a755ff7a0ab8bae9ed33ff03ec99be4945ae75c748db60aff78d",
+    "res://src/ui/route_screen.gd": "e773ee68520bc27885d4528dde135d63e3f62ab99f8068e1ba3b8b973bce2846",
+    "res://src/ui/route_screen.gd.uid": "0dd8e4d26a611c05780a19f959d6a85a2dea2c5821b90c5a17f02311025dcfd2",
+    "res://src/ui/story_portrait.gd": "d4b75c1328ad89e7924a161a9e37c56b944a16c9a3a5d3b060d5f1bb98b0c6ae",
+    "res://src/ui/story_portrait.gd.uid": "2d1ba82ab4186a41dab107ee4a1d11adbf2590a59f55cf8ae6423d9b95f6f08f",
+    "res://src/ui/story_screen.gd": "d181b2dc61f7e0ea44440c2281aeafa84d8acbf69e662aa59572bf5d0f420236",
+    "res://src/ui/story_screen.gd.uid": "1860ccee3743f512f9f56a07ce6258a09cad368ebc6dd9c35165bfa0a41446ff",
+    "res://src/ui/ui_theme.gd": "23648d4dd0320bbbb775c61afc4c5a78532f75c2eee97962d9f2a2f9e08d1124",
+    "res://src/ui/ui_theme.gd.uid": "03d16a5e142f98a6c5eef88b3905972d94bf9dc9ea2995cdb34ac8a05771c726",
+    "res://tests/calendar_bot.gd": "0f8c57da36cff9f311f11ba8b6855f576e7fc8e7ea371cc1dfb8899d1f931a92",
+    "res://tests/calendar_bot.gd.uid": "3577531e9cea91aaf502571946ead7ca97378370bae0a3cc4bce5b99a6281ec6",
+    "res://tests/capture_m3.gd": "c3816b07e914565b483df3f8877fe2ba2869cdf0622ebfab8219bf93d284e564",
+    "res://tests/capture_m3.gd.uid": "806d44f5da1dc4af6451b27f607b577cc8f5cade402953877291c0006caa0d29",
+    "res://tests/capture_m4.gd": "61ef4daf48f04f021d6f276dcb9b0ef6be1c50cdfd3c83a3e64a07e7b1d91e54",
+    "res://tests/capture_m4.gd.uid": "90c06116ed4200784d53d98a120ee3e141a58ef28415356fead810eecf9c2453",
+    "res://tests/capture_screens.gd": "e294111204c941785956a766a4e3a48559bbb4aaf2e045573dea4436959ca370",
+    "res://tests/capture_screens.gd.uid": "0a2f27f136871370fbfba75d16cc7af738d7c60bbbb9d993548b784222f49faa",
+    "res://tests/environment_probe.gd": "89fd07e00ccc8edf01770d75e3ad6c5b1ad3a65b06ca67d272aba08089430b26",
+    "res://tests/environment_probe.gd.uid": "4a5042715c6cdd7b585c3774eb651430173c27142d8ecbf741664d1e232954fc",
+    "res://tests/m2_runner.gd": "da8e43a66aae546a5ac6436574168e5f25d21d4ef205adb4180c4e8915c7406c",
+    "res://tests/m2_runner.gd.uid": "0524e5f9780375bfff740852c8fa3e03d57bdcb04ec49fbc0491c659515e528c",
+    "res://tests/m3_bot.gd": "e36f81fe6fc1862f14cf0b5c63570743afe8e57ecdf6c93c16d6da619135d63e",
+    "res://tests/m3_bot.gd.uid": "e0d42ebae89fb06cde55f28a61aceec6c5b8cf091824eb9e2404af8fe0b65967",
+    "res://tests/m3_runner.gd": "bbbb6d8c94a1ac13a279c7ffa61eff0487ce44e0866b8ab1ca9086e69bbc38ad",
+    "res://tests/m3_runner.gd.uid": "b9ef9fddbb7254b6eefe362487b9acdd489c1c38dfb11fe5abea01a792a96c5e",
+    "res://tests/m4_bot.gd": "f0544e2d24a8070b02cc628afcc54dcb9b3c0232ec1a2ff76681b922b4c33b81",
+    "res://tests/m4_bot.gd.uid": "026988f0835e290a78ba44f83a8acf227cfb763f22d885f84b650676c6a537cd",
+    "res://tests/m4_runner.gd": "6adf236284571e3c46d9571ce5798e5499fde631af2a29c18af138afadd8ed33",
+    "res://tests/m4_runner.gd.uid": "b267cf0809a8017e200e926cec781e2183dec12a8452efcecd746cf89483de13",
+    "res://tests/test_runner.gd": "89d707582cba24c05e23820f473debffeb690b1ee63cd34094f99642c2170d09",
+    "res://tests/test_runner.gd.uid": "29243438386ef2e86e74cc8fcdb9cf2e30d77ecca06b17c323c64e71e666c9b7",
+    "res://tests/ui_runner.gd": "0a90e06b9a1a9ace47148f88d60a1be39c990220ea0bcf1778f305f6eaf6bdd3",
+    "res://tests/ui_runner.gd.uid": "ec73aea5cabc948dd8892f9a083ccd0ba5e5cd87355640b9eedd958525d17251"
+  },
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の案を合わせると、同じ日のほのかの予定だけが長くなった。ほのかは自分の企画を後ろへ移しかけ、手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "このままでは、私が考えたい内容の時間がなくなります。先輩の頼みごとも、全部同じ日にはできません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どれを先にするか、俺も理由を出すよ。白石が順番だけ整える話にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "友達だから頼みやすいのはうれしいです。でも、友達にも無理と言えるようにしたいです。私からの頼みごとにも、難しい時は教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人が何を引き受けるか、期限と量まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1207576.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT25_F.json",
+      "route": "RT25_F:lines",
+      "sha256": "6a3c824feb5c8d091935d51380990e225539b464657daa9b9900b9fce343e7ac",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の案を合わせると、同じ日のほのかの予定だけが長くなった。ほのかは自分の企画を後ろへ移しかけ、手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "このままでは、私が考えたい内容の時間がなくなります。先輩の頼みごとも、全部同じ日にはできません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どれを先にするか、俺も理由を出すよ。白石が順番だけ整える話にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "友達だから頼みやすいのはうれしいです。でも、友達にも無理と言えるようにしたいです。私からの頼みごとにも、難しい時は教えてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は二人が何を引き受けるか、期限と量まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。皆さんの経験を聞いた上で、私が担当した連絡や引継ぎを見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私の夏の仕事は、準備の確認と分担・引継ぎに加え、自分の企画の実施、感想の確認、改善まで記録できました。皆で実現したことも、私が提案したことも残したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "実施と振り返りの記録を残せました。私は選手として勝ったのではなく、運営を担当してこの成果を確かめています"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1207810.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT25_F.json",
+      "route": "RT25_F:choices",
+      "sha256": "7fe2498dd0c0f0d93971c26bd0ed6ea7d6e91952f35d63d459a557fa0d688fee",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C25_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も無理な時は言う。引き受けた所は自分で進めて、白石の案を考える時間も残そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C25",
+            "text": "私も、相手が断れるように頼みます。引き受けてもらえたことは、終わりまでその人に相談します"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1206293.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT25_F.json",
+      "route": "RT25_F:response",
+      "sha256": "841baea808f8675bdcd53d6cc5ff5d15499a32121f85076bbab92b3935508866",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2511941,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT25_F:year_complete",
+      "sha256": "aef2dfff3736d8172cf221eaa50d2e835646da8414e393de465c6dc9cbb7ea2c",
+      "source_content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Persisted actual route result with run-start runtime/test source hashes; each reused save retains its original content version"
+}

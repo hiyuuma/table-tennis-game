@@ -7,7 +7,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / 'release/table-tennis-m4-3-source.zip'
+ARCHIVE = ROOT / 'release/table-tennis-m4-4-source.zip'
 REPORT = ROOT / 'reports/source_archive.json'
 IGNORED_PARTS = {'.git', '.godot', '__pycache__', 'browser-profile', 'test-user-data'}
 

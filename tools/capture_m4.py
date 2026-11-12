@@ -12,7 +12,7 @@ ENGINE = os.environ.get('GODOT_BIN', '/home/hatch/.local/opt/godot-4.7.2/Godot_v
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare-only', action='store_true')
-    parser.add_argument('--batch', choices=['m4-1','m4-2','m4-3'], default='m4-1')
+    parser.add_argument('--batch', choices=['m4-1','m4-2','m4-3','m4-4'], default='m4-1')
     args = parser.parse_args()
     command = [ENGINE, '--headless'] if args.prepare_only else ['xvfb-run','-a',ENGINE,'--display-driver','x11','--audio-driver','Dummy']
     command += ['--path','game','--script','res://tests/capture_m4.gd','--']
@@ -21,7 +21,7 @@ def main():
         command.append('--prepare-only')
     result = subprocess.run(command,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=1800)
     label = 'preparation' if args.prepare_only else 'rendering'
-    prefix = {'m4-1':'m4', 'm4-2':'m4_2', 'm4-3':'m4_3'}[args.batch]
+    prefix = {'m4-1':'m4', 'm4-2':'m4_2', 'm4-3':'m4_3', 'm4-4':'m4_4'}[args.batch]
     log = ROOT / f'reports/capture_{prefix}_{label}.log'
     log.write_text(result.stdout)
     passed = result.returncode == 0 and 'M4 CAPTURE RESULT PASS' in result.stdout and 'SCRIPT ERROR' not in result.stdout

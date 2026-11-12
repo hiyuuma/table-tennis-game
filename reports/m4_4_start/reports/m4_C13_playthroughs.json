@@ -1,0 +1,451 @@
+{
+  "content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C13_COMMON_04",
+          "text": "二人で過ごす時間として、俺も隣にいたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C13_R_02",
+          "text": "隣にいたい気持ちを、互いに言葉で確かめる"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C13_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1736,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C13_END_R",
+        "id": "EN_C13_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C13",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT13_R.json",
+      "manuscript_sha256": "4eaacbeaf4feb088cc9a4938dc5b3395fc018937dbcd63bcca13edb2c53d1a1f",
+      "read_lines": 115,
+      "route_id": "RT13_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C13_COMMON_04",
+          "text": "友達として、必要なことを互いに伝えたい"
+        },
+        {
+          "choice_id": "exchange_intentions",
+          "date": "Y1-09-10",
+          "event_id": "EV_C13_F_02",
+          "text": "互いの狙いを短く伝え、分からなければ尋ねる"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C13_F_03",
+          "text": "互いに問い返せる友達でいよう"
+        }
+      ],
+      "command_count": 1735,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C13_END_F",
+        "id": "EN_C13_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C13",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT13_F.json",
+      "manuscript_sha256": "4eaacbeaf4feb088cc9a4938dc5b3395fc018937dbcd63bcca13edb2c53d1a1f",
+      "read_lines": 114,
+      "route_id": "RT13_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "縫いかけの小物入れを前に、なぎさは一毅に話したいことがあると言った。いつもより長く黙っていたので、作り直しが難しいのかと聞かれる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "そこは、大丈夫です。今は別のことで、緊張しています"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どんなこと？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "隣にいたいと思っても、言わなければ分からない。分かってほしいのに、言わずに待ってしまいます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、自分にも確かめずに想像していたことがあると話した。言葉の数を増やすより、今必要な気持ちを本人から聞きたい。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "短くても、私から伝えたいです。先輩の気持ちも、聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1239616,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:lines",
+      "sha256": "2cb14eec94700bf0233754a03b8ad3391597414ea46c7795727500f6015d4e93",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "縫いかけの小物入れを前に、なぎさは一毅に話したいことがあると言った。いつもより長く黙っていたので、作り直しが難しいのかと聞かれる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "そこは、大丈夫です。今は別のことで、緊張しています"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どんなこと？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "隣にいたいと思っても、言わなければ分からない。分かってほしいのに、言わずに待ってしまいます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、自分にも確かめずに想像していたことがあると話した。言葉の数を増やすより、今必要な気持ちを本人から聞きたい。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "短くても、私から伝えたいです。先輩の気持ちも、聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1239879,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:choices",
+      "sha256": "e7afeb234cd07d25c3493aaa0d8b2399eecf76e98da4665b70e2ffd2a9843e84",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、自分から言う。黙ってる意味を勝手に決めないようにする"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "はい。今日は、もう少し一緒にいたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1238284,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:response",
+      "sha256": "8354d469cca4dd2214c1a41fccc53203d4ea0a82d63f8b4d4fcff3f241a4ee5d",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2584026,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT13_R:year_complete",
+      "sha256": "ce871d42ca8638a5cdfb3c7d767575c8a5c2e88e7495d1b9156108812eb2a613",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは、練習の振り返りで話す量を増やすよう言われると困る、と一毅に打ち明けた。話す内容より、長く話せるかを気にしてしまう。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "必要なことは、言いたいです。でも、全部を長く説明するのは、苦手です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "最初に狙いを一つ聞くのはどうだろう。分からなければ俺から尋ねる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "それなら、言えます。分からない時は、私からも聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、狙い、結果、次に試したいことを短く持ち寄る案を考えた。考え中ならそう伝え、相手が代わりに結論を出さない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "先輩も同じように話してください。私だけが答える練習には、したくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1239702,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:lines",
+      "sha256": "96155265d81fd8ed50cc06075d9a27e8bade41d6e6a11500d2bd605e470c2e37",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは、練習の振り返りで話す量を増やすよう言われると困る、と一毅に打ち明けた。話す内容より、長く話せるかを気にしてしまう。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "必要なことは、言いたいです。でも、全部を長く説明するのは、苦手です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "最初に狙いを一つ聞くのはどうだろう。分からなければ俺から尋ねる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "それなら、言えます。分からない時は、私からも聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、狙い、結果、次に試したいことを短く持ち寄る案を考えた。考え中ならそう伝え、相手が代わりに結論を出さない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "先輩も同じように話してください。私だけが答える練習には、したくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1239965,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:choices",
+      "sha256": "f6b798ba619139bd0e7378db9e9e78ec671f0bb38c04bc409ef2b619a9396061",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "exchange_intentions",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "そうしよう。俺も答えを急がず、自分の狙いから話す"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "はい。短くても、二人の相談にしたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1238310,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:response",
+      "sha256": "f14ee872db70652e5b4ff9609dacd7691be85f567192dff0b019602b24afbf56",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2583791,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT13_F:year_complete",
+      "sha256": "f4a9adc940ea1b64a79af2030bf212c601d8750799d99fb28fede8e3af59d80f",
+      "source_content_version": "61c3f4c0c1d5bb562934688979c9dee142a5061d4c515b4753eb7ccca7df830b",
+      "status": "PASS"
+    }
+  ]
+}

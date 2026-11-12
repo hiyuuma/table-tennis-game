@@ -1,0 +1,475 @@
+{
+  "content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C23_COMMON_04",
+          "text": "俺も、二人で話す時間を楽しみにしている"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C23_R_02",
+          "text": "不安も希望も言葉で伝え、互いの返事を待つ"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C23_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1756,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C23_END_R",
+        "id": "EN_C23_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C23",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT23_R.json",
+      "manuscript_sha256": "b4af9eee9fa24e9f0de609e8672f2e03d500633fb174196eb92ab69c991dd4c3",
+      "read_lines": 127,
+      "route_id": "RT23_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C23_COMMON_04",
+          "text": "冗談も本音も話せる友達になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C23_F_02",
+          "text": "冗談と本音を聞き直し、各自の試行を持ち寄る"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C23_F_03",
+          "text": "互いの名前で、試行も本音も話す友人でいる"
+        }
+      ],
+      "command_count": 1753,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C23_END_F",
+        "id": "EN_C23_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C23",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT23_F.json",
+      "manuscript_sha256": "b4af9eee9fa24e9f0de609e8672f2e03d500633fb174196eb92ab69c991dd4c3",
+      "read_lines": 124,
+      "route_id": "RT23_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C23_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は一毅から練習の説明を褒められた後、少し黙った。次も同じように話せると思われたら、分からない日の話をしにくくなりそうだという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "よく思われたいです。でも、よく見える所だけ選んだら、私が話したかったことは残らないですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "迷った話を聞いたから、がっかりするとは限らないよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "限らない、でいいです。必ず同じ答えをくれると決めるのも違いますから。先輩がどう感じたか、聞けるようにしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は蓮花の希望を聞き、自分も同じように話す関係を選ぶか考えた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。私の個人戦とは分けて、先輩たちが試したことを聞かせてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私の夏の指定個人戦は県ベスト4の目標に届いていません。だから碧先輩の形へ戻ればいい、と急いで決めず、試した変化を見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は実際の出場と順位を確かめた。主力選考での扱いと個人戦の結果、自分で選んだ球の説明は、別々に振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "星鳳は夏の団体で全国出場に届いていない。その結果と、私の個人戦や選考の話は分けます。先輩との連絡は、これからも相談できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "久寿川さんと実際に打ち合った記録は、まだありません。意識していることと、もう勝負をしたことは分けて話します"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1195893,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_R:lines",
+      "sha256": "fabfab6c776ee5550b86a4bcbb25568d635fd3ee28ea97b25e4ae3ea5966e704",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C23_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は一毅から練習の説明を褒められた後、少し黙った。次も同じように話せると思われたら、分からない日の話をしにくくなりそうだという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "よく思われたいです。でも、よく見える所だけ選んだら、私が話したかったことは残らないですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "迷った話を聞いたから、がっかりするとは限らないよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "限らない、でいいです。必ず同じ答えをくれると決めるのも違いますから。先輩がどう感じたか、聞けるようにしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は蓮花の希望を聞き、自分も同じように話す関係を選ぶか考えた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。私の個人戦とは分けて、先輩たちが試したことを聞かせてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私の夏の指定個人戦は県ベスト4の目標に届いていません。だから碧先輩の形へ戻ればいい、と急いで決めず、試した変化を見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は実際の出場と順位を確かめた。主力選考での扱いと個人戦の結果、自分で選んだ球の説明は、別々に振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "星鳳は夏の団体で全国出場に届いていない。その結果と、私の個人戦や選考の話は分けます。先輩との連絡は、これからも相談できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "久寿川さんと実際に打ち合った記録は、まだありません。意識していることと、もう勝負をしたことは分けて話します"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1196185,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_R:choices",
+      "sha256": "0ed56a83a5324121efd3d391bca9f1b9325c7b48ee522b702bbeae1ba325ddc7",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C23_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も格好をつけて答えを急がず、分からない時はそう言うよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私もそうします。冗談に隠したまま気づいてほしい、とは言わずに伝えてみます"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1194160,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_R:response",
+      "sha256": "c005fa61f1c4a60e176927b5025fdf8c50b7d98cdbeaf95a26699581c498bb04",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2472914,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT23_R:year_complete",
+      "sha256": "1566b0f4ce4cf26b2697bf09da6e1466d0f6b593b588efb9cd25585f75b8e353",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C23_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花が送った練習の感想には、軽い冗談の後に短い相談があった。一毅が相談へ返事をすると、蓮花はその箇所を消そうとしていたと話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "碧先輩なら答えられるのに、と書きかけました。でも、私が何に困っているかを言えばいいんですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、冗談の方へ返せば話しやすいかと思っていた。聞き直していいなら、そうしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "分からない時は、今のはどちら、と聞いてください。私も先輩に聞きます。相手の本音を当てる競争は難しそうですから"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は蓮花と、言葉の受け取り方を相談した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。私の個人戦とは分けて、先輩たちが試したことを聞かせてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私の夏の指定個人戦は県ベスト4の目標に届いていません。だから碧先輩の形へ戻ればいい、と急いで決めず、試した変化を見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は実際の出場と順位を確かめた。主力選考での扱いと個人戦の結果、自分で選んだ球の説明は、別々に振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "星鳳は夏の団体で全国出場に届いていない。その結果と、私の個人戦や選考の話は分けます。先輩との連絡は、これからも相談できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "久寿川さんと実際に打ち合った記録は、まだありません。意識していることと、もう勝負をしたことは分けて話します"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1195663,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_F:lines",
+      "sha256": "f2213be34717f30505b3abed60cf651fa98dc643a2ae0addf757e3a0017c9e03",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C23_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花が送った練習の感想には、軽い冗談の後に短い相談があった。一毅が相談へ返事をすると、蓮花はその箇所を消そうとしていたと話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "碧先輩なら答えられるのに、と書きかけました。でも、私が何に困っているかを言えばいいんですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、冗談の方へ返せば話しやすいかと思っていた。聞き直していいなら、そうしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "分からない時は、今のはどちら、と聞いてください。私も先輩に聞きます。相手の本音を当てる競争は難しそうですから"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は蓮花と、言葉の受け取り方を相談した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "汐風は夏の団体で全国へ進み、優勝には届いていません。私の個人戦とは分けて、先輩たちが試したことを聞かせてください"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私の夏の指定個人戦は県ベスト4の目標に届いていません。だから碧先輩の形へ戻ればいい、と急いで決めず、試した変化を見直します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "蓮花は実際の出場と順位を確かめた。主力選考での扱いと個人戦の結果、自分で選んだ球の説明は、別々に振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "星鳳は夏の団体で全国出場に届いていない。その結果と、私の個人戦や選考の話は分けます。先輩との連絡は、これからも相談できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "久寿川さんと実際に打ち合った記録は、まだありません。意識していることと、もう勝負をしたことは分けて話します"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1195955,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_F:choices",
+      "sha256": "470836e711649a337d6284ae650e665e3593512bc1b5751e750738c9cc310f04",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C23_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "聞き返すし、俺も何を考えたか話す。沢渡の答えを先輩の評判と比べて決めないよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C23",
+            "text": "私も、先輩のことを全部分かるふりはしません。試した後の話も、そのまま持ってきます"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193965,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT23_F:response",
+      "sha256": "7714f742e34338ff0a48a894b9ddcac5303c2fd6145a15f0ae6d4a79f64c1f4e",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2472536,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT23_F:year_complete",
+      "sha256": "cf2d58d9026e3d2a1bada6238565b34fb4476a89e162dd92fef72cc19b6daeac",
+      "source_content_version": "181d23947260825be611cb97670f870e04f963dc1266dcbf1f8c683b0ad83a97",
+      "status": "PASS"
+    }
+  ]
+}

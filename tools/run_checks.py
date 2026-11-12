@@ -92,6 +92,8 @@ def main():
     parser.add_argument('--resume-recorded-m4',action='store_true',help='Recover the user-confirmed 11 stages interrupted before checkpoint support.')
     parser.add_argument('--resume-after-encounter-fix',action='store_true',help='Retain unaffected stages only with the recorded numeric-compatibility proof; rerun C15 and story/save checks.')
     parser.add_argument('--resume-after-type-guard',action='store_true',help='Retain completed valid-state checks only with the one-line type-guard proof; rerun source binding and import.')
+    parser.add_argument('--resume-after-timeout-change',action='store_true',help='Retain completed stages only with the recorded M4 timeout-capacity proof; gameplay and test sources must be unchanged.')
+    parser.add_argument('--resume-completed-m4',action='store_true',help='Continue the recorded third Run 7 interruption: retain verified route and independent-year checkpoints, execute the missing year and all conditions.')
     options=parser.parse_args()
     (ROOT/'reports').mkdir(exist_ok=True)
     commands = [
@@ -111,12 +113,31 @@ def main():
         ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
         ('m4_2_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-2']),
         ('m4_3_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-3']),
+        ('m4_4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-4']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
     ]
-    if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix:
+    if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix or options.resume_after_timeout_change:
         commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]
+    if options.resume_completed_m4:
+        commands=[(name,[ENGINE,'--headless','--path','game','--script',str(ROOT/'tools/m4_checkpoint_resume.gd')] if name=='m4_tests' else args) for name,args in commands]
     previous={}
-    if options.resume_recorded_m4:
+    if options.resume_completed_m4:
+        proof=json.loads((ROOT/'reports/m4_4_checks_restart_3/compatibility.json').read_text())
+        restart=json.loads((ROOT/'reports/m4_4_checks_restart_3/restart.json').read_text())
+        baseline=json.loads((ROOT/'reports/m4_4_checks_restart_3/before/reports/checks_in_progress.json').read_text())
+        current=source_files()
+        changed={name for name in set(current)|set(baseline['source_files']) if current.get(name)!=baseline['source_files'].get(name)}
+        if proof.get('status')!='PASS' or proof['before_source_files']!=baseline['source_files'] or proof['after_source_files']!=current or changed!={'tools/run_checks.py','tools/m4_checkpoint_resume.gd'}:
+            raise SystemExit('Partial M4 recovery proof does not match the interrupted and current source.')
+        if restart['source_files']!=baseline['source_files'] or len(baseline['checks'])!=11 or not all(item['status']=='PASS' for item in baseline['checks']):
+            raise SystemExit('The third restart does not preserve the eleven completed stages.')
+        for name,digest in {**restart['snapshots'],**restart['unchanged_full_calendar_transcripts']}.items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest: raise SystemExit('Completed M4 evidence changed: '+name)
+        for item in baseline['checks']:
+            if hashlib.sha256((ROOT/item['log']).read_bytes()).hexdigest()!=proof['retained_logs'][item['log']]:
+                raise SystemExit('Completed stage log changed: '+item['name'])
+            previous[item['name']]={**item,'partial_m4_recovery_evidence':'reports/m4_4_checks_restart_3/compatibility.json'}
+    elif options.resume_recorded_m4:
         previous=recovered_stages(commands)
     elif options.resume_after_encounter_fix:
         proof=json.loads((ROOT/'reports/m4_2_save_fix/compatibility.json').read_text())
@@ -139,6 +160,18 @@ def main():
         for item in baseline['checks']:
             if item['name'] not in {'m3_text_binding','godot_import'}:
                 previous[item['name']]={**item,'result_origin':'retained valid-state checks after verified numeric type guard','compatibility_evidence':'reports/m4_2_type_guard/compatibility.json','prior_verification':item}
+    elif options.resume_after_timeout_change:
+        proof=json.loads((ROOT/'reports/m4_4_timeout_change/compatibility.json').read_text())
+        baseline=json.loads((ROOT/'reports/m4_4_timeout_change/before/reports/checks_in_progress.json').read_text())
+        current=source_files()
+        changed={name for name in set(current)|set(baseline['source_files']) if current.get(name)!=baseline['source_files'].get(name)}
+        if proof.get('status')!='PASS' or proof['before_source_files']!=baseline['source_files'] or proof['after_source_files']!=current or changed!={'tools/run_checks.py'}:
+            raise SystemExit('Timeout-capacity proof does not match the checkpoint and current source.')
+        for name,digest in proof['retained_logs'].items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest: raise SystemExit('Completed stage log changed: '+name)
+        for item in baseline['checks']:
+            if item['status']=='PASS':
+                previous[item['name']]={**item,'result_origin':'retained actual completed stage after M4 timeout-capacity adjustment; gameplay and tests unchanged','compatibility_evidence':'reports/m4_4_timeout_change/compatibility.json','original_source_digest':baseline['source_digest']}
     elif options.resume:
         checkpoint=json.loads(CHECKPOINT.read_text())
         if checkpoint['source_files']!=source_files(): raise SystemExit('Source changed since checkpoint; run without --resume.')
@@ -150,7 +183,7 @@ def main():
             results.append(previous[name])
             print(name,'PASS (preserved completed evidence)',flush=True)
         else:
-            results.append(run(name,args,timeout=7200 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation','m4_3_capture_preparation') else 600)))
+            results.append(run(name,args,timeout=10800 if name=='m4_tests' else (7200 if name in ('m2_tests','m3_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation','m4_3_capture_preparation','m4_4_capture_preparation') else 600))))
         persist(results)
     result=persist(results)
     (ROOT/'reports/checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

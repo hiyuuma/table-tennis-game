@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-11-12T20:54:02.932572+00:00",
+  "status": "PASS",
+  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/build_content_ledger.py"
+      ],
+      "exit_code": 0,
+      "log": "reports/m4_4_final_ledger/build_content_ledger.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_story.py"
+      ],
+      "exit_code": 0,
+      "log": "reports/m4_4_final_ledger/validate_story.log"
+    }
+  ],
+  "before_sha256": {
+    "content_ledger.json": "b87d55a1c75a6dd8a945545569e3539a488cd7f058ae29b81771aff6fcdca173",
+    "ending_ledger.json": "2769e0943a4ad320ab822fbc25ca92dc85674ef4abac69be9ad19fa9b7bd6dde",
+    "m3_system_ledger.json": "714c1d8746ccea1e17850b26dd25c9ab7aceacd8338811e10c2a50f345781759",
+    "story_validation.json": "c243d5c7b0729a888e836390cff1da9871a5d00ce8b8f9bfcbcf3c7842f6c1a8"
+  },
+  "after_sha256": {
+    "content_ledger.json": "b87d55a1c75a6dd8a945545569e3539a488cd7f058ae29b81771aff6fcdca173",
+    "ending_ledger.json": "2769e0943a4ad320ab822fbc25ca92dc85674ef4abac69be9ad19fa9b7bd6dde",
+    "m3_system_ledger.json": "66ead0d83b2716e0806b905cacc3c6b0f80e83b3171d02d6b551eb0f3bdb8423",
+    "story_validation.json": "c243d5c7b0729a888e836390cff1da9871a5d00ce8b8f9bfcbcf3c7842f6c1a8"
+  },
+  "scope": "Refresh report-only ledgers from the completed final-content annual evidence; no gameplay or test source change."
+}

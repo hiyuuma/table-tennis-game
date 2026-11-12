@@ -1,0 +1,442 @@
+{
+  "content_version": "430b42bc679d38c964f9301c48290f2d1a076665bb793704753eccf4ece511f1",
+  "method": "calendar_commands_only; new Session, public commands, save/read only",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C04_COMMON_04",
+          "text": "二人で過ごす時間を、これからも作りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C04_R_02",
+          "text": "誘う時も断る時も、二人の希望を言葉にする"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C04_R_03",
+          "text": "香枦園先輩が好きです。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1791,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C04_END_R",
+        "id": "EN_C04_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C04",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT04_R.json",
+      "manuscript_sha256": "a8c3cf7666e7ec81d79136ae86ceb4b6d0511fdc927f91e8def7024add87acf0",
+      "read_lines": 127,
+      "route_id": "RT04_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C04_COMMON_04",
+          "text": "静かな時間を分け合う友人でいたい"
+        },
+        {
+          "choice_id": "share_failed_diagrams",
+          "date": "Y1-09-10",
+          "event_id": "EV_C04_F_02",
+          "text": "見送った球も失敗した案も、理由付きで残す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C04_F_03",
+          "text": "作品と卓球の発見を、互いに送り合う"
+        }
+      ],
+      "command_count": 1789,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C04_END_F",
+        "id": "EN_C04_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C04",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT04_F.json",
+      "manuscript_sha256": "a8c3cf7666e7ec81d79136ae86ceb4b6d0511fdc927f91e8def7024add87acf0",
+      "read_lines": 126,
+      "route_id": "RT04_F",
+      "status": "PASS"
+    }
+  ],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C04_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は引退後の予定を書いた紙を見せた。空いている日に丸を付けかけ、途中で手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "予定が空いているからって、毎回会いたいとは限らない。独りで描きたい日もある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "分かりました。俺が誘っても、そう言ってほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "逆に、会いたいのに相手から言うのを待つ癖もある。そちらは、少し変えたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は紙を受け取らず、琴子の次の言葉を待った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "黙っていても分かる相手、になってくれなくていい。私も誘うから、返事を聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。その結果を大切にした上で、次の部員が選ぶ組み立ても聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト8の目標は残っている。できた所と、次に選びたい球を分けて話そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は個人戦の実対戦と順位を確認し、選んだ動きを話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1255748,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_R:lines",
+      "sha256": "b5f1dc89290150f071f6ffb8031566e181a41d7649a8e3150e2e40d69788eea1",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C04_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は引退後の予定を書いた紙を見せた。空いている日に丸を付けかけ、途中で手を止める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "予定が空いているからって、毎回会いたいとは限らない。独りで描きたい日もある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "分かりました。俺が誘っても、そう言ってほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "逆に、会いたいのに相手から言うのを待つ癖もある。そちらは、少し変えたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は紙を受け取らず、琴子の次の言葉を待った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "黙っていても分かる相手、になってくれなくていい。私も誘うから、返事を聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。その結果を大切にした上で、次の部員が選ぶ組み立ても聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト8の目標は残っている。できた所と、次に選びたい球を分けて話そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は個人戦の実対戦と順位を確認し、選んだ動きを話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1256011,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_R:choices",
+      "sha256": "d2abf1275eb241db330b782e8ee970f483411989466a3ee15a97be95851070f4",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C04_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "先輩からの誘いを待つだけにしません。断る時も、自分の都合を伝えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "うん。静かに過ごすための相談なら、少し話す時間が要るね"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1254584,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_R:response",
+      "sha256": "442d2cffe3f119391efaa957b48e311331ee4ec94059e3db6eb2dff0e221e0aa",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2606302,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT04_R:year_complete",
+      "sha256": "19dbee198d793a975f9e12fe699d0133606143a16aa8930b8df19c8fb23fc546",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C04_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたに残す練習図を選んでいた琴子が、二人の動線がぶつかった案を外した。一毅は、その紙も覚えていると言った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "うまく組めなかった案まで渡すと、後輩が迷うと思って"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どうしてやめたのかも聞けると、次の相棒と相談できませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "私が無謀だと言った所だけ残るのは嫌だな。私自身が行ける球を見送った所も、並べたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は紙を戻した。慎重な先輩の正しい手本としてだけ読まれる資料には、したくなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "高瀬くんの見立てが外れた所も入るよ。一緒に渡せる？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。その結果を大切にした上で、次の部員が選ぶ組み立ても聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト8の目標は残っている。できた所と、次に選びたい球を分けて話そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は個人戦の実対戦と順位を確認し、選んだ動きを話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1255890,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_F:lines",
+      "sha256": "ae1d08113c9f13698e69f8f0bc94622ad745014f126ebc9f0a65953fad7fb06d",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C04_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたに残す練習図を選んでいた琴子が、二人の動線がぶつかった案を外した。一毅は、その紙も覚えていると言った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "うまく組めなかった案まで渡すと、後輩が迷うと思って"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どうしてやめたのかも聞けると、次の相棒と相談できませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "私が無謀だと言った所だけ残るのは嫌だな。私自身が行ける球を見送った所も、並べたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は紙を戻した。慎重な先輩の正しい手本としてだけ読まれる資料には、したくなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "高瀬くんの見立てが外れた所も入るよ。一緒に渡せる？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。その結果を大切にした上で、次の部員が選ぶ組み立ても聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト8の目標は残っている。できた所と、次に選びたい球を分けて話そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "琴子は個人戦の実対戦と順位を確認し、選んだ動きを話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1256153,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_F:choices",
+      "sha256": "4d8c7ac8430a8a88c120e30e8029bca8c2e9832b4234409888cd31a8d10a2482",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "share_failed_diagrams",
+        "event_id": "EV_C04_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の見立ても載せます。なぜ変えたのか、二人で説明しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C04",
+            "text": "じゃあ、そうしよう。正しい図だけ眺める友達には、ならなくて済む"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1254695,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT04_F:response",
+      "sha256": "640f2ce317a572d83de26f4e69fdbfaba52595debedf6556287990c84600d7bb",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2606526,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT04_F:year_complete",
+      "sha256": "90f0cf7b98530e9e44d52a4075515e5ad7a49e86fd7b83bdf44d45b1f36594ea",
+      "status": "PASS"
+    }
+  ]
+}

@@ -47,8 +47,13 @@ func condition_baseline(owner: String, evidence: Dictionary) -> Dictionary:
 	s.skills[owner].learned = true
 	if master.person(owner).group=="home_player":
 		s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
-	else:
+	elif master.person(owner).group=="rival_player":
 		s.year.schools[master.person(owner).school_id].days=5
+	if owner == "C25":
+		s.year.support_owner = owner
+		s.daily_history = evidence.daily_history.filter(func(d):return d.day < 153).duplicate(true)
+		for day in s.daily_history: s.day_transactions[day.transaction_id] = true
+		set_operation_fixture(s,evidence.operations)
 	for eid in evidence.completed_events:
 		if evidence.completed_events[eid].day < 153: s.story.completed[eid] = evidence.completed_events[eid].duplicate(true)
 	return s
@@ -168,6 +173,9 @@ func run_path(owner: String, mode: String) -> void:
 	check(s.practice_records.any(func(r): return r.get("skill_history",[]).any(func(k): return k.owner_id == owner)),rid + " skill activated")
 	check(summer == canonical(s.summer),rid + " summer frozen")
 	check(Validator.validate(s,master) == "",rid + " valid final state " + Validator.validate(s,master))
+	if owner == "C25":
+		check(not s.players.has(owner) and (s.competition_records+s.autumn_winter_records).all(func(r):return r.owner_id!=owner),rid+" manager never competes")
+		check(s.year.operation_stage==8 and s.summer.personal[owner].P=="P2",rid+" work completed by ordinary organization commands")
 	if owner in master.annual.seniors:
 		for suffix in ["CAREER_01","GRADUATION_01"]: check(s.story.completed.has("EV_" + owner + "_" + suffix),rid + " read " + suffix)
 		check(s.year.students[owner].status == "graduated",rid + " graduation")
@@ -179,11 +187,21 @@ func run_path(owner: String, mode: String) -> void:
 	evidence["students"] = s.year.students
 	evidence["content_version"] = master.manifest.content_version
 	evidence["manuscript_sha256"] = master.manifest.story_hashes["content/story/" + owner + ".json"]
+	if owner == "C25":
+		evidence["operations"] = s.year.operations
+		evidence["support_owner"] = s.year.support_owner
+		evidence["manager_competition_records"] = (s.competition_records+s.autumn_winter_records).filter(func(r):return r.owner_id==owner)
 	write_report("playthrough_" + rid + ".json",evidence)
 	paths.append({"route_id":rid,"status":"PASS" if failures.size() == before else "FAIL","evidence":"reports/playthrough_" + rid + ".json","command_count":bot.commands.size(),"read_lines":bot.transcript.size(),"ending":s.story.ending,"choices":bot.choices,"manuscript_sha256":evidence.manuscript_sha256})
 	for saved in saves:
 		if saved.route.begins_with(rid+":"): saved["source_content_version"]=master.manifest.content_version
 	save_path_checkpoint(rid)
+
+func set_operation_fixture(s: Dictionary, records: Array) -> void:
+	# CONDITION_TEST_ONLY: copy legal work records; never fabricate player results.
+	s.year.operations = records.duplicate(true)
+	s.year.operation_stage = records.size()
+	s.activity_records = s.activity_records.filter(func(r):return r.owner_id!="C25") + records.duplicate(true)
 
 func result_fixture(base: Dictionary, owner: String, t: int, p: int) -> Dictionary:
 	var s := base.duplicate(true)
@@ -193,18 +211,24 @@ func result_fixture(base: Dictionary, owner: String, t: int, p: int) -> Dictiona
 	check(Ledger.record_team_summary(s,{"school_id":"SCH_SHIOKAZE","discipline":"team","entry_status":"played","national_champion":t==3,"national_qualified":t>=2,"prefecture_rank":rank,"evidence_ids":["CONDITION_TEAM"]}) == "","fixture T")
 	s.competition_records = s.competition_records.filter(func(r): return r.owner_id != owner)
 	var profile: Dictionary = master.find("objective_runtime","RP"+owner.substr(1))
-	var record := {"id":"CONDITION_"+owner,"event_id":profile.series_id,"series_id":profile.series_id,"goal_series":profile.series_id,"owner_id":owner,"school_id":master.person(owner).school_id,"discipline":profile.discipline,"entry_status":"played","outcome":"eliminated","opponent_ids":["SUP_01_1"],"actual_wins":0,"games_won":0,"official":true,"season":"summer","prefecture_rank":32,"national_rank":0}
-	if p >= 1:
-		record.games_won = 1
-		if profile.p1.metric != "games" or p == 2: record.actual_wins = 1
-	if p >= 1 and profile.p1.metric == "prefecture_rank": record.prefecture_rank = profile.p1.threshold
-	if p == 2:
-		if profile.p2.metric == "prefecture_rank": record.prefecture_rank = profile.p2.threshold
-		elif profile.p2.metric == "national_rank": record.national_rank = profile.p2.threshold
-		elif profile.p2.metric == "national_entry":
+	if profile.kind == "operations":
+		set_operation_fixture(s,base.year.operations.slice(0,8 if p==2 else (5 if p==1 else 0)))
+	else:
+		var record := {"id":"CONDITION_"+owner,"event_id":profile.series_id,"series_id":profile.series_id,"goal_series":profile.series_id,"owner_id":owner,"school_id":master.person(owner).school_id,"discipline":profile.discipline,"entry_status":"played","outcome":"eliminated","opponent_ids":["SUP_01_1"],"actual_wins":0,"games_won":0,"official":true,"season":"summer","prefecture_rank":32,"national_rank":0}
+		if p >= 1:
+			record.games_won = 1
+			if profile.p1.metric != "games" or p == 2: record.actual_wins = 1
+		if p >= 1 and profile.p1.metric == "prefecture_rank": record.prefecture_rank = profile.p1.threshold
+		if p >= 1 and profile.p1.metric == "national_rank":
 			record.stage = "national"
-			record.national_rank = 32
-	check(Ledger.add_competition(s,record,master) == "","fixture personal accepted")
+			record.national_rank = profile.p1.threshold
+		if p == 2:
+			if profile.p2.metric == "prefecture_rank": record.prefecture_rank = profile.p2.threshold
+			elif profile.p2.metric == "national_rank": record.national_rank = profile.p2.threshold
+			elif profile.p2.metric == "national_entry":
+				record.stage = "national"
+				record.national_rank = 32
+		check(Ledger.add_competition(s,record,master) == "","fixture personal accepted")
 	for id in master.annual.evaluation_owners: check(Ledger.record_personal_evaluation(s,id,Annual.evaluation(s,id,master),master) == "","fixture evaluation " + id)
 	check(Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners) == "","fixture freeze")
 	check(Validator.validate(s,master) == "","legal fixture " + Validator.validate(s,master))
@@ -241,6 +265,35 @@ func encounter_tests(local: Array) -> void:
 	check(Story.fact(s,"encounter.C15.C07")=="lost","actual doubles inside a team encounter")
 	check(Story.fact(s,"encounter.C15.C14")=="not_played","a partner is not an opponent")
 
+func final_batch_rival_branches(owner: String, local: Array) -> void:
+	var opponent := "C03" if owner == "C22" else "C10"
+	for outcome in ["not_played", "won", "lost", "mixed"]:
+		var s := State.create(master)
+		for result in (["win", "loss"] if outcome == "mixed" else (["win"] if outcome == "won" else (["loss"] if outcome == "lost" else []))):
+			var record := {"id":owner+"_ENCOUNTER_"+result,"event_id":"CONDITION_EXCHANGE","owner_id":owner,"school_id":"SCH_E","discipline":"singles","entry_status":"played","outcome":result,"opponent_ids":[opponent],"actual_wins":1 if result=="win" else 0,"official":false,"season":"practice"}
+			check(Ledger.add_competition(s,record,master)=="",owner+" legal actual encounter fixture")
+		check(Validator.validate(s,master)=="",owner+" valid encounter fixture")
+		var before := canonical(s)
+		check(Story.fact(s,"encounter."+owner+"."+opponent)==outcome,owner+" encounter fact "+outcome)
+		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
+			var e: Dictionary = master.events["EV_"+owner+"_"+suffix]
+			var g: Dictionary = e.result_variants.filter(func(v):return v.group=="encounter")[0]
+			var chosen: Array = g.variants.filter(func(v):return Story.matches(s,v.requires))
+			check(chosen.size()==1 and chosen[0].requires.value==outcome,owner+" exclusive actual encounter "+suffix+" "+outcome)
+			local.append({"owner_id":owner,"event_id":e.event_id,"encounter":outcome,"opponent_id":opponent,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY actual encounter; no assumed meeting"})
+		check(before==canonical(s),owner+" encounter read-only")
+	for qualified in [false,true]:
+		var s := State.create(master)
+		# A separate school's recorded regional bracket, never the home T result.
+		s.year.regional_results=[{"id":"SUMMER_TEAM_SCH_E","ranks":{"SCH_E":1 if qualified else 2},"champion":"SCH_E" if qualified else "NPCSCH_E23","matches":[]}]
+		check(Story.fact(s,"school.SCH_E_qualified")==qualified,owner+" independent school result")
+		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
+			var e: Dictionary = master.events["EV_"+owner+"_"+suffix]
+			var g: Dictionary = e.result_variants.filter(func(v):return v.group=="school")[0]
+			var chosen: Array = g.variants.filter(func(v):return Story.matches(s,v.requires))
+			check(chosen.size()==1 and chosen[0].requires.value==qualified,owner+" exclusive school branch "+suffix)
+			local.append({"owner_id":owner,"event_id":e.event_id,"school_id":"SCH_E","national_qualified":qualified,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY school bracket; not annual reachability"})
+
 func run_independent_path(owner: String, mode: String) -> void:
 	var before := failures.size()
 	var bot := RouteBot.new(master,owner,mode,20261111)
@@ -262,6 +315,7 @@ func run_independent_path(owner: String, mode: String) -> void:
 	check(not national.get("ranks",{}).has("SCH_SHIOKAZE") and not national.get("ranks",{}).has(master.person(owner).school_id) and not national.is_empty(),owner+" both schools absent "+suffix)
 	check(Validator.validate(s,master)=="",owner+" both_absent final state valid "+suffix)
 	if owner=="C15":check(bot.transcript.any(func(line):return line.text.contains("夕凪は夏の団体で全国出場に届いていません")),"C15 reads own-school nonqualification "+suffix)
+	if owner in ["C22","C23"]:check(bot.transcript.any(func(line):return line.text.contains("星鳳は夏の団体で全国出場に届いていない")),owner+" reads own-school nonqualification "+suffix)
 	var repo := Save.new(master,"user://m4_independent_"+suffix)
 	var saved: Dictionary=repo.save("manual1",s)
 	check(saved.ok,owner+" independent native save "+suffix)
@@ -277,6 +331,24 @@ func run_independent_path(owner: String, mode: String) -> void:
 	write_report(file,evidence)
 	independent_paths.append({"owner_id":owner,"mode":mode,"status":"PASS" if failures.size()==before else "FAIL","day":s.day,"ending":s.story.ending,"evidence":"reports/"+file,"national_schools":evidence.national_schools,"command_count":bot.commands.size()})
 	write_report("m4_independent_paths.json",{"status":"PASS" if independent_paths.all(func(p):return p.status=="PASS") else "FAIL","content_version":master.manifest.content_version,"method":"calendar_commands_only; ordinary registrations, rest and visits, initial seed; no injected state","paths":independent_paths})
+
+func manager_activity_variants(base: Dictionary, eid: String, local: Array) -> void:
+	for case in [{"name":"not_started","count":0,"P":"P0"},{"name":"partial_checks","count":3,"P":"P0"},{"name":"prepared","count":5,"P":"P1"},{"name":"project_without_review","count":6,"P":"P1"},{"name":"cancelled","count":8,"P":"P0"},{"name":"completed","count":8,"P":"P2"}]:
+		var s := result_fixture(base,"C25",0,0)
+		var records: Array = base.year.operations.slice(0,case.count).duplicate(true)
+		if case.name == "cancelled":
+			for record in records: record.cancelled = true
+		set_operation_fixture(s,records)
+		s.summer.frozen = false
+		check(Ledger.record_personal_evaluation(s,"C25",Annual.evaluation(s,"C25",master),master)=="",eid+" work evaluation")
+		check(Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners)=="",eid+" work freeze")
+		check(Validator.validate(s,master)=="",eid+" valid work fixture "+case.name+" "+Validator.validate(s,master))
+		check(s.summer.personal.C25.P==case.P,eid+" work-based P "+case.name)
+		check(Story.fact(s,"entry.C25")=="not_entered" and s.competition_records.all(func(r):return r.owner_id!="C25"),eid+" manager no invented playing record")
+		var group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.group=="activity")[0]
+		var chosen: Array = group.variants.filter(func(v):return Story.matches(s,v.requires))
+		check(chosen.size()==1 and chosen[0].requires.value==case.P,eid+" exclusive work branch "+case.name)
+		local.append({"owner_id":"C25","event_id":eid,"activity":case.name,"P":case.P,"entry":"not_entered (manager, not a loss)","operations":records,"lines":Story.rendered_lines(s,master.events[eid]),"scope":"CONDITION_TEST_ONLY work records; not annual reachability"})
 
 func condition_tests() -> void:
 	for owner in selected_owners:
@@ -298,23 +370,26 @@ func condition_tests() -> void:
 				for p in range(2): check(group[t*3+p].lines != group[t*3+p+1].lines,eid+" P-only")
 			for p in range(3):
 				for t in range(3): check(group[t*3+p].lines != group[(t+1)*3+p].lines,eid+" T-only")
-			for status in ["not_entered","absent","bench","walkover","withdrawn","played"]:
-				var s := result_fixture(base,owner,0,0)
-				for r in s.competition_records:
-					if r.owner_id == owner:
-						r.entry_status = status
-						if status != "played": r.opponent_ids = []
-						r.outcome = "not_played" if status in ["not_entered","absent","bench"] else ("walkover_win" if status == "walkover" else ("withdrawn" if status == "withdrawn" else "eliminated"))
-				s.summer.frozen = false
-				Ledger.record_personal_evaluation(s,owner,Annual.evaluation(s,owner,master),master)
-				Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners)
-				check(Validator.validate(s,master) == "",eid + " entry fixture valid " + status + ": " + Validator.validate(s,master))
-				var entry_group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.group == "entry")[0]
-				var chosen := -1
-				for i in entry_group.variants.size():
-					if Story.matches(s,entry_group.variants[i].requires): chosen=i;break
-				check(chosen == (0 if status in ["not_entered","absent","bench"] else (1 if status=="walkover" else (2 if status=="withdrawn" else 3))),eid+" correct entry " + status)
-				local.append({"owner_id":owner,"event_id":eid,"entry":status,"lines":Story.rendered_lines(s,master.events[eid])})
+			if owner == "C25":
+				manager_activity_variants(base,eid,local)
+			else:
+				for status in ["not_entered","absent","bench","walkover","withdrawn","played"]:
+					var s := result_fixture(base,owner,0,0)
+					for r in s.competition_records:
+						if r.owner_id == owner:
+							r.entry_status = status
+							if status != "played": r.opponent_ids = []
+							r.outcome = "not_played" if status in ["not_entered","absent","bench"] else ("walkover_win" if status == "walkover" else ("withdrawn" if status == "withdrawn" else "eliminated"))
+					s.summer.frozen = false
+					Ledger.record_personal_evaluation(s,owner,Annual.evaluation(s,owner,master),master)
+					Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners)
+					check(Validator.validate(s,master) == "",eid + " entry fixture valid " + status + ": " + Validator.validate(s,master))
+					var entry_group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.group == "entry")[0]
+					var chosen := -1
+					for i in entry_group.variants.size():
+						if Story.matches(s,entry_group.variants[i].requires): chosen=i;break
+					check(chosen == (0 if status in ["not_entered","absent","bench"] else (1 if status=="walkover" else (2 if status=="withdrawn" else 3))),eid+" correct entry " + status)
+					local.append({"owner_id":owner,"event_id":eid,"entry":status,"lines":Story.rendered_lines(s,master.events[eid])})
 		# Collision: fixed tournament has precedence; queued skill and route remain.
 		var session := Session.new(master)
 		var s: Dictionary = session.state
@@ -325,6 +400,11 @@ func condition_tests() -> void:
 		s.route_mode = "romance"
 		s.year.owner_training_days = base.year.owner_training_days.duplicate(true)
 		s.day = 75 # June 15
+		if owner == "C25":
+			s.daily_history = base.daily_history.filter(func(d):return d.day < 75).duplicate(true)
+			for day in s.daily_history: s.day_transactions[day.transaction_id] = true
+			set_operation_fixture(s,base.year.operations)
+			s.year.support_owner = owner
 		if master.person(owner).group=="rival_player":
 			s.year.schools[master.person(owner).school_id].days=5 # Synthetic readiness for the rival's existing school task.
 		s.summer.frozen = false
@@ -403,15 +483,16 @@ func condition_tests() -> void:
 					check(g.variants.filter(func(v):return Story.matches(fixture,v.requires)).size()==1,owner+" career exclusive "+career)
 					local.append({"owner_id":owner,"event_id":e.event_id,"career":career,"lines":Story.rendered_lines(fixture,e)})
 		if owner=="C15":encounter_tests(local)
+		if owner in ["C22","C23"]:final_batch_rival_branches(owner,local)
 		variants.append_array(local)
-		write_report("m4_"+owner+"_variants.json",{"status":"PASS" if failures.size()==failure_start else "FAIL","assertions":checks-condition_start,"method":"CONDITION_TEST_ONLY; copied or synthetic baseline, synthetic results, automatic P evaluation; not annual reachability","manuscript_sha256":master.manifest.story_hashes["content/story/"+owner+".json"],"checks":["T4 x P3 x 7 scenes","six entry states x 7 scenes","tournament/skill/route collision","defer and duplicate command","route and reconsider deadlines","senior active-scene expiry and retained reason","unfinished G","senior four career branches"],"variants":local})
+		write_report("m4_"+owner+"_variants.json",{"status":"PASS" if failures.size()==failure_start else "FAIL","assertions":checks-condition_start,"method":"CONDITION_TEST_ONLY; copied or synthetic baseline, synthetic results, automatic P evaluation; not annual reachability","manuscript_sha256":master.manifest.story_hashes["content/story/"+owner+".json"],"checks":["T4 x P3 x 7 scenes","six work states x 7 scenes; manager never plays" if owner=="C25" else "six entry states x 7 scenes","tournament/skill/route collision","defer and duplicate command","route and reconsider deadlines","senior active-scene expiry and retained reason","unfinished G","senior four career branches"],"variants":local})
 
 func run() -> void:
 	execution_source_hashes=route_source_hashes()
 	check(master.load_all()=="","master load")
 	var args := OS.get_cmdline_user_args()
 	var filtered: Array = Array(args).filter(func(a):return a.begins_with("C"))
-	for id in ["C02","C03","C04","C06","C07","C08","C09","C10","C11","C12","C13","C15","C16","C17","C18","C19","C20"]:
+	for id in ["C02","C03","C04","C06","C07","C08","C09","C10","C11","C12","C13","C15","C16","C17","C18","C19","C20","C21","C22","C23","C25"]:
 		if id in master.annual.owners and (filtered.is_empty() or id in filtered): selected_owners.append(id)
 	if selected_owners.is_empty() or not filtered.all(func(id):return id in selected_owners):
 		push_error("M4 requires at least one integrated owner; every requested owner must be selected")
@@ -426,24 +507,8 @@ func run() -> void:
 		return
 	if "--conditions-only" in args:
 		for owner in selected_owners:
-			var s := State.create(master)
-			s.day = 153
-			s.focus_character_id = owner
-			s.route_mode = "romance"
-			s.relationships[owner].bond = 100
-			s.relationships[owner].trust = 100
-			s.relationships[owner].affection = 50
-			s.skills[owner].skill_task = "completed"
-			s.skills[owner].learned = true
-			if master.person(owner).group=="home_player":
-				s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
-			else:
-				s.year.schools[master.person(owner).school_id].days=5
-			var text := FileAccess.get_file_as_string("res://../reports/playthrough_RT"+owner.substr(1)+"_R.json")
-			var evidence: Dictionary = JSON.parse_string(text)
-			for eid in evidence.completed_events:
-				if evidence.completed_events[eid].day < 153: s.story.completed[eid] = evidence.completed_events[eid].duplicate(true)
-			baselines["RT"+owner.substr(1)+"_R"] = s
+			var evidence: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://../reports/playthrough_RT"+owner.substr(1)+"_R.json"))
+			baselines["RT"+owner.substr(1)+"_R"] = condition_baseline(owner,evidence)
 		condition_tests()
 		write_report("m4_condition_recheck.json",{"status":"PASS" if failures.is_empty() else "FAIL","assertions":checks,"failures":failures})
 		print("M4 CONDITION RESULT ","PASS" if failures.is_empty() else "FAIL"," ",checks," assertions")

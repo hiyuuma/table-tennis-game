@@ -23,7 +23,7 @@ def main():
                        'history':['outline','draft','reviewed','integrated'] if integrated else ['outline'],
                        'manuscript':str(path.relative_to(ROOT)) if integrated else None,
                        'reachability_evidence':f'reports/playthrough_{rid}.json' if integrated else None,
-                       'review':('reports/story_review/'+owner+'/review.md' if owner in ['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20'] else 'reports/story_review/review.md') if integrated else None,
+                       'review':('reports/story_review/'+owner+'/review.md' if owner in ['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20','C21','C22','C23','C25'] else 'reports/story_review/review.md') if integrated else None,
                        'note':'本文・重要選択・結末を通常コマンドで読了' if integrated else '本文未制作。原資料のoutlineを維持'})
         for t in range(4):
             for p in range(3):
@@ -36,7 +36,7 @@ def main():
                                 'unfinished_event':f'EV_{owner}_END_{rid[-1]}_OPEN' if integrated else None,
                                 'legality':'legal_condition_fixture' if integrated else 'UNRESOLVED',
                                 'calendar_reachability':'PASS' if reached else ('UNRESOLVED' if integrated else 'NOT_PRODUCED'),
-                                'evidence':f'reports/playthrough_{rid}.json' if reached else ((f'reports/m4_{owner}_variants.json (condition only)' if owner in ['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20'] else 'reports/m2_result_variants.json (condition only)') if integrated else None)})
+                                'evidence':f'reports/playthrough_{rid}.json' if reached else ((f'reports/m4_{owner}_variants.json (condition only)' if owner in ['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20','C21','C22','C23','C25'] else 'reports/m2_result_variants.json (condition only)') if integrated else None)})
     for filename, payload in [('content_ledger.json', {'required_routes':48,'integrated_routes':sum(x['status']=='integrated' for x in ledger),'routes':ledger}),
                               ('ending_ledger.json', {'nominal_slots':576,'authored_slots':sum(x['content_status']=='defined' for x in endings),'calendar_paths_verified':len(paths),
                                'note':'Authored T/P slots have explicit successful and unfinished texts. Only recorded calendar paths are verified. Other reachability is UNRESOLVED, not impossible; unproduced manuscripts remain not_authored.',
