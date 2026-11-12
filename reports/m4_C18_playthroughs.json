@@ -1,0 +1,439 @@
+{
+  "content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C18_COMMON_04",
+          "text": "二人で過ごす時間を、もっと持ちたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C18_R_02",
+          "text": "気持ちは本人に聞き、考える時間も互いに伝える"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C18_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1787,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C18_END_R",
+        "id": "EN_C18_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C18",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT18_R.json",
+      "manuscript_sha256": "39891a4c2575d72a554521ce56f9fe3faa033747268a8ea6a4351e65cf159810",
+      "read_lines": 112,
+      "route_id": "RT18_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C18_COMMON_04",
+          "text": "研究も日常も話せる友人になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C18_F_02",
+          "text": "元の案と異論を残し、試した後に共有範囲を確かめる"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C18_F_03",
+          "text": "未完成の案と異論を交換する友人でいる"
+        }
+      ],
+      "command_count": 1785,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C18_END_F",
+        "id": "EN_C18_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C18",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT18_F.json",
+      "manuscript_sha256": "39891a4c2575d72a554521ce56f9fe3faa033747268a8ea6a4351e65cf159810",
+      "read_lines": 110,
+      "route_id": "RT18_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C18_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は一毅と話す日を相談しながら、気になっていることを先に伝えた。好きな相手のことなら、推測して当てるべきだとは思えないと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "分からない時には聞きたい。でも、聞いたら必ずその場で答えてもらえる、ということでもないよね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も考える時間がほしい日がある。返事を待つ間に、答えを決めつけないようにしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は聞かれる側にも迷いがあると話した。説明の上手さや連絡の回数で、互いの気持ちを採点するつもりはなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "今分かることを話して、分からない所は残せる関係にしたい。高瀬くんがどうしたいかも聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は次の予定を決める前に、答えを待つ時の希望を伝え合った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験で説明を変えた所があれば、共有できる範囲で聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "夏の指定個人戦は、県ベスト8の目標に届かなかった。失敗も含めて、見てから動くまでに何があったかを残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は実際の出場記録を確認し、順位と観測できたことを別々に記した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194996,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_R:lines",
+      "sha256": "d9d733386d62d24a17a82bbd43556dd2404032fc161e3b41573d5ac4c25ba7b8",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C18_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は一毅と話す日を相談しながら、気になっていることを先に伝えた。好きな相手のことなら、推測して当てるべきだとは思えないと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "分からない時には聞きたい。でも、聞いたら必ずその場で答えてもらえる、ということでもないよね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も考える時間がほしい日がある。返事を待つ間に、答えを決めつけないようにしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は聞かれる側にも迷いがあると話した。説明の上手さや連絡の回数で、互いの気持ちを採点するつもりはなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "今分かることを話して、分からない所は残せる関係にしたい。高瀬くんがどうしたいかも聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は次の予定を決める前に、答えを待つ時の希望を伝え合った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験で説明を変えた所があれば、共有できる範囲で聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "夏の指定個人戦は、県ベスト8の目標に届かなかった。失敗も含めて、見てから動くまでに何があったかを残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は実際の出場記録を確認し、順位と観測できたことを別々に記した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1195259,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_R:choices",
+      "sha256": "592e9d4f84f9cb2cb2d124f606dff9800e598c6cc74f84f8bde163bd4bc9b09a",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C18_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "聞いてもまだ分からない時は、そう言おう。勝手に答えを足さない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "うん。私も今の気持ちを、自分の言葉で話す。前の返事だけをいつまでも当てはめない"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193599,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_R:response",
+      "sha256": "648ce723039d480780b42020289af97f2098f8b972427bd3e2ecbe963a08a05e",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2470509,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT18_R:year_complete",
+      "sha256": "0d8d65a577dfcb447eb1e34531db9139efb35f66ace83602c62c967af63fed50",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C18_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の下書きを並べると、同じ練習への見方が食い違っていた。伊織は一つにまとめる前に、共有の仕方を決めたいと話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "反対意見が来るたびに、元の案を消すのはやめたい。賛成してもらうために送ったわけではないから"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、どちらを試したかと、その結果を残したい。公開する時は、相手が書いた分も確かめよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は自分の案の横へ、一毅の疑問をそのまま置いた。学校の非公開情報を足さず、説明の仕方を比べる資料にする。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "未完成でも渡せることと、そのまま皆へ出してよいことは違う。二人でどこまで約束できるかな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験で説明を変えた所があれば、共有できる範囲で聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "夏の指定個人戦は、県ベスト8の目標に届かなかった。失敗も含めて、見てから動くまでに何があったかを残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は実際の出場記録を確認し、順位と観測できたことを別々に記した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194564,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_F:lines",
+      "sha256": "6cec85f3acfdd2bd2888ea1d751ce4b3b24872f34dbf937a2fd3cc7ba64c3856",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C18_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人の下書きを並べると、同じ練習への見方が食い違っていた。伊織は一つにまとめる前に、共有の仕方を決めたいと話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "反対意見が来るたびに、元の案を消すのはやめたい。賛成してもらうために送ったわけではないから"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、どちらを試したかと、その結果を残したい。公開する時は、相手が書いた分も確かめよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は自分の案の横へ、一毅の疑問をそのまま置いた。学校の非公開情報を足さず、説明の仕方を比べる資料にする。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "未完成でも渡せることと、そのまま皆へ出してよいことは違う。二人でどこまで約束できるかな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験で説明を変えた所があれば、共有できる範囲で聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "夏の指定個人戦は、県ベスト8の目標に届かなかった。失敗も含めて、見てから動くまでに何があったかを残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "伊織は実際の出場記録を確認し、順位と観測できたことを別々に記した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194798,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_F:choices",
+      "sha256": "f331e3883a6ab5e2b0415bc675bbc2fca5f413b761d163566ac2dec90d59115c",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C18_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "完成前でも受け取るよ。人に渡す時は、結果と互いの確認をそろえよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C18",
+            "text": "私もそうする。分からない所を残した原稿でも、相談を始められる友人でいたい"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193347,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT18_F:response",
+      "sha256": "c4384ed029b5ec802ce49ce8718ade1913ae45a89a04bc37ec251f91eee24922",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2470249,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT18_F:year_complete",
+      "sha256": "10763e9bdc42d4adace4538c9f4b002af875f7db59544c71e2b4ed50333940f1",
+      "source_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "status": "PASS"
+    }
+  ]
+}

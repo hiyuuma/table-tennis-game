@@ -19,7 +19,7 @@ func step() -> bool:
 				home.append("C06")
 				away.append("C15")
 			return send("practice_lineup", {"home":home,"away":away})
-		if master.annual.seniors.has(owner) and s.players[owner].activity != "active" and s.year.practice_lineup.home == [owner]:
+		if master.annual.seniors.has(owner) and s.players[owner].activity != "active" and (owner in s.year.practice_lineup.home or owner in s.year.practice_lineup.away):
 			return send("practice_lineup", {"home":["C05"],"away":["C14"]})
 		if s.day == 200 and master.annual.seniors.has(owner) and s.year.students[owner].career != career_choice:
 			return send("career", {"owner_id":owner,"choice":career_choice})

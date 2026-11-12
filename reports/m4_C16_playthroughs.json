@@ -1,0 +1,463 @@
+{
+  "content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C16_COMMON_04",
+          "text": "相談のない日にも、二人で話したい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C16_R_02",
+          "text": "迷っている今の希望を聞き、互いの予定を相談する"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C16_R_03",
+          "text": "俺も好きです。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1772,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C16_END_R",
+        "id": "EN_C16_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C16",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT16_R.json",
+      "manuscript_sha256": "7e3d5ada2f78db1cc1f52ad8f5ba710a9b5806df5702576961b14e6f514a3f06",
+      "read_lines": 131,
+      "route_id": "RT16_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C16_COMMON_04",
+          "text": "失敗も近況も話せる友人でいたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C16_F_02",
+          "text": "調べた条件と自分の希望を持ち寄り、理由を問い返す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C16_F_03",
+          "text": "結論が変わっても、理由を話し合う友人でいる"
+        }
+      ],
+      "command_count": 1768,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C16_END_F",
+        "id": "EN_C16_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C16",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT16_F.json",
+      "manuscript_sha256": "7e3d5ada2f78db1cc1f52ad8f5ba710a9b5806df5702576961b14e6f514a3f06",
+      "read_lines": 128,
+      "route_id": "RT16_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C16_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "引退後、九葉は卒業してからの生活について話しかけ、途中で言葉を止めた。進路を聞かれると、まだ説明できない部分がある。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "決まったら連絡します、と返す癖がついてしまったの。高瀬くんにも、同じ返事をしそうになった"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "決まっていない所から聞いてもいいですか。俺が決めるためではなく、今何を考えているか知りたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "聞いてほしい。でも、迷うたびに話したら、あなたまで待たせるのではないかと思って"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はすぐに大丈夫だと答えず、自分にも会いたい日と部の用事がある日があると話した。九葉はその予定を聞き、相談の続け方を考える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "私の進路が決まるまで、二人の希望まで黙っておく必要はないのね。今日は話したい、と言ってもいいかしら"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は答えを整えてから連絡する方法と、迷いを抱えたまま話す方法を、二人で選ぼうとした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験を次の部員にどう伝えるか、あなたの考えを聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "夏の指定個人戦は県ベスト4以上へ進みました。全国個人戦ベスト16の目標は残ったけれど、自分が選んできた守りを振り返る手応えはあります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は実際の出場記録と順位を確かめ、自分が選んだ変化について話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194694,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_R:lines",
+      "sha256": "61a7b213f1f5d6f7632601d6a8f48b5bfe5f1038bc495131201edf1ba9f367a0",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C16_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "引退後、九葉は卒業してからの生活について話しかけ、途中で言葉を止めた。進路を聞かれると、まだ説明できない部分がある。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "決まったら連絡します、と返す癖がついてしまったの。高瀬くんにも、同じ返事をしそうになった"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "決まっていない所から聞いてもいいですか。俺が決めるためではなく、今何を考えているか知りたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "聞いてほしい。でも、迷うたびに話したら、あなたまで待たせるのではないかと思って"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はすぐに大丈夫だと答えず、自分にも会いたい日と部の用事がある日があると話した。九葉はその予定を聞き、相談の続け方を考える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "私の進路が決まるまで、二人の希望まで黙っておく必要はないのね。今日は話したい、と言ってもいいかしら"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は答えを整えてから連絡する方法と、迷いを抱えたまま話す方法を、二人で選ぼうとした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験を次の部員にどう伝えるか、あなたの考えを聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "夏の指定個人戦は県ベスト4以上へ進みました。全国個人戦ベスト16の目標は残ったけれど、自分が選んできた守りを振り返る手応えはあります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は実際の出場記録と順位を確かめ、自分が選んだ変化について話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194986,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_R:choices",
+      "sha256": "79d971b886f33cf60bbe3eeae20a013d02558f41f1f15dfc7dade9ee312c9f83",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C16_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も会いたい時に伝えます。無理な日は別の日を相談しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "そうしましょう。決まった進路を報告するだけでなく、その途中もあなたと話したい"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192984,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_R:response",
+      "sha256": "99f0997025dbaa6c29acec401d18dfe7b4cdd3bdd5fd0c6043f09f242d10547b",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2475087,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT16_R:year_complete",
+      "sha256": "9ded6bdfbc50bc190cd3a90d52ae5531e6652dede60de5cd993432b30264bedc",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C16_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は引退後に考えていることを一毅へ送った。最後に、どの道を選ぶべきでしょうか、と書きかけて手を止めたという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "いつも人に問い返していたのに、自分のことでは答えをもらいたくなるのね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺が選んでも、先輩が続けたい理由は決まりません。調べた条件を一緒に見比べることならできます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "ええ。ただ、並べるだけでいつまでも決めずにいたら、その時は気になったことを言ってほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は相談に持ち寄る内容を考えた。九葉は自分で確かめたいことを挙げ、一毅は先に答えを決めずに聞くと話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "前に聞いた希望と違っていても、変えた理由から話せる友人でいてください。私もあなたに、同じように聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験を次の部員にどう伝えるか、あなたの考えを聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "夏の指定個人戦は県ベスト4以上へ進みました。全国個人戦ベスト16の目標は残ったけれど、自分が選んできた守りを振り返る手応えはあります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は実際の出場記録と順位を確かめ、自分が選んだ変化について話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194441,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_F:lines",
+      "sha256": "52bd176c524ee3278d774f5e3180528e80308c85e11da2bebc95782a0ff6e972",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C16_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は引退後に考えていることを一毅へ送った。最後に、どの道を選ぶべきでしょうか、と書きかけて手を止めたという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "いつも人に問い返していたのに、自分のことでは答えをもらいたくなるのね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺が選んでも、先輩が続けたい理由は決まりません。調べた条件を一緒に見比べることならできます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "ええ。ただ、並べるだけでいつまでも決めずにいたら、その時は気になったことを言ってほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は相談に持ち寄る内容を考えた。九葉は自分で確かめたいことを挙げ、一毅は先に答えを決めずに聞くと話す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "前に聞いた希望と違っていても、変えた理由から話せる友人でいてください。私もあなたに、同じように聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。その経験を次の部員にどう伝えるか、あなたの考えを聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "夏の指定個人戦は県ベスト4以上へ進みました。全国個人戦ベスト16の目標は残ったけれど、自分が選んできた守りを振り返る手応えはあります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "九葉は実際の出場記録と順位を確かめ、自分が選んだ変化について話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194704,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_F:choices",
+      "sha256": "7dbf0f84f008cda7befc99ebe580f99c5ef6661c1d6ff1fe76def1efd3ddab3f",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C16_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "答えを代わりに決めず、引っかかった所は聞きます。俺の考えが変わった時も話します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C16",
+            "text": "それなら、未定のまま相談を始められるわ。次までに私が確かめたいことも決めます"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193019,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT16_F:response",
+      "sha256": "6e9235580a1a64337e04152ff71b940987686da8548bc6bb9afcde9f80d3ba57",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2474123,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT16_F:year_complete",
+      "sha256": "0fea1d511f73d17a8cfa5f133795325425325ea24fe13c9302a486cb03b47b16",
+      "source_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "status": "PASS"
+    }
+  ]
+}

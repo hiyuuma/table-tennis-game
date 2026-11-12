@@ -92,3 +92,9 @@ Windows Desktop／Linuxプリセットは司令塔が追加した状態を保持
 `app-ui-design`のUIスキャナーはGDScriptを対象にできず0ファイル（reports/ui_style_scan_m4_2.log）。0指摘を検査合格とは扱わず、GodotのUI runnerとprepare-onlyの証拠を使う。ホーム小見出しは「交流と育成 · 絵は仮素材」に変更した。実機・実タッチ・ピクセル表示は今回未検証。
 
 M4-2原稿全体の字体をClubSans M4-2へ収録。要求1316文字、欠字0、657,228 bytes、SHA256 `7d8aaf6f9dcef972358b100bb94f62653d4a54c5908138354ef977b68f5b742a`。これは字形の包含確認で、実描画検査ではない。
+
+## 第6ラン M4-3の環境確認
+
+reports/environment_m4_3.jsonで実体・版・ハッシュを再確認。Godot 4.7.2.stable.official.ed1daf0bf、同版web_nothreads_release.zip、ブラウザはMuse Browser 157.0.8103.77の版確認のみ。ゲーム実行・保存永続性は利用者指定で未検証。撮影はprepare-onlyまで、Windows/Linuxプリセット保持、保存schema 3と保存先は維持。コミット待ち。
+
+第6ラン最終確認: `run_checks.py --resume` で同一ソースの11完了段階を保持し、全17段階PASS。Web書出しと実PCKのネイティブ読込み・保存往復はPASS（reports/web_export.json）。新20状態はheadlessの準備まででPNGなし。ブラウザ実行・保存永続性は未検証。

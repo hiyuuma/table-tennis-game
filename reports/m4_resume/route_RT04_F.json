@@ -1,5 +1,5 @@
 {
-  "content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+  "content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
   "paths": [
     {
       "choices": [
@@ -22,7 +22,7 @@
           "text": "作品と卓球の発見を、互いに送り合う"
         }
       ],
-      "command_count": 1789,
+      "command_count": 1789.0,
       "ending": {
         "G": "reached",
         "P": "P1",
@@ -38,6 +38,7 @@
       "evidence": "reports/playthrough_RT04_F.json",
       "manuscript_sha256": "a8c3cf7666e7ec81d79136ae86ceb4b6d0511fdc927f91e8def7024add87acf0",
       "read_lines": 126,
+      "reuse": "existing current-content full calendar; actual final-chapter save replayed to year end",
       "route_id": "RT04_F",
       "status": "PASS"
     }
@@ -117,7 +118,7 @@
     "res://tests/calendar_bot.gd.uid": "3577531e9cea91aaf502571946ead7ca97378370bae0a3cc4bce5b99a6281ec6",
     "res://tests/capture_m3.gd": "c3816b07e914565b483df3f8877fe2ba2869cdf0622ebfab8219bf93d284e564",
     "res://tests/capture_m3.gd.uid": "806d44f5da1dc4af6451b27f607b577cc8f5cade402953877291c0006caa0d29",
-    "res://tests/capture_m4.gd": "7f223f685ef73bceab9a3fa2f222c253ebf8f19b13abc6fd1a3ba3128399658c",
+    "res://tests/capture_m4.gd": "e1c600d40ab38631af16c94b9a9a339bbfd6ac558c7a040f8a3950bef753aa82",
     "res://tests/capture_m4.gd.uid": "90c06116ed4200784d53d98a120ee3e141a58ef28415356fead810eecf9c2453",
     "res://tests/capture_screens.gd": "e294111204c941785956a766a4e3a48559bbb4aaf2e045573dea4436959ca370",
     "res://tests/capture_screens.gd.uid": "0a2f27f136871370fbfba75d16cc7af738d7c60bbbb9d993548b784222f49faa",
@@ -129,9 +130,9 @@
     "res://tests/m3_bot.gd.uid": "e0d42ebae89fb06cde55f28a61aceec6c5b8cf091824eb9e2404af8fe0b65967",
     "res://tests/m3_runner.gd": "bbbb6d8c94a1ac13a279c7ffa61eff0487ce44e0866b8ab1ca9086e69bbc38ad",
     "res://tests/m3_runner.gd.uid": "b9ef9fddbb7254b6eefe362487b9acdd489c1c38dfb11fe5abea01a792a96c5e",
-    "res://tests/m4_bot.gd": "c6117ae59b1c6badf8e2b7d665ba3d85737f0117c05464afe9b6ff765fd0495f",
+    "res://tests/m4_bot.gd": "bad26728ee17e45f7f4c507d0a3d6217ede2c7e9590fbbae15790a7d807a77c7",
     "res://tests/m4_bot.gd.uid": "026988f0835e290a78ba44f83a8acf227cfb763f22d885f84b650676c6a537cd",
-    "res://tests/m4_runner.gd": "cbf375476c402c387bf5148364b7b6f9cf06e563ef10a130209870fc883652db",
+    "res://tests/m4_runner.gd": "6720050d8c702e1df2f0c59989c4626fec71a66ba4fb8b72e31f79d69f73244a",
     "res://tests/m4_runner.gd.uid": "b267cf0809a8017e200e926cec781e2183dec12a8452efcecd746cf89483de13",
     "res://tests/test_runner.gd": "89d707582cba24c05e23820f473debffeb690b1ee63cd34094f99642c2170d09",
     "res://tests/test_runner.gd.uid": "29243438386ef2e86e74cc8fcdb9cf2e30d77ecca06b17c323c64e71e666c9b7",
@@ -202,12 +203,13 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1255890,
+      "bytes": 1255890.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT04_F.json",
       "route": "RT04_F:lines",
-      "sha256": "316c5a62afebf1a04510ed79750ead93a54de63a8d9d5c7ecf759ae9f874aeb3",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "5da85a0fd30e11158d19898785a17b1cb4b68e5f55f78c8ae4a28b03d32543c6",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -273,12 +275,13 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1256153,
+      "bytes": 1256153.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT04_F.json",
       "route": "RT04_F:choices",
-      "sha256": "a703b895067aff8339fa51fc50865943d7db32793b5aa3e0aa2c5f89d45ad27c",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "c68f070735c3f17cc482e4b49e4fbe912a4c44db32edbc8983d6daeebbaa5f2b",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -302,12 +305,13 @@
         ],
         "stage": "response"
       },
-      "bytes": 1254695,
+      "bytes": 1254695.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT04_F.json",
       "route": "RT04_F:response",
-      "sha256": "10d6fb2ca11bfc08af5b380ab81c1b82888a33ed91f1eeb9cd99b0c9275b92c7",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "988c95838f3afa4d25898b4d6db5ac80db0a767f2a5e42803cce3647c9c9ad92",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -316,8 +320,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT04_F:year_complete",
-      "sha256": "6896c4bdfeb4fd769749445b2451bd6e889a819f7400a704937653864e0b97b4",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "239475dd902af9b68ff990aa873c8a61c6a930facffa1108d3c9004848544d7f",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     }
   ],

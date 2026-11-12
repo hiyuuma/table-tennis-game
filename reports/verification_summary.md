@@ -1,36 +1,21 @@
-# 第5ラン M4-2 検証結果
+# 第6ラン M4-3の検証
 
-指定6名12系統・126イベントを追加。全て通常コマンドで成功終章読了と年度末へ到達し、計15名30/48系統・322イベントとなった。
+現コンテンツ版 `fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f`、ソース `effe5bf4da4b6e1a887ae71a154f9760815cf7ab8ca811e12566e618f5c9bf42`。`python3 tools/run_checks.py` の17段階すべてPASS。reports/checks.jsonに実行時刻・終了コード・ログ・対象ソースのSHA、reports/m4_3_full_checks.logに中断前11段階、m4_3_resume_checks.logにその保持と残工程の結果。ソース一致を確認し、同版の23年度は全記録を保持して実際の終章保存から再開、残る11年度は新規Sessionから実行した。M2の6年度と年間3パターン・24奥義も完了済みの同版検証を保持した。
 
 | 検査 | 結果 | 証拠 |
 |---|---|---|
-| run_checks.py | 16段階PASS、C15再検証後の型ガードでは14段階保持・2段階更新 | checks.json / m4_2_type_guard/compatibility.json |
-| M1回帰 | 1887項目 PASS | `reports/m1_tests.json` |
-| UI構造・合成ポインター | 903項目 PASS | `reports/ui_tests.json` |
-| M2既存6系統 | 1189項目 PASS | `reports/m2_tests.json` |
-| 年間3パターン・24奥義 | 1835項目 PASS | `reports/m3_tests.json` |
-| M4既存12＋新規12系統・条件 | 22970項目 PASS | `reports/m4_all_tests.json` |
-| 原稿・レビュー・年度・条件 | M4の12名24年度の稿SHA/現版一致 | m4_evidence.json |
-| 保存 | M4 96件、現コンテンツ版の66件を保持・30件を更新 | m4_all_playthroughs.json |
-| 数値型と終章保存 | 101項目PASS、24終章保存の本文・状態/RNG往復 | m4_2_save_fix/probe.json |
-| 不正な型と正常保存の同値 | 129項目PASS、24終章保存の同値を保持 | m4_2_type_guard/probe.json |
-| 新6名の条件 | T/P504、出場252表示、競合・保留・期限・未完 | m4_Cxx_variants.json |
-| フォント | 1316文字、欠字0 | font_check.json |
-| 撮影準備 | 新26・旧M4 24・M3 22状態 | capture_m4_2_preparation.jsonほか |
-| 新規実描画 | 未実施、Museへ | prepare-only |
-| Web | 実PCKとZIPのSHA照合PASS | web_export.json |
-| ソースZIP | 検査対象とZIP各ファイルを照合 | source_archive.json（ZIP外） |
-| ブラウザ・永続保存・実機 | NOT_RUN | 利用者指定 |
+| M1回帰 | 1887項目 PASS | reports/m1_tests.json |
+| UI構造・合成ポインター | 903項目 PASS | reports/ui_tests.json |
+| M2既存6系統 | 1369項目 PASS | reports/m2_tests.json |
+| 年間3パターン・24奥義 | 1835項目 PASS | reports/m3_tests.json |
+| M4の34系統・追加12年度・条件 | 32369項目 PASS | reports/m4_all_tests.json |
 
-| 人物 | イベント数 | R / F通常コマンド数 | R / Fの夏結果 | 到達 |
-|---|---:|---:|---|---|
-| C09 今津 千歌音 | 21 | 1731 / 1728 | T2・P0 / T2・P0 | 両方成功・day365 |
-| C10 久寿川 すず | 21 | 1766 / 1766 | T2・P2 / T2・P2 | 両方成功・day365 |
-| C11 深江 こはる | 21 | 1702 / 1700 | T2・P0 / T2・P0 | 両方成功・day365 |
-| C12 桜川 ひなた | 21 | 1819 / 1819 | T2・P1 / T2・P1 | 両方成功・day365 |
-| C13 武庫川 なぎさ | 21 | 1736 / 1735 | T2・P1 / T2・P1 | 両方成功・day365 |
-| C15 雨宮 結衣 | 21 | 1818 / 1815 | T2・P0 / T2・P0 | 両方成功・day365 |
+新5名はID順に本文・統合・通常R/Fと両校団体全国不出場R/Fの4年度・条件・yomiyasuまで完了。制作途中版の証拠はm4_3_authoring、最終版はplaythrough_RTxx_R/F、m4_all_playthroughs、m4_independent_pathsへ分けた。新T/P420表示・出場210表示は条件検査。C16の期限・進路4希望・卒業、既存C15の実対戦差分を回帰。全48系統の完成や全T/Pへの実到達を示すものではない。
 
-原稿を完成させた順序と中断再開はm4_2_authoring/production.json、m4_2_restart/、m4_2_restart2/。撮影準備で検出したC15の保存読込問題と、数値比較1行の修正・互換性証拠はm4_2_save_fix/。完了済みの影響しない検証は元のソース証拠で保持し、C15の通常/両校不出場R/F、他22終章の再生、全12名の条件を再確認した。360/576名目枠を定義、216枠未制作。未到達T/PはUNRESOLVED。残り9名18系統・完成素材は未制作。期限切れの専用通知、quick画面、性能・ブラウザ等の制限はSTATE/TRACEABILITYに保持。
+撮影はprepare-only。M4-3の20、M4-2の26、M4-1の24、M3の22状態を準備し、新PNGは取得していない。Museの過去の実描画証拠は保持。フォント要求1324文字・欠字0。
 
-コンテンツ版 `1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110`。ソースダイジェスト `39576dbedb38bcdf870ed68e51388a125432ccfd92651af64c2581e12663f33e`。コミット待ち、公開・push・課金・外部送信なし。
+Web ZIPはネイティブで実PCKを読み、収録429イベント、日次会話、保存往復を確認し、ZIP内容を生成物へSHA照合した。reports/web_export.jsonを参照。ソースZIPはrelease/table-tennis-m4-3-source.zip。game/data/toolsと検査時ソースのSHA一致、およびZIP全エントリーと原本の照合はPASS。検査時ソース一致と全エントリー照合の詳細はreports/source_archive.jsonを参照する。
+
+環境はGodot 4.7.2.stable.official.ed1daf0bfと対応単一スレッドWebテンプレート。ブラウザは版照会のみ。ブラウザ実行・永続保存・通信断・実機・実タッチ・性能・完成音源の聴取は未実行。期限切れの専用画面通知とquick保存の画面操作は未実装。残る4名8系統、完成絵・音、PC最適化・正式native梱包は次工程。コミット待ち。
+
+再現はrelease/README.mdとgame/README.md。C17中断記録はm4_3_restart、最終回帰の中断記録はm4_3_checks_restart。同一ソースで全体検査が中断した場合だけ `python3 tools/run_checks.py --resume` を使う。旧本文版の保存は移行せず、元を保持して拒否する。

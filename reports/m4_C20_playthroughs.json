@@ -1,0 +1,451 @@
+{
+  "content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C20_COMMON_04",
+          "text": "二人で過ごす時間を、これからも作りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C20_R_02",
+          "text": "進路は各自で考え、連絡と再会は二人の希望で決める"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C20_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1741,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C20_END_R",
+        "id": "EN_C20_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C20",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT20_R.json",
+      "manuscript_sha256": "c2e3348eb20518323417c202bde1d9c3ea933a2c2d02f8eb5ce3f1fa258b5017",
+      "read_lines": 111,
+      "route_id": "RT20_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C20_COMMON_04",
+          "text": "日常も練習も送り合える友人になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C20_F_02",
+          "text": "前後の映像と見てほしい点を添え、各自が試した後に返す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C20_F_03",
+          "text": "互いの発見と迷いを送り合う友人でいる"
+        }
+      ],
+      "command_count": 1739,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C20_END_F",
+        "id": "EN_C20_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C20",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT20_F.json",
+      "manuscript_sha256": "c2e3348eb20518323417c202bde1d9c3ea933a2c2d02f8eb5ce3f1fa258b5017",
+      "read_lines": 109,
+      "route_id": "RT20_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C20_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は進路の相談と、二人で会う予定を同じ紙へ書きかけた。少し迷ってから、別々のページにする。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "高瀬くんに会いやすい所なら、と思うことはあるよ。でも、それだけで自分の続け方を決めたら、あとで君に任せたことにしそう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は会いたい。でも、鳴瀬がどんな環境で続けたいかも聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は競技を続けたい希望と、恋人として過ごしたい時間の両方を話した。どちらかを黙って相手に合わせることは望んでいない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "進路は自分で考えて相談する。その上で、連絡や再会は二人で決めたいな。君の希望も聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、何を一緒に決めるかを確かめた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったね。筑海の私とは違う経験として、話せることを聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "夏の指定個人戦は県ベスト8以上へ進み、全国個人戦には出場していない。手応えのあった所を残して、続けるために何を確かめるか選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は実際の出場記録を確かめ、個人の順位とペアの記録、戻る判断の変化を分けて話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194088,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_R:lines",
+      "sha256": "5b1d63e551b8166b3961d5f98be65cbbdd4fa77343a1b0cfcb7ddacc659cf4bc",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C20_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は進路の相談と、二人で会う予定を同じ紙へ書きかけた。少し迷ってから、別々のページにする。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "高瀬くんに会いやすい所なら、と思うことはあるよ。でも、それだけで自分の続け方を決めたら、あとで君に任せたことにしそう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は会いたい。でも、鳴瀬がどんな環境で続けたいかも聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は競技を続けたい希望と、恋人として過ごしたい時間の両方を話した。どちらかを黙って相手に合わせることは望んでいない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "進路は自分で考えて相談する。その上で、連絡や再会は二人で決めたいな。君の希望も聞かせて"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、何を一緒に決めるかを確かめた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったね。筑海の私とは違う経験として、話せることを聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "夏の指定個人戦は県ベスト8以上へ進み、全国個人戦には出場していない。手応えのあった所を残して、続けるために何を確かめるか選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は実際の出場記録を確かめ、個人の順位とペアの記録、戻る判断の変化を分けて話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194351,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_R:choices",
+      "sha256": "a8c924654767c41aaf292718c3f296866709b31940230f402c34dbf06cade1ef",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C20_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も自分のことを考えて話す。会いたい気持ちは、予定を相談する時に伝えよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "うん。私も会えるためだけに希望を変えたことにはしない。考えている途中の話も、聞いてほしい"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192736,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_R:response",
+      "sha256": "b6108ed6c33d01c093774ed612830ce4cb48d9effdfbf115203c68ce1aaa4573",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2469786,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT20_R:year_complete",
+      "sha256": "a7a82bfd762f55c5ae5f295217ade1e90f629b7e16d35b49f566f57981cb1f0c",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C20_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人が同じ映像に付けた印は、別の場所にあった。柚羽は自分が見てほしい所だけ説明しかけ、先に一毅の理由を聞く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "私は戻る足を見ていたけど、君は前の配球が気になったんだね。そこも残さないと、何を試したか伝わらないか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、何となく見てと言うだけでは返しにくいと思った。見てほしい所と、自分が考えたことを添えたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は助言を全部試す約束にはせず、各自が試す内容を選び、その後の話を返す方法を提案した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "離れていると、言った案がどうなったか分からないから。試さなかった時も、その理由が聞ける友人でいたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は映像を送る頻度だけでなく、返す内容まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったね。筑海の私とは違う経験として、話せることを聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "夏の指定個人戦は県ベスト8以上へ進み、全国個人戦には出場していない。手応えのあった所を残して、続けるために何を確かめるか選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は実際の出場記録を確かめ、個人の順位とペアの記録、戻る判断の変化を分けて話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194040,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_F:lines",
+      "sha256": "5f73a9e2b4435a25579225a38fbb4282a9b07b5531faf247d7912f3bdeeb1722",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C20_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人が同じ映像に付けた印は、別の場所にあった。柚羽は自分が見てほしい所だけ説明しかけ、先に一毅の理由を聞く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "私は戻る足を見ていたけど、君は前の配球が気になったんだね。そこも残さないと、何を試したか伝わらないか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、何となく見てと言うだけでは返しにくいと思った。見てほしい所と、自分が考えたことを添えたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は助言を全部試す約束にはせず、各自が試す内容を選び、その後の話を返す方法を提案した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "離れていると、言った案がどうなったか分からないから。試さなかった時も、その理由が聞ける友人でいたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は映像を送る頻度だけでなく、返す内容まで相談するかを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかったね。筑海の私とは違う経験として、話せることを聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "夏の指定個人戦は県ベスト8以上へ進み、全国個人戦には出場していない。手応えのあった所を残して、続けるために何を確かめるか選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "柚羽は実際の出場記録を確かめ、個人の順位とペアの記録、戻る判断の変化を分けて話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194303,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_F:choices",
+      "sha256": "04e202d564f77b545bf6efc78c5faa7c8bda1b0cd553014d0ea0e95c3191dadc",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C20_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、試すことは自分で選ぶ。試さなかった理由も隠さず返そう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C20",
+            "text": "うん。私も自分で選んで話す。感想をもらうだけで終わらず、次の練習につなげたい"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192588,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT20_F:response",
+      "sha256": "043d85cb547b122923f0d3259e1e9a1bbc849f6c1f257317d1d02f70d9303d64",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2469648,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT20_F:year_complete",
+      "sha256": "02b2977114bfa23fb8db2ff01184e68eaad98689e9725e213a070bc8c7de7824",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "status": "PASS"
+    }
+  ]
+}

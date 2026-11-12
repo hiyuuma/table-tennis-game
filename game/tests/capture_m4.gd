@@ -54,7 +54,8 @@ func capture(bot, page: String) -> void:
 func run() -> void:
 	dry = "--prepare-only" in OS.get_cmdline_user_args()
 	var second_batch := "--batch=m4-2" in OS.get_cmdline_user_args()
-	var prefix := "m4_2" if second_batch else "m4"
+	var third_batch := "--batch=m4-3" in OS.get_cmdline_user_args()
+	var prefix := "m4_3" if third_batch else ("m4_2" if second_batch else "m4")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	view = root
 	if dry:
@@ -64,6 +65,7 @@ func run() -> void:
 	app = Scene.instantiate()
 	view.add_child(app)
 	var owners: Array = ["C09","C10","C11","C12","C13","C15"] if second_batch else ["C02","C03","C04","C06","C07","C08"]
+	if third_batch: owners = ["C16","C17","C18","C19","C20"]
 	for owner in owners:
 		if owner not in app.master.annual.owners: continue
 		for mode in ["R","F"]:

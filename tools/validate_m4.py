@@ -3,7 +3,7 @@
 from pathlib import Path
 import hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
-TARGETS=['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15']
+TARGETS=['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20']
 def read(p):return json.loads((ROOT/p).read_text())
 def main():
  errors=[]; owners=[x for x in read('data/annual_rules.json')['items'][0]['owners'] if x in TARGETS]
@@ -32,6 +32,12 @@ def main():
    rid='RT'+owner[1:]+'_'+mode
    evidence=read('reports/playthrough_'+rid+'.json')
    if evidence.get('content_version')!=read('game/content/master/manifest.json')['content_version']:errors.append(rid+': needs regression on current content version')
+   if owner in ['C15','C16','C17','C18','C19','C20']:
+    separate=read(f'reports/m4_{owner}_both_absent_{mode}.json')
+    school=next(x['school_id'] for x in read('data/characters.json')['items'] if x['id']==owner)
+    if separate.get('method')!='calendar_commands_only' or separate.get('final_day')!=365 or separate.get('error') or not separate.get('ending_read') or not separate.get('ending',{}).get('success'):errors.append(rid+': incomplete nonqualification path')
+    if separate.get('content_version')!=evidence['content_version'] or separate.get('manuscript_sha256')!=digest:errors.append(rid+': nonqualification evidence stale')
+    if 'SCH_SHIOKAZE' in separate.get('national_schools',[]) or school in separate.get('national_schools',[]) or not separate.get('national_schools'):errors.append(rid+': both-school nonqualification not proven')
   records.append({'owner_id':owner,'manuscript_sha256':digest,'routes':['RT'+owner[1:]+'_R','RT'+owner[1:]+'_F']})
  report={'status':'FAIL' if errors else 'PASS','owners':records,'required_batch':TARGETS,'not_completed':[x for x in TARGETS if x not in owners],'errors':errors}
  (ROOT/'reports/m4_evidence.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

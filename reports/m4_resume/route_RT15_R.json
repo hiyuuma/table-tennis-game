@@ -1,5 +1,5 @@
 {
-  "content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+  "content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
   "paths": [
     {
       "choices": [
@@ -22,7 +22,7 @@
           "text": "俺も好きだ。恋人として付き合いたい"
         }
       ],
-      "command_count": 1818,
+      "command_count": 1818.0,
       "ending": {
         "G": "reached",
         "P": "P0",
@@ -38,6 +38,7 @@
       "evidence": "reports/playthrough_RT15_R.json",
       "manuscript_sha256": "cc14e616e7defc72710c0ffb5f85ea9112e9b40870b732cd00d87af2f0cab156",
       "read_lines": 114,
+      "reuse": "existing current-content full calendar; actual final-chapter save replayed to year end",
       "route_id": "RT15_R",
       "status": "PASS"
     }
@@ -117,7 +118,7 @@
     "res://tests/calendar_bot.gd.uid": "3577531e9cea91aaf502571946ead7ca97378370bae0a3cc4bce5b99a6281ec6",
     "res://tests/capture_m3.gd": "c3816b07e914565b483df3f8877fe2ba2869cdf0622ebfab8219bf93d284e564",
     "res://tests/capture_m3.gd.uid": "806d44f5da1dc4af6451b27f607b577cc8f5cade402953877291c0006caa0d29",
-    "res://tests/capture_m4.gd": "7f223f685ef73bceab9a3fa2f222c253ebf8f19b13abc6fd1a3ba3128399658c",
+    "res://tests/capture_m4.gd": "e1c600d40ab38631af16c94b9a9a339bbfd6ac558c7a040f8a3950bef753aa82",
     "res://tests/capture_m4.gd.uid": "90c06116ed4200784d53d98a120ee3e141a58ef28415356fead810eecf9c2453",
     "res://tests/capture_screens.gd": "e294111204c941785956a766a4e3a48559bbb4aaf2e045573dea4436959ca370",
     "res://tests/capture_screens.gd.uid": "0a2f27f136871370fbfba75d16cc7af738d7c60bbbb9d993548b784222f49faa",
@@ -129,9 +130,9 @@
     "res://tests/m3_bot.gd.uid": "e0d42ebae89fb06cde55f28a61aceec6c5b8cf091824eb9e2404af8fe0b65967",
     "res://tests/m3_runner.gd": "bbbb6d8c94a1ac13a279c7ffa61eff0487ce44e0866b8ab1ca9086e69bbc38ad",
     "res://tests/m3_runner.gd.uid": "b9ef9fddbb7254b6eefe362487b9acdd489c1c38dfb11fe5abea01a792a96c5e",
-    "res://tests/m4_bot.gd": "c6117ae59b1c6badf8e2b7d665ba3d85737f0117c05464afe9b6ff765fd0495f",
+    "res://tests/m4_bot.gd": "bad26728ee17e45f7f4c507d0a3d6217ede2c7e9590fbbae15790a7d807a77c7",
     "res://tests/m4_bot.gd.uid": "026988f0835e290a78ba44f83a8acf227cfb763f22d885f84b650676c6a537cd",
-    "res://tests/m4_runner.gd": "cbf375476c402c387bf5148364b7b6f9cf06e563ef10a130209870fc883652db",
+    "res://tests/m4_runner.gd": "6720050d8c702e1df2f0c59989c4626fec71a66ba4fb8b72e31f79d69f73244a",
     "res://tests/m4_runner.gd.uid": "b267cf0809a8017e200e926cec781e2183dec12a8452efcecd746cf89483de13",
     "res://tests/test_runner.gd": "89d707582cba24c05e23820f473debffeb690b1ee63cd34094f99642c2170d09",
     "res://tests/test_runner.gd.uid": "29243438386ef2e86e74cc8fcdb9cf2e30d77ecca06b17c323c64e71e666c9b7",
@@ -214,12 +215,13 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1194006,
+      "bytes": 1194006.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT15_R.json",
       "route": "RT15_R:lines",
-      "sha256": "5143f0754ecb52316ce67de66bc16cbc75d5886cd2e9ca9e768a8796080eff3b",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "69f03b5bbe9e64dc8ecb9f08175b8537e20572a384fdae0795517c0d45500a60",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -297,12 +299,13 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1194327,
+      "bytes": 1194327.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT15_R.json",
       "route": "RT15_R:choices",
-      "sha256": "dbf514ef49a233bf2928f4d2fb3ed5672f1456749f88d7d55f6f5fd8f3a816b1",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "3af43dca7b3e3fd2a67b04ff7256f2b5246dd081ca2e92db889846b855999d1c",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -326,12 +329,13 @@
         ],
         "stage": "response"
       },
-      "bytes": 1192164,
+      "bytes": 1192164.0,
       "date": "Y1-09-10",
       "phase": "event",
+      "reused_from": "reports/m4_resume/route_RT15_R.json",
       "route": "RT15_R:response",
-      "sha256": "7fd7ca060dcd6be3393e3d67df7f05a651efea0aa56ecc7707e2b114d37547b6",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "2f95d04ab6e8d174083edd049a12f24d0321112a013cfd6a29712761a341df13",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     },
     {
@@ -340,8 +344,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT15_R:year_complete",
-      "sha256": "1ad37ca88f9197a80284ef80ac229ef8f0f49a707478e0dac1b91d6e9c768bc3",
-      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "sha256": "66f16e52a969e4ef267566a4caa6770040411a736e77f381754ca076f0de858a",
+      "source_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
       "status": "PASS"
     }
   ],

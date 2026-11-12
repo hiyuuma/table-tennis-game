@@ -1,0 +1,228 @@
+{
+  "scope": "M4-3 sequential authoring and review; not automatic prose-quality approval",
+  "completed": [
+    {
+      "owner_id": "C16",
+      "completed_utc": "2026-11-12T11:40:33.000516+00:00",
+      "status": "PASS",
+      "events": 23,
+      "base_characters": 7786,
+      "manuscript_sha256": "7e3d5ada2f78db1cc1f52ad8f5ba710a9b5806df5702576961b14e6f514a3f06",
+      "authoring_content_version": "25c8423efef174922b33b9a51a6c349129701340be25335a7e13f905ca20a7b3",
+      "assertions": 1906,
+      "condition_assertions": 1817,
+      "verification_report": "reports/m4_C16_tests.json",
+      "routes": [
+        {
+          "route_id": "RT16_R",
+          "commands": 1772,
+          "T": "T2",
+          "P": "P1",
+          "ending": "EV_C16_END_R",
+          "read_lines": 131,
+          "evidence": "reports/playthrough_RT16_R.json",
+          "both_absent_evidence": "reports/m4_C16_both_absent_R.json",
+          "both_absent_commands": 1803
+        },
+        {
+          "route_id": "RT16_F",
+          "commands": 1768,
+          "T": "T2",
+          "P": "P1",
+          "ending": "EV_C16_END_F",
+          "read_lines": 128,
+          "evidence": "reports/playthrough_RT16_F.json",
+          "both_absent_evidence": "reports/m4_C16_both_absent_F.json",
+          "both_absent_commands": 1800
+        }
+      ],
+      "review": "reports/story_review/C16/review.md",
+      "production_evidence": {
+        "reports/m4_3_authoring/C16/m4_C16_tests.json": "32610d19a7041611f664cc01f233208f7f9a0e8acd5054d35b10281f9511857e",
+        "reports/m4_3_authoring/C16/m4_C16_playthroughs.json": "b3ff08e17cade4f4753a4ca677f763b78a46956d0d7f6103b5c997c108c2e5cb",
+        "reports/m4_3_authoring/C16/m4_C16_variants.json": "9777e5723cac513315e10fc65664491a55fb237d7dd73fb88fa92e3d86097484",
+        "reports/m4_3_authoring/C16/m4_independent_paths.json": "320dd272c5a73e3cb03180b26de261fe647899edc3c54c364df85211dc52a7e0"
+      }
+    },
+    {
+      "owner_id": "C17",
+      "completed_utc": "2026-11-12T11:59:19.776062+00:00",
+      "status": "PASS",
+      "events": 21,
+      "base_characters": 7051,
+      "manuscript_sha256": "53e0485f3b4573381f435773d21a04d15b34c6ab038a22a9b22ec325f640a1af",
+      "authoring_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "assertions": 1870,
+      "condition_assertions": 1791,
+      "verification_report": "reports/m4_C17_tests.json",
+      "routes": [
+        {
+          "route_id": "RT17_R",
+          "commands": 1837,
+          "T": "T2",
+          "P": "P0",
+          "ending": "EV_C17_END_R",
+          "read_lines": 115,
+          "evidence": "reports/playthrough_RT17_R.json",
+          "both_absent_evidence": "reports/m4_C17_both_absent_R.json",
+          "both_absent_commands": 1787
+        },
+        {
+          "route_id": "RT17_F",
+          "commands": 1832,
+          "T": "T2",
+          "P": "P0",
+          "ending": "EV_C17_END_F",
+          "read_lines": 110,
+          "evidence": "reports/playthrough_RT17_F.json",
+          "both_absent_evidence": "reports/m4_C17_both_absent_F.json",
+          "both_absent_commands": 1782
+        }
+      ],
+      "review": "reports/story_review/C17/review.md",
+      "production_evidence": {
+        "reports/m4_3_authoring/C17/execution.json": "0e7489842eaf9d041a79cb3240a1c08d641c03f5a31924473a1311e53a5c1a54",
+        "reports/m4_3_authoring/C17/run.log": "8d68292baba3b59d551ad16d68ac3d1f98878a5f5404c437b212ce107314010a",
+        "reports/m4_3_authoring/C17/m4_C17_tests.json": "3ad5f5a162b59c236e13d0bc1cf22755a5f8c3177085fc129173a0bdf707b280",
+        "reports/m4_3_authoring/C17/m4_C17_playthroughs.json": "a0f9cd6fc390a636348daf8b381b62a2a79d8b39d5e01f632f57ace1f74c801c",
+        "reports/m4_3_authoring/C17/m4_C17_variants.json": "e56dc5d16c208892f13e648da9c57957f2fe594d77c858e83aaa8da34d09ca1a",
+        "reports/m4_3_authoring/C17/m4_independent_paths.json": "1dc669b74b9ac835a2f7347a71379492c81d2be643400d703ea798cd2c27a140"
+      }
+    },
+    {
+      "owner_id": "C18",
+      "completed_utc": "2026-11-12T12:12:48.158906+00:00",
+      "status": "PASS",
+      "events": 21,
+      "base_characters": 7046,
+      "manuscript_sha256": "39891a4c2575d72a554521ce56f9fe3faa033747268a8ea6a4351e65cf159810",
+      "authoring_content_version": "097eb9c2db468f32040e4fe955540d700986727718e00fc7949cb3542d959780",
+      "assertions": 1870,
+      "condition_assertions": 1791,
+      "verification_report": "reports/m4_C18_tests.json",
+      "routes": [
+        {
+          "route_id": "RT18_R",
+          "commands": 1787,
+          "T": "T2",
+          "P": "P0",
+          "ending": "EV_C18_END_R",
+          "read_lines": 112,
+          "evidence": "reports/playthrough_RT18_R.json",
+          "both_absent_evidence": "reports/m4_C18_both_absent_R.json",
+          "both_absent_commands": 1784
+        },
+        {
+          "route_id": "RT18_F",
+          "commands": 1785,
+          "T": "T2",
+          "P": "P0",
+          "ending": "EV_C18_END_F",
+          "read_lines": 110,
+          "evidence": "reports/playthrough_RT18_F.json",
+          "both_absent_evidence": "reports/m4_C18_both_absent_F.json",
+          "both_absent_commands": 1782
+        }
+      ],
+      "review": "reports/story_review/C18/review.md",
+      "production_evidence": {
+        "reports/m4_3_authoring/C18/execution.json": "014f74b3be8c8e26294b3ff7fbc96f94ffdf7dc9ae8ef865414a6a111b0fef76",
+        "reports/m4_3_authoring/C18/run.log": "a22e4d1026bf8d9c1b6807ef58ae6562fef616501c7d29903f9d3e4d8492431c",
+        "reports/m4_3_authoring/C18/m4_C18_tests.json": "a71fc21604ae7fe755a6713fd8aaeea3dd1e34e3678ffe1ec904052f782b3832",
+        "reports/m4_3_authoring/C18/m4_C18_playthroughs.json": "56b83fb2adce5fed983600173b3a8294e62e27ccc2ebd559b801c847f2ebf596",
+        "reports/m4_3_authoring/C18/m4_C18_variants.json": "8d10d1c568294e2375085fb58857b10de55d56a6f108ed63a87ae729e9e4af1e",
+        "reports/m4_3_authoring/C18/m4_independent_paths.json": "1a179e43fe08b592cf6fee29808b93f9562cacb55d8e0c6edc27be973d047b2a"
+      }
+    },
+    {
+      "owner_id": "C19",
+      "completed_utc": "2026-11-12T12:25:43.841714+00:00",
+      "status": "PASS",
+      "events": 21,
+      "base_characters": 6902,
+      "manuscript_sha256": "f70346250d6e46f41685549402b607f4ae502d1fd5edd062e0681aa75a52a8f4",
+      "authoring_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "assertions": 1870,
+      "condition_assertions": 1791,
+      "verification_report": "reports/m4_C19_tests.json",
+      "routes": [
+        {
+          "route_id": "RT19_R",
+          "commands": 1835,
+          "T": "T2",
+          "P": "P2",
+          "ending": "EV_C19_END_R",
+          "read_lines": 112,
+          "evidence": "reports/playthrough_RT19_R.json",
+          "both_absent_evidence": "reports/m4_C19_both_absent_R.json",
+          "both_absent_commands": 1784
+        },
+        {
+          "route_id": "RT19_F",
+          "commands": 1831,
+          "T": "T2",
+          "P": "P2",
+          "ending": "EV_C19_END_F",
+          "read_lines": 108,
+          "evidence": "reports/playthrough_RT19_F.json",
+          "both_absent_evidence": "reports/m4_C19_both_absent_F.json",
+          "both_absent_commands": 1780
+        }
+      ],
+      "review": "reports/story_review/C19/review.md",
+      "production_evidence": {
+        "reports/m4_3_authoring/C19/execution.json": "097007341d8ae113d24570868e626f2f2edc25000936ed22a8825880526e90a6",
+        "reports/m4_3_authoring/C19/run.log": "d7288f4dc5f27ca68cd74102bf197295ebe4fd6a6f605c52d21310daa6b98703",
+        "reports/m4_3_authoring/C19/m4_C19_tests.json": "6857f2dd0244e12a48549c5ef63843c04848b4760d6671889a7e6420c29eaf49",
+        "reports/m4_3_authoring/C19/m4_C19_playthroughs.json": "9ac659457c6a8715d485dd3f5aa36c7cf9e53fa9afa96a269ce6e1f1e11ee43b",
+        "reports/m4_3_authoring/C19/m4_C19_variants.json": "c14b999acee0ff428b18d586ade3766c1124b76506cd2f2a9a20cc2d74544b62",
+        "reports/m4_3_authoring/C19/m4_independent_paths.json": "d79cdb00ef5fb6a49df7e5f91161aec8749b3a029f4f93c5c90242c31c7c8967"
+      }
+    },
+    {
+      "owner_id": "C20",
+      "completed_utc": "2026-11-12T12:38:09.956330+00:00",
+      "status": "PASS",
+      "events": 21,
+      "base_characters": 7207,
+      "manuscript_sha256": "c2e3348eb20518323417c202bde1d9c3ea933a2c2d02f8eb5ce3f1fa258b5017",
+      "authoring_content_version": "fb6b1b728ef853ddacf08074f41224843ccfc09a2b4ceadfe168de2f08f1d90f",
+      "assertions": 1870,
+      "condition_assertions": 1791,
+      "verification_report": "reports/m4_C20_tests.json",
+      "routes": [
+        {
+          "route_id": "RT20_R",
+          "commands": 1741,
+          "T": "T2",
+          "P": "P1",
+          "ending": "EV_C20_END_R",
+          "read_lines": 111,
+          "evidence": "reports/playthrough_RT20_R.json",
+          "both_absent_evidence": "reports/m4_C20_both_absent_R.json",
+          "both_absent_commands": 1783
+        },
+        {
+          "route_id": "RT20_F",
+          "commands": 1739,
+          "T": "T2",
+          "P": "P1",
+          "ending": "EV_C20_END_F",
+          "read_lines": 109,
+          "evidence": "reports/playthrough_RT20_F.json",
+          "both_absent_evidence": "reports/m4_C20_both_absent_F.json",
+          "both_absent_commands": 1781
+        }
+      ],
+      "review": "reports/story_review/C20/review.md",
+      "production_evidence": {
+        "reports/m4_3_authoring/C20/execution.json": "79468b9d35032356bc365f8876d4c0f8408a00dd232ad00bfb94441f4da1d423",
+        "reports/m4_3_authoring/C20/run.log": "e089c930a9da127297958b9103def570121a862be7c2b03e316b94a6196f7feb",
+        "reports/m4_3_authoring/C20/m4_C20_tests.json": "1dab807170ed70ba1159adefdeb0b5cbb7038b9095c5ada27ee5bd0a5b23691d",
+        "reports/m4_3_authoring/C20/m4_C20_playthroughs.json": "70d786ea488b4115d791ba282310ce512e28c5ccc87171ffb14b40f739b47959",
+        "reports/m4_3_authoring/C20/m4_C20_variants.json": "820d0effd0ae6fc4702b23be695cf6d73eab61cc604c1e96ef420f0a22fef0c9",
+        "reports/m4_3_authoring/C20/m4_independent_paths.json": "bf694c961bb91f5a3d3b9bb7d09549a036ff4bd142744ed420d97323f683ab64"
+      }
+    }
+  ]
+}

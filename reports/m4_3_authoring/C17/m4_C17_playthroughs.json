@@ -1,0 +1,439 @@
+{
+  "content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C17_COMMON_04",
+          "text": "用事がなくても、白河と二人で話したい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C17_R_02",
+          "text": "会いたい日と都合を伝え合い、返事を急がせない"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C17_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1837,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C17_END_R",
+        "id": "EN_C17_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C17",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT17_R.json",
+      "manuscript_sha256": "53e0485f3b4573381f435773d21a04d15b34c6ab038a22a9b22ec325f640a1af",
+      "read_lines": 115,
+      "route_id": "RT17_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C17_COMMON_04",
+          "text": "気づいたことも失敗も、友人として聞きたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C17_F_02",
+          "text": "相手の狙いを言い直して確かめてから、異論を話す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C17_F_03",
+          "text": "賛成も異論も、その理由を伝え合う友人でいる"
+        }
+      ],
+      "command_count": 1832,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C17_END_F",
+        "id": "EN_C17_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C17",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT17_F.json",
+      "manuscript_sha256": "53e0485f3b4573381f435773d21a04d15b34c6ab038a22a9b22ec325f640a1af",
+      "read_lines": 110,
+      "route_id": "RT17_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C17_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは、予定が合えば一毅と話したい日を挙げた。すぐに、忙しければいつでもよいと付け足し、自分の言葉に首をかしげる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "いつでもよいわけではありませんでした。この日に話せたらうれしいんです。でも、無理に空けてほしいという意味でもありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "希望を聞ける方が、俺も予定を話しやすい。俺が誘いたい時も、そう伝えるよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは一毅に認められるよう気を配るだけでは、自分が望む距離が伝わらないと話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "先輩の役に立つ質問がない日にも、二人で話したいです。私から誘うことも、断ることもあってよい関係にしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、返事の早さや会う回数だけで気持ちを決めず、どこまで約束するかを話し合った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届きませんでした。私は花篝の選手ですが、その経験を先輩がどう伝えるかに関心があります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "夏の指定個人戦は、花篝の選手としての県ベスト16の目標に届きませんでした。守備の学校だからと片づけず、自分が何を選んだかを振り返ります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは実際の出場記録を確かめ、起用と試合の結果、判断の改善を別々に話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194689,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_R:lines",
+      "sha256": "621387b4a55a4d41265d015f32a249ddae070f898b7bec7a95fff801577c9bc8",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C17_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは、予定が合えば一毅と話したい日を挙げた。すぐに、忙しければいつでもよいと付け足し、自分の言葉に首をかしげる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "いつでもよいわけではありませんでした。この日に話せたらうれしいんです。でも、無理に空けてほしいという意味でもありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "希望を聞ける方が、俺も予定を話しやすい。俺が誘いたい時も、そう伝えるよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは一毅に認められるよう気を配るだけでは、自分が望む距離が伝わらないと話した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "先輩の役に立つ質問がない日にも、二人で話したいです。私から誘うことも、断ることもあってよい関係にしたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、返事の早さや会う回数だけで気持ちを決めず、どこまで約束するかを話し合った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届きませんでした。私は花篝の選手ですが、その経験を先輩がどう伝えるかに関心があります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "夏の指定個人戦は、花篝の選手としての県ベスト16の目標に届きませんでした。守備の学校だからと片づけず、自分が何を選んだかを振り返ります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは実際の出場記録を確かめ、起用と試合の結果、判断の改善を別々に話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194952,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_R:choices",
+      "sha256": "54444bd4823ca5ed4f1e1cf50908b9e056399ba7a9af0c8bf1fb84f8deb3d453",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C17_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も希望を言う。返事を考える時間が要る時は、そう伝えよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "はい。よい後輩の返事を先に用意せず、私がどうしたいか話します"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193156,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_R:response",
+      "sha256": "5361e1d3b581630e04f416d5abebfe36507732fee5e0869038f9258c5cc737a3",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2471916,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT17_R:year_complete",
+      "sha256": "d8115705231322a138c22b203956143b62226e7eccd8a30c54c4fdcd8efd1b1a",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C17_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅がまひるの意見をまとめると、本人はすぐに違いますと答えた。けれど言い直そうとして、どの言葉がずれたのか説明しきれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "私も、先輩の意見を同じように短くしていたかもしれません。待つ卓球、とだけ呼んでいました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は待つ間に位置を変えるつもりだった。白河の攻め方にも、抜けている説明がありそうだ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるはメモを戻し、相手の考えを本人へ確かめてから異論を言う方法を提案した。礼儀として同意するためではない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "話が違うまま勝ち負けをつけるのは、もったいないです。相手の狙いを聞いた上で、私は違う、と言える相談にしたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届きませんでした。私は花篝の選手ですが、その経験を先輩がどう伝えるかに関心があります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "夏の指定個人戦は、花篝の選手としての県ベスト16の目標に届きませんでした。守備の学校だからと片づけず、自分が何を選んだかを振り返ります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは実際の出場記録を確かめ、起用と試合の結果、判断の改善を別々に話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194693,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_F:lines",
+      "sha256": "f0896d1d91b91f35c318de06333b1caf25aa499e5f032be13ac8e1fb06f96b14",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C17_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅がまひるの意見をまとめると、本人はすぐに違いますと答えた。けれど言い直そうとして、どの言葉がずれたのか説明しきれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "私も、先輩の意見を同じように短くしていたかもしれません。待つ卓球、とだけ呼んでいました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は待つ間に位置を変えるつもりだった。白河の攻め方にも、抜けている説明がありそうだ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるはメモを戻し、相手の考えを本人へ確かめてから異論を言う方法を提案した。礼儀として同意するためではない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "話が違うまま勝ち負けをつけるのは、もったいないです。相手の狙いを聞いた上で、私は違う、と言える相談にしたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届きませんでした。私は花篝の選手ですが、その経験を先輩がどう伝えるかに関心があります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "夏の指定個人戦は、花篝の選手としての県ベスト16の目標に届きませんでした。守備の学校だからと片づけず、自分が何を選んだかを振り返ります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "まひるは実際の出場記録を確かめ、起用と試合の結果、判断の改善を別々に話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194927,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_F:choices",
+      "sha256": "103db4e3dbfc65c86999a43d2ed9770bdf824824369ebf723abe5816764c4e66",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C17_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "分かったつもりなら、そこも直してもらおう。その後で自分の案を出す"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C17",
+            "text": "私もそうします。同じ結論にならなくても、何が違うかを持ち帰りたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1193352,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT17_F:response",
+      "sha256": "d824f7d3555305b75e0d3ca6b36cfdac7c0fee481d0653df5a528dfbff2064d8",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2471109,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT17_F:year_complete",
+      "sha256": "8053d9d0cef21a385738dbdc6a92c389725fec5fe9e056d5dbe41aaeb4fc4325",
+      "source_content_version": "c1a4e4a14bfdd0f5580809d49c1c23d034e1d255438cad89085f93c64a13be11",
+      "status": "PASS"
+    }
+  ]
+}

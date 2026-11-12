@@ -201,6 +201,9 @@ func result_fixture(base: Dictionary, owner: String, t: int, p: int) -> Dictiona
 	if p == 2:
 		if profile.p2.metric == "prefecture_rank": record.prefecture_rank = profile.p2.threshold
 		elif profile.p2.metric == "national_rank": record.national_rank = profile.p2.threshold
+		elif profile.p2.metric == "national_entry":
+			record.stage = "national"
+			record.national_rank = 32
 	check(Ledger.add_competition(s,record,master) == "","fixture personal accepted")
 	for id in master.annual.evaluation_owners: check(Ledger.record_personal_evaluation(s,id,Annual.evaluation(s,id,master),master) == "","fixture evaluation " + id)
 	check(Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners) == "","fixture freeze")
@@ -238,12 +241,12 @@ func encounter_tests(local: Array) -> void:
 	check(Story.fact(s,"encounter.C15.C07")=="lost","actual doubles inside a team encounter")
 	check(Story.fact(s,"encounter.C15.C14")=="not_played","a partner is not an opponent")
 
-func run_independent_path(mode: String) -> void:
+func run_independent_path(owner: String, mode: String) -> void:
 	var before := failures.size()
-	var bot := RouteBot.new(master,"C15",mode,20261111)
+	var bot := RouteBot.new(master,owner,mode,20261111)
 	bot.policy="both_absent"
 	var suffix := "R" if mode=="romance" else "F"
-	print("M4 INDEPENDENT C15_",suffix," both_absent")
+	print("M4 INDEPENDENT ",owner,"_",suffix," both_absent")
 	var frozen := ""
 	for i in range(14000):
 		var s: Dictionary=bot.session.state
@@ -252,27 +255,27 @@ func run_independent_path(mode: String) -> void:
 		if not bot.step():break
 		if i%100==0:await process_frame
 	var s: Dictionary=bot.session.state
-	check(bot.error=="" and s.day==365 and s.phase=="year_complete","C15 both_absent "+suffix+" complete year "+bot.error)
-	check(s.story.ending_read and s.story.ending.get("success",false),"C15 both_absent "+suffix+" successful final chapter")
-	check(frozen==canonical(s.summer),"C15 both_absent "+suffix+" summer frozen")
+	check(bot.error=="" and s.day==365 and s.phase=="year_complete",owner+" both_absent "+suffix+" complete year "+bot.error)
+	check(s.story.ending_read and s.story.ending.get("success",false),owner+" both_absent "+suffix+" successful final chapter")
+	check(frozen==canonical(s.summer),owner+" both_absent "+suffix+" summer frozen")
 	var national: Dictionary=s.year.school_results[1] if s.year.school_results.size()>1 else {}
-	check(not national.get("ranks",{}).has("SCH_SHIOKAZE") and not national.get("ranks",{}).has("SCH_A") and not national.is_empty(),"C15 both schools absent "+suffix)
-	check(Validator.validate(s,master)=="","C15 both_absent final state valid "+suffix)
-	check(bot.transcript.any(func(line):return line.text.contains("夕凪は夏の団体で全国出場に届いていません")),"C15 reads own-school nonqualification "+suffix)
+	check(not national.get("ranks",{}).has("SCH_SHIOKAZE") and not national.get("ranks",{}).has(master.person(owner).school_id) and not national.is_empty(),owner+" both schools absent "+suffix)
+	check(Validator.validate(s,master)=="",owner+" both_absent final state valid "+suffix)
+	if owner=="C15":check(bot.transcript.any(func(line):return line.text.contains("夕凪は夏の団体で全国出場に届いていません")),"C15 reads own-school nonqualification "+suffix)
 	var repo := Save.new(master,"user://m4_independent_"+suffix)
 	var saved: Dictionary=repo.save("manual1",s)
-	check(saved.ok,"C15 independent native save "+suffix)
-	if saved.ok:check(canonical(repo.read("manual1").state)==canonical(s),"C15 independent native RNG/state restore "+suffix)
+	check(saved.ok,owner+" independent native save "+suffix)
+	if saved.ok:check(canonical(repo.read("manual1").state)==canonical(s),owner+" independent native RNG/state restore "+suffix)
 	var evidence: Dictionary=bot.evidence()
 	evidence["daily_history"]=s.daily_history
 	evidence["summer"]=s.summer
 	evidence["national_schools"]=national.get("ranks",{}).keys()
 	evidence["content_version"]=master.manifest.content_version
-	evidence["manuscript_sha256"]=master.manifest.story_hashes["content/story/C15.json"]
+	evidence["manuscript_sha256"]=master.manifest.story_hashes["content/story/"+owner+".json"]
 	evidence["policy"]="both_absent"
-	var file := "m4_C15_both_absent_"+suffix+".json"
+	var file := "m4_"+owner+"_both_absent_"+suffix+".json"
 	write_report(file,evidence)
-	independent_paths.append({"mode":mode,"status":"PASS" if failures.size()==before else "FAIL","day":s.day,"ending":s.story.ending,"evidence":"reports/"+file,"national_schools":evidence.national_schools,"command_count":bot.commands.size()})
+	independent_paths.append({"owner_id":owner,"mode":mode,"status":"PASS" if failures.size()==before else "FAIL","day":s.day,"ending":s.story.ending,"evidence":"reports/"+file,"national_schools":evidence.national_schools,"command_count":bot.commands.size()})
 	write_report("m4_independent_paths.json",{"status":"PASS" if independent_paths.all(func(p):return p.status=="PASS") else "FAIL","content_version":master.manifest.content_version,"method":"calendar_commands_only; ordinary registrations, rest and visits, initial seed; no injected state","paths":independent_paths})
 
 func condition_tests() -> void:
@@ -408,14 +411,16 @@ func run() -> void:
 	check(master.load_all()=="","master load")
 	var args := OS.get_cmdline_user_args()
 	var filtered: Array = Array(args).filter(func(a):return a.begins_with("C"))
-	for id in ["C02","C03","C04","C06","C07","C08","C09","C10","C11","C12","C13","C15"]:
+	for id in ["C02","C03","C04","C06","C07","C08","C09","C10","C11","C12","C13","C15","C16","C17","C18","C19","C20"]:
 		if id in master.annual.owners and (filtered.is_empty() or id in filtered): selected_owners.append(id)
 	if selected_owners.is_empty() or not filtered.all(func(id):return id in selected_owners):
 		push_error("M4 requires at least one integrated owner; every requested owner must be selected")
 		quit(1)
 		return
 	if "--independent-only" in args:
-		for mode in ["romance","friendship"]:await run_independent_path(mode)
+		for owner in selected_owners:
+			if master.person(owner).group=="rival_player":
+				for mode in ["romance","friendship"]:await run_independent_path(owner,mode)
 		print("M4 INDEPENDENT RESULT ","PASS" if failures.is_empty() else "FAIL"," ",checks," assertions")
 		quit(0 if failures.is_empty() else 1)
 		return
@@ -449,8 +454,9 @@ func run() -> void:
 		for mode in ["romance","friendship"]:
 			if "--resume" in args and reuse_path(owner,mode): continue
 			await run_path(owner,mode)
-	if "C15" in selected_owners:
-		for mode in ["romance","friendship"]:await run_independent_path(mode)
+	for owner in selected_owners:
+		if master.person(owner).group=="rival_player":
+			for mode in ["romance","friendship"]:await run_independent_path(owner,mode)
 	condition_tests()
 	var suffix: String = selected_owners[0] if selected_owners.size()==1 else "all"
 	write_report("m4_"+suffix+"_playthroughs.json",{"method":"calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves","paths":paths,"saves":saves,"reused_routes":reused_routes,"content_version":master.manifest.content_version})

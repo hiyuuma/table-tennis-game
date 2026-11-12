@@ -110,6 +110,7 @@ def main():
         ('m4_evidence',[sys.executable,'tools/validate_m4.py']),
         ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
         ('m4_2_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-2']),
+        ('m4_3_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-3']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
     ]
     if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix:
@@ -149,7 +150,7 @@ def main():
             results.append(previous[name])
             print(name,'PASS (preserved completed evidence)',flush=True)
         else:
-            results.append(run(name,args,timeout=7200 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation') else 600)))
+            results.append(run(name,args,timeout=7200 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation','m4_3_capture_preparation') else 600)))
         persist(results)
     result=persist(results)
     (ROOT/'reports/checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

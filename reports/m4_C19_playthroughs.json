@@ -1,0 +1,451 @@
+{
+  "content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C19_COMMON_04",
+          "text": "二人で過ごしたい。何も思いつかない日にも"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C19_R_02",
+          "text": "冗談で隠さず希望と怖さを話し、相手の返事を聞く"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C19_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1835,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C19_END_R",
+        "id": "EN_C19_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C19",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT19_R.json",
+      "manuscript_sha256": "f70346250d6e46f41685549402b607f4ae502d1fd5edd062e0681aa75a52a8f4",
+      "read_lines": 112,
+      "route_id": "RT19_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C19_COMMON_04",
+          "text": "うまくいかなかった話もできる友人になりたい"
+        },
+        {
+          "choice_id": "review_together",
+          "date": "Y1-09-10",
+          "event_id": "EV_C19_F_02",
+          "text": "説明する役を交代し、再現したものとの違いを聞き合う"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C19_F_03",
+          "text": "感覚を一緒に言葉へ変えていく友人でいる"
+        }
+      ],
+      "command_count": 1831,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C19_END_F",
+        "id": "EN_C19_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C19",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT19_F.json",
+      "manuscript_sha256": "f70346250d6e46f41685549402b607f4ae502d1fd5edd062e0681aa75a52a8f4",
+      "read_lines": 108,
+      "route_id": "RT19_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C19_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は二人の予定を相談する前に、誘う時の怖さを話した。相手を楽しませる言い方なら、自分の希望を隠してもよい気がしていたという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "うまく言えなかった時も、そのまま聞いてほしい。笑いに変えないと気まずくなる関係にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、すぐに気の利いた答えを返せない時がある。考えてから答えてもいいかな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依はうなずいた。自分が傷つかない答えを先に約束してもらうことと、怖い気持ちを話せることは違うと考えていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "断られるのは怖い。でも、好きな答えしか言えないようにしたいわけじゃない。高瀬くんの希望も聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は次の誘い方を選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。そこで見えたことを、話せる範囲で聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "夏の指定個人戦で一勝の目標を満たし、県ベスト8以上にも進めた。工夫を結果につなげられたのはうれしい。難度を下げて残した形も覚えておく"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は実際の出場記録を確かめ、試した工夫の成否と公式戦の結果を別々に話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194205,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_R:lines",
+      "sha256": "5ad62fd4e9281fa92da5a68848f7f3d75b98d6e3f1979d1202dac312c7f3e778",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C19_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は二人の予定を相談する前に、誘う時の怖さを話した。相手を楽しませる言い方なら、自分の希望を隠してもよい気がしていたという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "うまく言えなかった時も、そのまま聞いてほしい。笑いに変えないと気まずくなる関係にはしたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、すぐに気の利いた答えを返せない時がある。考えてから答えてもいいかな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依はうなずいた。自分が傷つかない答えを先に約束してもらうことと、怖い気持ちを話せることは違うと考えていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "断られるのは怖い。でも、好きな答えしか言えないようにしたいわけじゃない。高瀬くんの希望も聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は次の誘い方を選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。そこで見えたことを、話せる範囲で聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "夏の指定個人戦で一勝の目標を満たし、県ベスト8以上にも進めた。工夫を結果につなげられたのはうれしい。難度を下げて残した形も覚えておく"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は実際の出場記録を確かめ、試した工夫の成否と公式戦の結果を別々に話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194468,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_R:choices",
+      "sha256": "0cf6c7d09d18611fbd5e7cb226eb86a0f127748d370b7b6510552b975253bc52",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C19_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "うまい言い方じゃなくても聞く。俺も自分の返事を、ごまかさず伝える"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "私もそうする。怖い時に怖いって言っても、話を終わりにしないでいられたらうれしい"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192829,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_R:response",
+      "sha256": "2c7e271476d4964f1c611809cd67636fb45486be3cab5715feb4cd0fd798fb5f",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2471127,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT19_R:year_complete",
+      "sha256": "f652c416ee3b763f29e971351b114001b9eaa82a149c7d3b6b76ccff2f947bc1",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C19_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は同じ説明から描いた図を見比べた。芽依が一方的に教えているつもりになると、一毅の図を早く直したくなるという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "でも、何でそう見えたか聞かずに直したら、私の言葉がどこで違ったか分からないね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も自分の動きなら説明できると思っていた。伝える側を交代してみたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は再現できた所とできなかった所を、互いに聞き返す方法を提案した。相手の感じ方を間違いとして片づけず、何を変えたら近づくかを試す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "面白い説明を考えるのも好き。でも、分かったふりをされるより、そこ違うって言ってくれる友達がいいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、分からない所を自分からも聞き返すという提案に、どう答えるか考えた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。そこで見えたことを、話せる範囲で聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "夏の指定個人戦で一勝の目標を満たし、県ベスト8以上にも進めた。工夫を結果につなげられたのはうれしい。難度を下げて残した形も覚えておく"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は実際の出場記録を確かめ、試した工夫の成否と公式戦の結果を別々に話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194145,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_F:lines",
+      "sha256": "0fda006acd6cf5b9b3e42de14d8cc19f2a1c29848abaef4abbdf71747b391388",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C19_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は同じ説明から描いた図を見比べた。芽依が一方的に教えているつもりになると、一毅の図を早く直したくなるという。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "でも、何でそう見えたか聞かずに直したら、私の言葉がどこで違ったか分からないね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も自分の動きなら説明できると思っていた。伝える側を交代してみたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は再現できた所とできなかった所を、互いに聞き返す方法を提案した。相手の感じ方を間違いとして片づけず、何を変えたら近づくかを試す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "面白い説明を考えるのも好き。でも、分かったふりをされるより、そこ違うって言ってくれる友達がいいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、分からない所を自分からも聞き返すという提案に、どう答えるか考えた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "汐風は夏の団体で全国に出場し、優勝には届かなかった。そこで見えたことを、話せる範囲で聞きたいな"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "夏の指定個人戦で一勝の目標を満たし、県ベスト8以上にも進めた。工夫を結果につなげられたのはうれしい。難度を下げて残した形も覚えておく"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "芽依は実際の出場記録を確かめ、試した工夫の成否と公式戦の結果を別々に話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194408,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_F:choices",
+      "sha256": "ebf6aded301c7f1c8dd3fd62a451a6defb8f256ee103d74a125be5d17eb28287",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "review_together",
+        "event_id": "EV_C19_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "交代しよう。伝わらなかった所を、教える側だけの失敗にも聞く側だけのせいにもしない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C19",
+            "text": "うん。図でも言葉でも、違いが見えたら持ってこよう。私も高瀬くんの説明を確かめる"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192747,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT19_F:response",
+      "sha256": "66243b24adef61ec427c7457cc6faa9b5f5253d62dee9df6bbcea5260451a8f1",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2470708,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT19_F:year_complete",
+      "sha256": "6b132c3b756e09b14ce2543ddbbe5fea4293fa6d114b603871393eeec1c9521c",
+      "source_content_version": "93cfea5d754397732c27d2e2510efd0361277e1a07d669f5a2a7dd5fa5b7cc96",
+      "status": "PASS"
+    }
+  ]
+}

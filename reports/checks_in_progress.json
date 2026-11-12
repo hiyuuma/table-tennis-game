@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-12T11:22:16.008430+00:00",
+  "timestamp_utc": "2026-11-12T16:21:21.848517+00:00",
   "checks": [
     {
       "name": "input_validation_run",
@@ -7,7 +7,7 @@
         "/usr/bin/python3",
         "tools/validate_inputs.py"
       ],
-      "started_utc": "2026-11-12T08:38:39.986151+00:00",
+      "started_utc": "2026-11-12T14:53:10.566144+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/input_validation_run.log"
@@ -19,7 +19,7 @@
         "tools/sync_data.py",
         "--check"
       ],
-      "started_utc": "2026-11-12T08:38:40.366774+00:00",
+      "started_utc": "2026-11-12T14:53:10.705323+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/data_sync_check.log"
@@ -30,7 +30,7 @@
         "/usr/bin/python3",
         "tools/build_content_ledger.py"
       ],
-      "started_utc": "2026-11-12T08:38:40.989448+00:00",
+      "started_utc": "2026-11-12T14:53:10.971183+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/content_ledger.log"
@@ -41,7 +41,7 @@
         "/usr/bin/python3",
         "tools/validate_story.py"
       ],
-      "started_utc": "2026-11-12T08:38:41.380725+00:00",
+      "started_utc": "2026-11-12T14:53:11.147160+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/story_validation.log"
@@ -52,7 +52,7 @@
         "/usr/bin/python3",
         "tools/validate_m3.py"
       ],
-      "started_utc": "2026-11-12T08:38:41.724666+00:00",
+      "started_utc": "2026-11-12T14:53:11.310421+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m3_data_validation.log"
@@ -64,7 +64,7 @@
         "tools/extract_m3_text.py",
         "--check"
       ],
-      "started_utc": "2026-11-12T08:38:41.996179+00:00",
+      "started_utc": "2026-11-12T14:53:11.422881+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m3_text_binding.log"
@@ -79,7 +79,7 @@
         "--editor",
         "--import"
       ],
-      "started_utc": "2026-11-12T08:38:42.331675+00:00",
+      "started_utc": "2026-11-12T14:53:11.677144+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/godot_import.log"
@@ -94,7 +94,7 @@
         "--script",
         "res://tests/test_runner.gd"
       ],
-      "started_utc": "2026-11-12T08:38:54.840883+00:00",
+      "started_utc": "2026-11-12T14:53:18.271795+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m1_tests.log"
@@ -109,7 +109,7 @@
         "--script",
         "res://tests/ui_runner.gd"
       ],
-      "started_utc": "2026-11-12T08:39:00.625180+00:00",
+      "started_utc": "2026-11-12T14:53:21.071823+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/ui_tests.log"
@@ -124,7 +124,7 @@
         "--script",
         "res://tests/m2_runner.gd"
       ],
-      "started_utc": "2026-11-12T08:43:53.105652+00:00",
+      "started_utc": "2026-11-12T14:55:42.368544+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m2_tests.log"
@@ -139,7 +139,7 @@
         "--script",
         "res://tests/m3_runner.gd"
       ],
-      "started_utc": "2026-11-12T09:49:23.074445+00:00",
+      "started_utc": "2026-11-12T15:07:52.144893+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m3_tests.log"
@@ -156,7 +156,7 @@
         "--",
         "--resume"
       ],
-      "started_utc": "2026-11-12T10:18:53.075650+00:00",
+      "started_utc": "2026-11-12T15:49:46.035323+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m4_tests.log"
@@ -167,7 +167,7 @@
         "/usr/bin/python3",
         "tools/validate_m4.py"
       ],
-      "started_utc": "2026-11-12T11:19:23.222418+00:00",
+      "started_utc": "2026-11-12T16:18:03.071350+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m4_evidence.log"
@@ -179,7 +179,7 @@
         "tools/capture_m4.py",
         "--prepare-only"
       ],
-      "started_utc": "2026-11-12T11:19:26.758410+00:00",
+      "started_utc": "2026-11-12T16:18:08.727028+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m4_capture_preparation.log"
@@ -193,10 +193,24 @@
         "--batch",
         "m4-2"
       ],
-      "started_utc": "2026-11-12T11:19:56.808845+00:00",
+      "started_utc": "2026-11-12T16:18:38.099665+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m4_2_capture_preparation.log"
+    },
+    {
+      "name": "m4_3_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-3"
+      ],
+      "started_utc": "2026-11-12T16:19:08.646192+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_3_capture_preparation.log"
     },
     {
       "name": "m3_capture_preparation",
@@ -205,7 +219,7 @@
         "tools/capture_m3.py",
         "--prepare-only"
       ],
-      "started_utc": "2026-11-12T11:20:27.437629+00:00",
+      "started_utc": "2026-11-12T16:19:34.109845+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m3_capture_preparation.log"
@@ -213,17 +227,17 @@
   ],
   "current_stage": null,
   "source_files": {
-    "game/README.md": "7f09a5dd08eca89f1708ca7b0862f3d2dd1f8ad611691ebbc77f30525dcb74ca",
+    "game/README.md": "71a2934018027ce2e9f5dbd053a6017b69ac884ccb124cb134fb359bd622e5a7",
     "game/assets/ASSET_MANIFEST.json": "d433f8eb6ea6c5f4f0084dd11861620d5a3a60843d26ee77f236ac59da4e1c74",
-    "game/assets/fonts/ClubSans.otf": "7d8aaf6f9dcef972358b100bb94f62653d4a54c5908138354ef977b68f5b742a",
+    "game/assets/fonts/ClubSans.otf": "0d0e3967a2dd787bb83dd7b2bc3d4d15d661504c8099d57da34c2096efe4e9f0",
     "game/assets/fonts/ClubSans.otf.import": "75938db27e35f36af06fad92a56a01dddafa45ef2eef503bf1fbae1a17f3473d",
-    "game/assets/fonts/LICENSE.txt": "6c7513a898b7676909dbaf2ed134794a6fb82236f3381d163f5f0f4ba6fe4c3e",
-    "game/content/master/annual_rules.json": "81bc94df2b36d5b2e1bdf461b6a2f6f57012b2d078e3931ca9aedf026517f697",
+    "game/assets/fonts/LICENSE.txt": "0f1ab67ab92e91ebf8491a059aec1446f8e3f13d619c2f91e49b1842f516020b",
+    "game/content/master/annual_rules.json": "3c9461b5cdcfecb486a140eb0f6955c1252cd9ca545c81c71dd1de5888540c35",
     "game/content/master/balance_defaults.json": "62ad8779e0459f5ae5b457863e81e7b498b76ddf56c492dc31713a99efe6a6cd",
     "game/content/master/calendar.json": "29ebd5557f86ef966dbc24ef3939067aafd3d56ef0c21c1f1699ecf346798e6e",
     "game/content/master/characters.json": "ee3222c220b4a31c6deb863a1d2f6426dcf8dcf2ee6e0723fc48b5ccff72289a",
     "game/content/master/feature_traceability.json": "22878e3a9d01af1f08306a6a7d6b39fbd3a6e4e06ff166c08265dbf0265647f1",
-    "game/content/master/manifest.json": "855e7ab36086a17e018da5a98c785473b002debf973f6de4c4057ff771333064",
+    "game/content/master/manifest.json": "84dc4275dc34e103fa975a6241f2fdf5bca3bc09cf29776dce3b4ec8279c28a3",
     "game/content/master/objective_runtime.json": "433aea9c04cf6ceb7c94f71fd9d77a07aaa3ce74cb5efc32f63b5dca0a114596",
     "game/content/master/relationships.json": "aecf34f0f4a34f01c475f0ed3a99374ceda16ff138ec9bc99a214063a0ee024a",
     "game/content/master/result_profiles.json": "3ef7bfb424a406e20c9ceb7a009906a28a59b3e89759702d32b29c6dddb6afaa",
@@ -248,6 +262,11 @@
     "game/content/story/C13.json": "4eaacbeaf4feb088cc9a4938dc5b3395fc018937dbcd63bcca13edb2c53d1a1f",
     "game/content/story/C14.json": "2c4e57be26f6b2747ef9b1fa78b06fb7c496818d455bf5313fbe1b4b4b8b560e",
     "game/content/story/C15.json": "cc14e616e7defc72710c0ffb5f85ea9112e9b40870b732cd00d87af2f0cab156",
+    "game/content/story/C16.json": "7e3d5ada2f78db1cc1f52ad8f5ba710a9b5806df5702576961b14e6f514a3f06",
+    "game/content/story/C17.json": "53e0485f3b4573381f435773d21a04d15b34c6ab038a22a9b22ec325f640a1af",
+    "game/content/story/C18.json": "39891a4c2575d72a554521ce56f9fe3faa033747268a8ea6a4351e65cf159810",
+    "game/content/story/C19.json": "f70346250d6e46f41685549402b607f4ae502d1fd5edd062e0681aa75a52a8f4",
+    "game/content/story/C20.json": "c2e3348eb20518323417c202bde1d9c3ea933a2c2d02f8eb5ce3f1fa258b5017",
     "game/content/story/C24.json": "681185cc7e55bb9ea89b913dc7b3c420732541bb3c59414dfe8266c60c0e4f89",
     "game/content/story/team.json": "6dc4fbc6c15ebc977ffbac9c2dd0c783483ac1f35beec1ee0cbccd53b71aff06",
     "game/export_presets.cfg": "5d792b3ef3749b236aea109c344a6122fa59600edbd3884203a753473951c87e",
@@ -325,7 +344,7 @@
     "game/tests/calendar_bot.gd.uid": "3577531e9cea91aaf502571946ead7ca97378370bae0a3cc4bce5b99a6281ec6",
     "game/tests/capture_m3.gd": "c3816b07e914565b483df3f8877fe2ba2869cdf0622ebfab8219bf93d284e564",
     "game/tests/capture_m3.gd.uid": "806d44f5da1dc4af6451b27f607b577cc8f5cade402953877291c0006caa0d29",
-    "game/tests/capture_m4.gd": "7f223f685ef73bceab9a3fa2f222c253ebf8f19b13abc6fd1a3ba3128399658c",
+    "game/tests/capture_m4.gd": "e1c600d40ab38631af16c94b9a9a339bbfd6ac558c7a040f8a3950bef753aa82",
     "game/tests/capture_m4.gd.uid": "90c06116ed4200784d53d98a120ee3e141a58ef28415356fead810eecf9c2453",
     "game/tests/capture_screens.gd": "e294111204c941785956a766a4e3a48559bbb4aaf2e045573dea4436959ca370",
     "game/tests/capture_screens.gd.uid": "0a2f27f136871370fbfba75d16cc7af738d7c60bbbb9d993548b784222f49faa",
@@ -337,16 +356,16 @@
     "game/tests/m3_bot.gd.uid": "e0d42ebae89fb06cde55f28a61aceec6c5b8cf091824eb9e2404af8fe0b65967",
     "game/tests/m3_runner.gd": "bbbb6d8c94a1ac13a279c7ffa61eff0487ce44e0866b8ab1ca9086e69bbc38ad",
     "game/tests/m3_runner.gd.uid": "b9ef9fddbb7254b6eefe362487b9acdd489c1c38dfb11fe5abea01a792a96c5e",
-    "game/tests/m4_bot.gd": "c6117ae59b1c6badf8e2b7d665ba3d85737f0117c05464afe9b6ff765fd0495f",
+    "game/tests/m4_bot.gd": "bad26728ee17e45f7f4c507d0a3d6217ede2c7e9590fbbae15790a7d807a77c7",
     "game/tests/m4_bot.gd.uid": "026988f0835e290a78ba44f83a8acf227cfb763f22d885f84b650676c6a537cd",
-    "game/tests/m4_runner.gd": "cbf375476c402c387bf5148364b7b6f9cf06e563ef10a130209870fc883652db",
+    "game/tests/m4_runner.gd": "6720050d8c702e1df2f0c59989c4626fec71a66ba4fb8b72e31f79d69f73244a",
     "game/tests/m4_runner.gd.uid": "b267cf0809a8017e200e926cec781e2183dec12a8452efcecd746cf89483de13",
     "game/tests/test_runner.gd": "89d707582cba24c05e23820f473debffeb690b1ee63cd34094f99642c2170d09",
     "game/tests/test_runner.gd.uid": "29243438386ef2e86e74cc8fcdb9cf2e30d77ecca06b17c323c64e71e666c9b7",
     "game/tests/ui_runner.gd": "0a90e06b9a1a9ace47148f88d60a1be39c990220ea0bcf1778f305f6eaf6bdd3",
     "game/tests/ui_runner.gd.uid": "ec73aea5cabc948dd8892f9a083ccd0ba5e5cd87355640b9eedd958525d17251",
     "data/README.md": "83a63ae95f63af919ab0d768330af177018a838075e78588fcd8a6b628416237",
-    "data/annual_rules.json": "15fccac515034aad343aab9a755e35ecf7a2ba08f3a3cf34370e90b38b76fc14",
+    "data/annual_rules.json": "540a9234cacc328b091efe1eecd1799ea90407ba81ce48f5ed1e39422f334c20",
     "data/balance_defaults.json": "02573e3026cce364580b0add6586a4820a068b7fde81de40f3dc18af11050733",
     "data/characters.json": "a4044b0a9e3f2bbbb2d792f5713f8f54a5f952255413df1166cddcf70b8a5734",
     "data/feature_traceability.json": "1706f2fa397dfd801fb2bbc4ec74481aa2a6f760161b0a471f9f36c27a910c9e",
@@ -359,23 +378,23 @@
     "data/skill_runtime.json": "e87a5c0088b5d2cba19ae847526e0010c3339f818314b690390ff5da67d5fbfd",
     "data/skills.json": "4e320d976b1bef3346718206e4cab90dd5a0a08db9ccfeeea906ab7cbe46f34f",
     "data/support_players.json": "dc2f1b4d0e5ec5c745cb3ad1afe0244ee777bee4fd3ee8c76513aa145fd53f98",
-    "tools/build_content_ledger.py": "9aaf16be4b6348408d8029282e1bd122730f8c7c8826de6c7a69f3f5af6f78ec",
-    "tools/build_font.py": "0bce8877fef6c39902f1d8d25ca871585df3de2c671933761890b02e21db2e5d",
+    "tools/build_content_ledger.py": "2372e7b2a186d380aa330af006a084dc54ebb74120ff1844ed871ad609dd1424",
+    "tools/build_font.py": "b7dc97cf5537d9af6ed8704fde86505eea33b4d755a62a6af7b9f9007fa599cd",
     "tools/capture_m2.py": "8e6a02fb6455996caf6ac2b61da156b04458f1c00c505ad94475cb3f057b897c",
     "tools/capture_m3.py": "9dc192a8bf1d75575c9866b75264a7376ccebc33b2c62296a62f0928a3f03ce8",
-    "tools/capture_m4.py": "2efec75ffb859ff3128327c3d524753c8dbfa2db508dfd89a3a4edbfd09ba441",
-    "tools/export_web.py": "a600394ae95aa40abdac925ff75e47c2fb899bb9d492069b4e0567477b751a47",
+    "tools/capture_m4.py": "41d34c6769acf75134078b755566e1616da7dc460815fff388c61366af07482f",
+    "tools/export_web.py": "8e0ed54777c49e65d2d8e22754333aa7a0bef699d7e9c8ac05770dc3d7562122",
     "tools/extract_m3_text.py": "658bf1d7f86d0b56805449102adca68f6868ec206ac1a6316e6b3fdf85e4eb73",
-    "tools/godot_pck_probe.gd": "7d8adca010385bdf2d6ca8b2adc401a51d56b323a613417737e51c1fa18cd1a1",
-    "tools/package_source.py": "33df634506ada1dd4ee6e359f09a1fd557552122a54f8d2087e1dd99268ea872",
+    "tools/godot_pck_probe.gd": "cce7bc803dc0a0b2bd0dc034d20e91b2f040c5a857ab1c20a6e7ba17c79cf2d6",
+    "tools/package_source.py": "0b5e7e2b18f77054037fc215ba28ca831857046875e20d1989484088d48fd608",
     "tools/probe_browser.mjs": "63b2cc539191bd2b541f8e42f765306e3dce9082c4d736fc0b2eb3a2bdec35e8",
     "tools/probe_environment.py": "1422be74f75f666c2a36be897a6b6800d2fbc713a30f20cd0576aab8dca5f4c6",
-    "tools/run_checks.py": "a5f23ce9d9074021775b4075c2ecb8c9f3869f0ed730a85e4c855b51231b7c45",
+    "tools/run_checks.py": "691203802db92545caf9ae91d0ead66dd109aceb913184c9cd6b9ef4cf69097b",
     "tools/sync_data.py": "8ddb96ceaf403c61b4a81656205654032d0d6a3cbb49896265ad6bcddf321754",
     "tools/validate_inputs.py": "7e5a69acad8ff25dfd608f204d4308a7ab0e3bffa05f763f232a866390f632e4",
     "tools/validate_m3.py": "5b37a980d2f93371ba1053988382cd9a33ee1dc83abaa92619465299947415e2",
-    "tools/validate_m4.py": "bef7599370b28e24e132a29532db08098741fe4e253657c85eef37024ca05e55",
-    "tools/validate_story.py": "4e9169ebeed7b352d77d7009d317d562c5bc24a890a9ae8766d16aa001a83bb4"
+    "tools/validate_m4.py": "9c4460f8f38a0ab4e9c8a1df9e86a767afb93d0bec2d1e0674bd58d6a33e510e",
+    "tools/validate_story.py": "178cb917907d3a0064bf2c4fce7bcc51dbab4c8055e4b9ad769757baabe9751c"
   },
-  "source_digest": "28293309b8d522e454f4fb0ea19ef9b81f794029fb894a7d19a604fcc0c03384"
+  "source_digest": "effe5bf4da4b6e1a887ae71a154f9760815cf7ab8ca811e12566e618f5c9bf42"
 }
