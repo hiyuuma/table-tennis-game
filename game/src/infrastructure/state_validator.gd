@@ -2,6 +2,7 @@ extends RefCounted
 const State = preload("res://src/domain/game_state.gd")
 const Daily = preload("res://src/domain/daily_resolver.gd")
 const Ledger = preload("res://src/domain/result_ledger.gd")
+const M3 = preload("res://src/infrastructure/m3_state_validator.gd")
 const M2 = preload("res://src/infrastructure/m2_state_validator.gd")
 
 static func number(value, low: float, high: float) -> bool:
@@ -18,14 +19,14 @@ static func validate(data, master) -> String:
 	var s: Dictionary = data
 	var template: Dictionary = State.create(master)
 	if not same_keys(s, template): return "保存データの必須項目が不足、または未知の項目があります。"
-	if s.save_schema_version != 2 or s.content_version != master.manifest.content_version or s.game_version != "0.2.0":
+	if s.save_schema_version != 3 or s.content_version != master.manifest.content_version or s.game_version != "0.3.0":
 		return "保存版・コンテンツ版が異なります。元データは保持されます。"
 	for key in template:
 		if template[key] is Dictionary and not s[key] is Dictionary: return "辞書形式が不正です: " + key
 		if template[key] is Array and not s[key] is Array: return "一覧形式が不正です: " + key
 		if template[key] is String and not s[key] is String: return "文字列形式が不正です: " + key
 	if not integer(s.day, 0, int(master.rules.playable_days)) or not integer(s.revision, 0, 1000000): return "日付・更新番号が範囲外です。"
-	if s.phase not in ["planning", "daily_result", "match_ready", "match", "match_result", "event", "year_complete"]: return "処理段階が不正です。"
+	if s.phase not in ["planning", "daily_result", "match_ready", "match", "match_result", "event", "tournament_ready", "year_complete"]: return "処理段階が不正です。"
 	if (s.phase == "year_complete") != (s.day == master.rules.playable_days): return "年度の終了状態が不整合です。"
 	if s.game_year != ("Y2" if s.day >= 275 else "Y1"): return "ゲーム年度が不正です。"
 	if not s.prepared_support is bool: return "準備状態が不正です。"
@@ -41,7 +42,7 @@ static func validate(data, master) -> String:
 		if p.character_id != id or not p.attributes is Dictionary or not same_keys(p.attributes, template.players[id].attributes): return "選手・能力IDが不正です。"
 		for value in p.attributes.values():
 			if not number(value, 0, 100): return "能力が範囲外です。"
-		if not number(p.fatigue, 0, 100) or p.condition not in master.rules.condition_factors or p.activity not in ["active", "restricted", "absent", "retired"]: return "選手の状態が不正です。"
+		if not number(p.fatigue, 0, 100) or p.condition not in master.rules.condition_factors or p.activity not in ["active", "restricted", "absent", "retired", "graduated"]: return "選手の状態が不正です。"
 		if p.style_profile not in master.balance.match.style_weights: return "戦型が不正です。"
 	if not same_keys(s.relationships, template.relationships) or not same_keys(s.skills, template.skills): return "対象・奥義所有者が不正です。"
 	for id in s.relationships:
@@ -115,13 +116,14 @@ static func validate(data, master) -> String:
 		var error := validate_match(s.match, master)
 		if error != "": return error
 	elif s.phase in ["match", "match_result"]: return "試合状態がありません。"
-	return M2.validate(s, master)
+	var error := M2.validate(s, master)
+	return error if error != "" else M3.validate(s, master)
 
 static func validate_match(m: Dictionary, master) -> String:
 	var required := ["id", "home_id", "away_id", "official", "kind", "phase", "points", "games", "completed_games", "first_server", "point_index", "winner", "cp", "next_cheer_point", "active_cheer", "timeouts_left", "cheer_history", "log"]
 	if not required.all(func(key): return m.has(key)): return "試合の必須項目が不足しています。"
 	if not m.id is String or not m.official is bool: return "試合ID・公式区分が不正です。"
-	if m.home_id != master.rules.practice_home_id or m.away_id != master.rules.practice_away_id or m.kind not in ["singles", "doubles"] or m.official != false: return "交流試合の参加者・種目が不正です。"
+	if master.person(m.home_id).get("group") != "home_player" or master.person(m.away_id).get("group") != "rival_player" or m.kind not in ["singles", "doubles"] or m.official != false: return "交流試合の参加者・種目が不正です。"
 	if m.phase not in ["between_points", "finished"]: return "試合段階が不正です。"
 	if not integer(m.first_server, 0, 1) or not integer(m.winner, -1, 1): return "サーバー・勝者が不正です。"
 	for pair in [m.points, m.games]:

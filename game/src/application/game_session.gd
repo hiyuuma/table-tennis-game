@@ -6,12 +6,17 @@ const Cheer = preload("res://src/domain/cheer_resolver.gd")
 const Ledger = preload("res://src/domain/result_ledger.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 const Skill = preload("res://src/domain/skill_service.gd")
+const Tournament = preload("res://src/domain/tournament_service.gd")
+const Progression = preload("res://src/domain/progression_service.gd")
+const Profile = preload("res://src/domain/profile_service.gd")
+var profile: Dictionary
 var master
 var state: Dictionary
 
-func _init(master_data, seed_value: int = 20261111) -> void:
+func _init(master_data, seed_value: int = 20261111, viewing_profile: Dictionary = {}) -> void:
 	master = master_data
 	state = State.create(master, seed_value)
+	profile = Profile.create(master) if viewing_profile.is_empty() else viewing_profile.duplicate(true)
 
 func command(kind: String, payload: Dictionary = {}) -> Dictionary:
 	return {"id": "%d:%d:%s" % [state.day, state.revision, kind], "day": state.day,
@@ -33,6 +38,7 @@ func dispatch(cmd: Dictionary) -> Dictionary:
 		return {"ok": false, "error": error}
 	state.processed_commands[cmd.id] = true
 	state.revision = int(state.revision) + 1
+	if cmd.kind in ["resolve_day", "advance_event", "skip_read", "learn_skill"]: Profile.collect(profile, state, master)
 	return {"ok": true, "duplicate": false}
 
 func _apply(kind: String, payload: Dictionary) -> String:
@@ -40,6 +46,34 @@ func _apply(kind: String, payload: Dictionary) -> String:
 	if kind in planning_commands and state.phase != "planning":
 		return "計画を選べるのは朝です。"
 	match kind:
+		"register_team": return Tournament.configure(state, "team", payload, master)
+		"register_individual": return Tournament.configure(state, str(payload.get("kind", "")), payload, master)
+		"substitute": return Tournament.substitute(state, str(payload.get("outgoing", "")), str(payload.get("incoming", "")), master)
+		"advance_tournament": return Tournament.advance_teams(state, master)
+		"career": return Progression.career(state, str(payload.get("owner_id", "")), str(payload.get("choice", "")), master)
+		"start_skill_task":
+			var owner: String = str(payload.get("owner_id", ""))
+			if state.phase != "planning" or not state.skills.has(owner) or state.skills[owner].skill_task != "not_started": return "未着手の奥義課題を朝に選んでください。"
+			state.skills[owner].skill_task = "in_progress"
+		"learn_skill": return Skill.learn(state, str(payload.get("owner_id", "")), master)
+		"skip_read":
+			if state.phase != "event" or not Profile.can_skip(profile, state.story.active): return "未読の本文や選択肢はスキップできません。"
+			var active: Dictionary = state.story.active.duplicate(true)
+			while state.phase == "event" and state.story.active.event_id == active.event_id and state.story.active.stage == active.stage:
+				var error := Story.advance(state, master)
+				if error != "": return error
+		"support_owner":
+			if state.phase not in ["planning", "tournament_ready"] or payload.get("owner_id") not in ["C24", "C25"]: return "支援役は試合前に1名選んでください。"
+			state.year.support_owner = payload.owner_id
+		"practice_lineup":
+			if state.phase not in ["planning", "match_ready"]: return "交流試合の出場者は開始前に選んでください。"
+			if not payload.get("home") is Array or not payload.get("away") is Array or payload.home.size() not in [1,2] or payload.home.size() != payload.away.size(): return "交流試合は双方同じ人数で指定してください。"
+			for side in ["home", "away"]:
+				var used := {}
+				for owner in payload[side]:
+					if master.person(str(owner)).get("group") != ("home_player" if side == "home" else "rival_player") or used.has(owner): return "交流試合の出場者が不正です。"
+					used[owner] = true
+			state.year.practice_lineup = payload.duplicate(true)
 		"select_route":
 			return Story.select_route(state, str(payload.get("owner_id", "")), str(payload.get("mode", "")), master)
 		"advance_event": return Story.advance(state, master)
@@ -59,6 +93,8 @@ func _apply(kind: String, payload: Dictionary) -> String:
 		"personal_entry":
 			if state.phase != "planning" or Story.date(state, master) >= master.annual.dates.singles or not payload.get("enter") is bool: return "個人戦の参加希望は5月19日までに選べます。"
 			state.year.personal_entry = payload.enter
+			if payload.enter and "C05" not in state.year.registrations.singles: state.year.registrations.singles.append("C05")
+			if not payload.enter: state.year.registrations.singles.erase("C05")
 		"support_attendance":
 			if state.phase != "planning" or not payload.get("attend") is bool: return "同行は朝に決めます。"
 			state.year.support_attending = payload.attend
@@ -99,19 +135,23 @@ func _apply(kind: String, payload: Dictionary) -> String:
 				state.plan.training = state.weekly_plans[str(state.day)].duplicate(true)
 		"start_match":
 			if state.phase != "match_ready": return "練習試合の日ではありません。"
-			var entrants: Array = ["C05", "C10", "C14", "C15"] if Story.date(state, master) == master.annual.dates.doubles_exchange else [master.rules.practice_home_id, master.rules.practice_away_id]
-			for id in entrants:
+			var lineup: Dictionary = state.year.practice_lineup
+			if lineup.is_empty(): lineup = {"home":["C05","C10"],"away":["C14","C15"]} if Story.date(state, master) == master.annual.dates.doubles_exchange else {"home":[master.rules.practice_home_id],"away":[master.rules.practice_away_id]}
+			for id in lineup.home + lineup.away:
 				if state.players[id].activity != "active" or state.players[id].fatigue >= master.balance.recovery.activity_restriction_threshold:
 					return "活動制限のため試合に出られません。欠場として記録できます。"
-			state.match = Match.create(state, master)
-			if Story.date(state, master) == master.annual.dates.doubles_exchange:
-				state.match = Match.create_pairs(state, master, ["C05", "C10"], ["C14", "C15"])
+			state.match = Match.create_pairs(state, master, lineup.home, lineup.away)
 			state.phase = "match"
 		"absent_match":
 			if state.phase != "match_ready": return "試合開始前のみ欠場できます。"
-			var entry := practice_entry(master.rules.practice_home_id, "absent", "not_played", [])
-			var error := Ledger.add_competition(state, entry, master)
-			if error != "": return error
+			var lineup: Dictionary = state.year.practice_lineup
+			if lineup.is_empty(): lineup = {"home":["C05","C10"],"away":["C14","C15"]} if Story.date(state, master) == master.annual.dates.doubles_exchange else {"home":[master.rules.practice_home_id],"away":[master.rules.practice_away_id]}
+			for owner in lineup.home + lineup.away:
+				var unavailable: bool = state.players[owner].activity != "active" or state.players[owner].fatigue >= master.balance.recovery.activity_restriction_threshold
+				var entry := practice_entry(owner, "absent" if unavailable or owner in lineup.home else "bench", "not_played", [])
+				entry.discipline = "doubles" if lineup.home.size() == 2 else "singles"
+				var error := Ledger.add_competition(state, entry, master)
+				if error != "": return error
 			state.phase = "daily_result"
 			Story.begin_pending(state, master)
 		"point":

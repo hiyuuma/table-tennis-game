@@ -1,4 +1,5 @@
 extends RefCounted
+const Skill = preload("res://src/domain/skill_service.gd")
 ## Declarative facts and allowlisted effects. Text is never executable.
 
 static func date(state: Dictionary, master) -> String:
@@ -18,10 +19,13 @@ static func fact(state: Dictionary, key: String):
 		"year": return state.year.get(parts[1])
 		"entry":
 			for record in state.competition_records:
-				if record.owner_id == parts[1] and record.get("series_id") == "SUMMER_SINGLES": return record.entry_status
+				if record.owner_id == parts[1] and record.get("goal_series",record.get("series_id")) == state.year.goal_series.get(parts[1], ""): return record.entry_status
 			return "not_entered"
 		"school":
-			return not state.year.school_results.is_empty() and state.year.school_results[0].champion == "SCH_A"
+			var school: String = parts[1].trim_suffix("_qualified")
+			for result in state.year.school_results + state.year.regional_results:
+				if result.id != "SUMMER_TEAM_NATIONAL" and result.id.begins_with("SUMMER_TEAM_") and result.ranks.has(school): return result.champion == school
+			return false
 	return null
 
 static func matches(state: Dictionary, condition: Dictionary) -> bool:
@@ -50,7 +54,7 @@ static func common_count(state: Dictionary, owner: String) -> int:
 static func route_error(state: Dictionary, owner: String, mode: String, master) -> String:
 	if state.phase != "planning": return "主要ルートは朝に選べます。"
 	if state.focus_character_id != "": return "この周回の主対象は確定済みです。"
-	if owner not in master.annual.owners or mode not in ["romance", "friendship"]: return "この人物の個別本文はまだ制作中です。"
+	if owner not in master.annual.owners or mode not in ["romance", "friendship"]: return "この人物の個別本文は未制作です。"
 	var today := date(state, master)
 	if today < master.annual.route_open or today > master.annual.route_deadline: return "主要ルートを選べる期間は5月1日から9月30日です。"
 	var relation: Dictionary = state.relationships[owner]
@@ -78,17 +82,7 @@ static func eligible(state: Dictionary, event: Dictionary, master) -> bool:
 	return true
 
 static func skill_ready(state: Dictionary, owner: String, master) -> bool:
-	var spec: Dictionary = master.find("skill_runtime", "SK" + owner.substr(1))
-	var relation: Dictionary = state.relationships[owner]
-	if relation.bond < spec.bond or relation.trust < spec.trust or state.skills[owner].skill_task == "not_started": return false
-	if state.players.has(owner) and state.players[owner].activity != "active": return false
-	var task: Dictionary = spec.task
-	if task.has("training_menu"):
-		return state.year.training_days.get(task.training_menu, 0) >= task.minimum_days
-	if task.has("rival_training_days"): return state.year.rival_training_days >= task.rival_training_days
-	if task.has("verified_reports"):
-		return state.year.analysis_reports.filter(func(r): return r.get("verified", false)).size() >= task.verified_reports
-	return false
+	return Skill.ready(state, owner, master)
 
 static func candidates(state: Dictionary, owner: String, master) -> Array:
 	var found: Array = []
@@ -191,7 +185,10 @@ static func complete(state: Dictionary, event: Dictionary, master) -> String:
 		if choice.choice_id == active.choice_id:
 			for effect in choice.effects: apply_effect(state, effect)
 	for effect in event.effects: apply_effect(state, effect)
-	state.story.completed[event.event_id] = {"day": state.day, "date": date(state, master), "choice_id": active.choice_id}
+	var response: Array = []
+	for choice in event.choices:
+		if choice.choice_id == active.choice_id: response = choice.response_lines.duplicate(true)
+	state.story.completed[event.event_id] = {"day": state.day, "date": date(state, master), "choice_id": active.choice_id, "lines":rendered_lines(state, event), "response_lines":response,"view_context":{"T":state.summer.T,"P":state.summer.personal[event.owner_id].P if event.owner_id != "" else null}}
 	state.event_history.append(event.event_id)
 	if event.type == "ending":
 		var owner: String = event.owner_id

@@ -1,88 +1,84 @@
-# M2実装とAPI
+# M3実装とAPI
 
-Godot 4.7.2 / GDScript / Compatibility、ゲーム0.2.0。起動・操作は `../release/README.md`。C05・C14・C24の6系統が今回の実装範囲。残る21名42系統は本文未制作。
+Godot 4.7.2 / GDScript / Compatibility、ゲーム0.3.0。起動と画面操作は `../release/README.md`。24名のシステムを実装し、本文はM2のC05・C14・C24の6系統を維持する。残る21名42系統の本文はM4で制作する。
 
 | 境界 | ファイル | 責任 |
 |---|---|---|
-| 入力 | `../data/`、`../tools/sync_data.py` | JSONとハッシュを生成。生成先masterを手で編集しない |
-| 本文 | `content/story/{C05,C14,C24,team}.json` | 原稿正本。話者ID、条件、選択、許可済み効果。マニフェストにもハッシュを含める |
-| マスター | `src/infrastructure/master_data.gd` | ID結合、所有者・参照、コンテンツ版確認 |
-| 状態 | `src/domain/game_state.gd` | 22選手、24対象の関係・G・奥義課題・交際・T/Pを分離 |
-| 日次 | `src/domain/daily_resolver.gd`、`training_resolver.gd` | 行動と練習の独立入力、小数成長、疲労、処理済み日次ID |
-| 物語 | `src/domain/story_resolver.gd` | 条件、優先、保留、台詞・応答・既読、ルート、結末を解決 |
-| 年間 | `src/domain/annual_service.gd` | 大会、夕凪の独立育成、分析活動、3名の目標評価、8/31固定 |
-| 奥義 | `src/domain/skill_service.gd` | 所有者、課題、種目、CP、サーブ、ペア合意、支援観測・回数 |
-| 試合 | `match_simulator.gd`、`match_rules.gd` | 得点1回に乱数1回、デュース、3ゲーム先取、ペア・団体の最小進行 |
-| 声援 | `cheer_resolver.gd` | 得点間、対象、CP、間隔、期限 |
-| 記録 | `result_ledger.gd` | 競技・活動、夏・秋冬・練習、出場区分を分離。マネ競技を拒否 |
-| コマンド | `src/application/game_session.gd` | 日付・revision・ID確認、複製状態への原子的適用、失敗時は原状維持 |
-| 保存 | `save_repository.gd`、`state_validator.gd`、`m2_state_validator.gd` | schema 2、数値の完全往復、会話位置・版・参照・型検証、前世代 |
-| 表示 | `src/ui/` | コマンドを送信。計算結果を描画。仮の図形絵 |
+| 入力 | `../data/`、`../tools/sync_data.py` | JSONとハッシュを生成。masterを手で編集しない |
+| 本文 | `content/story/{C05,C14,C24,team}.json` | M2の64イベントの正本。話者ID・条件・選択・許可済み効果 |
+| マスター | `src/infrastructure/master_data.gd` | ID結合・索引・コンテンツ版 |
+| 状態・コマンド | `src/domain/game_state.gd`、`src/application/game_session.gd` | G・奥義課題・交際・T/Pを分離。revision・ID・日付を検査し、複製へ原子的に適用 |
+| 日次・育成 | `daily_resolver.gd`、`training_resolver.gd` | 主人公行動と練習の独立入力、小数成長、疲労、日次の重複排除 |
+| 年間 | `annual_service.gd`、`progression_service.gd` | 日程、6校の活動と乱数、仕事、引退・進路・卒業 |
+| 大会 | `tournament_service.gd` | 手動登録・オーダー・交代、5地域の予選、全国、秋冬 |
+| 評価 | `objective_service.gd`、`result_ledger.gd` | 全24名の本人P、汐風のT、夏固定と年度末評価、所属・種目・職務の分離 |
+| 奥義・試合 | `skill_service.gd`、`match_simulator.gd`、`match_rules.gd` | 24奥義の条件・CP・効果・期限、得点ごとの決定的な処理 |
+| 物語・既読 | `story_resolver.gd`、`profile_service.gd` | 条件・保留・選択、読了本文の回想、同じ本文だけのスキップ |
+| 保存 | `save_repository.gd`、`profile_repository.gd`、`state_validator.gd`、`m2_state_validator.gd`、`m3_state_validator.gd` | ゲームschema 3・プロフィールschema 1、型・版・参照・前世代・破損元保持 |
+| 数値の直列化 | `deterministic_json.gd` | 小数の完全往復と、保存前後で同じ得点ログハッシュ |
+| 表示 | `src/ui/` | コマンドを送信し、計算結果を表示。幅700px以上はワイドモード |
 
-## コマンドの呼び方
+## コマンド
 
-M1の入口を維持する。`Session.new(master, seed)`、`session.command(kind, payload)`、`session.dispatch(command)`。戻り値は `{ok, error?, duplicate?}`。同IDは再実行せず、古い日付・revision・不正入力は状態・ログ・乱数を変更しない。描画速度は送信間隔だけを変える。
+既存入口を維持する。`Session.new(master, seed, profile)` のseedとprofileは省略可能。`session.command(kind, payload)` と `session.dispatch(command)` を使う。戻り値は `{ok, error?, duplicate?}`。同じIDは再実行せず、不正な日付・revision・入力は状態・乱数・プロフィールを変更しない。
 
 ```text
-plan_actions({actions:["visit_C05"], night:"journal"})
-plan_training({primary:"TR_TACTICS", secondary:"TR_REVIEW", intensity:"light", rest_ids:[], focus:{}})
-resolve_day → daily_result → next_day
-交流を予約した日: resolve_day → event → advance_event / choose_event → daily_result
-交流試合の日: resolve_day → match_ready → start_match → point / cheer / skill → match_result
-試合後に会話がある日: match_result → event → match_result
-3/31の読了後: next_day → year_complete
+plan_actions → plan_training → resolve_day → daily_result → next_day
+会話: event → advance_event / choose_event / skip_read
+交流試合: match_ready → start_match → point / cheer / skill → match_result
+団体大会: tournament_ready → register_team / substitute / advance_tournament
+3/31の結末読了後: next_day → year_complete
 ```
 
-休日の主要行動は2枠。`reserve_week`は練習7日分、`copy_plan`は前日の練習。編集途中のUI選択はメモリーに保持し、確定済み計画を保存する。試合は得点単位で処理し、ラリー図形は確定ログの演出。声援選択時は自動進行を停止する。
-
-| M2追加コマンド | payload / 制約 |
+| M3追加コマンド | payloadと制約 |
 |---|---|
-| `select_route` | `{owner_id:"C05", mode:"romance"}` / friendshipも可。朝、5/1〜9/30、共通4、絆50、信頼40。恋愛は共通04でinterest。1名1系統 |
-| `advance_event` | 台詞または選択後の応答を1行進める。末尾を読んでから効果を1回反映 |
-| `choose_event` | `{choice_id:"respect"}` 等。choices段階のみ。条件を再確認 |
-| `defer_event` | 会話の先頭だけ。翌日の解決へ保留。結末は保留不可 |
-| `request_friendship` | 恋愛系統・信頼50・12/31までの朝。相談を予約するだけ。本人同意で変更し、友情のイベントは別途必要 |
-| `skill` | `{owner_id:"C05"}` / C24。得点間・習得済・CP2・各固有条件。他校C14はAIのみ |
-| `personal_entry` | `{enter:false}`。5/19までの朝、桜の個人戦参加希望。未出場を敗北にしない |
-| `support_attendance` | `{attend:false}`。朝、支援役の同行を指定 |
+| `register_team` | `{roster:[ID...],order:[[S1],[S2],[D1,D2],[S3],[S4]],withdrawn:false}`。朝または各回戦前。5〜12名、Sは1人1枠、SとDの兼任可、欠員は空配列 |
+| `substitute` | `{outgoing:ID,incoming:ID}`。活動可能な汐風選手へ交代。起用済み選手との重複は拒否 |
+| `register_individual` | `{kind:"singles"/"doubles"/"open",entries:[ID...]}`。Dはペア配列。朝、夏は5/19まで、秋冬は9/1〜11/19 |
+| `advance_tournament` | 団体の1回戦を進める。各対戦は3勝で打ち切る。最終回戦後に記録を確定 |
+| `practice_lineup` | `{home:[ID...],away:[ID...]}`。交流試合の前に双方同人数の1名または2名を選ぶ |
+| `support_owner` | `{owner_id:"C24"/"C25"}`。朝または試合前に支援役を選ぶ |
+| `start_skill_task` | `{owner_id:ID}`。朝に本人の奥義課題を開始。物語のGは変更しない |
+| `learn_skill` | `{owner_id:ID}`。朝、絆60・信頼50と本人課題を検査。R/Fの性能差なし |
+| `career` | `{owner_id:ID,choice:"study"/"competition"/"work"/"undecided"}`。高3の10/1〜卒業前の朝に希望を記録 |
+| `skip_read` | 既読と同じevent/stage/choice/本文だけを進める。選択肢と未読の結果差分では拒否 |
 
-## 本文と状態
+M2のselect_route、request_friendship、advance_event、choose_event、defer_event、skill、personal_entry、support_attendanceは継続する。主要ルートの解禁は本文のある3名に限る。既存のpersonal_entryは桜の個人登録と同期する。
 
-`story.active`はevent_id / stage（lines・choices・response）/ index / choice_id / 描画対象lines。本文はコードとして実行しない。条件factと比較演算、effectsは許可集合のみ。保存内の本文はマスターで再計算した本文と照合する。
+## 年間と評価
 
-`pending_events`は優先度順に読み、条件不一致は理由を記録して次の交流で再提示する。共通・個別・奥義の多くは同等の再配置が可能。固定結末は期限を持つ。既読はevent_idごとに1回。主対象・route_mode、romance_status、friendship_status、growth_status、skill_taskは別領域。主要ルートを選んだだけで交際・友情成立にはならない。
+4/1〜翌3/31の365日。5/20個人予選、6/15団体予選、8/5個人全国、8/10団体全国、8/31夏固定、9/1引退、11/20秋冬個人、12/5秋冬団体、3/1卒業、3/31年度末評価。交流試合は4/7・7/15・11/15で、編成に応じてS/Dを決める。
 
-原稿台帳は `../reports/content_ledger.json`。原資料 `data/routes.json` のoutlineを完成本文と扱わない。描画は仮素材。回想での全文再生・既読スキップ・周回プロフィールはM3/M4の残作業。
+6校は日数・練習履歴・学校の乱数を別に持つ。他校は独立したメニューと休養判断で育成し、学校内の課題から奥義を習得する。汐風と夕凪は兵庫、他4校は京都・愛知・福岡・神奈川で予選に出る。各地域の団体優勝校が全国へ、個人は予選上位4枠から全国へ進む初期ルール。32枠を埋める匿名選手はSUP/NPCSCH名前空間に置き、人物30名・学校6校の正本には追加しない。
 
-## 年間進行・成績・奥義
+Tは汐風団体だけを参照する。Pは `objective_runtime.json` の本人・学校・対象種目・対象シリーズと一致する公式記録から評価する。実勝利・獲得ゲーム・順位を区別し、未出場・欠場・控え・棄権を実勝利に変えない。C24は検証済み分析報告と選手への説明、C25は準備・連絡・分担・引継ぎと企画改善を評価する。夏は全24名を固定し、秋冬は別記録、年度末は全24名の評価と夏のPを併記する。
 
-4/1〜翌3/31の365日。5/20個人県大会、6/15団体県予選、8/10全国団体、8/31夏固定、9/1高3引退、11/20秋冬個人大会。4/7・7/15はシングルス交流、11/15はダブルス交流。3/25から成功最終章、3/31に個別未完または主対象未選択の年度末を読む。結末後も残りの日と記録・保存へ進める。
+奥義の正本は `skill_runtime.json`。CP2・1対戦1回・1〜3得点の効果、能力補正合計20%上限を維持する。団体の支援奥義はマネージャー合計1回。C25は準備済みのゲーム間に基礎休息4へ20%を加え、最大4.8の疲労を回復する。他校の発動は所属校AIが判断する。恋愛感情・起用判断・技術指導は別状態。
 
-公式大会は32枠の点計算から勝者を決める最小の自動進行。団体はS1・S2・D・S3・S4の3勝で打切り、残りを未実施とする。名前つきの30人物を増やさず、匿名補助選手をSUP名前空間に置く。手動登録・大会別オーダー・交代・全他校のAIはM3。ダブルスは能力平均と弱い側の引継ぎ・連携の補正を持つ得点モデルで、打球ごとの物理計算ではない。
+高3のC02・C03・C04・C16は引退後に公式戦から外れる。進路未定でも年度を終えられる。引退後は相談、卒業後は年度末まで連絡でき、個別の卒業本文はM4で追加する。
 
-Tは汐風団体だけを参照。PはRP05/RP14の夏季個人順位（P1県16、P2県4）と、RP24の分析報告2件の提出・事後検証、選手2人への説明・試行・確認を自動評価する。C14の所属校結果は別に残す。C24に競技能力・打球・勝利数を作らない。秋冬は別記録で夏の値を変更しない。今回 `freeze_summer` の通常進行で判定済みとする範囲は3名。残る21名のPはnullのままで、全24判定完了とはしない。旧記録APIの引数省略時は全24名の判定を要求する。
+## 回想と保存
 
-SK05は配球練習5日・共通課題・絆60/信頼50から習得し、自分のサーブのシングルスで使用。SK14は夕凪での練習と実演、ダブルスの連携50・相棒の合意で使用。夕凪AIには日数120の独立した学校内習得経路もある。SK24は検証済み報告2件の課題と交流から習得。同行・準備・4得点の観測後、1対戦1回の支援。未来の乱数を参照せず、観測済みの4得点だけから説明する。映像共有時には0.06の学習補助が働く。数値の正本はdataのruntimeデータ。
+`story.completed` に実際に読んだ本文・返答・T/Pを残し、profileに本文ハッシュ別で集める。回想の操作はゲームコマンドを送らず、日付・能力・乱数・成績を変えない。次の周回へ持ち越すのは閲覧履歴、見た奥義と結末のIDで、進行状態は新規作成する。
 
-## 保存
+ゲームはschema 3 / 0.3.0 / 同一コンテンツハッシュのみ読み込む。旧schema 1・2は自動移行せず、元ファイルを保持して拒否。保存先は `table-tennis-game-m3`、上限8 MiB。手動20・auto3・quickのAPI、原子的置換、正常な前世代、破損元の保持を継続する。quickの画面操作は未実装。
 
-schema 2 / ゲーム0.2.0 / コンテンツハッシュ一致のみ読込み可能。schema 1の自動移行はせず、元ファイルを保持する。保存先は `user://` の `table-tennis-game-m2`。M1の保存先を上書きしない。手動20・auto3・quickのAPI、原子的置換、正常な前世代、破損元の保持を維持する。quickの画面操作は後続。
+プロフィールは `user://profile-m3.json`、schema 1、上限4 MiB。別コンテンツ版と原稿にない本文は拒否する。ゲーム保存の読込みでプロフィールを巻き戻さない。
 
-上限は年間ログを含め8 MiB。整数はJSON数値、非整数のfloat64は `{"$f64":"16桁の16進文字列"}` としてIEEE-754の8バイトを保持し、読込み時に通常の数値へ復元する。年度末の成長量にGodotの十進JSON読込みによる1 ULPのずれを検出したため。任意コード・Variantオブジェクトの復号はしない。長さ・16進文字・有限値・復号後の状態を検証する。外部JSONは本APIのencode/decodeを使う。
+非整数のfloat64は `{"$f64":"16桁の16進文字列"}` で8バイトを保持する。任意コードやVariantオブジェクトは復号しない。同じ正規化を得点ログのハッシュにも使い、保存後の整数/小数型の差で試合の記録が変わることを防ぐ。ネイティブで年間・会話・回戦前の復帰を検査する。ブラウザ実行と永続保存は未検証。
 
-ネイティブ保存は6系統の台詞中・選択肢・応答中・年度末で往復し、全状態と次の操作の一致を検査する。ブラウザのIndexedDB永続性・再起動・容量不足は未検証。
+## 検査と撮影
 
-## 検証と撮影
+ルートディレクトリで `python3 tools/run_checks.py` を実行する。入力整合、変換一致、本文参照、M3データ、新規文言と推敲対象の一致、import、M1、UI、M2、M3、撮影準備を別段階で記録する。
 
-`python3 ../tools/run_checks.py` はルートディレクトリで `python3 tools/run_checks.py` として実行。入力整合、変換一致、本文参照、import、M1コア、UI、M2を分ける。`tests/calendar_bot.gd` は新規Sessionへ通常コマンドだけを送り、`tests/m2_runner.gd` が6系統の到達日時・主要分岐・読了本文・結末IDと保存照合をreportsへ出す。T/Pと条件境界を直接設定する試験は、到達証拠とは別のCONDITION_TEST_ONLY。
-
-実描画が可能な環境で:
+`tests/m3_bot.gd` は新規Sessionへ通常コマンドだけを送る。通常・両校全国不出場・マネージャー支援中心の3年度と、残り21名の習得・実発動を検査する。既存6系統は `m2_runner.gd` で回帰検査。条件を直接設定する境界検査は `CONDITION_TEST_ONLY` とし、年間到達とは分ける。
 
 ```bash
-xvfb-run -a /absolute/path/to/godot --path game --display-driver x11 --audio-driver Dummy --resolution 390x844 -s res://tests/capture_screens.gd -- --screen=event --route=RT05_R --line=1
-python3 tools/capture_m2.py
+python3 tools/capture_m3.py --prepare-only
+# X11を使える環境で司令塔が実行する
+python3 tools/capture_m3.py
 ```
 
-screenはhome/actions/training/match/result/members/records/routes/event/ending。routeはRT05_R/F、RT14_R/F、RT24_R/F。`--event=EV_C14_R_03` で特定の読めるイベント、`--output-dir=/absolute/path`、`--seed=20261111`も可。全てAPIで進めた本物のSessionを表示する。直接注入の画面モックは使わない。
+M3の撮影スクリプトは通常コマンドで到達した11画面を390×844と1280×720で準備する。朝・登録・学校・回想・ルートに加え、試合・結果・団体回戦前・年度後半の状態を含む。準備だけの場合はPNGを作らない。記録は `reports/capture_m3_preparation.json`、実描画時は別の `reports/capture_m3_rendering.json`。M2の司令塔撮影画像と記録を上書きしない。
 
-`python3 tools/capture_m2.py --prepare-only` はheadlessの390×844 SubViewportで状態準備と横はみ出しを検査し、**PNGは作らない**。実描画・実タッチの証拠には数えない。本サンドボックスのX11はBLOCKED。既存home画像は司令塔が取得したM1の証拠として保持する。
+M4では `annual_rules.owners` が本文のある3名、`evaluation_owners` が24名である点に注意する。本文追加時に前者を広げ、各原稿の全条件・選択・結果本文・実到達を検査してから台帳をintegratedへ進める。システムやoutlineの存在だけで本文完成としない。

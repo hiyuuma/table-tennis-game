@@ -35,12 +35,12 @@ def main():
             'export_inputs':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['game/export_presets.cfg','tools/export_web.py','tools/godot_pck_probe.gd']},
             'template':str(template),'template_sha256':hashlib.sha256(template.read_bytes()).hexdigest(),
             'template_version':(template_dir/'version.txt').read_text().strip(),
-            'single_threaded':True,'files':files,'total_bytes':sum(v['bytes'] for v in files.values()),'browser_game_test':'BLOCKED_ENVIRONMENT',
+            'single_threaded':True,'files':files,'total_bytes':sum(v['bytes'] for v in files.values()),'browser_game_test':'NOT_RUN','browser_save_persistence':'NOT_RUN',
             'package_content_probe':{'status':'PASS' if package_pass else 'FAIL','command':probe_command,'exit_code':probe.returncode if probe else None,'log':'reports/web_package_probe.log','scope':'native headless load of exported PCK, not a browser test'}}
     if passed:
         release=ROOT/'release'
         release.mkdir(exist_ok=True)
-        archive=release/'table-tennis-m2-web.zip'
+        archive=release/'table-tennis-m3-web.zip'
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as output:
             for name in files:
                 info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,12,0,0,0))
@@ -49,7 +49,11 @@ def main():
                 output.writestr(info,(target/name).read_bytes())
             for path in [ROOT/'release/README.md',ROOT/'game/assets/fonts/LICENSE.txt']:
                 if path.is_file(): output.write(path,'README.md' if path.suffix=='.md' else 'FONT_LICENSE.txt')
-        result['archive']={'path':str(archive.relative_to(ROOT)),'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
+        with zipfile.ZipFile(archive) as packaged:
+            archive_verified = packaged.testzip() is None and all(hashlib.sha256(packaged.read('web/'+name)).hexdigest() == detail['sha256'] for name,detail in files.items())
+        passed = passed and archive_verified
+        result['status'] = 'PASS' if passed else 'FAIL'
+        result['archive']={'path':str(archive.relative_to(ROOT)),'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'entries_match_export':archive_verified}
     (ROOT/'reports/web_export.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ['files','command']},ensure_ascii=False))
     return 0 if passed else 1

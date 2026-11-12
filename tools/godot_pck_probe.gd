@@ -12,6 +12,8 @@ func run() -> void:
 	await process_frame
 	if app.session == null or app.master.events.size() != 64:
 		printerr("PACKAGE_FAIL story or master missing"); quit(2); return
+	if app.session.state.save_schema_version != 3 or app.master.tables.skill_runtime.size() != 24 or app.master.tables.objective_runtime.size() != 24 or app.session.state.year.schools.size() != 6:
+		printerr("PACKAGE_FAIL M3 systems missing"); quit(2); return
 	var commands := [["plan_actions", {"actions":["visit_C05"],"night":"journal"}], ["plan_training", app.State.training_plan()], ["resolve_day", {}]]
 	for pair in commands:
 		var result: Dictionary = app.session.dispatch(app.session.command(pair[0], pair[1]))
@@ -22,5 +24,5 @@ func run() -> void:
 	var restored: Dictionary = app.saves.decode(app.Save.encode(app.session.state))
 	if not restored.ok:
 		printerr("PACKAGE_FAIL save ", restored); quit(4); return
-	print("PACKAGE_CONTENT_PASS 64 events; real day command -> common story; schema 2 roundtrip; content=", app.master.manifest.content_version)
+	print("PACKAGE_CONTENT_PASS 64 events; 24 skills/objectives; six schools; real day command -> common story; schema 3 roundtrip; content=", app.master.manifest.content_version)
 	quit(0)

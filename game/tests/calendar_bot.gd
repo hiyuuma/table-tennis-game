@@ -56,6 +56,7 @@ func step() -> bool:
 					plan.secondary = ""
 				return send("plan_training", plan)
 			return send("resolve_day")
+		"tournament_ready": return send("advance_tournament")
 		"event":
 			var active: Dictionary = s.story.active
 			var event: Dictionary = master.events[active.event_id]

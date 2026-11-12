@@ -23,7 +23,11 @@ static func create_pairs(state: Dictionary, master, home: Array, away: Array) ->
 	m.home_pair = home.duplicate()
 	m.away_pair = away.duplicate()
 	m.kind = "doubles" if home.size() == 2 else "singles"
-	m.coordination = [minf(100, 40 + state.year.training_days.get("TR_DOUBLES", 0) * 2), minf(100, 40 + state.year.rival_training_days)]
+	for side in range(2):
+		var pair: Array = home if side == 0 else away
+		var school: String = master.person(pair[0]).get("school_id", "")
+		var days: int = state.year.training_days.get("TR_DOUBLES", 0) * 2 if school == "SCH_SHIOKAZE" else state.year.schools.get(school, {}).get("days", 10)
+		m.coordination[side] = minf(100, 40 + days)
 	return m
 
 static func pair_attributes(state: Dictionary, pair: Array, effects: Dictionary, master) -> Dictionary:
@@ -48,7 +52,7 @@ static func point(state: Dictionary, master) -> String:
 	for side in range(2):
 		var pair: Array = m.home_pair if side == 0 else m.away_pair
 		for owner in pair:
-			if owner == "C14" and Skill.unavailable(state, owner, master, true, side) == "": Skill.apply(state, owner, master, true, side)
+			if master.person(owner).get("group") == "rival_player" and Skill.unavailable(state, owner, master, true, side) == "": Skill.apply(state, owner, master, true, side)
 	var home: Dictionary = master.competitor(state, m.home_id)
 	var away: Dictionary = master.competitor(state, m.away_id)
 	var attributes: Array = [pair_attributes(state, m.home_pair, Skill.bonuses(m, 0), master), pair_attributes(state, m.away_pair, Skill.bonuses(m, 1), master)]

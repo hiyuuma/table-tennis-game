@@ -58,3 +58,15 @@ import/exportではエディター補助機能のTCP作成エラー（`_sock == 
 - ブラウザ永続保存はユーザーの指示どおり引き続き未検証。実機・音の聴取も未検証/未制作。
 - .git読取り専用はユーザーが確認済み。本ランはコミットを再試行せず、コミット待ち。push・公開なし。run2.logを保持し、ローカル作業ログとしてignore。
 - Web/ソースのM2出力・サイズ・ハッシュは `reports/web_export.json` / `reports/source_archive.json`。M1 ZIPは前ランの成果物として保持する。
+
+## 第3ランの確認（2026-11-12）
+
+最新の実体確認は `reports/environment_m3.json`。Godotの絶対パスは同じで、`--version` は4.7.2.stable.official.ed1daf0bf。実行ファイルSHA256は `8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e`。使用する単一スレッドreleaseテンプレートは4.7.2.stable、SHA256は `d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0` で、ZIP整合を再確認した。
+
+ブラウザは `/opt/meta-chromium/chrome --version` のみ実行し、Muse Browser 157.0.8103.77を確認した。利用者の指示どおりブラウザ実行・保存永続性は検証していない。X11の実撮影も試みず、`python3 tools/capture_m3.py --prepare-only` で状態を用意した。22状態の構造検査を画像・実タッチの証拠として扱わない。
+
+M2の司令塔検収記録とPNGは `reports/m3_start/STATE.md`、`reports/m3_start/capture_rendering.json`、既存 `reports/screenshots/` に保持した。M3の証拠は `reports/screenshots_m3/` と `reports/capture_m3_preparation.json` に分けた。UIスキャナーはGDScript対象外で0ファイルのため、実行ログを保持するだけとし、画面品質のPASSには使わない。
+
+日本語フォントはClubSans M3へ再生成し、1,237文字の要求に対して欠字0、609,096 bytes。字形の包含確認で、実描画の目視とは別である。ゲームは0.3.0 / schema 3、周回プロフィールは別schema 1。ネイティブの保存結果はM3試験へ記録する。
+
+最終の集約検査は `reports/checks.json`、Web出力とソースZIPは `reports/web_export.json` / `reports/source_archive.json` で特定する。.gitの書込みは試行せず、コミット待ち。公開・push・新規支出・外部送信は行っていない。

@@ -68,7 +68,7 @@ static func build(app, body: VBoxContainer) -> void:
 			UI.label(body, error if error != "" else effect.description, 16, UI.MUTED)
 	if not m.active_cheer.is_empty():
 		UI.label(body, "%s · あと%d得点" % [m.active_cheer.name, int(m.active_cheer.remaining)], 16)
-	for owner in ["C05", "C24"]:
+	for owner in (s.match.home_pair + [s.year.support_owner]):
 		if not s.skills[owner].learned: continue
 		var reason := Skill.unavailable(s, owner, app.master)
 		var cmd: Dictionary = app.session.command("skill", {"owner_id":owner})

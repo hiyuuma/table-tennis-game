@@ -5,7 +5,7 @@ extends SceneTree
 const Bot = preload("res://tests/calendar_bot.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 const Validator = preload("res://src/infrastructure/state_validator.gd")
-var options := {"screen":"home", "route":"RT05_R", "event":"", "output-dir":"res://../reports/screenshots", "line":"0", "seed":"20261111"}
+var options := {"screen":"home", "route":"RT05_R", "event":"", "output-dir":"res://../reports/screenshots", "line":"0", "seed":"20261111", "width":"390", "height":"844"}
 var dry_run := false
 
 func _init() -> void:
@@ -23,13 +23,13 @@ func _run() -> void:
 		else:
 			printerr("Invalid argument: ", arg); quit(2); return
 	var route: String = options.route
-	if route not in ["RT05_R", "RT05_F", "RT14_R", "RT14_F", "RT24_R", "RT24_F"] or options.screen not in ["home", "actions", "training", "match", "result", "members", "records", "routes", "event", "ending"]:
+	if route not in ["RT05_R", "RT05_F", "RT14_R", "RT14_F", "RT24_R", "RT24_F"] or options.screen not in ["home", "actions", "training", "match", "result", "members", "records", "routes", "event", "ending", "tournament", "schools", "recollections"]:
 		printerr("Invalid route or screen"); quit(2); return
 	var scene = load("res://scenes/main.tscn").instantiate()
 	var viewport: Viewport = root
 	if dry_run:
 		var headless_view := SubViewport.new()
-		headless_view.size = Vector2i(390, 844)
+		headless_view.size = Vector2i(int(options.width), int(options.height))
 		root.add_child(headless_view)
 		viewport = headless_view
 	viewport.add_child(scene)
@@ -49,6 +49,9 @@ func _run() -> void:
 			"result": ready = s.phase == "daily_result"
 			"match": ready = s.phase == "match" and s.match.point_index >= 4
 			"records": ready = s.phase == "planning" and s.day == 153
+			"tournament": ready = s.phase == "tournament_ready"
+			"schools": ready = s.day >= 335 and s.phase == "planning"
+			"recollections": ready = not bot.session.profile.memories.is_empty() and s.phase != "event"
 			"event", "ending": ready = s.phase == "event" and s.story.active.event_id == event_id
 		if ready or not bot.step(): break
 		if i % 50 == 0: await process_frame
@@ -64,6 +67,7 @@ func _run() -> void:
 	scene.session = bot.session
 	scene.selected_contact = owner
 	scene.reset_drafts()
+	if options.screen == "recollections" and not scene.session.profile.memories.is_empty(): scene.memory_key = scene.session.profile.memories.keys()[0]
 	scene.navigate("event" if options.screen == "ending" else options.screen)
 	for i in range(12): await process_frame
 	var out_dir: String = ProjectSettings.globalize_path(options["output-dir"])

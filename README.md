@@ -2,11 +2,11 @@
 
 **用途：Manus、Claude Code等へ、要件定義に加えて渡す開発用の入力一式。**
 
-## 第2ランの実装（2026-11-12）
+## 第3ランの実装（2026-11-12）
 
-`game/` にGodot 4.7.2のM2試作があります。C05青木桜・C14桐谷茜・C24黒柳楓子の恋愛と友達、計6系統を翌3月まで実装。残り21名42系統は本文未制作です。起動・操作・再ビルドは [release/README.md](release/README.md)、証拠と引継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
+`game/` にGodot 4.7.2のM3実装があります。24名の奥義と成果評価、6校の年間進行、大会登録とオーダー、引退・進路・卒業、回想・既読スキップ・周回プロフィールを実装しました。本文はM2のC05青木桜・C14桐谷茜・C24黒柳楓子の恋愛と友達、計6系統を維持し、残り21名42系統は未制作です。起動・操作・再ビルドは [release/README.md](release/README.md)、証拠と引き継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
 
-M2のローカル成果物は `release/table-tennis-m2-web.zip` と `release/table-tennis-m2-source.zip`。生成結果・ハッシュは `reports/web_export.json`・`reports/source_archive.json`、自動検証版は `reports/checks.json`。旧M1 ZIPは前ランの成果物として保持します。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。実描画・ブラウザ保存・実機の未確認を完成扱いにはしません。コミット待ち、push・公開なし。
+M3のローカル成果物は `release/table-tennis-m3-web.zip` と `release/table-tennis-m3-source.zip`。生成結果とハッシュは `reports/web_export.json`・`reports/source_archive.json`、検査対象のソースは `reports/checks.json` で特定します。M1・M2 ZIPと司令塔のM2描画証拠は保持します。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。M3の撮影は状態準備までで、実描画は司令塔へ引き継ぎます。ブラウザ実行・保存永続性・実機は未検証。コミット待ち、push・公開なし。
 
 以下は元の入力パックの説明を保持したものです。
 

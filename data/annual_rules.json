@@ -3,7 +3,7 @@
   "source_document": {
     "path": "docs/02_technical_contract.md"
   },
-  "status": "M2_runtime_proposal",
+  "status": "M3_runtime_initial_balance",
   "items": [
     {
       "id": "M2_YEAR",
@@ -28,8 +28,98 @@
         "doubles_exchange": "Y1-11-15",
         "autumn_singles": "Y1-11-20",
         "end": "Y2-03-31",
-        "singles_exchange": "Y1-07-15"
-      }
+        "singles_exchange": "Y1-07-15",
+        "individual_national": "Y1-08-05",
+        "autumn_team": "Y1-12-05",
+        "career_open": "Y1-10-01",
+        "career_confirm": "Y2-02-01",
+        "graduation": "Y2-03-01"
+      },
+      "evaluation_owners": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "seniors": [
+        "C02",
+        "C03",
+        "C04",
+        "C16"
+      ],
+      "schools": [
+        {
+          "id": "SCH_SHIOKAZE",
+          "region_id": "HYOGO",
+          "menus": [],
+          "skill_day": 105
+        },
+        {
+          "id": "SCH_A",
+          "region_id": "HYOGO",
+          "menus": [
+            "TR_DOUBLES",
+            "TR_TACTICS"
+          ],
+          "skill_day": 120
+        },
+        {
+          "id": "SCH_B",
+          "region_id": "KYOTO",
+          "menus": [
+            "TR_DEFENSE",
+            "TR_BASIC"
+          ],
+          "skill_day": 117
+        },
+        {
+          "id": "SCH_C",
+          "region_id": "AICHI",
+          "menus": [
+            "TR_REVIEW",
+            "TR_RECEIVE"
+          ],
+          "skill_day": 123
+        },
+        {
+          "id": "SCH_D",
+          "region_id": "FUKUOKA",
+          "menus": [
+            "TR_FOOTWORK",
+            "TR_DOUBLES"
+          ],
+          "skill_day": 129
+        },
+        {
+          "id": "SCH_E",
+          "region_id": "KANAGAWA",
+          "menus": [
+            "TR_SERVE",
+            "TR_TACTICS"
+          ],
+          "skill_day": 135
+        }
+      ]
     }
   ]
 }

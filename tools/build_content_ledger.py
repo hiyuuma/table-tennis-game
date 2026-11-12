@@ -40,6 +40,15 @@ def main():
                                'successful_condition':'common06 + route04 + G reached + accepted (R) or promised (F); unfinished is its negation on March31', 'slots':endings})]:
         (ROOT / 'reports' / filename).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     print('LEDGER: integrated',sum(x['status']=='integrated' for x in ledger),'of 48; defined',sum(x['content_status']=='defined' for x in endings),'of 576 nominal slots')
+    if (ROOT/'reports/m3_playthroughs.json').exists():
+        m3 = read('reports/m3_playthroughs.json')
+        system = {'status':read('reports/m3_tests.json')['status'],
+                  'content_version':m3['content_version'],'skills_implemented':24,'objectives_implemented':24,
+                  'schools':6,'new_skill_command_paths':m3['skill_paths'],
+                  'annual_patterns':m3['annual_patterns'],'story_routes_integrated':sum(x['status']=='integrated' for x in ledger),
+                  'story_routes_not_authored':sum(x['status']!='integrated' for x in ledger),
+                  'note':'System verification does not mark unproduced story manuscripts as complete.'}
+        (ROOT/'reports/m3_system_ledger.json').write_text(json.dumps(system,ensure_ascii=False,indent=2)+'\n')
 
 if __name__ == '__main__':
     main()

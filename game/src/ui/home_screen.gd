@@ -14,9 +14,9 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"), true)
 		UI.button(body, "保存して振り返る", "OpenSaveEnd", func(): app.navigate("save"))
 		UI.button(body, "新しい一年を始める", "NewWeek", func(): app.confirm("今の進行を残す場合は先に保存してください。新しい一年を始めます。", func():
-			app.session = app.Session.new(app.master)
-			app.reset_drafts()
-			app.navigate("home")))
+			app.new_year()))
+		UI.button(body, "回想と周回プロフィール", "OpenRecollectionsEnd", func(): app.navigate("recollections"))
+		UI.button(body, "学校と進路", "OpenSchoolsEnd", func(): app.navigate("schools"))
 		return
 	var day: Dictionary = app.master.tables.calendar[int(s.day)]
 	var weekdays := ["月", "火", "水", "木", "金", "土", "日"]
@@ -35,7 +35,7 @@ static func build(app, body: VBoxContainer) -> void:
 	var plan := UI.column(area)
 	UI.label(plan, "今日の計画", 22)
 	if s.phase != "planning":
-		var destination := "event" if s.phase == "event" else ("match" if s.phase in ["match_ready", "match"] else "result")
+		var destination := "event" if s.phase == "event" else ("match" if s.phase in ["match_ready", "match"] else ("tournament" if s.phase == "tournament_ready" else "result"))
 		UI.label(plan, "今日の行動と練習は実行済みです。")
 		UI.button(plan, "会話へ戻る" if destination == "event" else ("試合へ戻る" if destination == "match" else "今日の記録へ"), "ContinueDay", func(): app.navigate(destination), true)
 	else:
@@ -53,3 +53,7 @@ static func build(app, body: VBoxContainer) -> void:
 	UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"))
 	UI.button(body, "交流と主要ルート", "OpenRoutes", func(): app.navigate("routes"))
 	UI.button(body, "大会と活動の記録", "OpenRecords", func(): app.navigate("records"))
+
+	UI.button(body, "大会の登録とオーダー", "OpenTournament", func(): app.navigate("tournament"))
+	UI.button(body, "学校と進路", "OpenSchools", func(): app.navigate("schools"))
+	UI.button(body, "回想と周回プロフィール", "OpenRecollections", func(): app.navigate("recollections"))

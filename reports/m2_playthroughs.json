@@ -1,5 +1,5 @@
 {
-  "content_version": "045a7ea43c760361fc38019d4c31883f761fd7f5eb0f620f3db6f43513c40341",
+  "content_version": "0b4b2ed8da5688a60b97d21f074eaf73673ee0ca7b8ca25290f95faf3b23062d",
   "method": "calendar_commands_only; new game -> command/dispatch -> save/read restoration only",
   "paths": [
     {
@@ -23,15 +23,15 @@
           "text": "桜が好きだ。恋人として付き合いたい"
         }
       ],
-      "command_count": 1817,
+      "command_count": 1889,
       "ending": {
         "G": "reached",
         "P": "P1",
-        "T": "T3",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C05_END_R",
-        "id": "EN_C05_R_SUCCESS_T3_P1",
+        "id": "EN_C05_R_SUCCESS_T2_P1",
         "mode": "romance",
         "owner_id": "C05",
         "success": true
@@ -62,15 +62,15 @@
           "text": "次の年も、三人それぞれの記録を持ち寄る"
         }
       ],
-      "command_count": 1814,
+      "command_count": 1886,
       "ending": {
         "G": "reached",
         "P": "P1",
-        "T": "T3",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C05_END_F",
-        "id": "EN_C05_F_SUCCESS_T3_P1",
+        "id": "EN_C05_F_SUCCESS_T2_P1",
         "mode": "friendship",
         "owner_id": "C05",
         "success": true
@@ -101,15 +101,15 @@
           "text": "桐谷が好きだ。恋人として会いたい"
         }
       ],
-      "command_count": 1818,
+      "command_count": 1890,
       "ending": {
         "G": "reached",
-        "P": "P2",
-        "T": "T3",
+        "P": "P1",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C14_END_R",
-        "id": "EN_C14_R_SUCCESS_T3_P2",
+        "id": "EN_C14_R_SUCCESS_T2_P1",
         "mode": "romance",
         "owner_id": "C14",
         "success": true
@@ -140,15 +140,15 @@
           "text": "互いのチームを本気で応援し、対戦では本気で競う"
         }
       ],
-      "command_count": 1814,
+      "command_count": 1886,
       "ending": {
         "G": "reached",
-        "P": "P2",
-        "T": "T3",
+        "P": "P1",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C14_END_F",
-        "id": "EN_C14_F_SUCCESS_T3_P2",
+        "id": "EN_C14_F_SUCCESS_T2_P1",
         "mode": "friendship",
         "owner_id": "C14",
         "success": true
@@ -179,15 +179,15 @@
           "text": "黒柳が好きだ。恋人として付き合いたい"
         }
       ],
-      "command_count": 1811,
+      "command_count": 1883,
       "ending": {
         "G": "reached",
         "P": "P2",
-        "T": "T3",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C24_END_R",
-        "id": "EN_C24_R_SUCCESS_T3_P2",
+        "id": "EN_C24_R_SUCCESS_T2_P2",
         "mode": "romance",
         "owner_id": "C24",
         "success": true
@@ -218,15 +218,15 @@
           "text": "互いの見立てを確かめ、訂正も共有する仲間でいる"
         }
       ],
-      "command_count": 1806,
+      "command_count": 1878,
       "ending": {
         "G": "reached",
         "P": "P2",
-        "T": "T3",
+        "T": "T2",
         "choice_id": "",
         "date": "Y2-03-25",
         "event_id": "EV_C24_END_F",
-        "id": "EN_C24_F_SUCCESS_T3_P2",
+        "id": "EN_C24_F_SUCCESS_T2_P2",
         "mode": "friendship",
         "owner_id": "C24",
         "success": true
@@ -296,13 +296,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C05",
-            "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい"
+            "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "チームの喜びも、その希望も一緒に残そう"
+            "text": "次の練習にも、一人ずつ聞く時間を残そう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -325,11 +325,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 805900,
+      "bytes": 1193487,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:lines",
-      "sha256": "3142ccaca659307bb5cbc5f80756c9d6b2440f2258962d9fb29344d4437a00ef",
+      "sha256": "fc66c0b66764f43e137c30c320545b6863b5b46b3c04f5558befe7f0b69c5fa4",
       "status": "PASS"
     },
     {
@@ -390,13 +390,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C05",
-            "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい"
+            "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "チームの喜びも、その希望も一緒に残そう"
+            "text": "次の練習にも、一人ずつ聞く時間を残そう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -419,11 +419,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 806279,
+      "bytes": 1193866,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:choices",
-      "sha256": "0faea40435788066c3a5c8e1775febd1884dd5c8e55928f76fbf40f99968013d",
+      "sha256": "5d1453264b76a008262a721fc229d0bcff9d31b495ddd6d5e75afa3b8e995c69",
       "status": "PASS"
     },
     {
@@ -447,20 +447,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 803948,
+      "bytes": 1191532,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:response",
-      "sha256": "716759ad8a93be060188f1cb025d7c78e2ed6c67281616a8d93f5a376e493ee0",
+      "sha256": "49b6424d42a6cb2ee75ec782ec14f33a390e6ddd2fe264aa812cbccee3dff693",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1531102,
+      "bytes": 2470718,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT05_R:year_complete",
-      "sha256": "29c588dbe5bd924eecc70b61a5aa9cda2cd7dd95e33d21e3ce70867cf04f9ea9",
+      "sha256": "99858eb6d65dbc7f6bd2ef899dbea8bad10c05fcc916d8aba4d51578aba365eb",
       "status": "PASS"
     },
     {
@@ -515,13 +515,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C05",
-            "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい"
+            "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "チームの喜びも、その希望も一緒に残そう"
+            "text": "次の練習にも、一人ずつ聞く時間を残そう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -544,11 +544,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 805676,
+      "bytes": 1193377,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:lines",
-      "sha256": "eab18feaed7e3296dba2d3a4a476b69f7f248c4a0b68568124896fa41597ee96",
+      "sha256": "a58d52fc6781430ef1fc35b9e9fcacca179dea84c4b0921065a6bd156ce56032",
       "status": "PASS"
     },
     {
@@ -603,13 +603,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C05",
-            "text": "汐風の全国優勝は、みんなの記録だね。私の名前で目指す次の目標は、また自分で決めたい"
+            "text": "汐風の全国出場は残った。優勝に届かなかった所を、経験があるから大丈夫で済ませたくない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "チームの喜びも、その希望も一緒に残そう"
+            "text": "次の練習にも、一人ずつ聞く時間を残そう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -632,11 +632,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 806026,
+      "bytes": 1193727,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:choices",
-      "sha256": "b1e869770684428920f875842327608777c7ac0c5359abeff89fb97735b8f59b",
+      "sha256": "719e05f6ca45087af407a0be32bbcaac56dcfa953f9dd8ba16f3449253e36202",
       "status": "PASS"
     },
     {
@@ -660,20 +660,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 803968,
+      "bytes": 1191666,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:response",
-      "sha256": "e5ff0d5cb0495456e934b99620b45d4c6b9b8e902e55aea067026b56d9f51289",
+      "sha256": "2942118755d4b2a0d72bcbbc1e8a0dabc1b5eed39aae833a0685cca67b05e579",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1531007,
+      "bytes": 2470345,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT05_F:year_complete",
-      "sha256": "feb2a6771122d1dc9632ab929b2ff15296303a866aaceaabffb92fc7123f9073",
+      "sha256": "e32c60d163dabed90f1df87211b71b7cae3681838ae28a2aa364374a31d69b54",
       "status": "PASS"
     },
     {
@@ -734,25 +734,25 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "汐風の全国団体優勝は、高瀬くんたちの記録だね。夕凪の記録とは別に、おめでとうと言いたい"
+            "text": "汐風の全国出場、おめでとう。夕凪が同じ団体の代表になったわけじゃないけど、友人の挑戦として見ていたよ"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "ありがとう。競う相手として、これからも準備するよ"
+            "text": "全国優勝には届かなかった。その先のことは、また汐風で考える"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "夏の個人戦は県ベスト4の目標を満たした。夕凪の主将という役目と別に、私が挑んだ記録としてうれしい"
+            "text": "私の個人戦は県ベスト16の目標まで届いた。ベスト4はまだ次の課題。結衣の記録と一緒くたにはできないね"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "NARRATOR",
-            "text": "茜は自分の記録を確かめてから、相棒が考えている次の練習を聞こうと決めた。"
+            "text": "茜は自分の中間目標を確認し、挑戦目標は消さずに残した。"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -769,11 +769,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 806013,
+      "bytes": 1194415,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:lines",
-      "sha256": "5b2ec4ad50a7e4cfbf56e29929270350cf12e86f5aec40c4d6a8124b5fb74a0e",
+      "sha256": "2776df0dd3bb562ddd0b9d251fe18808c0c99e633a96fdfc0e646ce41011266b",
       "status": "PASS"
     },
     {
@@ -834,25 +834,25 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "汐風の全国団体優勝は、高瀬くんたちの記録だね。夕凪の記録とは別に、おめでとうと言いたい"
+            "text": "汐風の全国出場、おめでとう。夕凪が同じ団体の代表になったわけじゃないけど、友人の挑戦として見ていたよ"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "ありがとう。競う相手として、これからも準備するよ"
+            "text": "全国優勝には届かなかった。その先のことは、また汐風で考える"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "夏の個人戦は県ベスト4の目標を満たした。夕凪の主将という役目と別に、私が挑んだ記録としてうれしい"
+            "text": "私の個人戦は県ベスト16の目標まで届いた。ベスト4はまだ次の課題。結衣の記録と一緒くたにはできないね"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "NARRATOR",
-            "text": "茜は自分の記録を確かめてから、相棒が考えている次の練習を聞こうと決めた。"
+            "text": "茜は自分の中間目標を確認し、挑戦目標は消さずに残した。"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -869,11 +869,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 806421,
+      "bytes": 1194823,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:choices",
-      "sha256": "eb2dd5247a7fb1868ac5301bf06e0442c1a48accabe40dd75d38f4fdc8f02e20",
+      "sha256": "61df6197e6b38c2c881a4fc832446663481f54d8f1809a17e3d28098799f95ed",
       "status": "PASS"
     },
     {
@@ -897,20 +897,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 803770,
+      "bytes": 1192161,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:response",
-      "sha256": "006156f904a70da9edcf18d44267c7864cacf235b14e37a14c5f8e6cda3e0384",
+      "sha256": "13fa865a12932be670d559e9a64fdf0fb67df6212959642da64ec4d0c1158aee",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1530826,
+      "bytes": 2471544,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT14_R:year_complete",
-      "sha256": "691ab822a0d23bc21ee40ac41183f81e1205a18c6ed8ea6f08b2a4a829b523b0",
+      "sha256": "8d0ea04da158bc12f655ba828efbd53411a9174658b22d54e71fb1eaccfe84b0",
       "status": "PASS"
     },
     {
@@ -971,25 +971,25 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "汐風の全国団体優勝は、高瀬くんたちの記録だね。夕凪の記録とは別に、おめでとうと言いたい"
+            "text": "汐風の全国出場、おめでとう。夕凪が同じ団体の代表になったわけじゃないけど、友人の挑戦として見ていたよ"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "ありがとう。競う相手として、これからも準備するよ"
+            "text": "全国優勝には届かなかった。その先のことは、また汐風で考える"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "夏の個人戦は県ベスト4の目標を満たした。夕凪の主将という役目と別に、私が挑んだ記録としてうれしい"
+            "text": "私の個人戦は県ベスト16の目標まで届いた。ベスト4はまだ次の課題。結衣の記録と一緒くたにはできないね"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "NARRATOR",
-            "text": "茜は自分の記録を確かめてから、相棒が考えている次の練習を聞こうと決めた。"
+            "text": "茜は自分の中間目標を確認し、挑戦目標は消さずに残した。"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1006,11 +1006,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 806060,
+      "bytes": 1194465,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:lines",
-      "sha256": "b40a3ed2744598f4295bf9b0235723587171ca20b245ef218d1caa91264ee551",
+      "sha256": "61c8e87c091acfd222951e01fedb703f0ee2a2ce11bcadff49c1c91c408eede4",
       "status": "PASS"
     },
     {
@@ -1071,25 +1071,25 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "汐風の全国団体優勝は、高瀬くんたちの記録だね。夕凪の記録とは別に、おめでとうと言いたい"
+            "text": "汐風の全国出場、おめでとう。夕凪が同じ団体の代表になったわけじゃないけど、友人の挑戦として見ていたよ"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "ありがとう。競う相手として、これからも準備するよ"
+            "text": "全国優勝には届かなかった。その先のことは、また汐風で考える"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C14",
-            "text": "夏の個人戦は県ベスト4の目標を満たした。夕凪の主将という役目と別に、私が挑んだ記録としてうれしい"
+            "text": "私の個人戦は県ベスト16の目標まで届いた。ベスト4はまだ次の課題。結衣の記録と一緒くたにはできないね"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "NARRATOR",
-            "text": "茜は自分の記録を確かめてから、相棒が考えている次の練習を聞こうと決めた。"
+            "text": "茜は自分の中間目標を確認し、挑戦目標は消さずに残した。"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1106,11 +1106,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 806468,
+      "bytes": 1194873,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:choices",
-      "sha256": "283b897f646f09e12b49e19a4b7578c37927515615317ab80872af27854cab73",
+      "sha256": "5bbe06ec478b8a11144124a4a95890b2f10d4dc92d203e5fde15df13fb96c2a8",
       "status": "PASS"
     },
     {
@@ -1134,20 +1134,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 803699,
+      "bytes": 1192093,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:response",
-      "sha256": "7db5b52762f15a5762726470d5acb4f1b6b7f1ed7c5bbc27cf79fdb1282e2b3f",
+      "sha256": "0592f8536d369ad7327d4717913792b73d1dc1cd029b3bdcfa9c1f7d83b5491c",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1530698,
+      "bytes": 2470906,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT14_F:year_complete",
-      "sha256": "b905928363c104c2595691af52a2da47a6a5e3c82b39681e3e7c531c963240e7",
+      "sha256": "485e3c59dcea542599b7b6ab0f66eb1ce848404c90c3a5db6ced27e2a6a80b50",
       "status": "PASS"
     },
     {
@@ -1202,13 +1202,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C24",
-            "text": "汐風の全国優勝は皆で喜びたい。私の仕事まで全部正しかったことにはせず、検証の欄は読み直す"
+            "text": "汐風は全国へ出場した。優勝には届かなかったけど、出場したことだけで私の説明が通じたとは言えない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "良い結果の後にも訂正できる資料を残そう"
+            "text": "使った選手の返事も、別に残しておこう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1225,11 +1225,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 808466,
+      "bytes": 1201623,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:lines",
-      "sha256": "48e111a5a07966c2ade7d1f721a946bad4df83190678424863023cc150bf9be4",
+      "sha256": "d59eb38d1f9eca2af98872313c05a67b89606c079d2be44a1c685200e81ce85c",
       "status": "PASS"
     },
     {
@@ -1284,13 +1284,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C24",
-            "text": "汐風の全国優勝は皆で喜びたい。私の仕事まで全部正しかったことにはせず、検証の欄は読み直す"
+            "text": "汐風は全国へ出場した。優勝には届かなかったけど、出場したことだけで私の説明が通じたとは言えない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "良い結果の後にも訂正できる資料を残そう"
+            "text": "使った選手の返事も、別に残しておこう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1307,11 +1307,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 808787,
+      "bytes": 1201944,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:choices",
-      "sha256": "c85a04589d97ee9374952509f4618d44df95bfce3fa81ab3e2fac1386330b03c",
+      "sha256": "3be4112e7c09fc7d1ee982ca7b5b95ec6719a2f9f66f853abc759b2368b4b7c1",
       "status": "PASS"
     },
     {
@@ -1335,20 +1335,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 806669,
+      "bytes": 1199820,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:response",
-      "sha256": "230e41c5e7ab66a8a410070eb4f0208ec9157240451ab2ca6357b0305c55ddd1",
+      "sha256": "1a59a661ccefe05d2df61af0d92aa8f1dfad3e161bc2445196a2be49380ded5d",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1539755,
+      "bytes": 2505709,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT24_R:year_complete",
-      "sha256": "de3701d9fb337f64ddcf89fb00b13596c4c38bbaa7d7a87abbb5ce41c1376ab7",
+      "sha256": "a75068b09aa094f242ba582964de9c37210cca461d19edb5aa412bf5f577e393",
       "status": "PASS"
     },
     {
@@ -1409,13 +1409,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C24",
-            "text": "汐風の全国優勝は皆で喜びたい。私の仕事まで全部正しかったことにはせず、検証の欄は読み直す"
+            "text": "汐風は全国へ出場した。優勝には届かなかったけど、出場したことだけで私の説明が通じたとは言えない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "良い結果の後にも訂正できる資料を残そう"
+            "text": "使った選手の返事も、別に残しておこう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1432,11 +1432,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 808633,
+      "bytes": 1201690,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:lines",
-      "sha256": "2c54598173cdaa0ec30c0321711fa99285b6e17144759f8f088a3248cc44156d",
+      "sha256": "a04e59217c673d4e89dd440c23b3e4d7193455d25da618a4453dd76a0607ffc5",
       "status": "PASS"
     },
     {
@@ -1497,13 +1497,13 @@
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C24",
-            "text": "汐風の全国優勝は皆で喜びたい。私の仕事まで全部正しかったことにはせず、検証の欄は読み直す"
+            "text": "汐風は全国へ出場した。優勝には届かなかったけど、出場したことだけで私の説明が通じたとは言えない"
           },
           {
             "background_id": "BG_CODE_GYM",
             "expression_id": "placeholder",
             "speaker_id": "C01",
-            "text": "良い結果の後にも訂正できる資料を残そう"
+            "text": "使った選手の返事も、別に残しておこう"
           },
           {
             "background_id": "BG_CODE_GYM",
@@ -1520,11 +1520,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 808983,
+      "bytes": 1202040,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:choices",
-      "sha256": "6fd87e1370087aac7f36827e600b0c2ce3c49d124283ec5fa9f0b89bf7a09ae9",
+      "sha256": "df007f5c4199d554045b33a3622dc1fd4196c1315228c4f375efdc3d3fc401ab",
       "status": "PASS"
     },
     {
@@ -1548,20 +1548,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 806686,
+      "bytes": 1199737,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:response",
-      "sha256": "f33d3fd97ebabc628936af23d1f88e549ca1441731cc97b64e888fc55072165c",
+      "sha256": "d244932c8054dddfd5e3a16623a5cbc81095761e6af6d92c947687f7b1cac7c1",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 1539598,
+      "bytes": 2505308,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT24_F:year_complete",
-      "sha256": "597e2a6e854643c3e104a7dec2e263c2cd45739e92c70a5e7aa64797c380202a",
+      "sha256": "17790a9f0f76f147e183e2420b4f7efca179a30a10ac9cd093893240befb9277",
       "status": "PASS"
     }
   ]

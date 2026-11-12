@@ -1,4 +1,5 @@
 extends RefCounted
+const Codec = preload("res://src/domain/deterministic_json.gd")
 const Validator = preload("res://src/infrastructure/state_validator.gd")
 const MAX_BYTES := 8 * 1024 * 1024
 var master
@@ -13,21 +14,7 @@ static func encode(state: Dictionary) -> String:
 	return JSON.stringify(pack_numbers(state), "", true, true)
 
 static func pack_numbers(value):
-	# Godot's decimal parser can drift one ULP after repeated round trips.
-	# Schema 2 keeps fractional IEEE-754 bits in an allowlisted JSON value.
-	if value is float:
-		if not is_finite(value): return null
-		if value == floor(value) and absf(value) < 9007199254740992.0: return int(value)
-		var bytes := PackedByteArray()
-		bytes.resize(8)
-		bytes.encode_double(0, value)
-		return {"$f64":bytes.hex_encode()}
-	if value is Dictionary:
-		var result := {}
-		for key in value: result[key] = pack_numbers(value[key])
-		return result
-	if value is Array: return value.map(pack_numbers)
-	return value
+	return Codec.pack(value)
 
 func unpack_numbers(value):
 	if value is Dictionary:

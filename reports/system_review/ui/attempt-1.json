@@ -1,0 +1,252 @@
+{
+ "format": "yomiyasu-check-record",
+ "format_version": 1,
+ "run_id": "20261112T002250Z-fec481e1",
+ "attempt": 1,
+ "fix_count": 0,
+ "previous": null,
+ "created_at": "2026-11-12T00:22:50Z",
+ "mode": "rewrite",
+ "cwd": "/home/hatch/workspace/table-tennis-game",
+ "host": {
+  "session": null,
+  "codex_thread_id": "01a1cd07-1d0e-71b3-81f5-2f1055f1a162",
+  "armed_by": null
+ },
+ "skill": {
+  "found": true,
+  "dir": "/home/hatch/.agents/skills/yomiyasu",
+  "skill_md_sha256": "1f8d5f61eb0ceeba15f8daf8ea842df4e2b75dd3c4c363d63a782d6528fa2179",
+  "version": "3.0.0"
+ },
+ "tools": {
+  "yomiyasu_check.py": {
+   "version": "3.0.0",
+   "sha256": "44474436783d5081549392fcff1f29d82f2fec64d83f357b7ca7ee88cf8f4418"
+  },
+  "yomiyasu_lint.py": {
+   "version": "3.0.0",
+   "sha256": "732266aa20fb5f9e25500a02c2711bb5dc26b94c428476833bef66d9de6a2d11"
+  },
+  "yomiyasu_diff.py": {
+   "version": "3.0.0",
+   "sha256": "c783249b77e5ac48cd8039788050b10083dbf3dadd567a34c6bcb67773946285"
+  },
+  "markdown_visibility.py": {
+   "version": "3.0.0",
+   "sha256": "369500dace06c1b9da057bcb9617a8668a2350503e4328639f73f7c358c8eafa"
+  },
+  "references/lists/nominalization.txt": {
+   "version": null,
+   "sha256": "cfe31060efc6d165c30b1619ab574ec405312a80bfb00387efc6557911614be0"
+  },
+  "references/lists/intensifiers.txt": {
+   "version": null,
+   "sha256": "65d9189ebebaf8f9cb2aad2c04be3d0ccf53c4d6782affe16bcd8078054d3c83"
+  },
+  "references/lists/feelings.txt": {
+   "version": null,
+   "sha256": "37b6779b3ef8cf91260379b21d6b721bda362542a5702affd99d550879539e82"
+  },
+  "references/lists/hedges.txt": {
+   "version": null,
+   "sha256": "ed666036f63f4705d2c129d3fd30e971018d50732bbef2c18081412a61ccd771"
+  },
+  "references/lists/katakana-terms.txt": {
+   "version": null,
+   "sha256": "47c686e6a7a94590a97fa9e052b3dee9171dfc8a5f25da727111428cda978e2d"
+  },
+  "references/lists/thin-evaluation.txt": {
+   "version": null,
+   "sha256": "b2cf6a8e1fc424d1bcac15e2aa2045a98ec77a002e2830692922a8f97ee406e4"
+  },
+  "references/lists/renyo-nouns.txt": {
+   "version": null,
+   "sha256": "0642b6ba40e4707af4715463d7433c0215087a8e068b00e7894b73e89365997a"
+  },
+  "references/lists/fact-gaps.txt": {
+   "version": null,
+   "sha256": "c78da500dcddc76978fecd1a7a9f3318d9feabf0db78387a41662a4545e6964f"
+  }
+ },
+ "python": {
+  "version": "3.12.3",
+  "implementation": "CPython",
+  "unicode_version": "15.0.0"
+ },
+ "inputs": {
+  "source": {
+   "role": "source",
+   "index": 0,
+   "path": "/home/hatch/workspace/table-tennis-game/reports/system_review/original/ui_text.json",
+   "via": "file",
+   "bytes": 27457,
+   "sha256": "466336a958a4e60b4891639a3c54a64ad4283a36c91e69cd40398f85732fe264",
+   "text_sha256": "466336a958a4e60b4891639a3c54a64ad4283a36c91e69cd40398f85732fe264",
+   "bom": false,
+   "eol": "lf",
+   "snapshot": "inputs/466336a958a4e60b4891639a3c54a64ad4283a36c91e69cd40398f85732fe264.bin"
+  },
+  "materials": [
+   {
+    "role": "material",
+    "index": 1,
+    "path": "/home/hatch/workspace/table-tennis-game/docs/00_requirements.md",
+    "via": "file",
+    "bytes": 168175,
+    "sha256": "4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41",
+    "text_sha256": "4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41",
+    "bom": false,
+    "eol": "lf",
+    "snapshot": "inputs/4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41.bin",
+    "label": null,
+    "treated_as_source": false,
+    "similarity": null,
+    "treated_by": null
+   }
+  ],
+  "final": {
+   "role": "final",
+   "index": 0,
+   "path": "/home/hatch/workspace/table-tennis-game/reports/system_review/ui_text.json",
+   "via": "file",
+   "bytes": 28096,
+   "sha256": "0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306",
+   "text_sha256": "0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306",
+   "bom": false,
+   "eol": "lf",
+   "snapshot": "inputs/0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306.bin"
+  }
+ },
+ "options": {
+  "stance": "\u8aac\u660e",
+  "fail_on": [],
+  "timeout": 90,
+  "doc_type": "manual",
+  "reader": null,
+  "fact_gaps": true
+ },
+ "required_checks": [
+  "lint",
+  "diff",
+  "materials"
+ ],
+ "checks": [
+  {
+   "name": "lint",
+   "status": "ran",
+   "exit_code": 0,
+   "duration_ms": 2119,
+   "target": {
+    "final": "0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306"
+   },
+   "report": "runs/20261112T002250Z-fec481e1/attempt-1.lint.json",
+   "report_sha256": "9bf857e57c9f6e355b52e980b8581159c9e3e2fe5641522f27974114101e0476",
+   "text": "runs/20261112T002250Z-fec481e1/attempt-1.lint.txt",
+   "text_sha256": "123670667ce8f03f8a147f4c8c7244e75012c3bfc6ccebf0b4ad97477ed49117",
+   "summary": {
+    "candidate_count": 0,
+    "counts": {
+     "error": 0,
+     "warn": 0,
+     "info": 0
+    },
+    "kept_marks": []
+   },
+   "stderr": "",
+   "error": null
+  },
+  {
+   "name": "diff",
+   "status": "ran",
+   "exit_code": 0,
+   "duration_ms": 3931,
+   "target": {
+    "source": "466336a958a4e60b4891639a3c54a64ad4283a36c91e69cd40398f85732fe264",
+    "final": "0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306"
+   },
+   "report": "runs/20261112T002250Z-fec481e1/attempt-1.diff.json",
+   "report_sha256": "dcef2ed8854ac61c8cdc87127b94f2a93cbf72586956f878a70de9276060b26f",
+   "text": "runs/20261112T002250Z-fec481e1/attempt-1.diff.txt",
+   "text_sha256": "9792a238336f9044cc9210b4c634688e1a5a4a0213ad2fde4a757578f52ef08f",
+   "summary": {
+    "status": "has_candidates",
+    "candidate_count": 61,
+    "meaning_risk_count": 51,
+    "fail_on_meaning_risk_count": 51,
+    "hunk_count": 60,
+    "stiffness_candidate_count": 0,
+    "stiffness_level": "review",
+    "stiffness_review_count": 0,
+    "tone_candidate_count": 0,
+    "tone_level": "info",
+    "tone_review_count": 0,
+    "hedges_candidate_count": 0,
+    "hedges_level": "review",
+    "hedges_review_count": 0,
+    "immutable_candidate_count": 0,
+    "immutable_level": "review",
+    "immutable_review_count": 0,
+    "politeness_candidate_count": 0,
+    "politeness_level": "review",
+    "politeness_review_count": 0,
+    "register_candidate_count": 0,
+    "register_level": "review",
+    "register_review_count": 0
+   },
+   "stderr": "",
+   "error": null
+  },
+  {
+   "name": "materials",
+   "status": "ran",
+   "exit_code": null,
+   "duration_ms": 800,
+   "target": {
+    "source": "466336a958a4e60b4891639a3c54a64ad4283a36c91e69cd40398f85732fe264",
+    "materials": [
+     "4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41"
+    ],
+    "final": "0c453c274f13a24e1b699e17aea1bf25b268d9b05755819a0867c5fc0b224306"
+   },
+   "report": "runs/20261112T002250Z-fec481e1/attempt-1.materials.json",
+   "report_sha256": "7a6255a5ebcff5d2af44c0874a23e5ab9603caf46ab48a0a050aa38dbb790e75",
+   "text": "runs/20261112T002250Z-fec481e1/attempt-1.materials.txt",
+   "text_sha256": "cb3c975d42474882208eeaadb808e8cb679630f88eaeac5ce84313c20f188427",
+   "summary": {
+    "candidate_count": 3,
+    "meaning_risk_count": 1,
+    "from_materials": 7,
+    "not_in_sources": 15,
+    "dropped_certainty": 8
+   },
+   "stderr": "",
+   "error": null
+  }
+ ],
+ "materials_summary": {
+  "from_materials": 7,
+  "not_in_sources": 15,
+  "dropped_certainty": 8
+ },
+ "fact_gaps": {
+  "count": 0,
+  "skipped": null,
+  "by_kind": {},
+  "items": []
+ },
+ "result": {
+  "status": "executed",
+  "token": "yomiyasu-check: executed via=run run=20261112T002250Z-fec481e1 attempt=1 final=sha256:0c453c274f13 mode=rewrite doc_type=manual checks=lint,diff,materials meaning_risk=52",
+  "next": "review",
+  "fail_on_hit": false,
+  "meaning_risk_count": 52,
+  "fail_on_meaning_risk_count": 51,
+  "final_unchanged_during_run": true,
+  "not_judged": [
+   "meaning_preservation",
+   "reader_comprehension"
+  ]
+ },
+ "record_digest": "sha256:3fc4c6396c847772ca93b532b26e6e282aea8e781d0c96c9df26dbb9b97bedeb"
+}

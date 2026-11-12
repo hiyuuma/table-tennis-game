@@ -28,6 +28,8 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.label(body, line.text, 18)
 		var cmd: Dictionary = app.session.command("advance_event")
 		UI.button(body, "次へ", "AdvanceEvent", func(): app.send(cmd), true)
+		if app.session.Profile.can_skip(app.session.profile, active):
+			UI.button(body, "既読の本文をスキップ", "SkipRead", func(): app.send(app.session.command("skip_read")))
 		if active.index == 0 and active.stage == "lines" and event.type != "ending":
 			UI.button(body, "明日に保留", "DeferEvent", func(): app.send(app.session.command("defer_event")))
 	UI.label(body, "%s · %s" % [Story.date(s, app.master).trim_prefix("Y1-").trim_prefix("Y2-"), "友達ルート" if s.route_mode == "friendship" else ("恋愛ルート" if s.route_mode == "romance" else "共通交流")], 16, UI.MUTED)

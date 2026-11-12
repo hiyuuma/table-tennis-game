@@ -60,6 +60,9 @@ static func resolve(state: Dictionary, master) -> String:
 				state.relationships.C05.bond = minf(100.0, state.relationships.C05.bond + 2.0)
 				state.relationships.C05.trust = minf(100.0, state.relationships.C05.trust + 1.0)
 				state.event_history.append(effect_id)
+	if day.id >= "Y1-09-01":
+		for owner in master.annual.seniors:
+			if state.players[owner].activity == "active": state.players[owner].activity = "retired"
 	var growth: Array = []
 	for id in master.home_ids():
 		growth.append(Training.resolve(state.players[id], state.plan.training, bonus, master))

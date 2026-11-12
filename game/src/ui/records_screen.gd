@@ -62,7 +62,7 @@ static func members(app, body: VBoxContainer) -> void:
 	UI.label(body, "P1：" + profile.P1_text + "\nP2：" + profile.P2_text, 16)
 	var result: Dictionary = app.session.state.summer.personal[app.selected_member]
 	UI.label(body, "本人の成果：" + (str(result.P) if result.P != null else "未判定"), 16, UI.MUTED)
-	if app.selected_member not in app.master.annual.owners: UI.label(body, "この人物の成果判定と個別本文は、次の制作範囲です。", 16, UI.MUTED)
+	if app.selected_member not in app.master.annual.owners: UI.label(body, "この人物の個別本文は未制作です。", 16, UI.MUTED)
 
 static func save_screen(app, body: VBoxContainer) -> void:
 	UI.label(body, "保存・復元", 28)
@@ -125,4 +125,4 @@ static func save_screen(app, body: VBoxContainer) -> void:
 		UI.label(body, "ブラウザの保存領域が消去される場合に備え、JSONも書き出して保管できます。", 16, UI.MUTED)
 
 static func phase_name(value: String) -> String:
-	return {"planning":"朝の計画", "daily_result":"日次結果", "match_ready":"試合前", "match":"得点間", "match_result":"試合結果", "week_complete":"1週間終了", "event":"会話の途中", "year_complete":"年度終了"}.get(value, value)
+	return {"planning":"朝の計画", "daily_result":"日次結果", "match_ready":"試合前", "match":"得点間", "match_result":"試合結果", "week_complete":"1週間終了", "event":"会話の途中", "year_complete":"年度終了", "tournament_ready":"団体大会の回戦前"}.get(value, value)

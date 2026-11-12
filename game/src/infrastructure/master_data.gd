@@ -1,5 +1,6 @@
 extends RefCounted
 ## All joins use persistent IDs, never display names.
+var indexes: Dictionary = {}
 var tables: Dictionary = {}
 var balance: Dictionary
 var rules: Dictionary
@@ -24,6 +25,9 @@ func load_all() -> String:
 		if not doc is Dictionary or not doc.get("items") is Array:
 			return "データ形式が不正です: " + filename
 		tables[filename.get_basename()] = doc.items
+		indexes[filename.get_basename()] = {}
+		for item in doc.items:
+			if item.has("id"): indexes[filename.get_basename()][str(item.id)] = item
 	balance = tables.balance_defaults[0]
 	rules = tables.runtime_rules[0]
 	annual = tables.annual_rules[0]
@@ -38,10 +42,7 @@ func load_all() -> String:
 	return ""
 
 func find(table: String, id: String) -> Dictionary:
-	for item in tables.get(table, []):
-		if str(item.get("id", "")) == id:
-			return item
-	return {}
+	return indexes.get(table, {}).get(id, {})
 
 func person(id: String) -> Dictionary:
 	return find("characters", id)

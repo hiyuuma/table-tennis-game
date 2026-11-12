@@ -7,7 +7,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / 'release/table-tennis-m2-source.zip'
+ARCHIVE = ROOT / 'release/table-tennis-m3-source.zip'
 REPORT = ROOT / 'reports/source_archive.json'
 IGNORED_PARTS = {'.git', '.godot', '__pycache__', 'browser-profile', 'test-user-data'}
 
@@ -29,7 +29,7 @@ def main():
         raise SystemExit('The latest automatic checks did not all pass.')
     # Documentation and environment probes can be updated after the tests;
     # every delivered gameplay/test/data/asset file must match the tested snapshot.
-    runtime = [p for p in files if p.relative_to(ROOT).parts[0] in ('game', 'data') and p.suffix != '.md']
+    runtime = [p for p in files if p.relative_to(ROOT).parts[0] in ('game', 'data', 'tools') and p.suffix != '.md']
     mismatch = [str(p.relative_to(ROOT)) for p in runtime
                 if checks['source_files'].get(str(p.relative_to(ROOT))) != sha(p)]
     # A changed export include-filter is validated by exporting and loading the
@@ -53,6 +53,8 @@ def main():
     with zipfile.ZipFile(ARCHIVE) as archive:
         if archive.testzip() is not None:
             raise SystemExit('ZIP integrity check failed.')
+        if any(hashlib.sha256(archive.read(name)).hexdigest() != digest for name,digest in file_hashes.items()):
+            raise SystemExit('ZIP entry hash mismatch.')
     result = {
         'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'status': 'PASS', 'path': str(ARCHIVE.relative_to(ROOT)), 'bytes': ARCHIVE.stat().st_size,
@@ -60,8 +62,8 @@ def main():
         'tested_source_digest': checks['source_digest'], 'runtime_matches_tested_snapshot': not mismatch,
         'runtime_matches_verified_evidence': True,
         'supplemental_export_verification': {'files':supplemental,'evidence':'reports/web_export.json','log':'reports/web_package_probe.log'},
-        'runtime_files_compared': len(runtime),
-        'excluded': ['.git', '.godot', 'build/', 'run1.log', 'release/*.zip', 'reports/source_archive.json'],
+        'runtime_files_compared': len(runtime), 'archive_entries_match_sources': True,
+        'excluded': ['.git', '.godot', 'build/', 'run*.log', 'release/*.zip', 'reports/source_archive.json'],
         'local_git_commit': 'BLOCKED_READ_ONLY_GIT',
     }
     REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')

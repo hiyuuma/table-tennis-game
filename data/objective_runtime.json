@@ -3,23 +3,337 @@
   "source_document": {
     "path": "docs/02_technical_contract.md"
   },
-  "status": "M2_runtime_proposal",
+  "status": "M3_runtime_initial_balance",
   "items": [
+    {
+      "id": "RP02",
+      "owner_id": "C02",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      }
+    },
+    {
+      "id": "RP03",
+      "owner_id": "C03",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      },
+      "p2": {
+        "metric": "national_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP04",
+      "owner_id": "C04",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      }
+    },
     {
       "id": "RP05",
       "owner_id": "C05",
       "series_id": "SUMMER_SINGLES",
-      "kind": "rank",
-      "p1_rank": 16,
-      "p2_rank": 4
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      }
+    },
+    {
+      "id": "RP06",
+      "owner_id": "C06",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP07",
+      "owner_id": "C07",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP08",
+      "owner_id": "C08",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP09",
+      "owner_id": "C09",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "games",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "wins",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "RP10",
+      "owner_id": "C10",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      }
+    },
+    {
+      "id": "RP11",
+      "owner_id": "C11",
+      "series_id": "SUMMER_OPEN",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "games",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "wins",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "RP12",
+      "owner_id": "C12",
+      "series_id": "SUMMER_DOUBLES",
+      "kind": "competition",
+      "discipline": "doubles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      }
+    },
+    {
+      "id": "RP13",
+      "owner_id": "C13",
+      "series_id": "SUMMER_DOUBLES",
+      "kind": "competition",
+      "discipline": "doubles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      }
     },
     {
       "id": "RP14",
       "owner_id": "C14",
       "series_id": "SUMMER_SINGLES",
-      "kind": "rank",
-      "p1_rank": 16,
-      "p2_rank": 4
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      }
+    },
+    {
+      "id": "RP15",
+      "owner_id": "C15",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP16",
+      "owner_id": "C16",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      },
+      "p2": {
+        "metric": "national_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP17",
+      "owner_id": "C17",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      }
+    },
+    {
+      "id": "RP18",
+      "owner_id": "C18",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      },
+      "p2": {
+        "metric": "national_entry",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "RP19",
+      "owner_id": "C19",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      }
+    },
+    {
+      "id": "RP20",
+      "owner_id": "C20",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 8
+      },
+      "p2": {
+        "metric": "national_entry",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "RP21",
+      "owner_id": "C21",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "wins",
+        "threshold": 1
+      },
+      "p2": {
+        "metric": "prefecture_rank",
+        "threshold": 16
+      }
+    },
+    {
+      "id": "RP22",
+      "owner_id": "C22",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "national_rank",
+        "threshold": 8
+      },
+      "p2": {
+        "metric": "national_rank",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "RP23",
+      "owner_id": "C23",
+      "series_id": "SUMMER_SINGLES",
+      "kind": "competition",
+      "discipline": "singles",
+      "p1": {
+        "metric": "prefecture_rank",
+        "threshold": 4
+      },
+      "p2": {
+        "metric": "national_rank",
+        "threshold": 16
+      }
     },
     {
       "id": "RP24",
@@ -27,6 +341,16 @@
       "kind": "analysis",
       "verified_reports": 2,
       "explained_players": 2
+    },
+    {
+      "id": "RP25",
+      "owner_id": "C25",
+      "kind": "operations",
+      "required_checks": [
+        "equipment",
+        "schedule",
+        "contacts"
+      ]
     }
   ]
 }

@@ -10,6 +10,16 @@ const MatchScreen = preload("res://src/ui/match_screen.gd")
 const Records = preload("res://src/ui/records_screen.gd")
 const StoryScreen = preload("res://src/ui/story_screen.gd")
 const RouteScreen = preload("res://src/ui/route_screen.gd")
+const AnnualScreen = preload("res://src/ui/annual_screen.gd")
+const ProfileRepo = preload("res://src/infrastructure/profile_repository.gd")
+var profile_repo
+var team_draft := {}
+var doubles_draft: Array = []
+var practice_draft := {}
+var substitute_out := "C03"
+var substitute_in := "C06"
+var memory_key := ""
+var memory_index := 0
 var master = Master.new()
 var session
 var saves
@@ -39,7 +49,10 @@ func _ready() -> void:
 	if error != "":
 		UI.label(self, error)
 		return
-	session = Session.new(master)
+	profile_repo = ProfileRepo.new(master)
+	var viewed: Dictionary = profile_repo.read()
+	session = Session.new(master, 20261111, viewed.profile if viewed.ok else {})
+	if not viewed.ok: notice = viewed.error
 	saves = Save.new(master)
 	add_child(timer)
 	timer.one_shot = true
@@ -52,6 +65,9 @@ func _ready() -> void:
 	render()
 
 func reset_drafts() -> void:
+	team_draft = {}
+	doubles_draft = []
+	practice_draft = {}
 	action_draft = session.state.plan.actions.duplicate()
 	if action_draft.is_empty():
 		for i in range(int(master.tables.calendar[mini(int(session.state.day), 364)].major_slots)):
@@ -74,15 +90,19 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 	else:
 		notice = ""
 		if response.get("duplicate", false): return
-		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match", "advance_event", "choose_event", "select_route", "skill"]:
+		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match", "advance_event", "choose_event", "select_route", "skill", "skip_read", "advance_tournament", "register_team", "register_individual", "substitute", "career", "learn_skill", "start_skill_task", "support_owner", "practice_lineup"]:
 			var saved: Dictionary = saves.save("auto%d" % (int(session.state.day) % 3), session.state)
 			if not saved.ok:
 				notice = "自動保存に失敗しました。" + str(saved.error)
 				auto_play = false
+		if cmd.kind in ["advance_event", "choose_event", "skip_read", "resolve_day", "learn_skill"]:
+			var viewed: Dictionary = profile_repo.save(session.profile)
+			if not viewed.ok: notice = viewed.error
 		if cmd.kind == "next_day": reset_drafts()
 		if destination != "": page = destination
 		if session.state.phase in ["daily_result", "match_result"]: page = "result"
 		if session.state.phase in ["match_ready", "match"]: page = "match"
+		if session.state.phase == "tournament_ready": page = "tournament"
 		if session.state.phase == "year_complete": page = "home"
 		if session.state.phase == "event": page = "event"
 		if session.state.phase != "match": auto_play = false
@@ -140,11 +160,13 @@ func load_slot(backup: bool = false) -> void:
 
 func restore(restored: Dictionary) -> void:
 	session.state = restored
+	session.Profile.collect(session.profile, restored, master)
 	reset_drafts()
 	page = "home"
 	if session.state.phase in ["match", "match_ready"]: page = "match"
 	if session.state.phase in ["daily_result", "match_result"]: page = "result"
 	if session.state.phase == "event": page = "event"
+	if session.state.phase == "tournament_ready": page = "tournament"
 	notice = "保存した状態を復元しました。"
 	auto_play = false
 	render()
@@ -194,6 +216,9 @@ func render() -> void:
 		"event": StoryScreen.build(self, content)
 		"routes": RouteScreen.build(self, content)
 		"records": RouteScreen.records(self, content)
+		"tournament": AnnualScreen.tournament(self, content)
+		"schools": AnnualScreen.schools(self, content)
+		"recollections": AnnualScreen.recollections(self, content)
 	rendering = false
 	if auto_play and page == "match" and session.state.phase == "match":
 		timer.start(1.2 / speed)
@@ -214,3 +239,49 @@ func publish_qa() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.__TT_QA__=" + JSON.stringify(payload))
 
+
+func new_year() -> void:
+	var viewed: Dictionary = profile_repo.save(session.profile)
+	if not viewed.ok:
+		notice = viewed.error
+		render()
+		return
+	session = Session.new(master,20261111,session.profile)
+	reset_drafts()
+	navigate("home")
+
+func export_profile() -> void:
+	var raw := JSON.stringify(session.profile,"",true,true)
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(raw.to_utf8_buffer(),"table-tennis-profile.json","application/json")
+	else:
+		var file := FileAccess.open("user://table-tennis-profile.json",FileAccess.WRITE)
+		if file == null:
+			notice = "周回プロフィールを書き出せません。"
+			render()
+			return
+		file.store_string(raw)
+	notice = "周回プロフィールを書き出しました。"
+	render()
+
+func import_profile(raw: String) -> void:
+	var checked: Dictionary = profile_repo.decode(raw)
+	if not checked.ok:
+		notice = checked.error
+		render()
+		return
+	confirm("現在の周回プロフィールへ、読み込んだ閲覧記録を追加します。",func():
+		var merged: Dictionary = session.profile.duplicate(true)
+		for key in ["memories","segments","skills","endings"]: merged[key].merge(checked.profile[key])
+		var saved: Dictionary = profile_repo.save(merged)
+		if saved.ok: session.profile = merged
+		notice = "閲覧記録を追加しました。" if saved.ok else saved.error
+		render())
+
+func restore_profile() -> void:
+	var checked: Dictionary = profile_repo.read(true)
+	if not checked.ok or checked.get("missing",false):
+		notice = checked.get("error","プロフィールの前世代がありません。")
+		render()
+		return
+	import_profile(JSON.stringify(checked.profile,"",true,true))

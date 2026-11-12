@@ -82,6 +82,7 @@ static func validate_school_results(year: Dictionary) -> String:
 	for result in year.school_results:
 		if not result is Dictionary or not result.get("champion") is String or not result.get("ranks") is Dictionary or not result.get("matches") is Array: return "学校別大会の形式が不正です。"
 		if not result.ranks.has(result.champion) or result.ranks[result.champion] != 1: return "学校別大会の優勝記録が不整合です。"
+		if result.ranks.values().filter(func(rank): return rank == 1).size() != 1: return "同じ団体大会に複数の優勝校は記録できません。"
 		for school in result.ranks:
 			if not school is String or not integer(result.ranks[school], 1, 32): return "学校別順位が不正です。"
 		for encounter in result.matches:
@@ -95,18 +96,24 @@ static func validate_match(m: Dictionary, master) -> String:
 	for key in ["home_pair", "away_pair", "coordination", "agreed", "active_skills", "skill_history"]:
 		if not m.get(key) is Array: return "奥義・ペアの形式が不正です。"
 	if not m.get("skill_used") is Dictionary or not m.get("support_used") is bool or not integer(m.get("away_cp"), 0, 5): return "奥義の資源が不正です。"
-	if m.home_pair != (["C05", "C10"] if m.kind == "doubles" else ["C05"]) or m.away_pair != (["C14", "C15"] if m.kind == "doubles" else ["C14"]): return "交流ペアが不正です。"
+	for side in range(2):
+		var pair: Array = m.home_pair if side == 0 else m.away_pair
+		if pair.size() != (2 if m.kind == "doubles" else 1): return "交流ペアの人数が不正です。"
+		if pair.size() == 2 and pair[0] == pair[1]: return "交流ペアが重複しています。"
+		for owner in pair:
+			if master.person(str(owner)).get("group") != ("home_player" if side == 0 else "rival_player"): return "交流ペアの所属が不正です。"
+	if m.home_id != m.home_pair[0] or m.away_id != m.away_pair[0]: return "交流ペアの先頭が不正です。"
 	if m.coordination.size() != 2 or m.agreed.size() != 2: return "連携の形式が不正です。"
 	for value in m.coordination:
 		if not (value is int or value is float) or not is_finite(float(value)) or value < 0 or value > 100: return "連携が範囲外です。"
 	for value in m.agreed:
 		if not value is bool: return "事前合意が不正です。"
 	for owner in m.skill_used:
-		if owner not in ["C05", "C14", "C24"] or m.skill_used[owner] != true: return "奥義所有者が不正です。"
+		if owner not in m.home_pair + m.away_pair + ["C24", "C25"] or m.skill_used[owner] != true: return "奥義所有者が不正です。"
 	for effect in m.active_skills:
 		if not effect is Dictionary: return "奥義効果が不正です。"
 		var spec: Dictionary = master.find("skill_runtime", str(effect.get("id", "")))
-		if spec.is_empty() or effect.get("owner_id") != spec.owner_id or effect.get("bonuses") != spec.bonuses or not integer(effect.get("remaining"), 1, int(spec.duration)) or effect.get("side") != (1 if spec.owner_id == "C14" else 0): return "奥義の定義が不正です。"
+		if spec.is_empty() or effect.get("owner_id") != spec.owner_id or effect.get("bonuses") != spec.bonuses or not integer(effect.get("remaining"), 1, int(spec.duration)) or effect.get("side") != (1 if spec.owner_id in m.away_pair else 0): return "奥義の定義が不正です。"
 	for entry in m.skill_history:
 		if not entry is Dictionary or entry.get("owner_id") not in m.skill_used or not integer(entry.get("point"), 0, int(m.point_index)) or entry.get("id") != "SK" + str(entry.owner_id).substr(1) or entry.get("cost") != 2: return "奥義の使用履歴が不正です。"
 	return ""

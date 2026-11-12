@@ -1,0 +1,58 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL C14 valid activation context
+FAIL C14 valid activation context
+FAIL C14 valid activation context
+FAIL C14 R/F/common same performance
+FAIL C21 valid activation context
+FAIL C21 valid activation context
+FAIL C21 valid activation context
+FAIL C21 R/F/common same performance
+FAIL separate native profile exact restore
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'broken'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] decode (res://src/infrastructure/profile_repository.gd:13)
+       [1] read (res://src/infrastructure/profile_repository.gd:22)
+       [2] viewing_tests (res://tests/m3_runner.gd:342)
+       [3] run (res://tests/m3_runner.gd:351)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'broken'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] decode (res://src/infrastructure/profile_repository.gd:13)
+       [1] read (res://src/infrastructure/profile_repository.gd:22)
+       [2] save (res://src/infrastructure/profile_repository.gd:36)
+       [3] viewing_tests (res://tests/m3_runner.gd:343)
+       [4] run (res://tests/m3_runner.gd:351)
+M3 SKILL PLAY C02
+M3 SKILL PLAY C03
+M3 SKILL PLAY C04
+M3 SKILL PLAY C06
+M3 SKILL PLAY C07
+M3 SKILL PLAY C08
+M3 SKILL PLAY C09
+M3 SKILL PLAY C10
+M3 SKILL PLAY C11
+M3 SKILL PLAY C12
+M3 SKILL PLAY C13
+M3 SKILL PLAY C15
+M3 SKILL PLAY C16
+M3 SKILL PLAY C17
+M3 SKILL PLAY C18
+M3 SKILL PLAY C19
+M3 SKILL PLAY C20
+M3 SKILL PLAY C21
+M3 SKILL PLAY C22
+M3 SKILL PLAY C23
+M3 SKILL PLAY C25
+M3 ANNUAL normal
+FAIL normal resumed round deterministic
+M3 ANNUAL both_absent
+FAIL both_absent resumed round deterministic
+FAIL both_absent post-retirement/graduation contact C02
+FAIL both_absent post-retirement/graduation contact C03
+FAIL both_absent post-retirement/graduation contact C04
+FAIL both_absent post-retirement/graduation contact C16
+M3 ANNUAL manager
+FAIL manager resumed round deterministic
+M3 RESULT FAIL 1339 assertions

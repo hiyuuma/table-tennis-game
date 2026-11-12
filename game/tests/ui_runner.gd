@@ -78,6 +78,20 @@ func run() -> void:
 	app.saves = app.Save.new(app.master,"user://ui_test_m1_saves")
 	measure("initial_home")
 	var initial: Dictionary = app.session.state.duplicate(true)
+	await click("OpenTournament")
+	await click("ConfirmTeam")
+	check(app.session.state.year.registrations.team.manual,"UI confirms manual order")
+	await click("Substitute")
+	check(app.session.state.year.registrations.team.order[0] == ["C06"],"UI substitution changes actual order")
+	await click("Entry_singles_C05")
+	check("C05" not in app.session.state.year.registrations.singles,"UI individual withdrawal independent of team")
+	await click("Entry_singles_C05")
+	await click("ConfirmDoubles")
+	await click("Support_C25")
+	check(app.session.state.year.support_owner == "C25","UI selects manager support")
+	await click("Support_C24")
+	await click("ConfirmPractice")
+	await click("BackHome")
 	var day_result: Dictionary = {}
 	var match_ready: Dictionary = {}
 	for day in range(7):
@@ -105,17 +119,18 @@ func run() -> void:
 		await click("NextDay")
 	check(app.session.state.phase == "planning", "pointer path completes seven days; year continues")
 	var final_state: Dictionary = app.session.state.duplicate(true)
-	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(1280,720),Vector2i(844,390)]:
+	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(699,720),Vector2i(700,720),Vector2i(1280,720),Vector2i(844,390)]:
 		viewport.size = dimensions
 		for enlarge in [false,true]:
 			app.large_text = enlarge
-			for page in ["home","actions","training","members","save","result","match"]:
+			for page in ["home","actions","training","members","save","result","match","tournament","schools","recollections","routes"]:
 				app.session.state = (day_result if page == "result" else (match_ready if page == "match" else initial)).duplicate(true)
 				app.reset_drafts()
 				app.show_individuals = page == "training"
 				app.navigate(page)
 				await settle()
 				measure(page)
+				check(app.wide == (dimensions.x >= 700),page + " wide threshold")
 			app.session.state = match_ready.duplicate(true)
 			app.send(app.session.command("start_match"))
 			app.auto_play = false
