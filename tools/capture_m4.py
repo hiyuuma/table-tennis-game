@@ -12,17 +12,20 @@ ENGINE = os.environ.get('GODOT_BIN', '/home/hatch/.local/opt/godot-4.7.2/Godot_v
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--batch', choices=['m4-1','m4-2'], default='m4-1')
     args = parser.parse_args()
     command = [ENGINE, '--headless'] if args.prepare_only else ['xvfb-run','-a',ENGINE,'--display-driver','x11','--audio-driver','Dummy']
     command += ['--path','game','--script','res://tests/capture_m4.gd','--']
+    command.append('--batch='+args.batch)
     if args.prepare_only:
         command.append('--prepare-only')
     result = subprocess.run(command,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=1800)
     label = 'preparation' if args.prepare_only else 'rendering'
-    log = ROOT / f'reports/capture_m4_{label}.log'
+    prefix = 'm4_2' if args.batch == 'm4-2' else 'm4'
+    log = ROOT / f'reports/capture_{prefix}_{label}.log'
     log.write_text(result.stdout)
     passed = result.returncode == 0 and 'M4 CAPTURE RESULT PASS' in result.stdout and 'SCRIPT ERROR' not in result.stdout
-    report = ROOT / f'reports/capture_m4_{label}.json'
+    report = ROOT / f'reports/capture_{prefix}_{label}.json'
     data = json.loads(report.read_text()) if passed else {'status':'FAIL','scope':label}
     data.update(command=command,exit_code=result.returncode,log=str(log.relative_to(ROOT)))
     report.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

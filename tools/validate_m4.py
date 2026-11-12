@@ -3,7 +3,7 @@
 from pathlib import Path
 import hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
-TARGETS=['C02','C03','C04','C06','C07','C08']
+TARGETS=['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15']
 def read(p):return json.loads((ROOT/p).read_text())
 def main():
  errors=[]; owners=[x for x in read('data/annual_rules.json')['items'][0]['owners'] if x in TARGETS]

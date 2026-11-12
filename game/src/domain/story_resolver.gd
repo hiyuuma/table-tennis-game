@@ -22,12 +22,36 @@ static func fact(state: Dictionary, key: String):
 			for record in state.competition_records:
 				if record.owner_id == parts[1] and record.get("goal_series",record.get("series_id")) == state.year.goal_series.get(parts[1], ""): return record.entry_status
 			return "not_entered"
+		"encounter": return encounter_result(state, parts[1], parts[2])
 		"school":
 			var school: String = parts[1].trim_suffix("_qualified")
 			for result in state.year.school_results + state.year.regional_results:
 				if result.id != "SUMMER_TEAM_NATIONAL" and result.id.begins_with("SUMMER_TEAM_") and result.ranks.has(school): return result.champion == school
 			return false
 	return null
+
+static func collect_encounter(result: Dictionary, owner: String, opponent: String, outcomes: Dictionary) -> void:
+	# Read actual player-level matches. Tournament totals cannot identify who won a specific duel.
+	var home = result.get("home")
+	var away = result.get("away")
+	if home is Array and away is Array and result.get("entry_status") == "played":
+		var side := 0 if owner in home and opponent in away else (1 if owner in away and opponent in home else -1)
+		if side >= 0 and typeof(result.get("winner")) in [TYPE_INT, TYPE_FLOAT] and (result.get("winner") == 0 or result.get("winner") == 1): outcomes["won" if result.winner == side else "lost"] = true
+	elif result.get("season") == "practice" and result.get("owner_id") == owner and result.get("entry_status") == "played" and opponent in result.get("opponent_ids", []):
+		if result.get("outcome") in ["win", "loss"]: outcomes["won" if result.outcome == "win" else "lost"] = true
+	var children = result.get("matches", [])
+	if children is Array:
+		for child in children:
+			if child is Dictionary: collect_encounter(child, owner, opponent, outcomes)
+
+static func encounter_result(state: Dictionary, owner: String, opponent: String) -> String:
+	var outcomes := {}
+	for record in state.competition_records + state.autumn_winter_records + state.practice_records:
+		collect_encounter(record, owner, opponent, outcomes)
+	for record in state.year.school_results + state.year.regional_results + state.year.seasonal_school_results:
+		collect_encounter(record, owner, opponent, outcomes)
+	if outcomes.size() == 2: return "mixed"
+	return "won" if outcomes.has("won") else ("lost" if outcomes.has("lost") else "not_played")
 
 static func matches(state: Dictionary, condition: Dictionary) -> bool:
 	if condition.has("all"):

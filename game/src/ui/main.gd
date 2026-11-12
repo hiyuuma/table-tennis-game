@@ -201,7 +201,7 @@ func render() -> void:
 	var save_button := UI.button(header, "保存", "OpenSave", func(): navigate("save"))
 	save_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	save_button.custom_minimum_size.x = 64
-	UI.label(content, "3人の物語 · 絵は仮素材", 16, UI.MUTED)
+	UI.label(content, "交流と育成 · 絵は仮素材", 16, UI.MUTED)
 	if page != "home":
 		UI.button(content, "ホームへ", "BackHome", func(): navigate("home"))
 	if notice != "": UI.label(content, notice, 16, UI.WARM)

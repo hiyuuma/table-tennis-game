@@ -33,9 +33,15 @@ func capture(bot, page: String) -> void:
 		var stem := "%s_%dx%d" % [page,dimensions.x,dimensions.y]
 		var record := {"screen":page,"resolution":[dimensions.x,dimensions.y],"day":bot.session.state.day,"phase":bot.session.state.phase,"method":"calendar_commands_only","state_sha256":Save.encode(bot.session.state).sha256_text(),"content_version":bot.master.manifest.content_version,"command_evidence":"reports/playthrough_RT"+bot.owner.substr(1)+("_R" if bot.mode=="romance" else "_F")+".json","horizontal_overflow":overflow,"wide":app.wide,"rendering":"NOT_RUN" if dry else "real_viewport"}
 		record["owner_id"] = bot.owner
-		record["event_id"] = bot.session.state.story.active.event_id
-		record["title"] = bot.master.events[record.event_id].title
-		record["first_line"] = bot.session.state.story.active.lines[0].text
+		record["event_id"] = bot.session.state.story.active.get("event_id", "")
+		record["title"] = bot.master.events[record.event_id].title if page == "event" else "ホーム"
+		record["first_line"] = bot.session.state.story.active.lines[0].text if page == "event" else ""
+		if page == "home":
+			record["method"] = "new_session_initial_state"
+			record["command_evidence"] = "initial state; no annual playthrough required"
+			var labels: Array = app.content.find_children("*", "Label", true, false).map(func(node): return node.text)
+			record["subtitle_present"] = "交流と育成 · 絵は仮素材" in labels
+			if not record.subtitle_present: failures.append("home subtitle missing")
 		if not overflow.is_empty(): failures.append(stem + ": horizontal overflow " + str(overflow))
 		if not dry:
 			await RenderingServer.frame_post_draw
@@ -47,6 +53,8 @@ func capture(bot, page: String) -> void:
 
 func run() -> void:
 	dry = "--prepare-only" in OS.get_cmdline_user_args()
+	var second_batch := "--batch=m4-2" in OS.get_cmdline_user_args()
+	var prefix := "m4_2" if second_batch else "m4"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	view = root
 	if dry:
@@ -55,7 +63,8 @@ func run() -> void:
 		root.add_child(view)
 	app = Scene.instantiate()
 	view.add_child(app)
-	for owner in ["C02","C03","C04","C06","C07","C08"]:
+	var owners: Array = ["C09","C10","C11","C12","C13","C15"] if second_batch else ["C02","C03","C04","C06","C07","C08"]
+	for owner in owners:
 		if owner not in app.master.annual.owners: continue
 		for mode in ["R","F"]:
 			var rid: String = "RT"+owner.substr(1)+"_"+mode
@@ -66,11 +75,16 @@ func run() -> void:
 				continue
 			var bot := Bot.new(app.master,owner,"romance" if mode=="R" else "friendship")
 			bot.session.state=decoded.state
-			output="res://../reports/screenshots_m4/"+rid
+			output="res://../reports/screenshots_"+prefix+"/"+rid
 			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 			await capture(bot,"event")
+	if second_batch:
+		var home_bot := Bot.new(app.master)
+		output="res://../reports/screenshots_m4_2/home"
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
+		await capture(home_bot,"home")
 	var report := {"status":"PASS" if failures.is_empty() else "FAIL","method":"headless state/Control preparation only; no pixels" if dry else "real X11 viewport capture","content_version":app.master.manifest.content_version,"engine":Engine.get_version_info().string,"captures":captured,"failures":failures}
-	var file := FileAccess.open("res://../reports/capture_m4_" + ("preparation" if dry else "rendering") + ".json",FileAccess.WRITE)
+	var file := FileAccess.open("res://../reports/capture_"+prefix+"_" + ("preparation" if dry else "rendering") + ".json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  ",true,true) + "\n")
 	print("M4 CAPTURE RESULT ",report.status," ",captured.size()," states ",failures)
 	quit(0 if failures.is_empty() else 1)

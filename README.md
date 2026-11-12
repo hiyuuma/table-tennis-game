@@ -2,11 +2,11 @@
 
 **用途：Manus、Claude Code等へ、要件定義に加えて渡す開発用の入力一式。**
 
-## 第4ラン M4-1の実装（2026-11-12）
+## 第5ラン M4-2の実装（2026-11-12）
 
-`game/` はGodot 4.7.2製です。M3の24奥義・成果評価・6校の年間進行・大会・回想を再利用し、C02・C03・C04・C06・C07・C08の恋愛と友達、12系統を追加しました。既存C05・C14・C24と合わせて9名18系統・196イベント。高3の新規3名には進路と卒業の本文もあります。残り15名30系統は未制作です。起動・操作は [release/README.md](release/README.md)、検証結果と引き継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
+`game/` はGodot 4.7.2製です。既存の本文とM3の24奥義・成果評価・6校の年間進行・大会・回想を使い、C09・C10・C11・C12・C13・C15の恋愛と友達、12系統を追加しました。合計15名30/48系統・322イベント。残り9名18系統、完成絵・音は未制作です。起動・操作は [release/README.md](release/README.md)、検証と引き継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
 
-今回のローカル成果物は `release/table-tennis-m4-1-web.zip` と `release/table-tennis-m4-1-source.zip`。ハッシュは `reports/web_export.json`・`reports/source_archive.json`、検査対象のソースは `reports/checks.json` で特定します。M1〜M3 ZIPと司令塔の実描画証拠は保持しました。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。M4の撮影は状態準備までで、実描画はMuseへ引き継ぎます。ブラウザ実行・保存永続性・実機は未検証。コミット待ち、push・公開なし。
+今回のローカル成果物は `release/table-tennis-m4-2-web.zip` と `release/table-tennis-m4-2-source.zip`。ハッシュは `reports/web_export.json`・`reports/source_archive.json`、検査対象ソースは `reports/checks.json` で特定します。旧ZIPとMuseのM3/M4-1実描画証拠は保持しています。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。新規本文と修正したホームの撮影は準備まで。実描画はMuseへ引き継ぎ、ブラウザ実行・保存永続性・実機は未検証です。コミット待ち、公開・pushなし。
 
 以下は元の入力パックの説明を保持したものです。
 

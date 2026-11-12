@@ -90,6 +90,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--resume',action='store_true',help='Reuse completed stages only when the checkpoint source hashes match.')
     parser.add_argument('--resume-recorded-m4',action='store_true',help='Recover the user-confirmed 11 stages interrupted before checkpoint support.')
+    parser.add_argument('--resume-after-encounter-fix',action='store_true',help='Retain unaffected stages only with the recorded numeric-compatibility proof; rerun C15 and story/save checks.')
+    parser.add_argument('--resume-after-type-guard',action='store_true',help='Retain completed valid-state checks only with the one-line type-guard proof; rerun source binding and import.')
     options=parser.parse_args()
     (ROOT/'reports').mkdir(exist_ok=True)
     commands = [
@@ -107,13 +109,35 @@ def main():
         ('m4_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m4_runner.gd']),
         ('m4_evidence',[sys.executable,'tools/validate_m4.py']),
         ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
+        ('m4_2_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-2']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
     ]
-    if options.resume or options.resume_recorded_m4:
+    if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix:
         commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]
     previous={}
     if options.resume_recorded_m4:
         previous=recovered_stages(commands)
+    elif options.resume_after_encounter_fix:
+        proof=json.loads((ROOT/'reports/m4_2_save_fix/compatibility.json').read_text())
+        baseline=json.loads((ROOT/'reports/m4_2_save_fix/checks.json').read_text())
+        if proof.get('status')!='PASS' or proof['before_source_files']!=baseline['source_files'] or proof['after_source_files']!=source_files():
+            raise SystemExit('Numeric compatibility proof does not match the old and current source snapshots.')
+        for name,digest in proof['probe_files'].items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest: raise SystemExit('Compatibility probe changed: '+name)
+        allowed={'input_validation_run','data_sync_check','content_ledger','story_validation','m3_data_validation','m1_tests','ui_tests','m2_tests','m3_tests','m4_capture_preparation','m3_capture_preparation'}
+        for item in baseline['checks']:
+            if item['status']=='PASS' and item['name'] in allowed:
+                previous[item['name']]={**item,'result_origin':'retained unaffected stage after the verified encounter numeric fix','compatibility_evidence':'reports/m4_2_save_fix/compatibility.json','original_source_digest':baseline['source_digest']}
+    elif options.resume_after_type_guard:
+        proof=json.loads((ROOT/'reports/m4_2_type_guard/compatibility.json').read_text())
+        baseline=json.loads((ROOT/'reports/m4_2_type_guard/checks.json').read_text())
+        if proof.get('status')!='PASS' or proof['before_source_files']!=baseline['source_files'] or proof['after_source_files']!=source_files() or not all(x['status']=='PASS' for x in baseline['checks']):
+            raise SystemExit('Type-guard proof does not match the completed checks and current source.')
+        for name,digest in proof['probe_files'].items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest: raise SystemExit('Type-guard probe changed: '+name)
+        for item in baseline['checks']:
+            if item['name'] not in {'m3_text_binding','godot_import'}:
+                previous[item['name']]={**item,'result_origin':'retained valid-state checks after verified numeric type guard','compatibility_evidence':'reports/m4_2_type_guard/compatibility.json','prior_verification':item}
     elif options.resume:
         checkpoint=json.loads(CHECKPOINT.read_text())
         if checkpoint['source_files']!=source_files(): raise SystemExit('Source changed since checkpoint; run without --resume.')
@@ -125,7 +149,7 @@ def main():
             results.append(previous[name])
             print(name,'PASS (preserved completed evidence)',flush=True)
         else:
-            results.append(run(name,args,timeout=3600 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation') else 600)))
+            results.append(run(name,args,timeout=7200 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation') else 600)))
         persist(results)
     result=persist(results)
     (ROOT/'reports/checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

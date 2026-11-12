@@ -1,5 +1,5 @@
 {
-  "content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+  "content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
   "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
   "paths": [
     {
@@ -481,6 +481,486 @@
       "read_lines": 105,
       "route_id": "RT08_F",
       "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C09_COMMON_04",
+          "text": "俺も今津と二人で過ごしたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C09_R_02",
+          "text": "次に会う一日を、二人の都合から選ぶ"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C09_R_03",
+          "text": "俺も好きだ。恋人として一緒にいたい"
+        }
+      ],
+      "command_count": 1731,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C09_END_R",
+        "id": "EN_C09_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C09",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT09_R.json",
+      "manuscript_sha256": "fe0c81c2ef7ced571910b1bdec22dd9a5a865ed10b77b027b1f63290f6535476",
+      "read_lines": 113,
+      "route_id": "RT09_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C09_COMMON_04",
+          "text": "気軽に誘い合える友達でいたい"
+        },
+        {
+          "choice_id": "alternate_trials",
+          "date": "Y1-09-10",
+          "event_id": "EV_C09_F_02",
+          "text": "一本ごとに見たことを話し、次の試し方を交互に出す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C09_F_03",
+          "text": "誘う役も立ち止まる役も、互いに引き受ける"
+        }
+      ],
+      "command_count": 1728,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C09_END_F",
+        "id": "EN_C09_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C09",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT09_F.json",
+      "manuscript_sha256": "fe0c81c2ef7ced571910b1bdec22dd9a5a865ed10b77b027b1f63290f6535476",
+      "read_lines": 110,
+      "route_id": "RT09_F",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C10_COMMON_04",
+          "text": "練習以外の久寿川のことも知りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C10_R_02",
+          "text": "互いに結論を急がず、話したいことを聞く"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C10_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1766,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C10_END_R",
+        "id": "EN_C10_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C10",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT10_R.json",
+      "manuscript_sha256": "747c9935fd7e1157e4ab28e735f6e121297ac70f4f2d55b1922c5e53890d983b",
+      "read_lines": 113,
+      "route_id": "RT10_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C10_COMMON_04",
+          "text": "用事がなくても話せる友達でいたい"
+        },
+        {
+          "choice_id": "exchange_observations",
+          "date": "Y1-09-10",
+          "event_id": "EV_C10_F_02",
+          "text": "変わった点と次の課題を、全員が互いに伝える"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C10_F_03",
+          "text": "率直な指摘と具体的な励ましを、互いに返し続ける"
+        }
+      ],
+      "command_count": 1766,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C10_END_F",
+        "id": "EN_C10_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C10",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT10_F.json",
+      "manuscript_sha256": "747c9935fd7e1157e4ab28e735f6e121297ac70f4f2d55b1922c5e53890d983b",
+      "read_lines": 113,
+      "route_id": "RT10_F",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C11_COMMON_04",
+          "text": "俺も、深江と二人で過ごす時間を増やしたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C11_R_02",
+          "text": "互いに励まし、会いたい時は自分から誘う"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C11_R_03",
+          "text": "俺も好きだ。恋人として一緒に過ごしたい"
+        }
+      ],
+      "command_count": 1702,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C11_END_R",
+        "id": "EN_C11_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C11",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT11_R.json",
+      "manuscript_sha256": "f8d1e43cb03235e4bfa525ccb2e3b05be3c1e5634d3056449a8fe9189d941c3a",
+      "read_lines": 110,
+      "route_id": "RT11_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C11_COMMON_04",
+          "text": "友達として、互いに見つけたことを伝えたい"
+        },
+        {
+          "choice_id": "shared_album",
+          "date": "Y1-09-10",
+          "event_id": "EV_C11_F_02",
+          "text": "本人の言葉と掲載の希望を聞き、撮影も分担する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C11_F_03",
+          "text": "互いの変化を見つけ、本人へ伝え続ける"
+        }
+      ],
+      "command_count": 1700,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C11_END_F",
+        "id": "EN_C11_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C11",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT11_F.json",
+      "manuscript_sha256": "f8d1e43cb03235e4bfa525ccb2e3b05be3c1e5634d3056449a8fe9189d941c3a",
+      "read_lines": 108,
+      "route_id": "RT11_F",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C12_COMMON_04",
+          "text": "二人で過ごす日として、予定を相談したい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C12_R_02",
+          "text": "予定と気持ちを分け、分からない時は互いに聞く"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C12_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1819,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C12_END_R",
+        "id": "EN_C12_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C12",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT12_R.json",
+      "manuscript_sha256": "349252e996cc867b168f450be1a45cc9f548c3f8da628557754af4a9b1f098b6",
+      "read_lines": 109,
+      "route_id": "RT12_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C12_COMMON_04",
+          "text": "友達として、互いの試したいことを持ち寄りたい"
+        },
+        {
+          "choice_id": "shared_experiment",
+          "date": "Y1-09-10",
+          "event_id": "EV_C12_F_02",
+          "text": "提案を交代し、誰でも止めて相談できる形で試す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C12_F_03",
+          "text": "互いに提案し、迷ったら止めて話す仲間でいよう"
+        }
+      ],
+      "command_count": 1819,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C12_END_F",
+        "id": "EN_C12_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C12",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT12_F.json",
+      "manuscript_sha256": "349252e996cc867b168f450be1a45cc9f548c3f8da628557754af4a9b1f098b6",
+      "read_lines": 109,
+      "route_id": "RT12_F",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C13_COMMON_04",
+          "text": "二人で過ごす時間として、俺も隣にいたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C13_R_02",
+          "text": "隣にいたい気持ちを、互いに言葉で確かめる"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C13_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1736,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C13_END_R",
+        "id": "EN_C13_R_SUCCESS_T2_P1",
+        "mode": "romance",
+        "owner_id": "C13",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT13_R.json",
+      "manuscript_sha256": "4eaacbeaf4feb088cc9a4938dc5b3395fc018937dbcd63bcca13edb2c53d1a1f",
+      "read_lines": 115,
+      "route_id": "RT13_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C13_COMMON_04",
+          "text": "友達として、必要なことを互いに伝えたい"
+        },
+        {
+          "choice_id": "exchange_intentions",
+          "date": "Y1-09-10",
+          "event_id": "EV_C13_F_02",
+          "text": "互いの狙いを短く伝え、分からなければ尋ねる"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C13_F_03",
+          "text": "互いに問い返せる友達でいよう"
+        }
+      ],
+      "command_count": 1735,
+      "ending": {
+        "G": "reached",
+        "P": "P1",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C13_END_F",
+        "id": "EN_C13_F_SUCCESS_T2_P1",
+        "mode": "friendship",
+        "owner_id": "C13",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT13_F.json",
+      "manuscript_sha256": "4eaacbeaf4feb088cc9a4938dc5b3395fc018937dbcd63bcca13edb2c53d1a1f",
+      "read_lines": 114,
+      "route_id": "RT13_F",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C15_COMMON_04",
+          "text": "二人で過ごす相手として、もっと知りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C15_R_02",
+          "text": "望む返事を想像する前に、互いの気持ちを聞く"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C15_R_03",
+          "text": "俺も好きだ。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1818,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C15_END_R",
+        "id": "EN_C15_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C15",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT15_R.json",
+      "manuscript_sha256": "cc14e616e7defc72710c0ffb5f85ea9112e9b40870b732cd00d87af2f0cab156",
+      "read_lines": 114,
+      "route_id": "RT15_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C15_COMMON_04",
+          "text": "互いの発見を率直に話せる友達でいたい"
+        },
+        {
+          "choice_id": "honest_research",
+          "date": "Y1-09-10",
+          "event_id": "EV_C15_F_02",
+          "text": "共有できる観察と推測を分け、互いに率直な感想を返す"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C15_F_03",
+          "text": "敬意を持って問い返し、発見も悔しさも話せる友達でいよう"
+        }
+      ],
+      "command_count": 1815,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C15_END_F",
+        "id": "EN_C15_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C15",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT15_F.json",
+      "manuscript_sha256": "cc14e616e7defc72710c0ffb5f85ea9112e9b40870b732cd00d87af2f0cab156",
+      "read_lines": 111,
+      "route_id": "RT15_F",
+      "status": "PASS"
     }
   ],
   "reused_routes": [],
@@ -576,8 +1056,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_R:lines",
-      "sha256": "d17123b599a3db5b99a3d17ee31ac772cbdd8933bdc11907f5ff4e1418391d50",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "e6ac3a62bf432faca7806a95856c0e3c69eb0364b2a1ed75b1d03cddfc6ba12d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -671,8 +1151,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_R:choices",
-      "sha256": "fc41f4f15d5f0909790bc0aa1675e56fbe6eda7386d21d3b561b70764db7cd31",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "bc67cdaf526976998561f3c7f33b9f38da009f005ae0871df2d114b651afa9d4",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -700,8 +1180,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_R:response",
-      "sha256": "e62a46f69212d016b4a5ea11256a187868bfc291af8b165746d29e7989ea8080",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "5217b07ea2d0366aadca386d64b0b56bd6a8b9167e6c19801cc57efd52b1c0a2",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -710,8 +1190,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT02_R:year_complete",
-      "sha256": "d5d5b6455c36bff64eb088be7171ed4613f1eb259ad2fd12dd026704128f303c",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "9080b94e470f72f728438bb4e2c24ccd8ff4f2d69ee90f974a9e039b62da1e23",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -799,8 +1279,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_F:lines",
-      "sha256": "01ee9d57ee09c190e01f5ec79c3c9864407c0a15ffeb5cf7a536ffb59c783002",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "8dc7227ffb4e46f1f2c4ee3fd38197ac4a84f9edf8380a58d0e396ddb100aad3",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -888,8 +1368,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_F:choices",
-      "sha256": "a66d552ec9f7fbcfda7e4d6e7d9f208ba911adecf017c1251bca1175093cdc0d",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "84a6be3adc7bc9c55f72c8dc8a3995e656309e6a6e969d1dac221373a85ffaa0",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -917,8 +1397,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT02_F:response",
-      "sha256": "fa999a511921953e7fe88e1e6d258e2c122e271368ff37f0ac850d07445fbb7d",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "be227b05d7c8795b9fd6b3f1872422f6dafa77427864210cf9b1730803b0cd21",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -927,8 +1407,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT02_F:year_complete",
-      "sha256": "9c460139d5f139d170ac71ed6065beadad318baffec4663747fe3cbea4f1b44c",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "688bb615349c33f4f819d0df88f42a9a7a125a21e49576c9da944e030258fa01",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1010,8 +1490,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_R:lines",
-      "sha256": "14fa1df35726ae3e787ca8e00b8b0e44231c3c4f723e0552b14128b5f0369e33",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "1bb492b82e8d08b310df056bdc9eaa3eb3d86c7597c8a4abf6a84feca87fdfbe",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1093,8 +1573,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_R:choices",
-      "sha256": "ed9ff931078004167c1ab13f544892d336cd10bd673e8ee6ddee109bccf86eed",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "fdf6e8344b6a250ec0669c504d87e5a707e43c5e7b12f67efcd7389117554a60",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1122,8 +1602,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_R:response",
-      "sha256": "f1b28f647c7d4e30f0cadd259239fd2121447b250054f7e29322ffd63541c7d5",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "720f0a9a13f862f683bb84a589a86e7c163e5c96995dded0c4e02734919abcd6",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1132,8 +1612,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT03_R:year_complete",
-      "sha256": "fb745d04232d13e7e3f99fe424c303081e4e1e708820691d868a50cf777b34f5",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "dd87b11b342087a898acbd2767ff012f1782242e2fa7f19d730fba7561b6d841",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1215,8 +1695,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_F:lines",
-      "sha256": "fdcf9394db678ec16c197af34e0efdc026d9ba7dd2cc1021e5a94af9caaac288",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "638daa84104f235836620b43e1bd8e8808aad458263197641abb524367b67383",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1298,8 +1778,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_F:choices",
-      "sha256": "2fefb31e53f2cb481d997ee9abf0c6c268259192923175be8404d9002eee34e7",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "30648e97f85f695b37ab2da7c478dfff87ac016550d026247f45c6a72534d5db",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1327,8 +1807,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT03_F:response",
-      "sha256": "da76ca655c72bd2f9736e1f4d333d9570f9e606563872d919f201c8f1ddb893c",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "4efc49549e7895e2bc42d1771efa4ef80b54ed322cf993551a37528122ded4ee",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1337,8 +1817,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT03_F:year_complete",
-      "sha256": "8b38023fb44863d4e615231d83d308eb08078979c92a33cfa150c79e53927ebd",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "cb2e78bdeb3cd85d7dd8a3ac1866dbcbf63f534e592984153302e6b58beac278",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1408,8 +1888,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_R:lines",
-      "sha256": "bbf48946788501a4aeb55dbec05fa27b556b9ebfe83c3bf0a3a67487f53a254e",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "3012280712bfbd6e388d31e7b9de1c6536926a925ccf6288819bb0175e7f24e1",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1479,8 +1959,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_R:choices",
-      "sha256": "0fce526c9e30895c3d92acebbdc9fc0db3ca04a697ce6286f2486762aa5b4493",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "13e3635206f3c38c99fcf9d945ce61080ca34f026650a318eef3d6c95400dc60",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1508,8 +1988,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_R:response",
-      "sha256": "78b0d5a8e957915e66e0e1de4c8bf8b52ccde304c9e281c1007a2c5940175077",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "ae1726b424a8a5a9d01a1c8727ef95226a6b1b45ede59f62f4aab11f939bdcf0",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1518,8 +1998,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT04_R:year_complete",
-      "sha256": "76783a5f22584d18bb37e76fa47b4ea2b52d593574c5b13e039e49a333ed34c8",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "cd0987c554f2bb57db830f062ca3de5ec8f8bb54ec1976dc8a33dbeb4f986675",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1589,8 +2069,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_F:lines",
-      "sha256": "cc4b3a1bbdc6c4eed29414c80f967964033efe6608aa1b58383000a7cabe9083",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "316c5a62afebf1a04510ed79750ead93a54de63a8d9d5c7ecf759ae9f874aeb3",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1660,8 +2140,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_F:choices",
-      "sha256": "9847ed6ebbddfa564001782a1852d2d4799d2d9596fdbbbb4bbe6b7826645ded",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "a703b895067aff8339fa51fc50865943d7db32793b5aa3e0aa2c5f89d45ad27c",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1689,8 +2169,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT04_F:response",
-      "sha256": "7214bcd588f0425d3f406aafa4e54d6c13931a3dc0c10199eba50e8223a67e31",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "10d6fb2ca11bfc08af5b380ab81c1b82888a33ed91f1eeb9cd99b0c9275b92c7",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1699,8 +2179,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT04_F:year_complete",
-      "sha256": "61d65c2207d3cc2abe0702ab5f78862608f9d7c3f3084a54dcf8a7d2c95d9dba",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "6896c4bdfeb4fd769749445b2451bd6e889a819f7400a704937653864e0b97b4",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1770,8 +2250,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_R:lines",
-      "sha256": "21e53716b6cca1887fdbf694bae41870c345fd8a42f79a321e1571d1683788bb",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "388e7b1b1d2ee17facd8f061a97e7b63a1431df5357f83f949a2d1415bdb8f3f",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1841,8 +2321,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_R:choices",
-      "sha256": "475c537daef0990ae8b033873ab7c25214ef42c71f72e6ef648c8789116b1345",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "f61c28bce47fc6d9bea8487a07f09fa714ae90ec8bbecff7618f049adbaa73cc",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1870,8 +2350,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_R:response",
-      "sha256": "a3563e0eda89119e57d77bc67e9723b668b406e413495279c4540d213c2e8b3d",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "b1758eb6c4fc20fe2c145e7f8aa8d06ee3dbcd5b36ce7f7431d96944d3bb00a9",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1880,8 +2360,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT06_R:year_complete",
-      "sha256": "48114784b643cd7f4eef8ed448f52ead319b4baf11358574464ef986b96a892b",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "2a221e0383d95a88f1aafc4cf0282692cf682c2c4602f8b3a188748ae20ef449",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -1951,8 +2431,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_F:lines",
-      "sha256": "c366faa7e3bcac17daf7858bd2774b29a2ecd77be7ee9e01cdf0e9a2c6040f45",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "328437679cba1e616d92681b24005e4eb21e71f1438f0631825ec56df3de4858",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2022,8 +2502,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_F:choices",
-      "sha256": "72ec945802dd565763627f0ffaade57b89b73fbd7e197cdd12fcf33719397f43",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "08f30f99cc6da9ee8aa5227827d0b0062ce8a13c81220491c9e6be8e945bf013",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2051,8 +2531,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT06_F:response",
-      "sha256": "e10ac1f3b6604dbc6713ba7d71a59f14568546a75d213f7aae8eff57bf828745",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "5ebec37b12c6dac096001ac8675da8d623116d4f52ee20ac4be0ef41c972cc4b",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2061,8 +2541,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT06_F:year_complete",
-      "sha256": "fd9ca7a0c34f86cf361124ebe00a32b409c4d497a6c063fa14ee68263befee90",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "06d3793b49cfe6d82206161d2055fff1627e43216a06498c61c854d33a9fd66c",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2132,8 +2612,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_R:lines",
-      "sha256": "59bc2b3c76dd2236ce34820e3dbc618d3e7408455e548a37fdf7918875eea3c2",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "f698d34cd97677a17cef1d550df7198d58e21766d4cd23d8a52f4f803ee6367b",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2203,8 +2683,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_R:choices",
-      "sha256": "60ecbdedb58253992b34812ebdc75f95182e599a4a87182d2114c4dad14f9cf8",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "532d4000e6aebd127fc33f411bb76a7c0965399c3f34499a6ae51b7515444a5c",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2232,8 +2712,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_R:response",
-      "sha256": "f9b5a25aa38c5d1b289c01f339f5145c40963e2de487e16fd35238365f7f0139",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "5e77b0a63204040685005cf091c3dfc5a0941c33c0a2cb6cfb5c7195c12ec4e3",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2242,8 +2722,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT07_R:year_complete",
-      "sha256": "44f75bc91f81dfeba128e1616e78266a49576fbcb71426e86bf288fbafd428ee",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "a313efc963609454797c4c2e4e5e03c9dd7984019646079f8f86dcb6f084d4a1",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2313,8 +2793,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_F:lines",
-      "sha256": "b20155fa4f7718e2798fd25fb6126d94d37bd120b6382c2df47a6672994e525a",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "6121876999a1e62b9f2d65ab240c09421390ebe51db29dcc82185a897897e70d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2384,8 +2864,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_F:choices",
-      "sha256": "36da3cda9fc0a59ad5b4dbc316a57097573553911e31d1c8af2998f8f39362a8",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "67e1126d9e317bf2cb140862cfd0b4bb97735974045a074b0a2a31fe2e6d19bf",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2413,8 +2893,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT07_F:response",
-      "sha256": "a83434650c5ec034f144e99e1f964c2850240242cb24fe130ca158060f1f037a",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "b3f75b8e8c1796284d81b33846ed9dc577ac7d75aa222b8d013ca5c5cb27b81a",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2423,8 +2903,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT07_F:year_complete",
-      "sha256": "13af29d64fcc183222f0e15665409cc711f4c902a5486ad68d557c119cf76be9",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "13c4ef4e90c2ed0ed476a787169a0d438359df9f1a2857eb585e3dd7372d7850",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2494,8 +2974,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_R:lines",
-      "sha256": "9a091fd7f2d19775d2ce1fce9c20a1678ed71fea71645ccd8daa13832bee000e",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "d7def645c747660dfa44102371ad4de381c16bcaea8750e8de9af63871d04a6c",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2565,8 +3045,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_R:choices",
-      "sha256": "2f47e9d7769680c145738aac4ab88bdf6498a556ef804fc6843ab8e0e9503d93",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "3372aee81df89f4c837296ff823a4d810f1681f5032f389952e159e88fac2396",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2594,8 +3074,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_R:response",
-      "sha256": "d939d735e0e4c79e4f37da9301d4c48585a37f7f3f17cd4672bd052c56ff7f66",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "ae4e19c708074758e9a2037c7c27775bd0499d6282294ed893c3cb83f23468b2",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2604,8 +3084,8 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT08_R:year_complete",
-      "sha256": "1832f8a8f1ce0d1cbb1713d064e9b1220579d593d70e926f0a7c88b568b0ce98",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "4f4e986fbd62b05a924220eb7aea4a40a60c0de4192713f07056940e72154267",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2675,8 +3155,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_F:lines",
-      "sha256": "39adeb43bf460f9303e77c9f97cda9e489e658da91a1d4336eff46d32fa0ef50",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "232586343031e5f52cf77e6eef440329b074f6df87ea3811b98f8d205d63f89d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2746,8 +3226,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_F:choices",
-      "sha256": "a3c932f5a1330093e2eef260b8b28205856a2fb3ef93039a3b68d1cffb38497b",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "31cc7fc38c00421ac2185cedc41c05384b81acfdc351e72f4201e83564c309ee",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2775,8 +3255,8 @@
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT08_F:response",
-      "sha256": "f2b83d7f1804069bffb23cbb2e46d7a117f4df1f36f02d63bd89a02e5929d81a",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "50f151276a8363544875c56b6a572d9506aac7dde138fb0fba75cc371d055f37",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     },
     {
@@ -2785,8 +3265,2228 @@
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT08_F:year_complete",
-      "sha256": "bfa79039c9ef5cb03fe7466d0a1449e9c070d0f901ab0b928f5c4d7e95294cfc",
-      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "sha256": "15d9d39db2969259244eca8668f6c9ca1a75037b1c5491ab0f2fbb1807c52aab",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C09_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は二人で行きたい場所を幾つも書いて来た。一毅が一つずつ返事を考えていると、もう次の話へ進みそうになる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "待って。私、楽しみになると先の予定まで決めたくなるんだね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も楽しみだよ。ただ、この日は自分の用事がある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "そっか。会えないって聞くと、誘わなきゃよかったって一瞬思った。でも、勝手に落ち込んで次を増やすのも違うね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は紙を折り、直近の予定だけ見えるようにした。夏の練習で覚えた待ち方を、二人の話にも試してみたいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "一度に全部の返事はいらない。私が行きたい所と、高瀬くんが行ける日を相談したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "汐風は全国に進んだ。優勝までは届かなかったね。チームの結果を見て、私も次に担いたい役を考えてる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "夏の個人戦は一ゲーム取得の目標に届いていない。動いた量だけでは埋まらない所を、一つずつ確かめたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は個人戦の取得ゲームと実戦の勝敗を、団体の起用とは別に読み返した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1240524,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_R:lines",
+      "sha256": "930e8ee5f7d6d32707c349f354eaa779b944adc40e544f4838b8f00ecc5a97d7",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C09_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は二人で行きたい場所を幾つも書いて来た。一毅が一つずつ返事を考えていると、もう次の話へ進みそうになる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "待って。私、楽しみになると先の予定まで決めたくなるんだね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も楽しみだよ。ただ、この日は自分の用事がある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "そっか。会えないって聞くと、誘わなきゃよかったって一瞬思った。でも、勝手に落ち込んで次を増やすのも違うね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は紙を折り、直近の予定だけ見えるようにした。夏の練習で覚えた待ち方を、二人の話にも試してみたいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "一度に全部の返事はいらない。私が行きたい所と、高瀬くんが行ける日を相談したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "汐風は全国に進んだ。優勝までは届かなかったね。チームの結果を見て、私も次に担いたい役を考えてる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "夏の個人戦は一ゲーム取得の目標に届いていない。動いた量だけでは埋まらない所を、一つずつ確かめたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は個人戦の取得ゲームと実戦の勝敗を、団体の起用とは別に読み返した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1240787,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_R:choices",
+      "sha256": "984dc134e922dc88a552bf55860dc2581a389a1a4267b64da252f9fbbe5d75a2",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C09_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も候補を出す。今津が無理なら、そう言ってくれ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "うん。空いてるふりはしない。楽しみにできる一日を決めよう"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1239184,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_R:response",
+      "sha256": "d9b9c7dcf53041522923f435c6bc86299c57128b3d88ca013d8f147ae6162715",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2582725,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT09_R:year_complete",
+      "sha256": "04d9009ac0d9c017559bb191148fe42b098f7cc67fa73edbde3598c226679452",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C09_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は同じミスが続き、練習を十本増やそうとした。一毅は逆に説明を長くし、二人とも相手の返事を聞かなくなっていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "待って。私たち、二人とも自分の得意な方へ逃げてない？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は説明を完成させればいいと思ってた。今津が今どう見えてるか、聞いてなかった"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "私は動けば分かると思った。聞いた方が早い所でも"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は球籠を一度台から離した。次に何を試し、どこで止めて振り返るかを、先に決めたいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "高瀬くんの案も試す。でも、私がまだ分からないと言ったら、そのまま聞いてほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "汐風は全国に進んだ。優勝までは届かなかったね。チームの結果を見て、私も次に担いたい役を考えてる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "夏の個人戦は一ゲーム取得の目標に届いていない。動いた量だけでは埋まらない所を、一つずつ確かめたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は個人戦の取得ゲームと実戦の勝敗を、団体の起用とは別に読み返した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1240240,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_F:lines",
+      "sha256": "f3d6f49dc5ceed1f6c1fa62f3061bebca68eb3181d7ee23af180a66c2019b25a",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C09_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は同じミスが続き、練習を十本増やそうとした。一毅は逆に説明を長くし、二人とも相手の返事を聞かなくなっていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "待って。私たち、二人とも自分の得意な方へ逃げてない？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺は説明を完成させればいいと思ってた。今津が今どう見えてるか、聞いてなかった"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "私は動けば分かると思った。聞いた方が早い所でも"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は球籠を一度台から離した。次に何を試し、どこで止めて振り返るかを、先に決めたいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "高瀬くんの案も試す。でも、私がまだ分からないと言ったら、そのまま聞いてほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "汐風は全国に進んだ。優勝までは届かなかったね。チームの結果を見て、私も次に担いたい役を考えてる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "夏の個人戦は一ゲーム取得の目標に届いていない。動いた量だけでは埋まらない所を、一つずつ確かめたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "千歌音は個人戦の取得ゲームと実戦の勝敗を、団体の起用とは別に読み返した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1240503,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_F:choices",
+      "sha256": "16a5cd52bef6c8923279579df95dd4ca3c6958f58ebfb8d96c71a5e96a643229",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "alternate_trials",
+        "event_id": "EV_C09_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の説明が長くなったら止めてくれ。次は今津が試したい球からにしよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C09",
+            "text": "分かった。私が本数だけ増やしたら止めて。お互いに、そこは遠慮しない"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1239017,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT09_F:response",
+      "sha256": "bcb4911e8693c84abc361c06934dc7d76e70735bcad2747c1f8a3a412c6077db",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2582234,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT09_F:year_complete",
+      "sha256": "f825f664bb3a0e484f234648c51006e0e7294bba8a5281c4a9d51b37130c3fa5",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C10_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは一毅と会う前に、話す内容をメモして来た。ところが、いちばん話したかった迷いは書けていなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "何を言えばいいか分からないのに、会いたい日があります。こんな誘い方は困りますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "困るかどうか、俺に聞いてくれればいい。俺も今日はうまく説明できないことがある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "相談なら、解決しないと時間を使わせたままになります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はすぐ答えを出さず、すずが何を迷っているのか聞いた。すずはメモを伏せ、話し終わっても結論が出ないかもしれないと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "それでも、今日は聞いていてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "汐風は全国へ進みました。優勝には届いていません。チームの結果と、私の選考や個人戦は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "夏の個人戦は県ベスト4の目標まで届きました。実力を示せたことは喜びたいです。仲間の成長を見ることも続けます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは個人戦の順位と実対戦を確認し、団体の起用やペアの評価と混同せず話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1311767,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_R:lines",
+      "sha256": "bf0e5559549c54eeff86cfd5417a3622a8574ec558105e86bf299060b09247db",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C10_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは一毅と会う前に、話す内容をメモして来た。ところが、いちばん話したかった迷いは書けていなかった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "何を言えばいいか分からないのに、会いたい日があります。こんな誘い方は困りますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "困るかどうか、俺に聞いてくれればいい。俺も今日はうまく説明できないことがある"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "相談なら、解決しないと時間を使わせたままになります"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅はすぐ答えを出さず、すずが何を迷っているのか聞いた。すずはメモを伏せ、話し終わっても結論が出ないかもしれないと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "それでも、今日は聞いていてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "汐風は全国へ進みました。優勝には届いていません。チームの結果と、私の選考や個人戦は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "夏の個人戦は県ベスト4の目標まで届きました。実力を示せたことは喜びたいです。仲間の成長を見ることも続けます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは個人戦の順位と実対戦を確認し、団体の起用やペアの評価と混同せず話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1312030,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_R:choices",
+      "sha256": "cd8e4186b6564c4dcbfee413a4a545f0ba2a3afb2c62bb17fa73748c0d7b7704",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C10_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "聞くよ。俺も答えがないまま話すかもしれない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "はい。意見が欲しくなったら言います。今は、途中のまま聞いてもらえるとうれしいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1310492,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_R:response",
+      "sha256": "585a7cd06eced1b758b49573baa515755c4091f9643ea6a79037724d11e836dd",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2700837,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT10_R:year_complete",
+      "sha256": "9d818668afd90e9863e8efa90a20f169b7a31c7caa0419c0d53c37a10640251a",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C10_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは練習の振り返りを、一毅だけでなくこはるとなぎさにも頼みたいと言った。一毅が驚くと、まだ上手な人にだけ聞くつもりですかと問い返す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "できる人にしか気づけないこともあります。でも、途中だから分かる所も聞いてみたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "いいと思う。俺の説明についても、三人に聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "ただ褒め合う会にはしたくありません。直す所も言って、変わった所も言う。それなら私も参加できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは紙に二つの欄を作った。実力を比べる場と、次の練習を考える場を分けて話すためだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "選考の評価まで先に決めず、まず一度、互いの話を聞きませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "汐風は全国へ進みました。優勝には届いていません。チームの結果と、私の選考や個人戦は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "夏の個人戦は県ベスト4の目標まで届きました。実力を示せたことは喜びたいです。仲間の成長を見ることも続けます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは個人戦の順位と実対戦を確認し、団体の起用やペアの評価と混同せず話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1311772,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_F:lines",
+      "sha256": "9e0cbfb523e3750c87e350164c0caccc97b89720a50520d6b485218a2d93a440",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C10_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは練習の振り返りを、一毅だけでなくこはるとなぎさにも頼みたいと言った。一毅が驚くと、まだ上手な人にだけ聞くつもりですかと問い返す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "できる人にしか気づけないこともあります。でも、途中だから分かる所も聞いてみたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "いいと思う。俺の説明についても、三人に聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "ただ褒め合う会にはしたくありません。直す所も言って、変わった所も言う。それなら私も参加できます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは紙に二つの欄を作った。実力を比べる場と、次の練習を考える場を分けて話すためだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "選考の評価まで先に決めず、まず一度、互いの話を聞きませんか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "汐風は全国へ進みました。優勝には届いていません。チームの結果と、私の選考や個人戦は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "夏の個人戦は県ベスト4の目標まで届きました。実力を示せたことは喜びたいです。仲間の成長を見ることも続けます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは個人戦の順位と実対戦を確認し、団体の起用やペアの評価と混同せず話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1312035,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_F:choices",
+      "sha256": "2bbf2e4f55b03afab28a493e513cd50730b9dee7030984627f89fc22447851ba",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "exchange_observations",
+        "event_id": "EV_C10_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も聞く側と話す側をやる。久寿川だけが教える係にならないようにしよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C10",
+            "text": "はい。私のよくなった所も、困った所も聞きたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1310439,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT10_F:response",
+      "sha256": "592cbafd9621b2d459fb544ffdf64fc62d0ba57556aeb5a32bcc97bae6b024f7",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2700928,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT10_F:year_complete",
+      "sha256": "bbee86e540bec9b9dedee532514c1628c9fc19819ba76340b72f650eac06340b",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "説明がうまく伝わらなかったと、一毅が落ち込んでいた。こはるは役に立つことを言おうとして、自分の言葉まで引っ込めかけた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私から言っても、慰めにしかならないかもしれません。でも、今日は聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "うん。聞かせてくれ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私が分からないと言った時、先輩は聞き直してくれました。今日もそれをしていました。すぐ伝わらなかったことと、聞いてくれたことは両方ありました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅が礼を言うと、こはるは顔を上げた。助けてもらうために近くにいたいのではないと、自分にも伝えられた気がした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "これからも、自分が見ていたことを言っていいですか。会いたい時も、私から誘いたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1308943,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:lines",
+      "sha256": "8d403e796f0cab90a6fd9a869c3d580f7afe47050f46fb91a23d7b84488c470e",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "説明がうまく伝わらなかったと、一毅が落ち込んでいた。こはるは役に立つことを言おうとして、自分の言葉まで引っ込めかけた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私から言っても、慰めにしかならないかもしれません。でも、今日は聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "うん。聞かせてくれ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私が分からないと言った時、先輩は聞き直してくれました。今日もそれをしていました。すぐ伝わらなかったことと、聞いてくれたことは両方ありました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅が礼を言うと、こはるは顔を上げた。助けてもらうために近くにいたいのではないと、自分にも伝えられた気がした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "これからも、自分が見ていたことを言っていいですか。会いたい時も、私から誘いたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1309206,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:choices",
+      "sha256": "ee8d7bb76ba98f4e243aa0771ceeb5db548b2579d2c4f07e2751bb9943a09520",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も深江に聞いてほしい時がある。教える話だけで終わらせずに誘うよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。今日みたいに先輩の元気がない時も、何もない日も、話したいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1307495,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:response",
+      "sha256": "646c721a5606a26b06030b8a29b2212cc0c788d2ed3ef4850479830c93babe37",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2697414,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT11_R:year_complete",
+      "sha256": "26d8959357529f76b72bdc1a8980ce363408c3050ffb1d7b768587c8ddfec108",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは、写真の横に一言ずつ書いてもらう案を持って来た。自分が見て上達だと思った場面でも、写る本人は別のことを覚えているかもしれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私がみんなの成長を決めるようなアルバムにはしたくありません。撮る人も、写る人も、残す物を選べたらと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の説明の写真にも、自分で言葉を添えていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。私が助かった所は、その隣に書きたいです。同じ写真に二つあってもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは、失敗した写真を使う時は先に見せてほしいと言った。こはるはうなずき、載せないと決める欄も作る。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "撮影を交代して、練習する時間も守りたいです。一緒に作ってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1308845,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:lines",
+      "sha256": "98e52888d3d881a7a502605f1b2b405f1d64ecdf1fb3cef767284997faf7045d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは、写真の横に一言ずつ書いてもらう案を持って来た。自分が見て上達だと思った場面でも、写る本人は別のことを覚えているかもしれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私がみんなの成長を決めるようなアルバムにはしたくありません。撮る人も、写る人も、残す物を選べたらと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の説明の写真にも、自分で言葉を添えていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。私が助かった所は、その隣に書きたいです。同じ写真に二つあってもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは、失敗した写真を使う時は先に見せてほしいと言った。こはるはうなずき、載せないと決める欄も作る。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "撮影を交代して、練習する時間も守りたいです。一緒に作ってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1309108,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:choices",
+      "sha256": "ed54cde7abf78c47c134e707671e821df52d1962836894492351bb6655259fb8",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "shared_album",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も写る側だけで済ませずに手伝う。深江の練習が始まったら交代しよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "お願いします。私だけが褒める係にならないように、私の写真にも言葉をください"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1307435,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:response",
+      "sha256": "5855300070529969846ee549f0d8d2ac0ef35f19788f76b3c37d594fb534bda9",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2697239,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT11_F:year_complete",
+      "sha256": "efe8a726aeb3237f2234d96045e7d2b14b32647c52e8a5a2aeb9f72670ea61cb",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C12_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは会う日の候補を幾つも書いて来たのに、どれを一毅へ渡すか迷っていた。断られると、次も誘ってよいか分からなくなりそうだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "練習なら、一つ失敗しても次を試せます。でも、先輩が嫌だったらと思うと、何も言わない方がいい気がして"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺がどう思うかを、桜川一人で決めなくていい。予定が合わない時は、そう答えるよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "それを、もう会いたくないって意味にしないで聞きたいです。逆に、都合がよいだけで全部同じ気持ちだとも思いたくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは候補の一つを指した。行き先より先に、二人で会いたい気持ちを伝える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "分からない時は、ちゃんと聞く関係でいたいです。先輩にも、私の希望を聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1259252,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_R:lines",
+      "sha256": "3d1a9d00df5fe146878679346e1adedee2364a783dc1e40e97d6b349f5fa458c",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C12_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは会う日の候補を幾つも書いて来たのに、どれを一毅へ渡すか迷っていた。断られると、次も誘ってよいか分からなくなりそうだった。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "練習なら、一つ失敗しても次を試せます。でも、先輩が嫌だったらと思うと、何も言わない方がいい気がして"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺がどう思うかを、桜川一人で決めなくていい。予定が合わない時は、そう答えるよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "それを、もう会いたくないって意味にしないで聞きたいです。逆に、都合がよいだけで全部同じ気持ちだとも思いたくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは候補の一つを指した。行き先より先に、二人で会いたい気持ちを伝える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "分からない時は、ちゃんと聞く関係でいたいです。先輩にも、私の希望を聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1259515,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_R:choices",
+      "sha256": "4674cb435bacf3b1a74d08b84273b94a28ed47c00067c350bfa2609f54047e8b",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C12_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "そうしよう。俺も答えを想像して黙る前に、桜川に聞く"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "はい。今は、この日に会いたいです。まず、それを伝えられました"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1257749,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_R:response",
+      "sha256": "884f341654f281f9a4bc0ffa9b7b34a93eff3e5e0d4bcba9bb857dfad911bbbd",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2584912,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT12_R:year_complete",
+      "sha256": "b6434ad73c0c57eaeb00c469bf371674d6bf89bfab5706be636d0bfa182d9317",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C12_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "新しい連携を試す相談で、ひなたは始める合図を書いた。一毅は、分からなくなった時に止める合図も欲しいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "途中で止めたら、案を否定されたみたいに感じそうです。でも、そのまま続けて困る人がいたら嫌です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "止めて説明を聞く所まで、練習にしよう。提案する人も交代したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "私も、分からない側になったら止めます。面白そうだからって、分かったふりをしないように"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは、各自が一つずつ案を持ち寄る形へ書き直した。琴子から聞いた準備の話も思い出し、相棒に尋ねる項目を添える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "全員が同じ案を好きになる必要はないですよね。まず何を試すか、一緒に選んでくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1258973,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_F:lines",
+      "sha256": "0343218bf16194e36e8e03caae4c34b89d9274e157ce8d1c29802bdb33aceb66",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C12_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "新しい連携を試す相談で、ひなたは始める合図を書いた。一毅は、分からなくなった時に止める合図も欲しいと言う。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "途中で止めたら、案を否定されたみたいに感じそうです。でも、そのまま続けて困る人がいたら嫌です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "止めて説明を聞く所まで、練習にしよう。提案する人も交代したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "私も、分からない側になったら止めます。面白そうだからって、分かったふりをしないように"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは、各自が一つずつ案を持ち寄る形へ書き直した。琴子から聞いた準備の話も思い出し、相棒に尋ねる項目を添える。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "全員が同じ案を好きになる必要はないですよね。まず何を試すか、一緒に選んでくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1259236,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_F:choices",
+      "sha256": "75a21635d7dc9f70186f3a4d3dd85d3f5d33322e25f11d09b5d459647e830811",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "shared_experiment",
+        "event_id": "EV_C12_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "賛成。止めた理由を聞いてから、続けるか変えるか決めよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C12",
+            "text": "はい。私の案を途中で止めても、次に誘わなくなるようなことはしません"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1257552,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT12_F:response",
+      "sha256": "d92682a206fed228c8e651769e93b48d4aea5de5e3c47556536149203228ada4",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2584574,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT12_F:year_complete",
+      "sha256": "2ebb30cd64bfa205224a9a5b8d54dd5f03368499fb9e1c1652d22d15cc67142d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "縫いかけの小物入れを前に、なぎさは一毅に話したいことがあると言った。いつもより長く黙っていたので、作り直しが難しいのかと聞かれる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "そこは、大丈夫です。今は別のことで、緊張しています"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どんなこと？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "隣にいたいと思っても、言わなければ分からない。分かってほしいのに、言わずに待ってしまいます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、自分にも確かめずに想像していたことがあると話した。言葉の数を増やすより、今必要な気持ちを本人から聞きたい。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "短くても、私から伝えたいです。先輩の気持ちも、聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1239616,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:lines",
+      "sha256": "bfe587a661e4b5f359adf62be3d4a0d57301d6e75fcf148916113e81ef753d6a",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "縫いかけの小物入れを前に、なぎさは一毅に話したいことがあると言った。いつもより長く黙っていたので、作り直しが難しいのかと聞かれる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "そこは、大丈夫です。今は別のことで、緊張しています"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "どんなこと？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "隣にいたいと思っても、言わなければ分からない。分かってほしいのに、言わずに待ってしまいます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、自分にも確かめずに想像していたことがあると話した。言葉の数を増やすより、今必要な気持ちを本人から聞きたい。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "短くても、私から伝えたいです。先輩の気持ちも、聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1239879,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:choices",
+      "sha256": "58855b30cdfd8f11eb15edcac766fb583b5e2beb513c1343ea532a93fdcdf0e6",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C13_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も、自分から言う。黙ってる意味を勝手に決めないようにする"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "はい。今日は、もう少し一緒にいたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1238284,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_R:response",
+      "sha256": "820942132bdeae460387b4e41b04cb512bbe7c463071dcdfcdda3b095b1c5b53",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2584026,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT13_R:year_complete",
+      "sha256": "f602f1f717deab1ca0258cca7823566e2c62483f970157f4b218a2101a178900",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは、練習の振り返りで話す量を増やすよう言われると困る、と一毅に打ち明けた。話す内容より、長く話せるかを気にしてしまう。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "必要なことは、言いたいです。でも、全部を長く説明するのは、苦手です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "最初に狙いを一つ聞くのはどうだろう。分からなければ俺から尋ねる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "それなら、言えます。分からない時は、私からも聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、狙い、結果、次に試したいことを短く持ち寄る案を考えた。考え中ならそう伝え、相手が代わりに結論を出さない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "先輩も同じように話してください。私だけが答える練習には、したくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1239702,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:lines",
+      "sha256": "12cfe48ee0dd4bec6ad8e9819adceb76dfba0a9fb65a87a50bf9043c75fd9c6d",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは、練習の振り返りで話す量を増やすよう言われると困る、と一毅に打ち明けた。話す内容より、長く話せるかを気にしてしまう。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "必要なことは、言いたいです。でも、全部を長く説明するのは、苦手です"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "最初に狙いを一つ聞くのはどうだろう。分からなければ俺から尋ねる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "それなら、言えます。分からない時は、私からも聞きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は、狙い、結果、次に試したいことを短く持ち寄る案を考えた。考え中ならそう伝え、相手が代わりに結論を出さない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "先輩も同じように話してください。私だけが答える練習には、したくありません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。自分の出場と成果は、別に確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は、残っています。強さだけでなく、二人でどう組み立てたかを見ます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "なぎさは実際のダブルス登録と対戦を確かめ、強打の練習や候補ペアの話と分けて振り返った。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1239965,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:choices",
+      "sha256": "e858f3c90085eb0583ed01b3835f4b779cacaa156fa93e2973c983eecc3f406a",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "exchange_intentions",
+        "event_id": "EV_C13_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "そうしよう。俺も答えを急がず、自分の狙いから話す"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C13",
+            "text": "はい。短くても、二人の相談にしたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1238310,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT13_F:response",
+      "sha256": "26747ca3caa0f160b1436b11ad3104e5b5edac0a78afb7242ac67a43a2927f83",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2583791,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT13_F:year_complete",
+      "sha256": "7a4d2e1809a1023a3987e85f16fe7af7d479c047492308990669800fc48e3279",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C15_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は、一毅がどんな相手といると楽なのか考えていた。会う時に合わせたいと思うほど、自分が何を望むかを言えなくなる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "先輩が喜ぶ返事を考えてしまいます。私と違う希望でも、先に賛成した方がいいのかなって"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "雨宮が本当はどうしたいかを聞きたい。俺も違ったらそう言うよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "違うまま相談しても、関係が終わるわけではないんですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、いつも同じ答えを約束することはできないが、聞いてから話したいと伝えた。結衣は自分が会いたい日を一つ挙げる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "都合だけでなく、気持ちも聞いていいですか。私からも話します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私は夕凪の選手なので、自分の出場実績にはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪の選手として臨む夏の指定個人戦では、実対戦の一勝に届いていません。好きな選手を研究したことと、公式戦の成果は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は夕凪の選手としての個人戦記録を確かめ、莉緒との対戦の有無とは別に成果を振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪は夏の団体で全国出場に届いていません。それでも、連絡したり観戦の感想を話したりする約束は続けられます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "莉緒先輩との実対戦の記録は、まだありません。いつか対戦する時には、本気で勝ちたいです。戦った思い出を先に書くことはしません"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194006,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_R:lines",
+      "sha256": "5143f0754ecb52316ce67de66bc16cbc75d5886cd2e9ca9e768a8796080eff3b",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C15_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は、一毅がどんな相手といると楽なのか考えていた。会う時に合わせたいと思うほど、自分が何を望むかを言えなくなる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "先輩が喜ぶ返事を考えてしまいます。私と違う希望でも、先に賛成した方がいいのかなって"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "雨宮が本当はどうしたいかを聞きたい。俺も違ったらそう言うよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "違うまま相談しても、関係が終わるわけではないんですね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は、いつも同じ答えを約束することはできないが、聞いてから話したいと伝えた。結衣は自分が会いたい日を一つ挙げる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "都合だけでなく、気持ちも聞いていいですか。私からも話します"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私は夕凪の選手なので、自分の出場実績にはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪の選手として臨む夏の指定個人戦では、実対戦の一勝に届いていません。好きな選手を研究したことと、公式戦の成果は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は夕凪の選手としての個人戦記録を確かめ、莉緒との対戦の有無とは別に成果を振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪は夏の団体で全国出場に届いていません。それでも、連絡したり観戦の感想を話したりする約束は続けられます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "莉緒先輩との実対戦の記録は、まだありません。いつか対戦する時には、本気で勝ちたいです。戦った思い出を先に書くことはしません"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194327,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_R:choices",
+      "sha256": "dbf514ef49a233bf2928f4d2fb3ed5672f1456749f88d7d55f6f5fd8f3a816b1",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C15_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も聞く。雨宮の答えが俺と違っても、まず話を続けたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "はい。今日は、会いたいです。先輩もどう思うか、教えてください"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192164,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_R:response",
+      "sha256": "7fd7ca060dcd6be3393e3d67df7f05a651efea0aa56ecc7707e2b114d37547b6",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2471918,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT15_R:year_complete",
+      "sha256": "1ad37ca88f9197a80284ef80ac229ef8f0f49a707478e0dac1b91d6e9c768bc3",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C15_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は、一毅と研究の感想を持ち寄る時の約束を考えて来た。公開された記録と共有を許された話だけを使い、分からない所は分からないまま書く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "私は夕凪の選手です。自校の内輪の作戦を渡す約束はできません。でも、見たことをどう考えたかは話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "汐風の情報も同じように扱う。違う結論になったら、その理由を聞き合おう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "はい。好きな選手だから疑問を書かない、という遠慮もやめたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣はこはるから聞かれて説明を考え直したことを話した。経験が違っていても、相手の質問で自分の見方が変わる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "どちらかが正解を教えるだけにせず、互いに確かめる仲間になってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私は夕凪の選手なので、自分の出場実績にはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪の選手として臨む夏の指定個人戦では、実対戦の一勝に届いていません。好きな選手を研究したことと、公式戦の成果は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は夕凪の選手としての個人戦記録を確かめ、莉緒との対戦の有無とは別に成果を振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪は夏の団体で全国出場に届いていません。それでも、連絡したり観戦の感想を話したりする約束は続けられます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "莉緒先輩との実対戦の記録は、まだありません。いつか対戦する時には、本気で勝ちたいです。戦った思い出を先に書くことはしません"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1194053,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_F:lines",
+      "sha256": "5676dbcb87bf169db5993f13d201e11d336ef996befe163b128f70892f0daef4",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C15_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は、一毅と研究の感想を持ち寄る時の約束を考えて来た。公開された記録と共有を許された話だけを使い、分からない所は分からないまま書く。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "私は夕凪の選手です。自校の内輪の作戦を渡す約束はできません。でも、見たことをどう考えたかは話したいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "汐風の情報も同じように扱う。違う結論になったら、その理由を聞き合おう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "はい。好きな選手だから疑問を書かない、という遠慮もやめたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣はこはるから聞かれて説明を考え直したことを話した。経験が違っていても、相手の質問で自分の見方が変わる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "どちらかが正解を教えるだけにせず、互いに確かめる仲間になってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私は夕凪の選手なので、自分の出場実績にはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪の選手として臨む夏の指定個人戦では、実対戦の一勝に届いていません。好きな選手を研究したことと、公式戦の成果は分けて考えます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "結衣は夕凪の選手としての個人戦記録を確かめ、莉緒との対戦の有無とは別に成果を振り返った。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "夕凪は夏の団体で全国出場に届いていません。それでも、連絡したり観戦の感想を話したりする約束は続けられます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "莉緒先輩との実対戦の記録は、まだありません。いつか対戦する時には、本気で勝ちたいです。戦った思い出を先に書くことはしません"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1194374,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_F:choices",
+      "sha256": "575ace2c4619c09dac5f18520d9d7a2abae0ff3b53fe0157c90de00614b6c751",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "honest_research",
+        "event_id": "EV_C15_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "そうしよう。俺も分からない所を出す。外れた予想を隠さずに話すよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C15",
+            "text": "はい。気づいたことが違う時ほど、聞いてみたいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1192120,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT15_F:response",
+      "sha256": "e58cf2ccdb266b71516824ae5bd7073954f17adbefdca714877e65c7665d6cde",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2471421,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT15_F:year_complete",
+      "sha256": "b47956e907e77de1b45307fd63ec070e0546132ac3668218b31cc43763735eba",
+      "source_content_version": "1e06806f00592b33a77ad846472b0c3ce8d8fbe8d1c0d449ff178bf39b1fb110",
       "status": "PASS"
     }
   ]

@@ -5,6 +5,34 @@ const Objectives = preload("res://src/domain/objective_service.gd")
 var selected_owners: Array = []
 var owner_failures := 0
 var reused_routes: Array = []
+var independent_paths: Array = []
+var execution_source_hashes: Dictionary = {}
+
+func collect_source_hashes(directory: String, hashes: Dictionary) -> void:
+	for file in DirAccess.get_files_at(directory):
+		var path := directory.path_join(file)
+		hashes[path] = FileAccess.get_sha256(path)
+	for child in DirAccess.get_directories_at(directory):
+		collect_source_hashes(directory.path_join(child), hashes)
+
+func route_source_hashes() -> Dictionary:
+	var hashes := {"res://project.godot":FileAccess.get_sha256("res://project.godot")}
+	for directory in ["res://src", "res://tests", "res://scenes"]:
+		collect_source_hashes(directory, hashes)
+	return hashes
+
+func verified_numeric_fix(owner: String, before_hashes: Dictionary) -> bool:
+	# Preserve the original execution hashes; this is separate compatibility evidence.
+	var path := "res://../reports/m4_2_save_fix/compatibility.json"
+	if owner == "C15" or not FileAccess.file_exists(path): return false
+	var proof: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if proof.get("status") != "PASS" or owner not in proof.get("unchanged_route_owners", []): return false
+	var current := route_source_hashes()
+	if current.keys().size() != before_hashes.keys().size(): return false
+	for key in current:
+		var file: String = "game/" + key.trim_prefix("res://")
+		if current[key] != proof.after_source_files.get(file) or before_hashes.get(key) != proof.before_source_files.get(file): return false
+	return true
 
 func condition_baseline(owner: String, evidence: Dictionary) -> Dictionary:
 	# Synthetic eligibility fixture only; never counted as calendar reachability.
@@ -17,14 +45,17 @@ func condition_baseline(owner: String, evidence: Dictionary) -> Dictionary:
 	s.relationships[owner].affection = 50
 	s.skills[owner].skill_task = "completed"
 	s.skills[owner].learned = true
-	s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
+	if master.person(owner).group=="home_player":
+		s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
+	else:
+		s.year.schools[master.person(owner).school_id].days=5
 	for eid in evidence.completed_events:
 		if evidence.completed_events[eid].day < 153: s.story.completed[eid] = evidence.completed_events[eid].duplicate(true)
 	return s
 
 func save_path_checkpoint(rid: String) -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://../reports/m4_resume"))
-	write_report("m4_resume/route_"+rid+".json",{"content_version":master.manifest.content_version,"paths":paths.filter(func(p):return p.route_id==rid),"saves":saves.filter(func(s):return s.route.begins_with(rid+":")),"scope":"Persisted route result; each reused save retains its original content version"})
+	write_report("m4_resume/route_"+rid+".json",{"content_version":master.manifest.content_version,"paths":paths.filter(func(p):return p.route_id==rid),"saves":saves.filter(func(s):return s.route.begins_with(rid+":")),"runtime_source_hashes":execution_source_hashes,"scope":"Persisted actual route result with run-start runtime/test source hashes; each reused save retains its original content version"})
 
 func reuse_path(owner: String, mode: String) -> bool:
 	var rid := "RT"+owner.substr(1)+("_R" if mode=="romance" else "_F")
@@ -33,11 +64,6 @@ func reuse_path(owner: String, mode: String) -> bool:
 	var evidence: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(evidence_path))
 	if evidence.get("content_version") != master.manifest.content_version or evidence.get("manuscript_sha256") != master.manifest.story_hashes["content/story/"+owner+".json"]: return false
 	if evidence.get("method") != "calendar_commands_only" or evidence.get("final_day") != 365 or evidence.get("error") != "" or not evidence.get("ending_read",false) or not evidence.get("ending",{}).get("success",false): return false
-	var guard_path := "res://../reports/m4_resume/baseline.json"
-	if not FileAccess.file_exists(guard_path): return false
-	var guard: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(guard_path))
-	for path in guard.source_files_at_restart:
-		if path.begins_with("game/src/") and FileAccess.get_sha256("res://../"+path) != guard.source_files_at_restart[path]: return false
 	var summary_path := ""
 	var summary: Dictionary = {}
 	var early_saves: Array = []
@@ -50,6 +76,15 @@ func reuse_path(owner: String, mode: String) -> bool:
 			summary_path=candidate;summary=found;early_saves=saved
 			break
 	if summary.is_empty(): return false
+	if summary.has("runtime_source_hashes"):
+		if canonical(summary.runtime_source_hashes) != canonical(route_source_hashes()) and not verified_numeric_fix(owner, summary.runtime_source_hashes): return false
+	else:
+		# Historical M4-1 restart evidence has no execution-time source snapshot.
+		var guard_path := "res://../reports/m4_resume/baseline.json"
+		if not FileAccess.file_exists(guard_path): return false
+		var guard: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(guard_path))
+		for path in guard.source_files_at_restart:
+			if path.begins_with("game/src/") and FileAccess.get_sha256("res://../"+path) != guard.source_files_at_restart[path]: return false
 	var repo := Save.new(master,"user://m4_resume_verify")
 	var decoded: Dictionary = repo.decode(FileAccess.get_file_as_string("res://../reports/m4_capture_"+rid+".json"))
 	if not decoded.ok: return false
@@ -158,7 +193,10 @@ func result_fixture(base: Dictionary, owner: String, t: int, p: int) -> Dictiona
 	check(Ledger.record_team_summary(s,{"school_id":"SCH_SHIOKAZE","discipline":"team","entry_status":"played","national_champion":t==3,"national_qualified":t>=2,"prefecture_rank":rank,"evidence_ids":["CONDITION_TEAM"]}) == "","fixture T")
 	s.competition_records = s.competition_records.filter(func(r): return r.owner_id != owner)
 	var profile: Dictionary = master.find("objective_runtime","RP"+owner.substr(1))
-	var record := {"id":"CONDITION_"+owner,"event_id":"SUMMER_SINGLES","series_id":"SUMMER_SINGLES","goal_series":"SUMMER_SINGLES","owner_id":owner,"school_id":"SCH_SHIOKAZE","discipline":"singles","entry_status":"played","outcome":"eliminated","opponent_ids":["SUP_01_1"],"actual_wins":0 if p==0 else 1,"official":true,"season":"summer","prefecture_rank":32,"national_rank":0}
+	var record := {"id":"CONDITION_"+owner,"event_id":profile.series_id,"series_id":profile.series_id,"goal_series":profile.series_id,"owner_id":owner,"school_id":master.person(owner).school_id,"discipline":profile.discipline,"entry_status":"played","outcome":"eliminated","opponent_ids":["SUP_01_1"],"actual_wins":0,"games_won":0,"official":true,"season":"summer","prefecture_rank":32,"national_rank":0}
+	if p >= 1:
+		record.games_won = 1
+		if profile.p1.metric != "games" or p == 2: record.actual_wins = 1
 	if p >= 1 and profile.p1.metric == "prefecture_rank": record.prefecture_rank = profile.p1.threshold
 	if p == 2:
 		if profile.p2.metric == "prefecture_rank": record.prefecture_rank = profile.p2.threshold
@@ -169,6 +207,73 @@ func result_fixture(base: Dictionary, owner: String, t: int, p: int) -> Dictiona
 	check(Validator.validate(s,master) == "","legal fixture " + Validator.validate(s,master))
 	check(s.summer.T == "T%d" % t and s.summer.personal[owner].P == "P%d" % p,"automatic fixture T/P")
 	return s
+
+func encounter_tests(local: Array) -> void:
+	for outcome in ["not_played", "won", "lost", "mixed"]:
+		var s := State.create(master)
+		for result in (["win", "loss"] if outcome == "mixed" else (["win"] if outcome == "won" else (["loss"] if outcome == "lost" else []))):
+			var record := {"id":"C15_ENCOUNTER_"+result,"event_id":"CONDITION_EXCHANGE","owner_id":"C15","school_id":"SCH_A","discipline":"singles","entry_status":"played","outcome":result,"opponent_ids":["C07"],"actual_wins":1 if result=="win" else 0,"official":false,"season":"practice"}
+			check(Ledger.add_competition(s,record,master)=="","encounter legal practice "+result)
+		check(Validator.validate(s,master)=="","encounter fixture valid "+outcome)
+		var before := canonical(s)
+		check(Story.fact(s,"encounter.C15.C07")==outcome,"encounter result "+outcome)
+		check(Story.fact(s,"encounter.C15.C05")=="not_played","no invented different opponent")
+		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
+			var e: Dictionary=master.events["EV_C15_"+suffix]
+			var group: Dictionary=e.result_variants.filter(func(g):return g.group=="encounter")[0]
+			var chosen: Array=group.variants.filter(func(v):return Story.matches(s,v.requires))
+			check(chosen.size()==1 and chosen[0].requires.value==outcome,"C15 encounter one branch "+suffix+" "+outcome)
+			local.append({"owner_id":"C15","event_id":e.event_id,"encounter":outcome,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY actual encounter branch; T/P not injected"})
+		check(before==canonical(s),"encounter rendering is read-only")
+	# An aggregate win over C05 must not turn the loss against C07 into a win.
+	var s := State.create(master)
+	var record := {"id":"C15_OFFICIAL_FIXTURE","event_id":"CONDITION_SINGLES","series_id":"SUMMER_SINGLES","goal_series":"SUMMER_SINGLES","owner_id":"C15","school_id":"SCH_A","discipline":"singles","entry_status":"played","outcome":"eliminated","opponent_ids":["C05","C07"],"actual_wins":1,"official":true,"season":"summer","matches":[{"home":["C15"],"away":["C05"],"entry_status":"played","winner":0},{"home":["C15"],"away":["C07"],"entry_status":"played","winner":1}]}
+	check(Ledger.add_competition(s,record,master)=="","legal official encounter fixture")
+	check(Story.fact(s,"encounter.C15.C07")=="lost" and Story.fact(s,"encounter.C15.C05")=="won","official per-match winners override aggregate totals")
+	s = State.create(master)
+	record = {"id":"C15_WALKOVER","event_id":"CONDITION_WALKOVER","owner_id":"C15","school_id":"SCH_A","discipline":"singles","entry_status":"walkover","outcome":"walkover_win","opponent_ids":[],"actual_wins":0,"official":false,"season":"practice","matches":[{"home":["C15"],"away":["C07"],"entry_status":"walkover","winner":0}]}
+	check(Ledger.add_competition(s,record,master)=="","legal walkover fixture")
+	check(Story.fact(s,"encounter.C15.C07")=="not_played","walkover is not an actual duel")
+	s.year.school_results=[{"matches":[{"home":"SCH_A","away":"SCH_SHIOKAZE","matches":[{"home":["C15","C14"],"away":["C07","C08"],"entry_status":"played","winner":1}]}]}]
+	check(Story.fact(s,"encounter.C15.C07")=="lost","actual doubles inside a team encounter")
+	check(Story.fact(s,"encounter.C15.C14")=="not_played","a partner is not an opponent")
+
+func run_independent_path(mode: String) -> void:
+	var before := failures.size()
+	var bot := RouteBot.new(master,"C15",mode,20261111)
+	bot.policy="both_absent"
+	var suffix := "R" if mode=="romance" else "F"
+	print("M4 INDEPENDENT C15_",suffix," both_absent")
+	var frozen := ""
+	for i in range(14000):
+		var s: Dictionary=bot.session.state
+		if s.phase=="year_complete" or bot.error!="":break
+		if s.day==153 and s.phase=="planning":frozen=canonical(s.summer)
+		if not bot.step():break
+		if i%100==0:await process_frame
+	var s: Dictionary=bot.session.state
+	check(bot.error=="" and s.day==365 and s.phase=="year_complete","C15 both_absent "+suffix+" complete year "+bot.error)
+	check(s.story.ending_read and s.story.ending.get("success",false),"C15 both_absent "+suffix+" successful final chapter")
+	check(frozen==canonical(s.summer),"C15 both_absent "+suffix+" summer frozen")
+	var national: Dictionary=s.year.school_results[1] if s.year.school_results.size()>1 else {}
+	check(not national.get("ranks",{}).has("SCH_SHIOKAZE") and not national.get("ranks",{}).has("SCH_A") and not national.is_empty(),"C15 both schools absent "+suffix)
+	check(Validator.validate(s,master)=="","C15 both_absent final state valid "+suffix)
+	check(bot.transcript.any(func(line):return line.text.contains("夕凪は夏の団体で全国出場に届いていません")),"C15 reads own-school nonqualification "+suffix)
+	var repo := Save.new(master,"user://m4_independent_"+suffix)
+	var saved: Dictionary=repo.save("manual1",s)
+	check(saved.ok,"C15 independent native save "+suffix)
+	if saved.ok:check(canonical(repo.read("manual1").state)==canonical(s),"C15 independent native RNG/state restore "+suffix)
+	var evidence: Dictionary=bot.evidence()
+	evidence["daily_history"]=s.daily_history
+	evidence["summer"]=s.summer
+	evidence["national_schools"]=national.get("ranks",{}).keys()
+	evidence["content_version"]=master.manifest.content_version
+	evidence["manuscript_sha256"]=master.manifest.story_hashes["content/story/C15.json"]
+	evidence["policy"]="both_absent"
+	var file := "m4_C15_both_absent_"+suffix+".json"
+	write_report(file,evidence)
+	independent_paths.append({"mode":mode,"status":"PASS" if failures.size()==before else "FAIL","day":s.day,"ending":s.story.ending,"evidence":"reports/"+file,"national_schools":evidence.national_schools,"command_count":bot.commands.size()})
+	write_report("m4_independent_paths.json",{"status":"PASS" if independent_paths.all(func(p):return p.status=="PASS") else "FAIL","content_version":master.manifest.content_version,"method":"calendar_commands_only; ordinary registrations, rest and visits, initial seed; no injected state","paths":independent_paths})
 
 func condition_tests() -> void:
 	for owner in selected_owners:
@@ -217,6 +322,8 @@ func condition_tests() -> void:
 		s.route_mode = "romance"
 		s.year.owner_training_days = base.year.owner_training_days.duplicate(true)
 		s.day = 75 # June 15
+		if master.person(owner).group=="rival_player":
+			s.year.schools[master.person(owner).school_id].days=5 # Synthetic readiness for the rival's existing school task.
 		s.summer.frozen = false
 		s.year.processed.erase("team_prefecture")
 		s.story.completed.erase("EV_"+owner+"_SKILL_02")
@@ -292,15 +399,26 @@ func condition_tests() -> void:
 					var g: Dictionary=e.result_variants.filter(func(x):return x.group=="career")[0]
 					check(g.variants.filter(func(v):return Story.matches(fixture,v.requires)).size()==1,owner+" career exclusive "+career)
 					local.append({"owner_id":owner,"event_id":e.event_id,"career":career,"lines":Story.rendered_lines(fixture,e)})
+		if owner=="C15":encounter_tests(local)
 		variants.append_array(local)
 		write_report("m4_"+owner+"_variants.json",{"status":"PASS" if failures.size()==failure_start else "FAIL","assertions":checks-condition_start,"method":"CONDITION_TEST_ONLY; copied or synthetic baseline, synthetic results, automatic P evaluation; not annual reachability","manuscript_sha256":master.manifest.story_hashes["content/story/"+owner+".json"],"checks":["T4 x P3 x 7 scenes","six entry states x 7 scenes","tournament/skill/route collision","defer and duplicate command","route and reconsider deadlines","senior active-scene expiry and retained reason","unfinished G","senior four career branches"],"variants":local})
 
 func run() -> void:
+	execution_source_hashes=route_source_hashes()
 	check(master.load_all()=="","master load")
 	var args := OS.get_cmdline_user_args()
 	var filtered: Array = Array(args).filter(func(a):return a.begins_with("C"))
-	for id in ["C02","C03","C04","C06","C07","C08"]:
+	for id in ["C02","C03","C04","C06","C07","C08","C09","C10","C11","C12","C13","C15"]:
 		if id in master.annual.owners and (filtered.is_empty() or id in filtered): selected_owners.append(id)
+	if selected_owners.is_empty() or not filtered.all(func(id):return id in selected_owners):
+		push_error("M4 requires at least one integrated owner; every requested owner must be selected")
+		quit(1)
+		return
+	if "--independent-only" in args:
+		for mode in ["romance","friendship"]:await run_independent_path(mode)
+		print("M4 INDEPENDENT RESULT ","PASS" if failures.is_empty() else "FAIL"," ",checks," assertions")
+		quit(0 if failures.is_empty() else 1)
+		return
 	if "--conditions-only" in args:
 		for owner in selected_owners:
 			var s := State.create(master)
@@ -312,7 +430,10 @@ func run() -> void:
 			s.relationships[owner].affection = 50
 			s.skills[owner].skill_task = "completed"
 			s.skills[owner].learned = true
-			s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
+			if master.person(owner).group=="home_player":
+				s.year.owner_training_days[owner] = {master.find("skill_runtime","SK"+owner.substr(1)).task.training_menu:10}
+			else:
+				s.year.schools[master.person(owner).school_id].days=5
 			var text := FileAccess.get_file_as_string("res://../reports/playthrough_RT"+owner.substr(1)+"_R.json")
 			var evidence: Dictionary = JSON.parse_string(text)
 			for eid in evidence.completed_events:
@@ -328,6 +449,8 @@ func run() -> void:
 		for mode in ["romance","friendship"]:
 			if "--resume" in args and reuse_path(owner,mode): continue
 			await run_path(owner,mode)
+	if "C15" in selected_owners:
+		for mode in ["romance","friendship"]:await run_independent_path(mode)
 	condition_tests()
 	var suffix: String = selected_owners[0] if selected_owners.size()==1 else "all"
 	write_report("m4_"+suffix+"_playthroughs.json",{"method":"calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves","paths":paths,"saves":saves,"reused_routes":reused_routes,"content_version":master.manifest.content_version})

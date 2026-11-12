@@ -1,0 +1,82 @@
+# 実行環境と各ランの確認記録
+
+以下の最初の表は第1ランの記録。最新は末尾「第4ランの確認」と `reports/environment_m4.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
+
+| 対象 | 観測結果 | 証拠・確認方法 |
+|---|---|---|
+| OS / CPU / RAM | Linux 7.0.0-44 x86_64、4コア、MemTotal 8,124,900 kB | `python3 tools/probe_environment.py` |
+| Godot実体 | `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64` | `--version`: `4.7.2.stable.official.ed1daf0bf`、exit 0 |
+| ヘッドレス | 利用可能、`HEADLESS_OK`、exit 0 | 同本体 `--headless --path game --script res://tests/environment_probe.gd` |
+| レンダラー | Compatibility / GL Compatibility、Web単一スレッド | `game/project.godot`、`game/export_presets.cfg` |
+| Web templates | 最終時点で4種のWeb ZIPが存在し、ZIP整合検査PASS | `~/.local/share/godot/export_templates/4.7.2.stable/`。初回は未配置だったが、作業中に導入完了を確認 |
+| 実際の使用テンプレート | `web_nothreads_release.zip`、版 `4.7.2.stable` | SHA256 `d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0` |
+| Godot import | exit 0、GDScriptコンパイルエラーなし | `reports/godot_import.log`。エディターのTCP待受は環境制限でエラー（下記） |
+| ゲーム試験 | コア10分類・1,884 assertions PASS、UI 437 assertions PASS | `python3 tools/run_checks.py`、`reports/checks.json` |
+| Web書出し | PASS、exit 0、HTML/JS/WASM/PCKを生成 | `python3 tools/export_web.py`、`reports/web_export.log`・`.json` |
+| Web配布候補 | 40,716,239 bytes（展開ファイル合計）、ZIP 10,839,179 bytes | `release/table-tennis-m1-web.zip`。実通信量・読込時間は未測定 |
+| ブラウザ本体 | `/opt/meta-chromium/chrome`、Muse Browser 157.0.8103.77 | `--version`、exit 0 |
+| ブラウザ起動 | BLOCKED。必要なHatch WebGL domain policyがなくexit 13 | `node tools/probe_browser.mjs`、`reports/browser_probe.json`。ページ操作・スクリーンショット未実施 |
+| 自動操作ライブラリ | Playwrightローカル配置あり | `/opt/hatch/skills/spaces/ts-runtime/dist/node_modules/playwright`。利用可能なブラウザは起動できなかった |
+| HTTP待受 | BLOCKED。127.0.0.1へのbindが `Operation not permitted` | `tools/probe_environment.py` のsocket能力検査。WebのHTTP配信は未実施 |
+| ネイティブ実描画 | BLOCKED。GPUデバイスなし、X11/Wayland表示に接続できず | `reports/native_render_initial.log`。`xvfb-run`経由も成功せず、画像証拠なし |
+| iPhone / Android | 未検証。Linuxにxcrun / iOS Simulatorなし、実機なし | 狭幅SubViewportは実機の代わりに数えない |
+| 保存 | Godotのローカルファイル往復・前世代・破損保持はPASS | WebのIndexedDB永続性、ブラウザ再起動、容量不足は未検証 |
+| Node / Python | Node v24.22.1 / Python3使用可 | 環境プローブ・検査スクリプトを実行 |
+| 日本語フォント | Noto Sans CJK JP Regularのsubset、fontTools 4.46.0 | `tools/build_font.py`、`reports/font_check.json`。要求字形の欠落0、OFL同梱、実表示は未検証 |
+| 絵・音 | Godot図形の仮素材、音は未制作・未試聴 | `game/assets/ASSET_MANIFEST.json`。画像生成ツールは本ランで未使用 |
+| Git | main、コミットなし。ローカルcommit BLOCKED | `git add -- .gitignore` exit 128、`.git/index.lock: Read-only file system`。`reports/git_commit.log` |
+
+入力検査 `python3 tools/validate_inputs.py`: exit 0 / passed。人物30、対象24（自校12・他校10・マネ2）、学校6、関係53、ルート48、奥義所有者24、成果基準24、FR35、AC39。ゲーム試験は別の `game/tests/` で実施した。
+
+再現コマンド（プロジェクトルート）:
+
+```bash
+python3 tools/probe_environment.py
+python3 tools/validate_inputs.py
+python3 tools/sync_data.py --check
+python3 tools/run_checks.py
+node tools/probe_browser.mjs
+python3 tools/export_web.py
+python3 tools/package_source.py
+```
+
+`GODOT_BIN`で本体の絶対パスを変更できる。版確認、import、テスト、exportの実引数と終了コードは各JSON・ログに保存する。Web presetは `variant/thread_support=false`。公式の[Web書出し説明](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)も確認した。公開・pushは実施していない。
+
+import/exportではエディター補助機能のTCP作成エラー（`_sock == -1` / `err != OK`）が記録された。これを無かったことにはせず、スクリプトのimport成功・成果物生成成功と分けて扱う。最初のimportログには修正前のコンパイルエラーも残る。最終判定は `reports/godot_import.log` と `reports/checks.json` による。
+
+開始直後、シェル起動前に `/tmp/.git: No space left on device` が2回発生（exit 101）。後続の呼出は成功し、最終確認で空き容量154,540,634,112 bytesを観測した。原因は未特定。環境ファイルの削除、ブラウザポリシー変更、Git制限の迂回は行っていない。
+
+## 第2ランの更新（2026-11-12）
+
+上表は第1ランの履歴。本ランも同じ絶対パスのGodot 4.7.2を使用し、schema 2 / 0.2.0を検証した。ゲーム・原稿の最新の試験版は `reports/checks.json` のsource_digestとファイルハッシュで特定する。M1コアは1,886 assertions、UI91状態437 assertions。M2の現在の件数は `reports/m2_tests.json`、ネイティブ保存24往復と6年度は `reports/m2_playthroughs.json` を参照。
+
+- `python3 tools/capture_m2.py` のXvfb/X11実描画はexit 1。X11 Display is not available / Unable to create DisplayServer。`reports/capture_rendering.json` と `reports/screenshots/home_render.log`。迂回なし。
+- 司令塔が取得済みの `reports/screenshots/home_390x844.png` はM1の実描画証拠として保持。本ランでは新しい実描画画像は取得していない。
+- `python3 tools/capture_m2.py --prepare-only` は14状態を390×844で準備。通常コマンド経路とControl横境界を確認。画像・実タッチ・ブラウザ操作の代替証拠にはしない。
+- 本文をフォントの収録対象へ加え、ClubSans M2として1,235文字を要求し、欠字0。出力607,948 bytes。要求字形の包含確認であり実描画の目視とは別。
+- UIスタイルスキャナーは実行したがGDScriptは対象外で0ファイル。`reports/ui_style_scan_m2.log`。静的検査PASSの根拠にせず、Godotの配置検査を記録する。
+- ブラウザ永続保存はユーザーの指示どおり引き続き未検証。実機・音の聴取も未検証/未制作。
+- .git読取り専用はユーザーが確認済み。本ランはコミットを再試行せず、コミット待ち。push・公開なし。run2.logを保持し、ローカル作業ログとしてignore。
+- Web/ソースのM2出力・サイズ・ハッシュは `reports/web_export.json` / `reports/source_archive.json`。M1 ZIPは前ランの成果物として保持する。
+
+## 第3ランの確認（2026-11-12）
+
+最新の実体確認は `reports/environment_m3.json`。Godotの絶対パスは同じで、`--version` は4.7.2.stable.official.ed1daf0bf。実行ファイルSHA256は `8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e`。使用する単一スレッドreleaseテンプレートは4.7.2.stable、SHA256は `d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0` で、ZIP整合を再確認した。
+
+ブラウザは `/opt/meta-chromium/chrome --version` のみ実行し、Muse Browser 157.0.8103.77を確認した。利用者の指示どおりブラウザ実行・保存永続性は検証していない。X11の実撮影も試みず、`python3 tools/capture_m3.py --prepare-only` で状態を用意した。22状態の構造検査を画像・実タッチの証拠として扱わない。
+
+M2の司令塔検収記録とPNGは `reports/m3_start/STATE.md`、`reports/m3_start/capture_rendering.json`、既存 `reports/screenshots/` に保持した。M3の証拠は `reports/screenshots_m3/` と `reports/capture_m3_preparation.json` に分けた。UIスキャナーはGDScript対象外で0ファイルのため、実行ログを保持するだけとし、画面品質のPASSには使わない。
+
+日本語フォントはClubSans M3へ再生成し、1,237文字の要求に対して欠字0、609,096 bytes。字形の包含確認で、実描画の目視とは別である。ゲームは0.3.0 / schema 3、周回プロフィールは別schema 1。ネイティブの保存結果はM3試験へ記録する。
+
+最終の集約検査は `reports/checks.json`、Web出力とソースZIPは `reports/web_export.json` / `reports/source_archive.json` で特定する。.gitの書込みは試行せず、コミット待ち。公開・push・新規支出・外部送信は行っていない。
+
+## 第4ランの確認（2026-11-12）
+
+`reports/environment_m4.json` でGodot 4.7.2の実体、版、単一スレッドWebテンプレートの版とハッシュ、ブラウザ本体の版を再確認した。実行ファイルとテンプレートのハッシュは第3ランと同一。ブラウザは `--version` のみで、ゲーム実行・保存永続性は未検証。
+
+第3ランの22状態の実描画はMuseが検収済み。その記録を `reports/m4_start/STATE.md` と `reports/m4_start/capture_m3_rendering.json` に保持する。第4ランは利用者の指示どおり `capture_m4.py --prepare-only` と `capture_m3.py --prepare-only` までとし、新規本文の実描画はMuseへ引き継ぐ。画像取得、ブラウザ起動、実タッチ試験は実行しない。
+
+全原稿に合わせてClubSans M4を生成。要求1,291文字、欠字0、639,960 bytes、SHA256は `ff5bf7be8f98ff8945e18735fb2117c202b9685cb2a51c748ef347406e328c60`。これは字形の収録確認であり、実画面の見え方の検査ではない。
+
+保存は既存のゲーム0.3.0 / schema 3、プロフィールschema 1を維持。今回の本文追加でコンテンツ版は変わるため、第3ラン保存も版不一致として元を保持して拒否する。移行は追加しない。M4-1のWeb・ソースZIPは旧版を残して別名で出力し、最終値は `reports/web_export.json` / `reports/source_archive.json` を参照する。コミット待ち。

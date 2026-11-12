@@ -1,0 +1,451 @@
+{
+  "content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+  "method": "calendar_commands_only; new Session, public commands, save/read only; completed current-content paths may resume from recorded saves",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C11_COMMON_04",
+          "text": "俺も、深江と二人で過ごす時間を増やしたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C11_R_02",
+          "text": "互いに励まし、会いたい時は自分から誘う"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C11_R_03",
+          "text": "俺も好きだ。恋人として一緒に過ごしたい"
+        }
+      ],
+      "command_count": 1702,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C11_END_R",
+        "id": "EN_C11_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C11",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT11_R.json",
+      "manuscript_sha256": "f8d1e43cb03235e4bfa525ccb2e3b05be3c1e5634d3056449a8fe9189d941c3a",
+      "read_lines": 110,
+      "route_id": "RT11_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C11_COMMON_04",
+          "text": "友達として、互いに見つけたことを伝えたい"
+        },
+        {
+          "choice_id": "shared_album",
+          "date": "Y1-09-10",
+          "event_id": "EV_C11_F_02",
+          "text": "本人の言葉と掲載の希望を聞き、撮影も分担する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C11_F_03",
+          "text": "互いの変化を見つけ、本人へ伝え続ける"
+        }
+      ],
+      "command_count": 1700,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C11_END_F",
+        "id": "EN_C11_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C11",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT11_F.json",
+      "manuscript_sha256": "f8d1e43cb03235e4bfa525ccb2e3b05be3c1e5634d3056449a8fe9189d941c3a",
+      "read_lines": 108,
+      "route_id": "RT11_F",
+      "status": "PASS"
+    }
+  ],
+  "reused_routes": [],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "説明がうまく伝わらなかったと、一毅が落ち込んでいた。こはるは役に立つことを言おうとして、自分の言葉まで引っ込めかけた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私から言っても、慰めにしかならないかもしれません。でも、今日は聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "うん。聞かせてくれ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私が分からないと言った時、先輩は聞き直してくれました。今日もそれをしていました。すぐ伝わらなかったことと、聞いてくれたことは両方ありました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅が礼を言うと、こはるは顔を上げた。助けてもらうために近くにいたいのではないと、自分にも伝えられた気がした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "これからも、自分が見ていたことを言っていいですか。会いたい時も、私から誘いたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1308943,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:lines",
+      "sha256": "8e1ee734abca964d468893ccab296b47dba16fce16aaf1b6296e352e64d948a5",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "説明がうまく伝わらなかったと、一毅が落ち込んでいた。こはるは役に立つことを言おうとして、自分の言葉まで引っ込めかけた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私から言っても、慰めにしかならないかもしれません。でも、今日は聞いてほしいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "うん。聞かせてくれ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私が分からないと言った時、先輩は聞き直してくれました。今日もそれをしていました。すぐ伝わらなかったことと、聞いてくれたことは両方ありました"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅が礼を言うと、こはるは顔を上げた。助けてもらうために近くにいたいのではないと、自分にも伝えられた気がした。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "これからも、自分が見ていたことを言っていいですか。会いたい時も、私から誘いたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1309206,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:choices",
+      "sha256": "d7a4c81f415505e1c80ed9196ba89d89577380bee26333e9d223dce3efa02a57",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C11_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も深江に聞いてほしい時がある。教える話だけで終わらせずに誘うよ"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。今日みたいに先輩の元気がない時も、何もない日も、話したいです"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1307495,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_R:response",
+      "sha256": "fe6d88d7ee1ca9642cfab561461e5fe2b9c8f93dfe2e353f6782f0f9e0b69ae3",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2697414,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT11_R:year_complete",
+      "sha256": "279ec37a695d9e714551fa9afb769c67d9d976ed7b7db695bd6ed63fc5a7c75d",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは、写真の横に一言ずつ書いてもらう案を持って来た。自分が見て上達だと思った場面でも、写る本人は別のことを覚えているかもしれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私がみんなの成長を決めるようなアルバムにはしたくありません。撮る人も、写る人も、残す物を選べたらと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の説明の写真にも、自分で言葉を添えていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。私が助かった所は、その隣に書きたいです。同じ写真に二つあってもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは、失敗した写真を使う時は先に見せてほしいと言った。こはるはうなずき、載せないと決める欄も作る。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "撮影を交代して、練習する時間も守りたいです。一緒に作ってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1308845,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:lines",
+      "sha256": "5c29784b459597f889dc56bb4d1fd237882e05ffccbc037cc61d1ea817b8584d",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは、写真の横に一言ずつ書いてもらう案を持って来た。自分が見て上達だと思った場面でも、写る本人は別のことを覚えているかもしれない。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "私がみんなの成長を決めるようなアルバムにはしたくありません。撮る人も、写る人も、残す物を選べたらと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺の説明の写真にも、自分で言葉を添えていい？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "はい。私が助かった所は、その隣に書きたいです。同じ写真に二つあってもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "すずは、失敗した写真を使う時は先に見せてほしいと言った。こはるはうなずき、載せないと決める欄も作る。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "撮影を交代して、練習する時間も守りたいです。一緒に作ってくれますか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "汐風は夏の団体で全国に出場しました。優勝はしていません。私の個人戦の成果まで同じことにはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "夏の指定個人戦では、実対戦で一ゲーム取る目標に届いていません。練習で続いたラリーは別に残します。初勝利を作って書くことはしません"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "こはるは実際の個人戦の記録を読み、出場、ゲーム獲得、勝利と、練習のラリーをそれぞれ確かめた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1309108,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:choices",
+      "sha256": "768ea052fca635d876d9ea2c2710114cfa66765a1303734d15f0052c121b3b0d",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "shared_album",
+        "event_id": "EV_C11_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺も写る側だけで済ませずに手伝う。深江の練習が始まったら交代しよう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C11",
+            "text": "お願いします。私だけが褒める係にならないように、私の写真にも言葉をください"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1307435,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT11_F:response",
+      "sha256": "daec2ff6159bf9c58f7d1c642e308ee37eca99a622734d1c082d6e3cc3d448c9",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2697239,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT11_F:year_complete",
+      "sha256": "90a772e259081878ce6ae1d4a3c95abbe51a52dfb5ba2e993afeec6f89b281b2",
+      "source_content_version": "bec763fc2127a7ea6f716acf33ade5fcd7357a1f5dc6d07dbfaa901e1d6505f9",
+      "status": "PASS"
+    }
+  ]
+}

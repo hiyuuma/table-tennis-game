@@ -1,0 +1,3778 @@
+{
+  "schema_version": "2.0",
+  "source_document": "docs/03_story_and_content_guide.md",
+  "status": "draft",
+  "owner_id": "C12",
+  "events": [
+    {
+      "event_id": "EV_C12_COMMON_01",
+      "owner_id": "C12",
+      "title": "次の球はどちらへ",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C04",
+        "C12"
+      ],
+      "relationship_ids": [
+        "r17"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたが左手のラケットでコースを変えると、琴子は一歩出かけて止まった。狙いは面白いが、相棒が次に入る場所までふさがっている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "今の、意外な所へ行ったと思いませんか！",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "私にも意外だった。次に打つ場所を探してしまったよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "そっか。相手だけびっくりさせるつもりでした",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは台の周りを歩き、二人の立つ位置を見直した。自分の左利きを生かしたいのと、琴子に返してほしい球があるのを、一度に話そうとする。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "桜川の狙いを一つ聞いたら、香枦園先輩の準備も聞こう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "はい。琴子先輩は、どこが空いていたら打ちやすいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "琴子が指した場所に立つと、ひなたはようやく自分がふさいだ理由に気づいた。候補の二人が組む練習は、思いつきの説明からやり直した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_COMMON_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_COMMON_02",
+      "owner_id": "C12",
+      "title": "なぎさの返事",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_COMMON_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [
+        "r27"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは新しい練習をなぎさに提案し、返事を待つ前に球籠を動かした。なぎさは眉を寄せている。怒ったのかと聞くと、違うと短く返って来た。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "どこへ返すか、考えてた。まだ決めてない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "考えてる顔だったんだ。じゃあ、私が先に始めたら困るね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "うん。今は困る",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "率直な返事にひなたは笑いかけ、すぐ待つと伝え直した。面白がるだけでは、相手の答えを聞いたことにならない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "分かったら教えて。分からないままなら、一緒に考えたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "それなら、ここを見てほしい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "なぎさが立つ位置を示すと、ひなたも隣にしゃがんだ。言葉が少なくても、相手の中に提案がないわけではなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_COMMON_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_COMMON_03",
+      "owner_id": "C12",
+      "title": "同じ案を渡してみる",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-20",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_COMMON_02",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "芽依から届いた実験練習の案を、ひなたは一毅へ見せた。二人のやり取りではすぐ伝わったのに、一毅は途中で首をかしげる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私たちは、ここでぱっと変えるつもりでした",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "ぱっと、の前に何を見てる？　組む人にも同じ物が見えるかな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは芽依に連絡し、どの合図で変えるつもりだったか聞いた。返事を読むと、二人が別のタイミングを想像していたと分かる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "面白いって思った所は同じでも、動き出す所は違ったね。条件を一つにして試してみよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "そうですね。私が言う前に分かってくれる人だけを、相棒に選ぶわけにもいかないし",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は各校で共有できる練習だけを持ち寄り、試した条件を添えて送り直した。一毅が説明を聞いてうなずくと、ひなたはようやく同じ案になったと喜んだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_COMMON_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_COMMON_04",
+      "owner_id": "C12",
+      "title": "小さな寄り道の予定",
+      "type": "common",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_COMMON_03",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは帰り道で寄ってみたい店を一毅に話し、行きましょうと言いかけた。その日の一毅の予定は、まだ聞いていない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "今、空いてますか。空いてなかったら、別の日を相談したいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今日は先に用事がある。何を見たい店なんだ？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "窓に変な形の小物があって。何に使うのか、二人で考えたら面白そうです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が興味を示すと、ひなたは鞄から予定帳を出した。練習の実験と同じ勢いで誘うつもりが、今は返事を聞くのが少し怖かった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私が楽しいだけじゃ困りますよね。先輩が行きたい所も聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "interest",
+          "label": "二人で過ごす日として、予定を相談したい",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "はい。面白い場所を見つけたからだけじゃなくて、先輩と行きたいです。ここは言い直さずに伝えておきます",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C12_interest",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C12",
+              "stat": "affection",
+              "delta": 10
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "friend",
+          "label": "友達として、互いの試したいことを持ち寄りたい",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "それ、やりたいです。私が案を出す係って決めずに、先輩の案も混ぜましょう。まず都合を聞きますね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_COMMON_05"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_SKILL_01",
+      "owner_id": "C12",
+      "title": "合図を先にそろえる",
+      "type": "skill",
+      "window": {
+        "start": "Y1-05-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 60,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "completed.EV_C12_COMMON_02",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C12.bond",
+                "op": "gte",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたはダブルス練習の前に、コースを変える合図を紙へ書いた。何通りも用意したくなったが、相棒に一度に覚えてもらえる数を尋ねる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "試したいことは多いです。でも、同じ合図で別の動きをしたら、合わせようがないですね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "連携練習を重ねて、互いに確認できた形を残そう。準備がそろわない時は、無理に変えない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "はい。途中で思いついても、二人が確認していない変更は持ち込まないようにします",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは最初の案に丸を付け、残りは次回へ回した。案を捨てるのは惜しかったが、相棒がどこから試したいかを聞くと、自分だけでは選ばなかった順番になった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "skill_task",
+          "owner_id": "C12",
+          "value": "in_progress"
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 5
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_SKILL_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_SKILL_02",
+      "owner_id": "C12",
+      "title": "ひらめきの連奏",
+      "type": "skill",
+      "window": {
+        "start": "Y1-06-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 70,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_SKILL_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "積み重ねた連携練習から、ひなたは合図と動きがそろった形を説明した。組む相手が変われば、同じ名前の技でも準備を確かめ直す必要がある。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "ひらめきの連奏。二人で共有した合図から、コースやテンポを変えます。私だけが分かったつもりでは使えません",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "相棒との合意と連携を確認してから、声を掛けるよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "はい。私も返事を聞きます。面白い所へ打てた時、相棒も次へ動けているのがうれしいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは練習帳へ、共有した内容を書き足した。ひらめく速さはそのままに、相棒へ伝える準備も自分の仕事として引き受けた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "learn",
+          "owner_id": "C12"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "learn": true
+    },
+    {
+      "event_id": "EV_C12_COMMON_05",
+      "owner_id": "C12",
+      "title": "二人の欄を読む",
+      "type": "common",
+      "window": {
+        "start": "Y1-09-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_COMMON_04",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [
+        "r17"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは夏のダブルスの記録を開き、組み合わせと出場状態を先に確かめた。琴子との春の練習メモもあるが、夏の正式な記録へ勝手につなげることはしない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "琴子先輩と考えたことは残っています。でも、実際に誰と何をしたかは、こっちを見ないといけませんね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "うん。相棒の働きも、記録のある所から話そう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは琴子へ、秋に試したい案の相談を送った。引退後の先輩を現役のペアとして予定に入れず、返事をもらえる時に聞きたいと添える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "次は、組む人が何をしたいかを先に聞きます。私の案も言いたいから、二人の欄が必要ですね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_COMMON_06"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_COMMON_06",
+      "owner_id": "C12",
+      "title": "相棒から始まる案",
+      "type": "common",
+      "window": {
+        "start": "Y2-01-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_COMMON_05",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12",
+        "C13",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r44",
+        "r27"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂との通話で、ひなたは最近のダブルス案を話した。奈穂が最初に尋ねたのは、相棒はどの球を打ちたいのか、ということだった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "長所を生かせる場所から考えると、自分の動きも決まります。私は、自分が決める球も残したいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私は変える所から考えてました。相棒から始めたら、違う案になりそうです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "そちらの思いつきで、私が見落としている所も聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは二つの案を並べた。通話の後、なぎさに見せる前に、本人がどちらを試したいか聞く準備をした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "こっち。私が先にコースを選べるから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "じゃあ、最初はなぎさちゃんから。途中で私も案を足していいか、その時に聞くね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "なぎさが少し笑うと、ひなたも笑った。返事を待った分だけ、面白いものが減るとは限らなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C12_R_01",
+      "owner_id": "C12",
+      "title": "閉まっていた店",
+      "type": "romance",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人で寄った小さな店は、その日たまたま閉まっていた。ひなたは窓の張り紙を読み、いつものように別の場所へ行こうと言いかけて止まる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私が先に調べておけばよかったです。楽しい日にしたかったのに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "店はまた来ればいい。桜川は、今どこへ行きたい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "失敗した話なら笑えると思ってたんですけど、今日は少し嫌です",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、二人で歩くのを楽しみにしていたと伝えた。ひなたはうなずき、近くで座って話せる場所を提案する。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "先輩も、それでいいですか。今日を取り返そうとして、次を勝手に決めたくないです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "いいよ。座ってから、店の小物の使い道を考えよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたはようやく笑った。予定が外れた時、一人で埋め合わせなくても話を続けられた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "affection",
+          "delta": 20
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 8
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_R_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_R_02",
+      "owner_id": "C12",
+      "title": "失いたくないから聞く",
+      "type": "romance",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは会う日の候補を幾つも書いて来たのに、どれを一毅へ渡すか迷っていた。断られると、次も誘ってよいか分からなくなりそうだった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "練習なら、一つ失敗しても次を試せます。でも、先輩が嫌だったらと思うと、何も言わない方がいい気がして",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺がどう思うかを、桜川一人で決めなくていい。予定が合わない時は、そう答えるよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "それを、もう会いたくないって意味にしないで聞きたいです。逆に、都合がよいだけで全部同じ気持ちだとも思いたくありません",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは候補の一つを指した。行き先より先に、二人で会いたい気持ちを伝える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "分からない時は、ちゃんと聞く関係でいたいです。先輩にも、私の希望を聞いてほしいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "respect",
+          "label": "予定と気持ちを分け、分からない時は互いに聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "そうしよう。俺も答えを想像して黙る前に、桜川に聞く",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C12",
+              "text": "はい。今は、この日に会いたいです。まず、それを伝えられました",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C12_R_key",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C12",
+              "stat": "affection",
+              "delta": 20
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "postpone",
+          "label": "二人で確かめ続ける約束は保留にする",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "分かりました。曖昧な返事を、都合よく賛成にはしません。今日伝えた希望は、そのまま受け取ってください",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C12_R_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_R_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_R_03",
+      "owner_id": "C12",
+      "title": "試してみると言わずに",
+      "type": "romance",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y1-12-31",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_R_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは一毅の前で、今から言うことは練習の案ではないと告げた。面白いかもしれないから試そう、という誘い方を今回は選ばない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "高瀬先輩が好きです。恋人になりたいです。うまくいかない日も、先輩に聞きながら続けたいと思っています",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "桜川がそう思ってること、聞けてうれしい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "返事は、先輩の気持ちでください。私が工夫したから、同じ答えをもらえるわけではないので",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは笑って先へ進めず、一毅の返事を待った。怖さは残っていたが、自分から伝えた言葉を引っ込めなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "confess",
+          "label": "俺も好きだ。恋人として付き合いたい",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "はい。うれしいです。勢いで次の予定まで決めそうなので、一つずつ聞きます。今、少し一緒に歩けますか",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C12",
+              "value": "accepted"
+            }
+          ],
+          "requires": {
+            "all": [
+              {
+                "fact": "flag.C12_R_key",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C12.trust",
+                "op": "gte",
+                "value": 60
+              },
+              {
+                "fact": "relation.C12.affection",
+                "op": "gte",
+                "value": 40
+              }
+            ]
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "恋人としての気持ちは返せない",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "分かりました。違う案を出して返事を変えようとはしません。ちゃんと考えて答えてくれて、ありがとうございます",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C12",
+              "value": "declined"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_R_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_R_04",
+      "owner_id": "C12",
+      "title": "二人分の行きたい所",
+      "type": "romance",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_R_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C12.romance_status",
+                "op": "eq",
+                "value": "accepted"
+              },
+              {
+                "fact": "completed.EV_C12_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [
+        "r27"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたはなぎさと練習を相談し、相手の準備を聞いてから自分の案を足した。なぎさが選ばなかった案も、次に試す候補として残している。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "聞いたら、私のやりたいことが消えると思ってました。先に分かれば、一緒に試せる形を考えられますね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "その日の帰り、一毅との予定にも同じように二人分の希望を書いた。ただし、恋人の気持ちを練習の成功率のようには測れない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺はここをゆっくり見たい。桜川は？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "その後、少し寄り道したいです。疲れていたら言ってください。私も、途中で変えたくなったら相談します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは、楽しさを全部自分が用意する役を降りた。一毅の案を待つ時間も、一緒に過ごす予定へ入れた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C12",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C12_F_01",
+      "owner_id": "C12",
+      "title": "案を出す人、付き合う人",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは次々と実験練習の案を出した。一毅が一つ確かめようとすると、もう別の紙を開いている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も試したいことがあるんだけど、今出していいか？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "もちろんです。あれ、私、ずっと自分の順番だと思ってました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは紙を閉じ、一毅の説明を聞いた。自分なら思い付かなかった地味な確認もあり、途中で別の案へ変えたくなる。それでも、まず一回やりたいという返事を聞いた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "先輩は、私の思いつきに付き合うだけの人じゃないですね。今日は、その確認からにしましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "終わったら桜川の案も聞くよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは自分の紙を次の順番へ置いた。面白がる側にも、相手の発見を待つ番があった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C12",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_F_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_F_02",
+      "owner_id": "C12",
+      "title": "止める合図も決める",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [
+        "r17"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新しい連携を試す相談で、ひなたは始める合図を書いた。一毅は、分からなくなった時に止める合図も欲しいと言う。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "途中で止めたら、案を否定されたみたいに感じそうです。でも、そのまま続けて困る人がいたら嫌です",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "止めて説明を聞く所まで、練習にしよう。提案する人も交代したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私も、分からない側になったら止めます。面白そうだからって、分かったふりをしないように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは、各自が一つずつ案を持ち寄る形へ書き直した。琴子から聞いた準備の話も思い出し、相棒に尋ねる項目を添える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "全員が同じ案を好きになる必要はないですよね。まず何を試すか、一緒に選んでくれますか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "shared_experiment",
+          "label": "提案を交代し、誰でも止めて相談できる形で試す",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "賛成。止めた理由を聞いてから、続けるか変えるか決めよう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C12",
+              "text": "はい。私の案を途中で止めても、次に誘わなくなるようなことはしません",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C12_F_key",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold_experiment",
+          "label": "共同実験の約束は保留し、準備を見直す",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "分かりました。もう参加が決まったようには話しません。何が分からなかったか、聞いてから考え直します",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C12_F_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_F_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_F_03",
+      "owner_id": "C12",
+      "title": "途中で止まって分かった",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_F_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "flag.C12_F_key",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [
+        "r17",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅の案を試す途中、ひなたは動き出す位置が分からなくなり、決めた合図で止めた。一毅が説明し直すと、ひなたから別の位置も試したいと提案できた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "止めるのって、思っていたより言いにくいですね。琴子先輩も、私に何度も聞いてくれてたんだな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、伝わったつもりで始めてた。止めてもらって助かった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは芽依へ送る練習の感想に、止まった場所も書いた。成功した所だけを伝えるより、次に同じことを試す人の役に立つと思った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "promise",
+          "label": "互いに提案し、迷ったら止めて話す仲間でいよう",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "約束します。相談してから挑むのも、冒険ですね。先輩が思いついたことを、私も楽しみに待っています",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "friendship",
+              "owner_id": "C12",
+              "value": "promised"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "これからも続ける約束はまだ決めない",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "分かりました。今日試せたことは残して、次の相談はその時にします。続くと決まったことにはしません",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C12_F_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C12_F_04",
+      "owner_id": "C12",
+      "title": "先に相棒へ聞く",
+      "type": "friendship",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C12_F_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C12"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C12.friendship_status",
+                "op": "eq",
+                "value": "promised"
+              },
+              {
+                "fact": "completed.EV_C12_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [
+        "r27"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたはなぎさへ新しいコースを提案する前に、今日は何を打ちたいか尋ねた。なぎさは、強さを抑えて狙った所へ返す練習を選ぶ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "それなら、私が動く場所を二つ考えました。どっちが見やすい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "こっち。もう一つは、慣れてから試したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "分かった。今の準備に合わせるね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が見ていると、二人は一度止まり、なぎさの案で再開した。ひなたの発想が消えたわけではない。相手が使える形へ変えるのも、自分の面白い仕事になっていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "今日試せなかった案は残します。でも、今の二人で試せた所を先に書きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C12",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C12_RECONSIDER",
+      "owner_id": "C12",
+      "title": "別の案でごまかさない",
+      "type": "message",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-12-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C12"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "fact": "flag.C12_reconsider_requested",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "友情として話し直す相談に、ひなたは前の気持ちを失敗した実験と呼ばないでほしいと伝えた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "あの時は本当にそう思っていました。別の案で上書きしたら、全部丸く収まるとは思いません",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今は、どう続けたい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "互いの案を聞ける友達でいたいです。先輩も望むなら、新しく相談を始めたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "consent",
+          "label": "双方の同意で、友達として話し直す",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "同意します。今の希望として、友達になりたいです。以前の返事まで変わったことにはしません",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "reconsider",
+              "owner_id": "C12"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "wait",
+          "label": "今日は関係を変更しない",
+          "response_lines": [
+            {
+              "speaker_id": "C12",
+              "text": "分かりました。答えを先回りして決めず、今日はここまでにします",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C12_END_R",
+      "owner_id": "C12",
+      "title": "次の寄り道を二人で",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C12"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C12_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C12_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C12.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C12.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月、ひなたと一毅は、前に閉まっていた店へもう一度出かけた。今回は開いている時間を確かめてある。それでも、窓をのぞくまでは少し緊張するとひなたは言った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "また予定が外れたら、次は笑えると思ってました。でも、今日も楽しみにしてたので、残念にはなると思います",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "そうなったら、二人で次を考えよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "店は開いていた。ひなたは窓の小物を指し、自分が考えた使い道を一毅へ話す。実際の用途は二人の予想と違い、ひなたは驚いてから楽しそうに笑った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "外れたのは面白いです。でも、先輩の気持ちまで、外れても面白いで済ませたくはないんですよね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分からない時に聞いてくれるようになったな。俺も答えを省かないようにしたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは、以前なら断られたくなくて誘いを隠したかもしれないと話した。今は今日会いたかったと、自分から伝えられる。返事を待つのはまだ怖くても、聞かずに相手を決めるより続けていきたかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私、面白い予定を全部用意しないと、一緒にいてもらえない気がした日がありました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "桜川が話を聞いてくれる日も、一緒にいたいよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "はい。先輩の行きたい所も聞きます。今日は、次を先輩に選んでもらっていいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が選んだ場所まで、二人はゆっくり歩いた。ひなたは新しい練習案を思い付いたが、すぐに話し始めず、一毅の話が終わるのを待った。相手の順番を待つと、自分の思いつきまで消えてしまうと感じた頃とは違う。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "忘れないように、一言だけ書いていいですか。後で話したいことができました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "もちろん。聞くのを楽しみにしてる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは短くメモし、また一毅の方を向いた。ダブルスで組む相手には、準備と狙いを聞く。恋人には、予定だけでなく気持ちも聞く。同じ返事を求めるのではなく、違っていた時にどう過ごすかを二人で決めていく。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "次の年も、失敗したくない日はあると思います。その時、無かったことにする前に話します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺もそうする。楽しい話だけ持って来なくていい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたはうなずき、今日見つけた小物の話へ戻った。一人ならすぐ次の発見へ走っていただろう。今日は、同じ物を一毅がどう見たか聞きたかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "先輩は、どこが面白かったですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅の答えを聞くと、ひなたはまた別の使い道を思い付いた。今度はすぐ予定にせず、次に一緒に試したいと相談した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C12_R_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C12_END_R_OPEN",
+      "owner_id": "C12",
+      "title": "決めていない次の予定",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C12"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C12_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C12_R_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C12.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C12.romance_status",
+                      "op": "eq",
+                      "value": "accepted"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月、ひなたは二人で行きたかった場所を見直した。楽しく過ごした日があっても、確かめきれなかった気持ちや約束まで成立したことにはできない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "次の案を出せば全部続く、と思いたくありません。先輩の希望を、まだ聞けていない所があります",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "そこを決めないまま、先へ進んだことにしないようにしよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは空欄の予定をそのまま残した。競技で試す工夫と、二人の関係で尋ねることは別にある。今の答えを聞き、今日決められた所までで一年を閉じた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C12_R_OPEN",
+      "success": false
+    },
+    {
+      "event_id": "EV_C12_END_F",
+      "owner_id": "C12",
+      "title": "次の案は誰から",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C12"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C12_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C12_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C12.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C12.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末の練習相談で、ひなたは自分の紙を机の端へ置いた。最初の提案を誰から聞くか、一毅となぎさに尋ねる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "今日は、私から言いたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "うん。聞かせて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "なぎさの案は、ひなたなら途中で変化を足したくなるほど静かな練習だった。それでも、本人が確かめたい場所を聞くと、最初は条件をそろえる理由が分かった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "じゃあ、その後に私の案を一つ混ぜたい。変えた時の違いを二人で見られそう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "それなら、順番にできる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は二つの案を紙へ並べた。始める合図と、分からなくなった時に止める合図も確かめる。ひなたが一人で全部決めてから仲間を呼ぶ計画にはならなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "桜川の案、今日は一つで足りる？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "まだあります。でも、全部今日やらなくてもいいです。なぎさちゃんの案をやった後なら、違う工夫を思い付くかもしれません",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは、春に琴子から動く場所を尋ねられた時を思い出した。意外なコースへ打つことだけを喜び、次の球を打つ相棒の準備を見ていなかった。引退した琴子に、その後の工夫を連絡で報告できるのも楽しみだった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "琴子先輩には、今の二人で何を試したかを話します。前と同じように組んでもらう予定にはしません",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今の相棒の言葉も一緒に伝えよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "芽依とのやり取りには、止まって聞き直した場所まで残してある。奈穂の案から学んだ、相棒の長所を先に見る方法も試してきた。誰かの方法を丸ごと使うだけでなく、自分がどこを変えたか説明できるようになった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "面白いってすぐ言い合えるのも好きです。でも、まだ分からないって言われた後に、一緒に考える時間も好きになりました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C13",
+          "text": "私は、止めても嫌がられないと分かって、話しやすくなった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは照れたように笑った。相手の困った顔を面白がって先へ進まず、どこで迷ったか聞けたことがうれしかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "来年も、案を持ち寄ろう。俺から地味な確認を頼む日もあるぞ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "待っています。私も、分かったふりをしないで止めますね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三人は練習の時間と片づけの分担を決めた。ひなたは一番に台へ走り出しそうになり、なぎさの準備ができたか聞いてから球籠を持つ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "じゃあ、最初はなぎさちゃんの案から。途中で変えたくなったら、また相談しよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "返事を聞いて、ひなたは構えた。相談してから始めても、試す楽しさは十分に残っていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C12_F_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C12_END_F_OPEN",
+      "owner_id": "C12",
+      "title": "持ち寄る前の案",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C12"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C12_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C12_F_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C12.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C12.friendship_status",
+                      "op": "eq",
+                      "value": "promised"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C12"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末、ひなたの手元には、まだ仲間に尋ねていない練習案が残っていた。試したい気持ちはあるが、全員の希望や、続ける約束がそろったとは言えなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "私が書いたから、みんなの計画になったわけじゃないですね。最初に何をしたいか、もう一度聞きます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、付き合うだけの返事で済ませずに考えるよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひなたは自分の案を消さず、相手に聞く欄を足した。今日一緒に考えられたことは残す。来年も続く友情の約束まで、先に書き込むことはしなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の団体は県ベスト8に届きませんでした。次の工夫を、組む相手と相談して考えたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で県ベスト8以上へ進みました。全国には届いていません。ダブルスの個人成果とは分けて見ます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風は夏の団体で全国へ進みました。優勝はしていません。私のダブルスの結果まで同じにはしません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "汐風の夏の全国優勝はうれしいです。来年のペアや結果まで決まったつもりにはならず、また二人の準備から考えます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスでは、実対戦の一勝に届いていません。練習で連携できた所は別に残して、次に誰と何を試すか相談します",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスで、実対戦の一勝に届きました。県ベスト8の目標は残っています。二人で作った一勝として喜びたいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C12",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスは、県ベスト8の目標まで届きました。記録にある相棒の働きも振り返って、二人の工夫として残したいです",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "夏の指定ダブルスには出場していません。候補で練習したことを、そのまま本番の出場や敗戦として話すのはやめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "不戦で進んだ記録を、連携で崩した一勝とは呼びません。実際に打った場面と分けて確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C12",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C12",
+                  "text": "棄権は通常の敗戦と分けて残します。記録にない相棒の事情や会話を、私の想像で付け足しません",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "ひなたは実際のダブルスの組み合わせと対戦記録を確認し、練習候補だった相手の成果へ置き換えずに話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C12_F_OPEN",
+      "success": false
+    }
+  ]
+}

@@ -80,3 +80,15 @@ M2の司令塔検収記録とPNGは `reports/m3_start/STATE.md`、`reports/m3_st
 全原稿に合わせてClubSans M4を生成。要求1,291文字、欠字0、639,960 bytes、SHA256は `ff5bf7be8f98ff8945e18735fb2117c202b9685cb2a51c748ef347406e328c60`。これは字形の収録確認であり、実画面の見え方の検査ではない。
 
 保存は既存のゲーム0.3.0 / schema 3、プロフィールschema 1を維持。今回の本文追加でコンテンツ版は変わるため、第3ラン保存も版不一致として元を保持して拒否する。移行は追加しない。M4-1のWeb・ソースZIPは旧版を残して別名で出力し、最終値は `reports/web_export.json` / `reports/source_archive.json` を参照する。コミット待ち。
+
+## 第5ラン M4-2の環境確認
+
+`reports/environment_m4_2.json` に実行ファイル・テンプレート・ブラウザの実測版とSHA256を記録した。Godotは `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`、4.7.2.stable.official.ed1daf0bf。Webは同版の `web_nothreads_release.zip` を使用し、上記第3・4ランと実体ハッシュが一致する。
+
+ブラウザはMuse Browser 157.0.8103.77の版確認のみ。利用者指定によりゲーム実行・保存永続性は検証しない。撮影は `python3 tools/capture_m4.py --prepare-only --batch m4-2` で新12終章とホームの状態を準備し、実描画はMuseへ引き継ぐ。旧M3・M4-1実描画の司令塔検収は開始時STATEに保存している。
+
+Windows Desktop／Linuxプリセットは司令塔が追加した状態を保持する。正式なネイティブ書出しの梱包は最終ラン。本ランの新しい配布物はM4-2のWebとソースZIPで、公開・外部送信は行わない。保存schema 3、ゲーム0.3.0、プロフィールschema 1、保存先を維持する。
+
+`app-ui-design`のUIスキャナーはGDScriptを対象にできず0ファイル（reports/ui_style_scan_m4_2.log）。0指摘を検査合格とは扱わず、GodotのUI runnerとprepare-onlyの証拠を使う。ホーム小見出しは「交流と育成 · 絵は仮素材」に変更した。実機・実タッチ・ピクセル表示は今回未検証。
+
+M4-2原稿全体の字体をClubSans M4-2へ収録。要求1316文字、欠字0、657,228 bytes、SHA256 `7d8aaf6f9dcef972358b100bb94f62653d4a54c5908138354ef977b68f5b742a`。これは字形の包含確認で、実描画検査ではない。

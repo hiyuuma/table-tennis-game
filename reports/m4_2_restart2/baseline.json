@@ -1,0 +1,109 @@
+{
+  "observed_utc": "2026-11-12T07:53:26.978917+00:00",
+  "scope": "Second runtime restart during the current-version full run; 14 completed stages retained from the execution checkpoint, remaining 2 preparation stages resume only after exact source comparison",
+  "source_digest": "468ee2cf0dffab716f12a7252c289bca5d260d8a643a157baa5da2066b9a7e45",
+  "passed_stages": [
+    "input_validation_run",
+    "data_sync_check",
+    "content_ledger",
+    "story_validation",
+    "m3_data_validation",
+    "m3_text_binding",
+    "godot_import",
+    "m1_tests",
+    "ui_tests",
+    "m2_tests",
+    "m3_tests",
+    "m4_tests",
+    "m4_evidence",
+    "m4_capture_preparation"
+  ],
+  "current_stage": "m4_2_capture_preparation",
+  "files": {
+    "reports/checks_in_progress.json": {
+      "sha256": "b88c040a97ff2c7ad59c2645e3a329317ac4e83aac38460071822ccd703e1c70",
+      "preserved_copy": "reports/m4_2_restart2/checks_in_progress.json"
+    },
+    "reports/m4_2_full_checks.log": {
+      "sha256": "97059104e69ebe14bf921df1ad1d86a565138a628a34caf1b36c6598a87980b1",
+      "preserved_copy": "reports/m4_2_restart2/m4_2_full_checks.log"
+    },
+    "reports/m4_all_tests.json": {
+      "sha256": "1832271860c44b511789d746dbe2385e179effc1b0a1b661f6cb231b6b890fda",
+      "preserved_copy": "reports/m4_2_restart2/m4_all_tests.json"
+    },
+    "reports/m4_all_playthroughs.json": {
+      "sha256": "402793ef440e245f9878d72f31a5748a30931dfa6aa43253116f254e022703db",
+      "preserved_copy": "reports/m4_2_restart2/m4_all_playthroughs.json"
+    },
+    "reports/m4_evidence.json": {
+      "sha256": "4c0b043c5ea7e72edd783ca0f19b4d824e442c2daa085a929adba507341b7b11",
+      "preserved_copy": "reports/m4_2_restart2/m4_evidence.json"
+    },
+    "reports/m4_independent_paths.json": {
+      "sha256": "56a889cadd81de59f3a8aa6103ac0c75497cf60e1d8a15e4333f45647d473564",
+      "preserved_copy": "reports/m4_2_restart2/m4_independent_paths.json"
+    },
+    "reports/capture_m4_preparation.json": {
+      "sha256": "eaae52201eb93ea3755f7200f8827f457ae62503bb62e04379978f9ace3781f2",
+      "preserved_copy": "reports/m4_2_restart2/capture_m4_preparation.json"
+    },
+    "reports/input_validation_run.log": {
+      "sha256": "1c12a6621cffb4f2de3b9bc24620e2c19296e38631ebcacac1efd33254693829",
+      "preserved_copy": "reports/m4_2_restart2/input_validation_run.log"
+    },
+    "reports/data_sync_check.log": {
+      "sha256": "c730bee47c72556f534a77289620162122e14f63f5d1f6bd31ae931a318aa5d0",
+      "preserved_copy": "reports/m4_2_restart2/data_sync_check.log"
+    },
+    "reports/content_ledger.log": {
+      "sha256": "720d6d3d43d1eb2fba685a6b3b82468927e02f3a035b3290bdbdf0be92d55eda",
+      "preserved_copy": "reports/m4_2_restart2/content_ledger.log"
+    },
+    "reports/story_validation.log": {
+      "sha256": "39b89a372a84d8e820530794c2b8727d223b29134027e92ec4b5343a7d92f66c",
+      "preserved_copy": "reports/m4_2_restart2/story_validation.log"
+    },
+    "reports/m3_data_validation.log": {
+      "sha256": "14f2b0059457299281dc550c5c920126c766f447021c2ed584ae6e23b2ca3a09",
+      "preserved_copy": "reports/m4_2_restart2/m3_data_validation.log"
+    },
+    "reports/m3_text_binding.log": {
+      "sha256": "7c93236616a3ba521024059f9d78432d10230f7bbc3b9ce8051058adf3f0fa99",
+      "preserved_copy": "reports/m4_2_restart2/m3_text_binding.log"
+    },
+    "reports/godot_import.log": {
+      "sha256": "4931569a5a3d3471c0cd53860230aa23c4c2f6822d2b3506b4c18c40fcafcd46",
+      "preserved_copy": "reports/m4_2_restart2/godot_import.log"
+    },
+    "reports/m1_tests.log": {
+      "sha256": "51bd2f74977472485ef8a7353e7797a93a2a37b03f15df86bf9b6129a4ad65fb",
+      "preserved_copy": "reports/m4_2_restart2/m1_tests.log"
+    },
+    "reports/ui_tests.log": {
+      "sha256": "babc1936ae03ca05d0946f3ae9725a1e36027c694737728a699d2484ab0bf8c8",
+      "preserved_copy": "reports/m4_2_restart2/ui_tests.log"
+    },
+    "reports/m2_tests.log": {
+      "sha256": "9c5ca7e80717a24a2f3f499ba142ee7fafaf79b3cbcdcf9c62feb7d7c161836f",
+      "preserved_copy": "reports/m4_2_restart2/m2_tests.log"
+    },
+    "reports/m3_tests.log": {
+      "sha256": "9b9c95b897222cf8cfc6e3ec5baeacd06cf16aa2fc1832bb00f1faf2b43c1c47",
+      "preserved_copy": "reports/m4_2_restart2/m3_tests.log"
+    },
+    "reports/m4_tests.log": {
+      "sha256": "51e1e634bc11c0176723619a74147ad7f8e47ae75943ef57ecfe369b91405cfd",
+      "preserved_copy": "reports/m4_2_restart2/m4_tests.log"
+    },
+    "reports/m4_evidence.log": {
+      "sha256": "d728e1b80cb24dc9f44bb4aa1e66ab995240fbfbb1739a76938feaeee5493eb4",
+      "preserved_copy": "reports/m4_2_restart2/m4_evidence.log"
+    },
+    "reports/m4_capture_preparation.log": {
+      "sha256": "d29e66b4115458e2947218e24d71ebf5935b97e017afd762e3fe3bb67fb13e02",
+      "preserved_copy": "reports/m4_2_restart2/m4_capture_preparation.log"
+    }
+  },
+  "provenance": "This is a restart-time preservation copy. Original stage start times and execution checkpoint hashes remain in checks_in_progress.json."
+}

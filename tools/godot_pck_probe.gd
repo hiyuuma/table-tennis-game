@@ -10,6 +10,9 @@ func run() -> void:
 	var app = packed.instantiate()
 	root.add_child(app)
 	await process_frame
+	var authored_owners: Array = ["C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C24"]
+	if not app.master.annual.owners.all(func(id): return id in authored_owners):
+		printerr("PACKAGE_FAIL M4-2 unproduced owner"); quit(2); return
 	if app.session == null or app.master.events.size() != 1 + 21 * app.master.annual.owners.size() + 2 * app.master.annual.owners.filter(func(id): return id in ["C02","C03","C04"]).size():
 		printerr("PACKAGE_FAIL story or master missing"); quit(2); return
 	if app.session.state.save_schema_version != 3 or app.master.tables.skill_runtime.size() != 24 or app.master.tables.objective_runtime.size() != 24 or app.session.state.year.schools.size() != 6:
