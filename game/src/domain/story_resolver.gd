@@ -17,6 +17,7 @@ static func fact(state: Dictionary, key: String):
 			if parts[1] == "P": return state.summer.personal[parts[2]].P
 			return state.summer.get(parts[1])
 		"year": return state.year.get(parts[1])
+		"student": return state.year.students.get(parts[1], {}).get(parts[2])
 		"entry":
 			for record in state.competition_records:
 				if record.owner_id == parts[1] and record.get("goal_series",record.get("series_id")) == state.year.goal_series.get(parts[1], ""): return record.entry_status

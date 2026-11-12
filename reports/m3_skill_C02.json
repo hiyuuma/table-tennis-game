@@ -3,7 +3,7 @@
   "P": null,
   "T": "T2",
   "choices": [],
-  "command_count": 564,
+  "command_count": 590,
   "commands": [
     {
       "day": 0,
@@ -62,105 +62,82 @@
     },
     {
       "day": 0,
-      "id": "0:5:next_day",
-      "kind": "next_day",
+      "id": "0:5:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 5
     },
     {
-      "day": 1,
-      "id": "1:6:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 0,
+      "id": "0:6:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 6
     },
     {
-      "day": 1,
-      "id": "1:7:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 0,
+      "id": "0:7:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 7
     },
     {
-      "day": 1,
-      "id": "1:8:resolve_day",
-      "kind": "resolve_day",
+      "day": 0,
+      "id": "0:8:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 8
     },
     {
-      "day": 1,
-      "id": "1:9:next_day",
-      "kind": "next_day",
+      "day": 0,
+      "id": "0:9:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 9
     },
     {
-      "day": 2,
-      "id": "2:10:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 0,
+      "id": "0:10:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 10
     },
     {
-      "day": 2,
-      "id": "2:11:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 0,
+      "id": "0:11:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 11
     },
     {
-      "day": 2,
-      "id": "2:12:resolve_day",
-      "kind": "resolve_day",
+      "day": 0,
+      "id": "0:12:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 12
     },
     {
-      "day": 2,
-      "id": "2:13:next_day",
+      "day": 0,
+      "id": "0:13:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 13
     },
     {
-      "day": 3,
-      "id": "3:14:plan_actions",
+      "day": 1,
+      "id": "1:14:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02",
-          "analysis_work"
+          "visit_C02"
         ],
         "night": "prepare"
       },
       "revision": 14
     },
     {
-      "day": 3,
-      "id": "3:15:plan_training",
+      "day": 1,
+      "id": "1:15:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -172,35 +149,34 @@
       "revision": 15
     },
     {
-      "day": 3,
-      "id": "3:16:resolve_day",
+      "day": 1,
+      "id": "1:16:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 16
     },
     {
-      "day": 3,
-      "id": "3:17:next_day",
+      "day": 1,
+      "id": "1:17:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 17
     },
     {
-      "day": 4,
-      "id": "4:18:plan_actions",
+      "day": 2,
+      "id": "2:18:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02",
-          "analysis_work"
+          "visit_C02"
         ],
         "night": "prepare"
       },
       "revision": 18
     },
     {
-      "day": 4,
-      "id": "4:19:plan_training",
+      "day": 2,
+      "id": "2:19:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -212,73 +188,75 @@
       "revision": 19
     },
     {
-      "day": 4,
-      "id": "4:20:resolve_day",
+      "day": 2,
+      "id": "2:20:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 20
     },
     {
-      "day": 4,
-      "id": "4:21:next_day",
+      "day": 2,
+      "id": "2:21:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 21
     },
     {
-      "day": 5,
-      "id": "5:22:plan_actions",
+      "day": 3,
+      "id": "3:22:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02"
+          "visit_C02",
+          "analysis_work"
         ],
         "night": "prepare"
       },
       "revision": 22
     },
     {
-      "day": 5,
-      "id": "5:23:plan_training",
+      "day": 3,
+      "id": "3:23:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
         "intensity": "light",
-        "primary": "TR_REST",
+        "primary": "TR_DEFENSE",
         "rest_ids": [],
-        "secondary": ""
+        "secondary": "TR_REVIEW"
       },
       "revision": 23
     },
     {
-      "day": 5,
-      "id": "5:24:resolve_day",
+      "day": 3,
+      "id": "3:24:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 24
     },
     {
-      "day": 5,
-      "id": "5:25:next_day",
+      "day": 3,
+      "id": "3:25:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 25
     },
     {
-      "day": 6,
-      "id": "6:26:plan_actions",
+      "day": 4,
+      "id": "4:26:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02"
+          "visit_C02",
+          "analysis_work"
         ],
         "night": "prepare"
       },
       "revision": 26
     },
     {
-      "day": 6,
-      "id": "6:27:plan_training",
+      "day": 4,
+      "id": "4:27:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -290,72 +268,94 @@
       "revision": 27
     },
     {
-      "day": 6,
-      "id": "6:28:resolve_day",
+      "day": 4,
+      "id": "4:28:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 28
     },
     {
-      "day": 6,
-      "id": "6:29:start_match",
-      "kind": "start_match",
+      "day": 4,
+      "id": "4:29:next_day",
+      "kind": "next_day",
       "payload": {},
       "revision": 29
     },
     {
-      "day": 6,
-      "id": "6:30:point",
-      "kind": "point",
-      "payload": {},
+      "day": 5,
+      "id": "5:30:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
+      },
       "revision": 30
     },
     {
-      "day": 6,
-      "id": "6:31:point",
-      "kind": "point",
-      "payload": {},
+      "day": 5,
+      "id": "5:31:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_REST",
+        "rest_ids": [],
+        "secondary": ""
+      },
       "revision": 31
     },
     {
-      "day": 6,
-      "id": "6:32:point",
-      "kind": "point",
+      "day": 5,
+      "id": "5:32:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 32
     },
     {
-      "day": 6,
-      "id": "6:33:point",
-      "kind": "point",
+      "day": 5,
+      "id": "5:33:next_day",
+      "kind": "next_day",
       "payload": {},
       "revision": 33
     },
     {
       "day": 6,
-      "id": "6:34:point",
-      "kind": "point",
-      "payload": {},
+      "id": "6:34:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
+      },
       "revision": 34
     },
     {
       "day": 6,
-      "id": "6:35:point",
-      "kind": "point",
-      "payload": {},
+      "id": "6:35:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 35
     },
     {
       "day": 6,
-      "id": "6:36:point",
-      "kind": "point",
+      "id": "6:36:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 36
     },
     {
       "day": 6,
-      "id": "6:37:point",
-      "kind": "point",
+      "id": "6:37:start_match",
+      "kind": "start_match",
       "payload": {},
       "revision": 37
     },
@@ -704,92 +704,70 @@
     },
     {
       "day": 6,
-      "id": "6:87:next_day",
-      "kind": "next_day",
+      "id": "6:87:point",
+      "kind": "point",
       "payload": {},
       "revision": 87
     },
     {
-      "day": 7,
-      "id": "7:88:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 6,
+      "id": "6:88:point",
+      "kind": "point",
+      "payload": {},
       "revision": 88
     },
     {
-      "day": 7,
-      "id": "7:89:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 6,
+      "id": "6:89:point",
+      "kind": "point",
+      "payload": {},
       "revision": 89
     },
     {
-      "day": 7,
-      "id": "7:90:resolve_day",
-      "kind": "resolve_day",
+      "day": 6,
+      "id": "6:90:point",
+      "kind": "point",
       "payload": {},
       "revision": 90
     },
     {
-      "day": 7,
-      "id": "7:91:next_day",
-      "kind": "next_day",
+      "day": 6,
+      "id": "6:91:point",
+      "kind": "point",
       "payload": {},
       "revision": 91
     },
     {
-      "day": 8,
-      "id": "8:92:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 6,
+      "id": "6:92:point",
+      "kind": "point",
+      "payload": {},
       "revision": 92
     },
     {
-      "day": 8,
-      "id": "8:93:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 6,
+      "id": "6:93:point",
+      "kind": "point",
+      "payload": {},
       "revision": 93
     },
     {
-      "day": 8,
-      "id": "8:94:resolve_day",
-      "kind": "resolve_day",
+      "day": 6,
+      "id": "6:94:point",
+      "kind": "point",
       "payload": {},
       "revision": 94
     },
     {
-      "day": 8,
-      "id": "8:95:next_day",
+      "day": 6,
+      "id": "6:95:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 95
     },
     {
-      "day": 9,
-      "id": "9:96:plan_actions",
+      "day": 7,
+      "id": "7:96:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -800,8 +778,8 @@
       "revision": 96
     },
     {
-      "day": 9,
-      "id": "9:97:plan_training",
+      "day": 7,
+      "id": "7:97:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -813,35 +791,34 @@
       "revision": 97
     },
     {
-      "day": 9,
-      "id": "9:98:resolve_day",
+      "day": 7,
+      "id": "7:98:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 98
     },
     {
-      "day": 9,
-      "id": "9:99:next_day",
+      "day": 7,
+      "id": "7:99:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 99
     },
     {
-      "day": 10,
-      "id": "10:100:plan_actions",
+      "day": 8,
+      "id": "8:100:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02",
-          "analysis_work"
+          "visit_C02"
         ],
         "night": "prepare"
       },
       "revision": 100
     },
     {
-      "day": 10,
-      "id": "10:101:plan_training",
+      "day": 8,
+      "id": "8:101:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -853,35 +830,34 @@
       "revision": 101
     },
     {
-      "day": 10,
-      "id": "10:102:resolve_day",
+      "day": 8,
+      "id": "8:102:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 102
     },
     {
-      "day": 10,
-      "id": "10:103:next_day",
+      "day": 8,
+      "id": "8:103:next_day",
       "kind": "next_day",
       "payload": {},
       "revision": 103
     },
     {
-      "day": 11,
-      "id": "11:104:plan_actions",
+      "day": 9,
+      "id": "9:104:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
-          "visit_C02",
-          "analysis_work"
+          "visit_C02"
         ],
         "night": "prepare"
       },
       "revision": 104
     },
     {
-      "day": 11,
-      "id": "11:105:plan_training",
+      "day": 9,
+      "id": "9:105:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -893,257 +869,360 @@
       "revision": 105
     },
     {
-      "day": 11,
-      "id": "11:106:resolve_day",
+      "day": 9,
+      "id": "9:106:resolve_day",
       "kind": "resolve_day",
       "payload": {},
       "revision": 106
     },
     {
-      "day": 11,
-      "id": "11:107:next_day",
-      "kind": "next_day",
+      "day": 9,
+      "id": "9:107:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 107
     },
     {
-      "day": 12,
-      "id": "12:108:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 9,
+      "id": "9:108:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 108
     },
     {
-      "day": 12,
-      "id": "12:109:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 9,
+      "id": "9:109:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 109
     },
     {
-      "day": 12,
-      "id": "12:110:resolve_day",
-      "kind": "resolve_day",
+      "day": 9,
+      "id": "9:110:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 110
     },
     {
-      "day": 12,
-      "id": "12:111:next_day",
-      "kind": "next_day",
+      "day": 9,
+      "id": "9:111:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 111
     },
     {
-      "day": 13,
-      "id": "13:112:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 9,
+      "id": "9:112:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 112
     },
     {
-      "day": 13,
-      "id": "13:113:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 9,
+      "id": "9:113:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 113
     },
     {
-      "day": 13,
-      "id": "13:114:resolve_day",
-      "kind": "resolve_day",
+      "day": 9,
+      "id": "9:114:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 114
     },
     {
-      "day": 13,
-      "id": "13:115:next_day",
-      "kind": "next_day",
+      "day": 9,
+      "id": "9:115:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 115
     },
     {
-      "day": 14,
-      "id": "14:116:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 9,
+      "id": "9:116:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 116
     },
     {
-      "day": 14,
-      "id": "14:117:plan_training",
-      "kind": "plan_training",
+      "day": 10,
+      "id": "10:117:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "visit_C02",
+          "analysis_work"
+        ],
+        "night": "prepare"
       },
       "revision": 117
     },
     {
-      "day": 14,
-      "id": "14:118:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 10,
+      "id": "10:118:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 118
     },
     {
-      "day": 14,
-      "id": "14:119:next_day",
-      "kind": "next_day",
+      "day": 10,
+      "id": "10:119:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 119
     },
     {
-      "day": 15,
-      "id": "15:120:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 10,
+      "id": "10:120:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 120
     },
     {
-      "day": 15,
-      "id": "15:121:plan_training",
-      "kind": "plan_training",
+      "day": 11,
+      "id": "11:121:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "visit_C02",
+          "analysis_work"
+        ],
+        "night": "prepare"
       },
       "revision": 121
     },
     {
-      "day": 15,
-      "id": "15:122:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 11,
+      "id": "11:122:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 122
     },
     {
-      "day": 15,
-      "id": "15:123:next_day",
-      "kind": "next_day",
+      "day": 11,
+      "id": "11:123:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 123
     },
     {
-      "day": 16,
-      "id": "16:124:plan_actions",
+      "day": 11,
+      "id": "11:124:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 124
+    },
+    {
+      "day": 12,
+      "id": "12:125:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
           "visit_C02"
         ],
         "night": "prepare"
-      },
-      "revision": 124
-    },
-    {
-      "day": 16,
-      "id": "16:125:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
       },
       "revision": 125
     },
     {
-      "day": 16,
-      "id": "16:126:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 12,
+      "id": "12:126:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 126
     },
     {
-      "day": 16,
-      "id": "16:127:next_day",
-      "kind": "next_day",
+      "day": 12,
+      "id": "12:127:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 127
     },
     {
-      "day": 17,
-      "id": "17:128:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "analysis_work"
-        ],
-        "night": "prepare"
-      },
+      "day": 12,
+      "id": "12:128:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 128
     },
     {
-      "day": 17,
-      "id": "17:129:plan_training",
-      "kind": "plan_training",
+      "day": 13,
+      "id": "13:129:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
       },
       "revision": 129
     },
     {
-      "day": 17,
-      "id": "17:130:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 13,
+      "id": "13:130:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 130
     },
     {
-      "day": 17,
-      "id": "17:131:next_day",
-      "kind": "next_day",
+      "day": 13,
+      "id": "13:131:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 131
     },
     {
-      "day": 18,
-      "id": "18:132:plan_actions",
+      "day": 13,
+      "id": "13:132:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 132
+    },
+    {
+      "day": 14,
+      "id": "14:133:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
+      },
+      "revision": 133
+    },
+    {
+      "day": 14,
+      "id": "14:134:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 134
+    },
+    {
+      "day": 14,
+      "id": "14:135:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 135
+    },
+    {
+      "day": 14,
+      "id": "14:136:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 136
+    },
+    {
+      "day": 15,
+      "id": "15:137:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
+      },
+      "revision": 137
+    },
+    {
+      "day": 15,
+      "id": "15:138:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 138
+    },
+    {
+      "day": 15,
+      "id": "15:139:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 139
+    },
+    {
+      "day": 15,
+      "id": "15:140:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 140
+    },
+    {
+      "day": 16,
+      "id": "16:141:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "visit_C02"
+        ],
+        "night": "prepare"
+      },
+      "revision": 141
+    },
+    {
+      "day": 16,
+      "id": "16:142:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 142
+    },
+    {
+      "day": 16,
+      "id": "16:143:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 143
+    },
+    {
+      "day": 16,
+      "id": "16:144:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 144
+    },
+    {
+      "day": 17,
+      "id": "17:145:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -1152,2207 +1231,2035 @@
         ],
         "night": "prepare"
       },
-      "revision": 132
-    },
-    {
-      "day": 18,
-      "id": "18:133:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 133
-    },
-    {
-      "day": 18,
-      "id": "18:134:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 134
-    },
-    {
-      "day": 18,
-      "id": "18:135:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 135
-    },
-    {
-      "day": 19,
-      "id": "19:136:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 136
-    },
-    {
-      "day": 19,
-      "id": "19:137:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 137
-    },
-    {
-      "day": 19,
-      "id": "19:138:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 138
-    },
-    {
-      "day": 19,
-      "id": "19:139:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 139
-    },
-    {
-      "day": 20,
-      "id": "20:140:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 140
-    },
-    {
-      "day": 20,
-      "id": "20:141:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 141
-    },
-    {
-      "day": 20,
-      "id": "20:142:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 142
-    },
-    {
-      "day": 20,
-      "id": "20:143:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 143
-    },
-    {
-      "day": 21,
-      "id": "21:144:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 144
-    },
-    {
-      "day": 21,
-      "id": "21:145:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
       "revision": 145
     },
     {
-      "day": 21,
-      "id": "21:146:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 17,
+      "id": "17:146:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 146
     },
     {
-      "day": 21,
-      "id": "21:147:next_day",
-      "kind": "next_day",
+      "day": 17,
+      "id": "17:147:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 147
     },
     {
-      "day": 22,
-      "id": "22:148:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 17,
+      "id": "17:148:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 148
     },
     {
-      "day": 22,
-      "id": "22:149:plan_training",
-      "kind": "plan_training",
+      "day": 18,
+      "id": "18:149:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "visit_C02",
+          "analysis_work"
+        ],
+        "night": "prepare"
       },
       "revision": 149
     },
     {
-      "day": 22,
-      "id": "22:150:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 18,
+      "id": "18:150:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 150
     },
     {
-      "day": 22,
-      "id": "22:151:next_day",
-      "kind": "next_day",
+      "day": 18,
+      "id": "18:151:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 151
     },
     {
-      "day": 23,
-      "id": "23:152:plan_actions",
+      "day": 18,
+      "id": "18:152:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 152
+    },
+    {
+      "day": 19,
+      "id": "19:153:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
           "visit_C02"
         ],
         "night": "prepare"
-      },
-      "revision": 152
-    },
-    {
-      "day": 23,
-      "id": "23:153:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
       },
       "revision": 153
     },
     {
-      "day": 23,
-      "id": "23:154:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 19,
+      "id": "19:154:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 154
     },
     {
-      "day": 23,
-      "id": "23:155:next_day",
-      "kind": "next_day",
+      "day": 19,
+      "id": "19:155:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 155
     },
     {
-      "day": 24,
-      "id": "24:156:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 19,
+      "id": "19:156:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 156
     },
     {
-      "day": 24,
-      "id": "24:157:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 19,
+      "id": "19:157:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 157
     },
     {
-      "day": 24,
-      "id": "24:158:resolve_day",
-      "kind": "resolve_day",
+      "day": 19,
+      "id": "19:158:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 158
     },
     {
-      "day": 24,
-      "id": "24:159:next_day",
-      "kind": "next_day",
+      "day": 19,
+      "id": "19:159:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 159
     },
     {
-      "day": 25,
-      "id": "25:160:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 19,
+      "id": "19:160:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 160
     },
     {
-      "day": 25,
-      "id": "25:161:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 19,
+      "id": "19:161:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 161
     },
     {
-      "day": 25,
-      "id": "25:162:resolve_day",
-      "kind": "resolve_day",
+      "day": 19,
+      "id": "19:162:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 162
     },
     {
-      "day": 25,
-      "id": "25:163:next_day",
-      "kind": "next_day",
+      "day": 19,
+      "id": "19:163:advance_event",
+      "kind": "advance_event",
       "payload": {},
       "revision": 163
     },
     {
-      "day": 26,
-      "id": "26:164:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
+      "day": 19,
+      "id": "19:164:advance_event",
+      "kind": "advance_event",
+      "payload": {},
       "revision": 164
     },
     {
-      "day": 26,
-      "id": "26:165:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 19,
+      "id": "19:165:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 165
     },
     {
-      "day": 26,
-      "id": "26:166:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 166
-    },
-    {
-      "day": 26,
-      "id": "26:167:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 167
-    },
-    {
-      "day": 27,
-      "id": "27:168:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 168
-    },
-    {
-      "day": 27,
-      "id": "27:169:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 169
-    },
-    {
-      "day": 27,
-      "id": "27:170:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 170
-    },
-    {
-      "day": 27,
-      "id": "27:171:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 171
-    },
-    {
-      "day": 28,
-      "id": "28:172:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 172
-    },
-    {
-      "day": 28,
-      "id": "28:173:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 173
-    },
-    {
-      "day": 28,
-      "id": "28:174:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 174
-    },
-    {
-      "day": 28,
-      "id": "28:175:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 175
-    },
-    {
-      "day": 29,
-      "id": "29:176:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 176
-    },
-    {
-      "day": 29,
-      "id": "29:177:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 177
-    },
-    {
-      "day": 29,
-      "id": "29:178:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 178
-    },
-    {
-      "day": 29,
-      "id": "29:179:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 179
-    },
-    {
-      "day": 30,
-      "id": "30:180:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 180
-    },
-    {
-      "day": 30,
-      "id": "30:181:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 181
-    },
-    {
-      "day": 30,
-      "id": "30:182:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 182
-    },
-    {
-      "day": 30,
-      "id": "30:183:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 183
-    },
-    {
-      "day": 31,
-      "id": "31:184:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 184
-    },
-    {
-      "day": 31,
-      "id": "31:185:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 185
-    },
-    {
-      "day": 31,
-      "id": "31:186:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 186
-    },
-    {
-      "day": 31,
-      "id": "31:187:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 187
-    },
-    {
-      "day": 32,
-      "id": "32:188:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 188
-    },
-    {
-      "day": 32,
-      "id": "32:189:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 189
-    },
-    {
-      "day": 32,
-      "id": "32:190:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 190
-    },
-    {
-      "day": 32,
-      "id": "32:191:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 191
-    },
-    {
-      "day": 33,
-      "id": "33:192:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 192
-    },
-    {
-      "day": 33,
-      "id": "33:193:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 193
-    },
-    {
-      "day": 33,
-      "id": "33:194:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 194
-    },
-    {
-      "day": 33,
-      "id": "33:195:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 195
-    },
-    {
-      "day": 34,
-      "id": "34:196:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 196
-    },
-    {
-      "day": 34,
-      "id": "34:197:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 197
-    },
-    {
-      "day": 34,
-      "id": "34:198:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 198
-    },
-    {
-      "day": 34,
-      "id": "34:199:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 199
-    },
-    {
-      "day": 35,
-      "id": "35:200:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 200
-    },
-    {
-      "day": 35,
-      "id": "35:201:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 201
-    },
-    {
-      "day": 35,
-      "id": "35:202:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 202
-    },
-    {
-      "day": 35,
-      "id": "35:203:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 203
-    },
-    {
-      "day": 36,
-      "id": "36:204:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 204
-    },
-    {
-      "day": 36,
-      "id": "36:205:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 205
-    },
-    {
-      "day": 36,
-      "id": "36:206:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 206
-    },
-    {
-      "day": 36,
-      "id": "36:207:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 207
-    },
-    {
-      "day": 37,
-      "id": "37:208:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 208
-    },
-    {
-      "day": 37,
-      "id": "37:209:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 209
-    },
-    {
-      "day": 37,
-      "id": "37:210:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 210
-    },
-    {
-      "day": 37,
-      "id": "37:211:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 211
-    },
-    {
-      "day": 38,
-      "id": "38:212:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 212
-    },
-    {
-      "day": 38,
-      "id": "38:213:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 213
-    },
-    {
-      "day": 38,
-      "id": "38:214:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 214
-    },
-    {
-      "day": 38,
-      "id": "38:215:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 215
-    },
-    {
-      "day": 39,
-      "id": "39:216:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 216
-    },
-    {
-      "day": 39,
-      "id": "39:217:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 217
-    },
-    {
-      "day": 39,
-      "id": "39:218:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 218
-    },
-    {
-      "day": 39,
-      "id": "39:219:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 219
-    },
-    {
-      "day": 40,
-      "id": "40:220:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 220
-    },
-    {
-      "day": 40,
-      "id": "40:221:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 221
-    },
-    {
-      "day": 40,
-      "id": "40:222:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 222
-    },
-    {
-      "day": 40,
-      "id": "40:223:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 223
-    },
-    {
-      "day": 41,
-      "id": "41:224:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 224
-    },
-    {
-      "day": 41,
-      "id": "41:225:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 225
-    },
-    {
-      "day": 41,
-      "id": "41:226:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 226
-    },
-    {
-      "day": 41,
-      "id": "41:227:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 227
-    },
-    {
-      "day": 42,
-      "id": "42:228:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 228
-    },
-    {
-      "day": 42,
-      "id": "42:229:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 229
-    },
-    {
-      "day": 42,
-      "id": "42:230:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 230
-    },
-    {
-      "day": 42,
-      "id": "42:231:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 231
-    },
-    {
-      "day": 43,
-      "id": "43:232:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 232
-    },
-    {
-      "day": 43,
-      "id": "43:233:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 233
-    },
-    {
-      "day": 43,
-      "id": "43:234:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 234
-    },
-    {
-      "day": 43,
-      "id": "43:235:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 235
-    },
-    {
-      "day": 44,
-      "id": "44:236:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 236
-    },
-    {
-      "day": 44,
-      "id": "44:237:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 237
-    },
-    {
-      "day": 44,
-      "id": "44:238:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 238
-    },
-    {
-      "day": 44,
-      "id": "44:239:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 239
-    },
-    {
-      "day": 45,
-      "id": "45:240:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 240
-    },
-    {
-      "day": 45,
-      "id": "45:241:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 241
-    },
-    {
-      "day": 45,
-      "id": "45:242:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 242
-    },
-    {
-      "day": 45,
-      "id": "45:243:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 243
-    },
-    {
-      "day": 46,
-      "id": "46:244:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 244
-    },
-    {
-      "day": 46,
-      "id": "46:245:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 245
-    },
-    {
-      "day": 46,
-      "id": "46:246:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 246
-    },
-    {
-      "day": 46,
-      "id": "46:247:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 247
-    },
-    {
-      "day": 47,
-      "id": "47:248:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 248
-    },
-    {
-      "day": 47,
-      "id": "47:249:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 249
-    },
-    {
-      "day": 47,
-      "id": "47:250:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 250
-    },
-    {
-      "day": 47,
-      "id": "47:251:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 251
-    },
-    {
-      "day": 48,
-      "id": "48:252:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 252
-    },
-    {
-      "day": 48,
-      "id": "48:253:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 253
-    },
-    {
-      "day": 48,
-      "id": "48:254:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 254
-    },
-    {
-      "day": 48,
-      "id": "48:255:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 255
-    },
-    {
-      "day": 49,
-      "id": "49:256:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 256
-    },
-    {
-      "day": 49,
-      "id": "49:257:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 257
-    },
-    {
-      "day": 49,
-      "id": "49:258:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 258
-    },
-    {
-      "day": 49,
-      "id": "49:259:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 259
-    },
-    {
-      "day": 50,
-      "id": "50:260:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 260
-    },
-    {
-      "day": 50,
-      "id": "50:261:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 261
-    },
-    {
-      "day": 50,
-      "id": "50:262:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 262
-    },
-    {
-      "day": 50,
-      "id": "50:263:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 263
-    },
-    {
-      "day": 51,
-      "id": "51:264:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 264
-    },
-    {
-      "day": 51,
-      "id": "51:265:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 265
-    },
-    {
-      "day": 51,
-      "id": "51:266:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 266
-    },
-    {
-      "day": 51,
-      "id": "51:267:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 267
-    },
-    {
-      "day": 52,
-      "id": "52:268:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 268
-    },
-    {
-      "day": 52,
-      "id": "52:269:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 269
-    },
-    {
-      "day": 52,
-      "id": "52:270:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 270
-    },
-    {
-      "day": 52,
-      "id": "52:271:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 271
-    },
-    {
-      "day": 53,
-      "id": "53:272:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 272
-    },
-    {
-      "day": 53,
-      "id": "53:273:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 273
-    },
-    {
-      "day": 53,
-      "id": "53:274:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 274
-    },
-    {
-      "day": 53,
-      "id": "53:275:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 275
-    },
-    {
-      "day": 54,
-      "id": "54:276:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 276
-    },
-    {
-      "day": 54,
-      "id": "54:277:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 277
-    },
-    {
-      "day": 54,
-      "id": "54:278:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 278
-    },
-    {
-      "day": 54,
-      "id": "54:279:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 279
-    },
-    {
-      "day": 55,
-      "id": "55:280:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 280
-    },
-    {
-      "day": 55,
-      "id": "55:281:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 281
-    },
-    {
-      "day": 55,
-      "id": "55:282:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 282
-    },
-    {
-      "day": 55,
-      "id": "55:283:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 283
-    },
-    {
-      "day": 56,
-      "id": "56:284:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 284
-    },
-    {
-      "day": 56,
-      "id": "56:285:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 285
-    },
-    {
-      "day": 56,
-      "id": "56:286:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 286
-    },
-    {
-      "day": 56,
-      "id": "56:287:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 287
-    },
-    {
-      "day": 57,
-      "id": "57:288:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 288
-    },
-    {
-      "day": 57,
-      "id": "57:289:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 289
-    },
-    {
-      "day": 57,
-      "id": "57:290:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 290
-    },
-    {
-      "day": 57,
-      "id": "57:291:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 291
-    },
-    {
-      "day": 58,
-      "id": "58:292:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02"
-        ],
-        "night": "prepare"
-      },
-      "revision": 292
-    },
-    {
-      "day": 58,
-      "id": "58:293:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 293
-    },
-    {
-      "day": 58,
-      "id": "58:294:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 294
-    },
-    {
-      "day": 58,
-      "id": "58:295:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 295
-    },
-    {
-      "day": 59,
-      "id": "59:296:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "visit_C02",
-          "rest"
-        ],
-        "night": "prepare"
-      },
-      "revision": 296
-    },
-    {
-      "day": 59,
-      "id": "59:297:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
-      "revision": 297
-    },
-    {
-      "day": 59,
-      "id": "59:298:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 298
-    },
-    {
-      "day": 59,
-      "id": "59:299:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 299
-    },
-    {
-      "day": 60,
-      "id": "60:300:learn_skill",
+      "day": 20,
+      "id": "20:166:learn_skill",
       "kind": "learn_skill",
       "payload": {
         "owner_id": "C02"
       },
+      "revision": 166
+    },
+    {
+      "day": 20,
+      "id": "20:167:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 167
+    },
+    {
+      "day": 20,
+      "id": "20:168:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 168
+    },
+    {
+      "day": 20,
+      "id": "20:169:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 169
+    },
+    {
+      "day": 20,
+      "id": "20:170:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 170
+    },
+    {
+      "day": 21,
+      "id": "21:171:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 171
+    },
+    {
+      "day": 21,
+      "id": "21:172:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 172
+    },
+    {
+      "day": 21,
+      "id": "21:173:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 173
+    },
+    {
+      "day": 21,
+      "id": "21:174:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 174
+    },
+    {
+      "day": 22,
+      "id": "22:175:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 175
+    },
+    {
+      "day": 22,
+      "id": "22:176:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 176
+    },
+    {
+      "day": 22,
+      "id": "22:177:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 177
+    },
+    {
+      "day": 22,
+      "id": "22:178:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 178
+    },
+    {
+      "day": 23,
+      "id": "23:179:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 179
+    },
+    {
+      "day": 23,
+      "id": "23:180:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 180
+    },
+    {
+      "day": 23,
+      "id": "23:181:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 181
+    },
+    {
+      "day": 23,
+      "id": "23:182:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 182
+    },
+    {
+      "day": 24,
+      "id": "24:183:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 183
+    },
+    {
+      "day": 24,
+      "id": "24:184:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 184
+    },
+    {
+      "day": 24,
+      "id": "24:185:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 185
+    },
+    {
+      "day": 24,
+      "id": "24:186:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 186
+    },
+    {
+      "day": 25,
+      "id": "25:187:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 187
+    },
+    {
+      "day": 25,
+      "id": "25:188:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 188
+    },
+    {
+      "day": 25,
+      "id": "25:189:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 189
+    },
+    {
+      "day": 25,
+      "id": "25:190:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 190
+    },
+    {
+      "day": 26,
+      "id": "26:191:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 191
+    },
+    {
+      "day": 26,
+      "id": "26:192:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 192
+    },
+    {
+      "day": 26,
+      "id": "26:193:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 193
+    },
+    {
+      "day": 26,
+      "id": "26:194:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 194
+    },
+    {
+      "day": 27,
+      "id": "27:195:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 195
+    },
+    {
+      "day": 27,
+      "id": "27:196:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 196
+    },
+    {
+      "day": 27,
+      "id": "27:197:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 197
+    },
+    {
+      "day": 27,
+      "id": "27:198:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 198
+    },
+    {
+      "day": 28,
+      "id": "28:199:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 199
+    },
+    {
+      "day": 28,
+      "id": "28:200:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 200
+    },
+    {
+      "day": 28,
+      "id": "28:201:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 201
+    },
+    {
+      "day": 28,
+      "id": "28:202:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 202
+    },
+    {
+      "day": 29,
+      "id": "29:203:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 203
+    },
+    {
+      "day": 29,
+      "id": "29:204:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 204
+    },
+    {
+      "day": 29,
+      "id": "29:205:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 205
+    },
+    {
+      "day": 29,
+      "id": "29:206:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 206
+    },
+    {
+      "day": 30,
+      "id": "30:207:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 207
+    },
+    {
+      "day": 30,
+      "id": "30:208:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 208
+    },
+    {
+      "day": 30,
+      "id": "30:209:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 209
+    },
+    {
+      "day": 30,
+      "id": "30:210:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 210
+    },
+    {
+      "day": 31,
+      "id": "31:211:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 211
+    },
+    {
+      "day": 31,
+      "id": "31:212:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 212
+    },
+    {
+      "day": 31,
+      "id": "31:213:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 213
+    },
+    {
+      "day": 31,
+      "id": "31:214:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 214
+    },
+    {
+      "day": 32,
+      "id": "32:215:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 215
+    },
+    {
+      "day": 32,
+      "id": "32:216:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 216
+    },
+    {
+      "day": 32,
+      "id": "32:217:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 217
+    },
+    {
+      "day": 32,
+      "id": "32:218:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 218
+    },
+    {
+      "day": 33,
+      "id": "33:219:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 219
+    },
+    {
+      "day": 33,
+      "id": "33:220:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 220
+    },
+    {
+      "day": 33,
+      "id": "33:221:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 221
+    },
+    {
+      "day": 33,
+      "id": "33:222:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 222
+    },
+    {
+      "day": 34,
+      "id": "34:223:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 223
+    },
+    {
+      "day": 34,
+      "id": "34:224:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 224
+    },
+    {
+      "day": 34,
+      "id": "34:225:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 225
+    },
+    {
+      "day": 34,
+      "id": "34:226:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 226
+    },
+    {
+      "day": 35,
+      "id": "35:227:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 227
+    },
+    {
+      "day": 35,
+      "id": "35:228:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 228
+    },
+    {
+      "day": 35,
+      "id": "35:229:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 229
+    },
+    {
+      "day": 35,
+      "id": "35:230:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 230
+    },
+    {
+      "day": 36,
+      "id": "36:231:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 231
+    },
+    {
+      "day": 36,
+      "id": "36:232:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 232
+    },
+    {
+      "day": 36,
+      "id": "36:233:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 233
+    },
+    {
+      "day": 36,
+      "id": "36:234:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 234
+    },
+    {
+      "day": 37,
+      "id": "37:235:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 235
+    },
+    {
+      "day": 37,
+      "id": "37:236:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 236
+    },
+    {
+      "day": 37,
+      "id": "37:237:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 237
+    },
+    {
+      "day": 37,
+      "id": "37:238:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 238
+    },
+    {
+      "day": 38,
+      "id": "38:239:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 239
+    },
+    {
+      "day": 38,
+      "id": "38:240:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 240
+    },
+    {
+      "day": 38,
+      "id": "38:241:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 241
+    },
+    {
+      "day": 38,
+      "id": "38:242:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 242
+    },
+    {
+      "day": 39,
+      "id": "39:243:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 243
+    },
+    {
+      "day": 39,
+      "id": "39:244:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 244
+    },
+    {
+      "day": 39,
+      "id": "39:245:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 245
+    },
+    {
+      "day": 39,
+      "id": "39:246:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 246
+    },
+    {
+      "day": 40,
+      "id": "40:247:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 247
+    },
+    {
+      "day": 40,
+      "id": "40:248:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 248
+    },
+    {
+      "day": 40,
+      "id": "40:249:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 249
+    },
+    {
+      "day": 40,
+      "id": "40:250:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 250
+    },
+    {
+      "day": 41,
+      "id": "41:251:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 251
+    },
+    {
+      "day": 41,
+      "id": "41:252:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 252
+    },
+    {
+      "day": 41,
+      "id": "41:253:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 253
+    },
+    {
+      "day": 41,
+      "id": "41:254:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 254
+    },
+    {
+      "day": 42,
+      "id": "42:255:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 255
+    },
+    {
+      "day": 42,
+      "id": "42:256:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 256
+    },
+    {
+      "day": 42,
+      "id": "42:257:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 257
+    },
+    {
+      "day": 42,
+      "id": "42:258:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 258
+    },
+    {
+      "day": 43,
+      "id": "43:259:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 259
+    },
+    {
+      "day": 43,
+      "id": "43:260:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 260
+    },
+    {
+      "day": 43,
+      "id": "43:261:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 261
+    },
+    {
+      "day": 43,
+      "id": "43:262:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 262
+    },
+    {
+      "day": 44,
+      "id": "44:263:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 263
+    },
+    {
+      "day": 44,
+      "id": "44:264:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 264
+    },
+    {
+      "day": 44,
+      "id": "44:265:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 265
+    },
+    {
+      "day": 44,
+      "id": "44:266:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 266
+    },
+    {
+      "day": 45,
+      "id": "45:267:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 267
+    },
+    {
+      "day": 45,
+      "id": "45:268:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 268
+    },
+    {
+      "day": 45,
+      "id": "45:269:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 269
+    },
+    {
+      "day": 45,
+      "id": "45:270:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 270
+    },
+    {
+      "day": 46,
+      "id": "46:271:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 271
+    },
+    {
+      "day": 46,
+      "id": "46:272:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 272
+    },
+    {
+      "day": 46,
+      "id": "46:273:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 273
+    },
+    {
+      "day": 46,
+      "id": "46:274:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 274
+    },
+    {
+      "day": 47,
+      "id": "47:275:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 275
+    },
+    {
+      "day": 47,
+      "id": "47:276:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 276
+    },
+    {
+      "day": 47,
+      "id": "47:277:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 277
+    },
+    {
+      "day": 47,
+      "id": "47:278:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 278
+    },
+    {
+      "day": 48,
+      "id": "48:279:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 279
+    },
+    {
+      "day": 48,
+      "id": "48:280:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 280
+    },
+    {
+      "day": 48,
+      "id": "48:281:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 281
+    },
+    {
+      "day": 48,
+      "id": "48:282:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 282
+    },
+    {
+      "day": 49,
+      "id": "49:283:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 283
+    },
+    {
+      "day": 49,
+      "id": "49:284:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 284
+    },
+    {
+      "day": 49,
+      "id": "49:285:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 285
+    },
+    {
+      "day": 49,
+      "id": "49:286:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 286
+    },
+    {
+      "day": 50,
+      "id": "50:287:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 287
+    },
+    {
+      "day": 50,
+      "id": "50:288:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 288
+    },
+    {
+      "day": 50,
+      "id": "50:289:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 289
+    },
+    {
+      "day": 50,
+      "id": "50:290:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 290
+    },
+    {
+      "day": 51,
+      "id": "51:291:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 291
+    },
+    {
+      "day": 51,
+      "id": "51:292:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 292
+    },
+    {
+      "day": 51,
+      "id": "51:293:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 293
+    },
+    {
+      "day": 51,
+      "id": "51:294:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 294
+    },
+    {
+      "day": 52,
+      "id": "52:295:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 295
+    },
+    {
+      "day": 52,
+      "id": "52:296:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 296
+    },
+    {
+      "day": 52,
+      "id": "52:297:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 297
+    },
+    {
+      "day": 52,
+      "id": "52:298:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 298
+    },
+    {
+      "day": 53,
+      "id": "53:299:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 299
+    },
+    {
+      "day": 53,
+      "id": "53:300:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 300
     },
     {
-      "day": 60,
-      "id": "60:301:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 53,
+      "id": "53:301:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 301
     },
     {
-      "day": 60,
-      "id": "60:302:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 53,
+      "id": "53:302:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 302
     },
     {
-      "day": 60,
-      "id": "60:303:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 54,
+      "id": "54:303:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 303
     },
     {
-      "day": 60,
-      "id": "60:304:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 54,
+      "id": "54:304:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 304
     },
     {
-      "day": 61,
-      "id": "61:305:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 54,
+      "id": "54:305:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 305
     },
     {
-      "day": 61,
-      "id": "61:306:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 54,
+      "id": "54:306:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 306
     },
     {
-      "day": 61,
-      "id": "61:307:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 55,
+      "id": "55:307:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 307
     },
     {
-      "day": 61,
-      "id": "61:308:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 55,
+      "id": "55:308:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 308
     },
     {
-      "day": 62,
-      "id": "62:309:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 55,
+      "id": "55:309:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 309
     },
     {
-      "day": 62,
-      "id": "62:310:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 55,
+      "id": "55:310:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 310
     },
     {
-      "day": 62,
-      "id": "62:311:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 56,
+      "id": "56:311:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 311
     },
     {
-      "day": 62,
-      "id": "62:312:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 56,
+      "id": "56:312:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 312
     },
     {
-      "day": 63,
-      "id": "63:313:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 56,
+      "id": "56:313:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 313
     },
     {
-      "day": 63,
-      "id": "63:314:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 56,
+      "id": "56:314:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 314
     },
     {
-      "day": 63,
-      "id": "63:315:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 57,
+      "id": "57:315:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 315
     },
     {
-      "day": 63,
-      "id": "63:316:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 57,
+      "id": "57:316:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 316
     },
     {
-      "day": 64,
-      "id": "64:317:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 57,
+      "id": "57:317:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 317
     },
     {
-      "day": 64,
-      "id": "64:318:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 57,
+      "id": "57:318:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 318
     },
     {
-      "day": 64,
-      "id": "64:319:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 58,
+      "id": "58:319:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 319
     },
     {
-      "day": 64,
-      "id": "64:320:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 58,
+      "id": "58:320:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 320
     },
     {
-      "day": 65,
-      "id": "65:321:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 58,
+      "id": "58:321:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 321
     },
     {
-      "day": 65,
-      "id": "65:322:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 58,
+      "id": "58:322:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 322
     },
     {
-      "day": 65,
-      "id": "65:323:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 59,
+      "id": "59:323:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 323
     },
     {
-      "day": 65,
-      "id": "65:324:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 59,
+      "id": "59:324:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 324
     },
     {
-      "day": 66,
-      "id": "66:325:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 59,
+      "id": "59:325:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 325
     },
     {
-      "day": 66,
-      "id": "66:326:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 59,
+      "id": "59:326:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 326
     },
     {
-      "day": 66,
-      "id": "66:327:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 60,
+      "id": "60:327:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 327
     },
     {
-      "day": 66,
-      "id": "66:328:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 60,
+      "id": "60:328:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 328
     },
     {
-      "day": 67,
-      "id": "67:329:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 60,
+      "id": "60:329:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 329
     },
     {
-      "day": 67,
-      "id": "67:330:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 60,
+      "id": "60:330:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 330
     },
     {
-      "day": 67,
-      "id": "67:331:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 61,
+      "id": "61:331:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 331
     },
     {
-      "day": 67,
-      "id": "67:332:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 61,
+      "id": "61:332:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 332
     },
     {
-      "day": 68,
-      "id": "68:333:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 61,
+      "id": "61:333:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 333
     },
     {
-      "day": 68,
-      "id": "68:334:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 61,
+      "id": "61:334:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 334
     },
     {
-      "day": 68,
-      "id": "68:335:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 62,
+      "id": "62:335:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 335
     },
     {
-      "day": 68,
-      "id": "68:336:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 62,
+      "id": "62:336:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 336
     },
     {
-      "day": 69,
-      "id": "69:337:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 62,
+      "id": "62:337:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 337
     },
     {
-      "day": 69,
-      "id": "69:338:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 62,
+      "id": "62:338:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 338
     },
     {
-      "day": 69,
-      "id": "69:339:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 63,
+      "id": "63:339:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 339
     },
     {
-      "day": 69,
-      "id": "69:340:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 63,
+      "id": "63:340:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 340
     },
     {
-      "day": 70,
-      "id": "70:341:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 63,
+      "id": "63:341:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 341
     },
     {
-      "day": 70,
-      "id": "70:342:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 63,
+      "id": "63:342:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 342
     },
     {
-      "day": 70,
-      "id": "70:343:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 64,
+      "id": "64:343:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 343
     },
     {
-      "day": 70,
-      "id": "70:344:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 64,
+      "id": "64:344:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 344
     },
     {
-      "day": 71,
-      "id": "71:345:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 64,
+      "id": "64:345:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 345
     },
     {
-      "day": 71,
-      "id": "71:346:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 64,
+      "id": "64:346:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 346
     },
     {
-      "day": 71,
-      "id": "71:347:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 65,
+      "id": "65:347:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 347
     },
     {
-      "day": 71,
-      "id": "71:348:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 65,
+      "id": "65:348:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 348
     },
     {
-      "day": 72,
-      "id": "72:349:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 65,
+      "id": "65:349:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 349
     },
     {
-      "day": 72,
-      "id": "72:350:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 65,
+      "id": "65:350:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 350
     },
     {
-      "day": 72,
-      "id": "72:351:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 66,
+      "id": "66:351:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 351
     },
     {
-      "day": 72,
-      "id": "72:352:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 66,
+      "id": "66:352:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 352
     },
     {
-      "day": 73,
-      "id": "73:353:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 66,
+      "id": "66:353:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 353
     },
     {
-      "day": 73,
-      "id": "73:354:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 66,
+      "id": "66:354:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 354
     },
     {
-      "day": 73,
-      "id": "73:355:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 355
-    },
-    {
-      "day": 73,
-      "id": "73:356:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 356
-    },
-    {
-      "day": 74,
-      "id": "74:357:plan_actions",
+      "day": 67,
+      "id": "67:355:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -3361,11 +3268,11 @@
         ],
         "night": "prepare"
       },
-      "revision": 357
+      "revision": 355
     },
     {
-      "day": 74,
-      "id": "74:358:plan_training",
+      "day": 67,
+      "id": "67:356:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -3374,25 +3281,25 @@
         "rest_ids": [],
         "secondary": "TR_REVIEW"
       },
+      "revision": 356
+    },
+    {
+      "day": 67,
+      "id": "67:357:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 357
+    },
+    {
+      "day": 67,
+      "id": "67:358:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 358
     },
     {
-      "day": 74,
-      "id": "74:359:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 359
-    },
-    {
-      "day": 74,
-      "id": "74:360:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 360
-    },
-    {
-      "day": 75,
-      "id": "75:361:plan_actions",
+      "day": 68,
+      "id": "68:359:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -3400,11 +3307,11 @@
         ],
         "night": "prepare"
       },
-      "revision": 361
+      "revision": 359
     },
     {
-      "day": 75,
-      "id": "75:362:plan_training",
+      "day": 68,
+      "id": "68:360:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -3413,1081 +3320,1081 @@
         "rest_ids": [],
         "secondary": "TR_REVIEW"
       },
+      "revision": 360
+    },
+    {
+      "day": 68,
+      "id": "68:361:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 361
+    },
+    {
+      "day": 68,
+      "id": "68:362:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 362
     },
     {
-      "day": 75,
-      "id": "75:363:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 69,
+      "id": "69:363:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 363
     },
     {
-      "day": 75,
-      "id": "75:364:advance_tournament",
-      "kind": "advance_tournament",
-      "payload": {},
+      "day": 69,
+      "id": "69:364:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 364
     },
     {
-      "day": 75,
-      "id": "75:365:advance_tournament",
-      "kind": "advance_tournament",
+      "day": 69,
+      "id": "69:365:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 365
     },
     {
-      "day": 75,
-      "id": "75:366:advance_tournament",
-      "kind": "advance_tournament",
+      "day": 69,
+      "id": "69:366:next_day",
+      "kind": "next_day",
       "payload": {},
       "revision": 366
     },
     {
-      "day": 75,
-      "id": "75:367:advance_tournament",
-      "kind": "advance_tournament",
-      "payload": {},
+      "day": 70,
+      "id": "70:367:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 367
     },
     {
-      "day": 75,
-      "id": "75:368:advance_tournament",
-      "kind": "advance_tournament",
-      "payload": {},
+      "day": 70,
+      "id": "70:368:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 368
     },
     {
-      "day": 75,
-      "id": "75:369:next_day",
-      "kind": "next_day",
+      "day": 70,
+      "id": "70:369:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 369
     },
     {
-      "day": 76,
-      "id": "76:370:plan_actions",
+      "day": 70,
+      "id": "70:370:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 370
+    },
+    {
+      "day": 71,
+      "id": "71:371:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
           "rest"
         ],
         "night": "prepare"
-      },
-      "revision": 370
-    },
-    {
-      "day": 76,
-      "id": "76:371:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
       },
       "revision": 371
     },
     {
-      "day": 76,
-      "id": "76:372:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 71,
+      "id": "71:372:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 372
     },
     {
-      "day": 76,
-      "id": "76:373:next_day",
-      "kind": "next_day",
+      "day": 71,
+      "id": "71:373:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 373
     },
     {
-      "day": 77,
-      "id": "77:374:plan_actions",
+      "day": 71,
+      "id": "71:374:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 374
+    },
+    {
+      "day": 72,
+      "id": "72:375:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
           "rest"
         ],
         "night": "prepare"
-      },
-      "revision": 374
-    },
-    {
-      "day": 77,
-      "id": "77:375:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
       },
       "revision": 375
     },
     {
-      "day": 77,
-      "id": "77:376:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 72,
+      "id": "72:376:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 376
     },
     {
-      "day": 77,
-      "id": "77:377:next_day",
-      "kind": "next_day",
+      "day": 72,
+      "id": "72:377:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 377
     },
     {
-      "day": 78,
-      "id": "78:378:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 72,
+      "id": "72:378:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 378
     },
     {
-      "day": 78,
-      "id": "78:379:plan_training",
-      "kind": "plan_training",
+      "day": 73,
+      "id": "73:379:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
       },
       "revision": 379
     },
     {
-      "day": 78,
-      "id": "78:380:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 73,
+      "id": "73:380:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 380
     },
     {
-      "day": 78,
-      "id": "78:381:next_day",
-      "kind": "next_day",
+      "day": 73,
+      "id": "73:381:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 381
     },
     {
-      "day": 79,
-      "id": "79:382:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 73,
+      "id": "73:382:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 382
     },
     {
-      "day": 79,
-      "id": "79:383:plan_training",
-      "kind": "plan_training",
+      "day": 74,
+      "id": "74:383:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
       },
       "revision": 383
     },
     {
-      "day": 79,
-      "id": "79:384:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 74,
+      "id": "74:384:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 384
     },
     {
-      "day": 79,
-      "id": "79:385:next_day",
-      "kind": "next_day",
+      "day": 74,
+      "id": "74:385:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 385
     },
     {
-      "day": 80,
-      "id": "80:386:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 74,
+      "id": "74:386:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 386
     },
     {
-      "day": 80,
-      "id": "80:387:plan_training",
-      "kind": "plan_training",
+      "day": 75,
+      "id": "75:387:plan_actions",
+      "kind": "plan_actions",
       "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
       },
       "revision": 387
     },
     {
-      "day": 80,
-      "id": "80:388:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 75,
+      "id": "75:388:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 388
     },
     {
-      "day": 80,
-      "id": "80:389:next_day",
-      "kind": "next_day",
+      "day": 75,
+      "id": "75:389:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 389
     },
     {
-      "day": 81,
-      "id": "81:390:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 75,
+      "id": "75:390:advance_tournament",
+      "kind": "advance_tournament",
+      "payload": {},
       "revision": 390
     },
     {
-      "day": 81,
-      "id": "81:391:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 75,
+      "id": "75:391:advance_tournament",
+      "kind": "advance_tournament",
+      "payload": {},
       "revision": 391
     },
     {
-      "day": 81,
-      "id": "81:392:resolve_day",
-      "kind": "resolve_day",
+      "day": 75,
+      "id": "75:392:advance_tournament",
+      "kind": "advance_tournament",
       "payload": {},
       "revision": 392
     },
     {
-      "day": 81,
-      "id": "81:393:next_day",
-      "kind": "next_day",
+      "day": 75,
+      "id": "75:393:advance_tournament",
+      "kind": "advance_tournament",
       "payload": {},
       "revision": 393
     },
     {
-      "day": 82,
-      "id": "82:394:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 75,
+      "id": "75:394:advance_tournament",
+      "kind": "advance_tournament",
+      "payload": {},
       "revision": 394
     },
     {
-      "day": 82,
-      "id": "82:395:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 75,
+      "id": "75:395:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 395
     },
     {
-      "day": 82,
-      "id": "82:396:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 76,
+      "id": "76:396:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 396
     },
     {
-      "day": 82,
-      "id": "82:397:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 76,
+      "id": "76:397:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 397
     },
     {
-      "day": 83,
-      "id": "83:398:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 76,
+      "id": "76:398:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 398
     },
     {
-      "day": 83,
-      "id": "83:399:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 76,
+      "id": "76:399:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 399
     },
     {
-      "day": 83,
-      "id": "83:400:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 77,
+      "id": "77:400:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 400
     },
     {
-      "day": 83,
-      "id": "83:401:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 77,
+      "id": "77:401:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 401
     },
     {
-      "day": 84,
-      "id": "84:402:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 77,
+      "id": "77:402:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 402
     },
     {
-      "day": 84,
-      "id": "84:403:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 77,
+      "id": "77:403:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 403
     },
     {
-      "day": 84,
-      "id": "84:404:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 78,
+      "id": "78:404:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 404
     },
     {
-      "day": 84,
-      "id": "84:405:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 78,
+      "id": "78:405:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 405
     },
     {
-      "day": 85,
-      "id": "85:406:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 78,
+      "id": "78:406:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 406
     },
     {
-      "day": 85,
-      "id": "85:407:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 78,
+      "id": "78:407:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 407
     },
     {
-      "day": 85,
-      "id": "85:408:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 79,
+      "id": "79:408:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 408
     },
     {
-      "day": 85,
-      "id": "85:409:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 79,
+      "id": "79:409:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 409
     },
     {
-      "day": 86,
-      "id": "86:410:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 79,
+      "id": "79:410:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 410
     },
     {
-      "day": 86,
-      "id": "86:411:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 79,
+      "id": "79:411:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 411
     },
     {
-      "day": 86,
-      "id": "86:412:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 80,
+      "id": "80:412:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 412
     },
     {
-      "day": 86,
-      "id": "86:413:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 80,
+      "id": "80:413:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 413
     },
     {
-      "day": 87,
-      "id": "87:414:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 80,
+      "id": "80:414:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 414
     },
     {
-      "day": 87,
-      "id": "87:415:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 80,
+      "id": "80:415:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 415
     },
     {
-      "day": 87,
-      "id": "87:416:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 81,
+      "id": "81:416:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 416
     },
     {
-      "day": 87,
-      "id": "87:417:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 81,
+      "id": "81:417:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 417
     },
     {
-      "day": 88,
-      "id": "88:418:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 81,
+      "id": "81:418:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 418
     },
     {
-      "day": 88,
-      "id": "88:419:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 81,
+      "id": "81:419:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 419
     },
     {
-      "day": 88,
-      "id": "88:420:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 82,
+      "id": "82:420:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 420
     },
     {
-      "day": 88,
-      "id": "88:421:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 82,
+      "id": "82:421:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 421
     },
     {
-      "day": 89,
-      "id": "89:422:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 82,
+      "id": "82:422:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 422
     },
     {
-      "day": 89,
-      "id": "89:423:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 82,
+      "id": "82:423:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 423
     },
     {
-      "day": 89,
-      "id": "89:424:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 83,
+      "id": "83:424:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 424
     },
     {
-      "day": 89,
-      "id": "89:425:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 83,
+      "id": "83:425:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 425
     },
     {
-      "day": 90,
-      "id": "90:426:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 83,
+      "id": "83:426:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 426
     },
     {
-      "day": 90,
-      "id": "90:427:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 83,
+      "id": "83:427:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 427
     },
     {
-      "day": 90,
-      "id": "90:428:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 84,
+      "id": "84:428:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 428
     },
     {
-      "day": 90,
-      "id": "90:429:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 84,
+      "id": "84:429:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 429
     },
     {
-      "day": 91,
-      "id": "91:430:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 84,
+      "id": "84:430:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 430
     },
     {
-      "day": 91,
-      "id": "91:431:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 84,
+      "id": "84:431:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 431
     },
     {
-      "day": 91,
-      "id": "91:432:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 85,
+      "id": "85:432:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 432
     },
     {
-      "day": 91,
-      "id": "91:433:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 85,
+      "id": "85:433:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 433
     },
     {
-      "day": 92,
-      "id": "92:434:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 85,
+      "id": "85:434:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 434
     },
     {
-      "day": 92,
-      "id": "92:435:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 85,
+      "id": "85:435:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 435
     },
     {
-      "day": 92,
-      "id": "92:436:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 86,
+      "id": "86:436:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 436
     },
     {
-      "day": 92,
-      "id": "92:437:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 86,
+      "id": "86:437:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 437
     },
     {
-      "day": 93,
-      "id": "93:438:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 86,
+      "id": "86:438:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 438
     },
     {
-      "day": 93,
-      "id": "93:439:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 86,
+      "id": "86:439:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 439
     },
     {
-      "day": 93,
-      "id": "93:440:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 87,
+      "id": "87:440:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 440
     },
     {
-      "day": 93,
-      "id": "93:441:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 87,
+      "id": "87:441:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 441
     },
     {
-      "day": 94,
-      "id": "94:442:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 87,
+      "id": "87:442:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 442
     },
     {
-      "day": 94,
-      "id": "94:443:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 87,
+      "id": "87:443:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 443
     },
     {
-      "day": 94,
-      "id": "94:444:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 88,
+      "id": "88:444:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 444
     },
     {
-      "day": 94,
-      "id": "94:445:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 88,
+      "id": "88:445:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 445
     },
     {
-      "day": 95,
-      "id": "95:446:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 88,
+      "id": "88:446:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 446
     },
     {
-      "day": 95,
-      "id": "95:447:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 88,
+      "id": "88:447:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 447
     },
     {
-      "day": 95,
-      "id": "95:448:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 89,
+      "id": "89:448:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 448
     },
     {
-      "day": 95,
-      "id": "95:449:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 89,
+      "id": "89:449:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 449
     },
     {
-      "day": 96,
-      "id": "96:450:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 89,
+      "id": "89:450:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 450
     },
     {
-      "day": 96,
-      "id": "96:451:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 89,
+      "id": "89:451:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 451
     },
     {
-      "day": 96,
-      "id": "96:452:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 90,
+      "id": "90:452:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 452
     },
     {
-      "day": 96,
-      "id": "96:453:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 90,
+      "id": "90:453:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 453
     },
     {
-      "day": 97,
-      "id": "97:454:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 90,
+      "id": "90:454:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 454
     },
     {
-      "day": 97,
-      "id": "97:455:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 90,
+      "id": "90:455:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 455
     },
     {
-      "day": 97,
-      "id": "97:456:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 91,
+      "id": "91:456:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 456
     },
     {
-      "day": 97,
-      "id": "97:457:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 91,
+      "id": "91:457:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 457
     },
     {
-      "day": 98,
-      "id": "98:458:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 91,
+      "id": "91:458:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 458
     },
     {
-      "day": 98,
-      "id": "98:459:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 91,
+      "id": "91:459:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 459
     },
     {
-      "day": 98,
-      "id": "98:460:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 92,
+      "id": "92:460:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 460
     },
     {
-      "day": 98,
-      "id": "98:461:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 92,
+      "id": "92:461:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 461
     },
     {
-      "day": 99,
-      "id": "99:462:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 92,
+      "id": "92:462:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 462
     },
     {
-      "day": 99,
-      "id": "99:463:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 92,
+      "id": "92:463:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 463
     },
     {
-      "day": 99,
-      "id": "99:464:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 93,
+      "id": "93:464:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 464
     },
     {
-      "day": 99,
-      "id": "99:465:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 93,
+      "id": "93:465:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 465
     },
     {
-      "day": 100,
-      "id": "100:466:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 93,
+      "id": "93:466:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 466
     },
     {
-      "day": 100,
-      "id": "100:467:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 93,
+      "id": "93:467:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 467
     },
     {
-      "day": 100,
-      "id": "100:468:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
+      "day": 94,
+      "id": "94:468:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
       "revision": 468
     },
     {
-      "day": 100,
-      "id": "100:469:next_day",
-      "kind": "next_day",
-      "payload": {},
+      "day": 94,
+      "id": "94:469:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
       "revision": 469
     },
     {
-      "day": 101,
-      "id": "101:470:plan_actions",
-      "kind": "plan_actions",
-      "payload": {
-        "actions": [
-          "rest",
-          "rest"
-        ],
-        "night": "prepare"
-      },
+      "day": 94,
+      "id": "94:470:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 470
     },
     {
-      "day": 101,
-      "id": "101:471:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 94,
+      "id": "94:471:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 471
     },
     {
-      "day": 101,
-      "id": "101:472:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 472
-    },
-    {
-      "day": 101,
-      "id": "101:473:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 473
-    },
-    {
-      "day": 102,
-      "id": "102:474:plan_actions",
+      "day": 95,
+      "id": "95:472:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -4496,38 +4403,38 @@
         ],
         "night": "prepare"
       },
+      "revision": 472
+    },
+    {
+      "day": 95,
+      "id": "95:473:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 473
+    },
+    {
+      "day": 95,
+      "id": "95:474:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 474
     },
     {
-      "day": 102,
-      "id": "102:475:plan_training",
-      "kind": "plan_training",
-      "payload": {
-        "focus": {},
-        "intensity": "light",
-        "primary": "TR_DEFENSE",
-        "rest_ids": [],
-        "secondary": "TR_REVIEW"
-      },
+      "day": 95,
+      "id": "95:475:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 475
     },
     {
-      "day": 102,
-      "id": "102:476:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 476
-    },
-    {
-      "day": 102,
-      "id": "102:477:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 477
-    },
-    {
-      "day": 103,
-      "id": "103:478:plan_actions",
+      "day": 96,
+      "id": "96:476:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -4535,11 +4442,11 @@
         ],
         "night": "prepare"
       },
-      "revision": 478
+      "revision": 476
     },
     {
-      "day": 103,
-      "id": "103:479:plan_training",
+      "day": 96,
+      "id": "96:477:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -4548,25 +4455,25 @@
         "rest_ids": [],
         "secondary": "TR_REVIEW"
       },
+      "revision": 477
+    },
+    {
+      "day": 96,
+      "id": "96:478:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 478
+    },
+    {
+      "day": 96,
+      "id": "96:479:next_day",
+      "kind": "next_day",
+      "payload": {},
       "revision": 479
     },
     {
-      "day": 103,
-      "id": "103:480:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 480
-    },
-    {
-      "day": 103,
-      "id": "103:481:next_day",
-      "kind": "next_day",
-      "payload": {},
-      "revision": 481
-    },
-    {
-      "day": 104,
-      "id": "104:482:plan_actions",
+      "day": 97,
+      "id": "97:480:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -4574,11 +4481,286 @@
         ],
         "night": "prepare"
       },
+      "revision": 480
+    },
+    {
+      "day": 97,
+      "id": "97:481:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 481
+    },
+    {
+      "day": 97,
+      "id": "97:482:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
       "revision": 482
     },
     {
+      "day": 97,
+      "id": "97:483:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 483
+    },
+    {
+      "day": 98,
+      "id": "98:484:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 484
+    },
+    {
+      "day": 98,
+      "id": "98:485:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 485
+    },
+    {
+      "day": 98,
+      "id": "98:486:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 486
+    },
+    {
+      "day": 98,
+      "id": "98:487:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 487
+    },
+    {
+      "day": 99,
+      "id": "99:488:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 488
+    },
+    {
+      "day": 99,
+      "id": "99:489:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 489
+    },
+    {
+      "day": 99,
+      "id": "99:490:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 490
+    },
+    {
+      "day": 99,
+      "id": "99:491:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 491
+    },
+    {
+      "day": 100,
+      "id": "100:492:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 492
+    },
+    {
+      "day": 100,
+      "id": "100:493:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 493
+    },
+    {
+      "day": 100,
+      "id": "100:494:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 494
+    },
+    {
+      "day": 100,
+      "id": "100:495:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 495
+    },
+    {
+      "day": 101,
+      "id": "101:496:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 496
+    },
+    {
+      "day": 101,
+      "id": "101:497:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 497
+    },
+    {
+      "day": 101,
+      "id": "101:498:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 498
+    },
+    {
+      "day": 101,
+      "id": "101:499:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 499
+    },
+    {
+      "day": 102,
+      "id": "102:500:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest",
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 500
+    },
+    {
+      "day": 102,
+      "id": "102:501:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 501
+    },
+    {
+      "day": 102,
+      "id": "102:502:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 502
+    },
+    {
+      "day": 102,
+      "id": "102:503:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 503
+    },
+    {
+      "day": 103,
+      "id": "103:504:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 504
+    },
+    {
+      "day": 103,
+      "id": "103:505:plan_training",
+      "kind": "plan_training",
+      "payload": {
+        "focus": {},
+        "intensity": "light",
+        "primary": "TR_DEFENSE",
+        "rest_ids": [],
+        "secondary": "TR_REVIEW"
+      },
+      "revision": 505
+    },
+    {
+      "day": 103,
+      "id": "103:506:resolve_day",
+      "kind": "resolve_day",
+      "payload": {},
+      "revision": 506
+    },
+    {
+      "day": 103,
+      "id": "103:507:next_day",
+      "kind": "next_day",
+      "payload": {},
+      "revision": 507
+    },
+    {
       "day": 104,
-      "id": "104:483:plan_training",
+      "id": "104:508:plan_actions",
+      "kind": "plan_actions",
+      "payload": {
+        "actions": [
+          "rest"
+        ],
+        "night": "prepare"
+      },
+      "revision": 508
+    },
+    {
+      "day": 104,
+      "id": "104:509:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -4587,25 +4769,25 @@
         "rest_ids": [],
         "secondary": ""
       },
-      "revision": 483
+      "revision": 509
     },
     {
       "day": 104,
-      "id": "104:484:resolve_day",
+      "id": "104:510:resolve_day",
       "kind": "resolve_day",
       "payload": {},
-      "revision": 484
+      "revision": 510
     },
     {
       "day": 104,
-      "id": "104:485:next_day",
+      "id": "104:511:next_day",
       "kind": "next_day",
       "payload": {},
-      "revision": 485
+      "revision": 511
     },
     {
       "day": 105,
-      "id": "105:486:plan_actions",
+      "id": "105:512:plan_actions",
       "kind": "plan_actions",
       "payload": {
         "actions": [
@@ -4613,11 +4795,11 @@
         ],
         "night": "prepare"
       },
-      "revision": 486
+      "revision": 512
     },
     {
       "day": 105,
-      "id": "105:487:plan_training",
+      "id": "105:513:plan_training",
       "kind": "plan_training",
       "payload": {
         "focus": {},
@@ -4626,211 +4808,29 @@
         "rest_ids": [],
         "secondary": "TR_REVIEW"
       },
-      "revision": 487
-    },
-    {
-      "day": 105,
-      "id": "105:488:resolve_day",
-      "kind": "resolve_day",
-      "payload": {},
-      "revision": 488
-    },
-    {
-      "day": 105,
-      "id": "105:489:start_match",
-      "kind": "start_match",
-      "payload": {},
-      "revision": 489
-    },
-    {
-      "day": 105,
-      "id": "105:490:skill",
-      "kind": "skill",
-      "payload": {
-        "owner_id": "C02"
-      },
-      "revision": 490
-    },
-    {
-      "day": 105,
-      "id": "105:491:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 491
-    },
-    {
-      "day": 105,
-      "id": "105:492:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 492
-    },
-    {
-      "day": 105,
-      "id": "105:493:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 493
-    },
-    {
-      "day": 105,
-      "id": "105:494:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 494
-    },
-    {
-      "day": 105,
-      "id": "105:495:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 495
-    },
-    {
-      "day": 105,
-      "id": "105:496:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 496
-    },
-    {
-      "day": 105,
-      "id": "105:497:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 497
-    },
-    {
-      "day": 105,
-      "id": "105:498:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 498
-    },
-    {
-      "day": 105,
-      "id": "105:499:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 499
-    },
-    {
-      "day": 105,
-      "id": "105:500:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 500
-    },
-    {
-      "day": 105,
-      "id": "105:501:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 501
-    },
-    {
-      "day": 105,
-      "id": "105:502:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 502
-    },
-    {
-      "day": 105,
-      "id": "105:503:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 503
-    },
-    {
-      "day": 105,
-      "id": "105:504:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 504
-    },
-    {
-      "day": 105,
-      "id": "105:505:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 505
-    },
-    {
-      "day": 105,
-      "id": "105:506:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 506
-    },
-    {
-      "day": 105,
-      "id": "105:507:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 507
-    },
-    {
-      "day": 105,
-      "id": "105:508:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 508
-    },
-    {
-      "day": 105,
-      "id": "105:509:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 509
-    },
-    {
-      "day": 105,
-      "id": "105:510:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 510
-    },
-    {
-      "day": 105,
-      "id": "105:511:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 511
-    },
-    {
-      "day": 105,
-      "id": "105:512:point",
-      "kind": "point",
-      "payload": {},
-      "revision": 512
-    },
-    {
-      "day": 105,
-      "id": "105:513:point",
-      "kind": "point",
-      "payload": {},
       "revision": 513
     },
     {
       "day": 105,
-      "id": "105:514:point",
-      "kind": "point",
+      "id": "105:514:resolve_day",
+      "kind": "resolve_day",
       "payload": {},
       "revision": 514
     },
     {
       "day": 105,
-      "id": "105:515:point",
-      "kind": "point",
+      "id": "105:515:start_match",
+      "kind": "start_match",
       "payload": {},
       "revision": 515
     },
     {
       "day": 105,
-      "id": "105:516:point",
-      "kind": "point",
-      "payload": {},
+      "id": "105:516:skill",
+      "kind": "skill",
+      "payload": {
+        "owner_id": "C02"
+      },
       "revision": 516
     },
     {
@@ -5161,9 +5161,384 @@
       "kind": "point",
       "payload": {},
       "revision": 563
+    },
+    {
+      "day": 105,
+      "id": "105:564:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 564
+    },
+    {
+      "day": 105,
+      "id": "105:565:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 565
+    },
+    {
+      "day": 105,
+      "id": "105:566:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 566
+    },
+    {
+      "day": 105,
+      "id": "105:567:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 567
+    },
+    {
+      "day": 105,
+      "id": "105:568:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 568
+    },
+    {
+      "day": 105,
+      "id": "105:569:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 569
+    },
+    {
+      "day": 105,
+      "id": "105:570:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 570
+    },
+    {
+      "day": 105,
+      "id": "105:571:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 571
+    },
+    {
+      "day": 105,
+      "id": "105:572:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 572
+    },
+    {
+      "day": 105,
+      "id": "105:573:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 573
+    },
+    {
+      "day": 105,
+      "id": "105:574:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 574
+    },
+    {
+      "day": 105,
+      "id": "105:575:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 575
+    },
+    {
+      "day": 105,
+      "id": "105:576:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 576
+    },
+    {
+      "day": 105,
+      "id": "105:577:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 577
+    },
+    {
+      "day": 105,
+      "id": "105:578:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 578
+    },
+    {
+      "day": 105,
+      "id": "105:579:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 579
+    },
+    {
+      "day": 105,
+      "id": "105:580:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 580
+    },
+    {
+      "day": 105,
+      "id": "105:581:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 581
+    },
+    {
+      "day": 105,
+      "id": "105:582:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 582
+    },
+    {
+      "day": 105,
+      "id": "105:583:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 583
+    },
+    {
+      "day": 105,
+      "id": "105:584:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 584
+    },
+    {
+      "day": 105,
+      "id": "105:585:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 585
+    },
+    {
+      "day": 105,
+      "id": "105:586:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 586
+    },
+    {
+      "day": 105,
+      "id": "105:587:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 587
+    },
+    {
+      "day": 105,
+      "id": "105:588:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 588
+    },
+    {
+      "day": 105,
+      "id": "105:589:point",
+      "kind": "point",
+      "payload": {},
+      "revision": 589
     }
   ],
-  "completed_events": {},
+  "completed_events": {
+    "EV_C02_COMMON_01": {
+      "choice_id": "",
+      "date": "Y1-04-01",
+      "day": 0,
+      "lines": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "一毅が練習案を読み終える前に、澪は手を挙げた。配られた紙の「全員」の二文字に、細い線を引いている。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "この練習、みんなが何に困っているか聞いてから決めたい。高瀬くんの見立ても、その後に聞かせて"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C01",
+          "text": "先に決めすぎました。俺を推薦してくれたから、任せてもらえると思っていました"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "任せたいよ。だから、私が違うと思った時も話したい。選手の返事を待つ時間を入れてくれる？"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "澪は自分の紙を裏返した。空欄に部員の名前を書き、最後に小さく自分の名前を足す。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C01",
+          "text": "御影先輩の分も、順番に聞きます"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "私のは後で……ううん。今、書いておくね。強い球を返す時、構え直すのが遅れている"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "主将の説明が終わるのを待っていた一毅は、今度は一人の選手の言葉を書き留めた。"
+        }
+      ],
+      "response_lines": [],
+      "view_context": {
+        "P": null,
+        "T": null
+      }
+    },
+    "EV_C02_COMMON_02": {
+      "choice_id": "",
+      "date": "Y1-04-10",
+      "day": 9,
+      "lines": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "球籠の横で澪がヘアピンを留め直した。同じ角度への返球が続けて短くなり、琴子が球を拾う手を止める。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C04",
+          "text": "休憩の順番。澪だけ二周目に入ってる"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "先に一年生を見ておこうと思って。私は、あと少しなら"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C04",
+          "text": "あと少しを、さっきも聞いた。私には隠さなくていいよ"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "今日は構えが戻らない。皆の予定を詰めたのに、私から休むと言いにくくて"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C01",
+          "text": "予定を直しましょう。先輩の体調を聞かずに、表だけ完成にしていました"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "じゃあ、休憩を取りたい。琴子、片づけの声かけを頼める？"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C04",
+          "text": "できる。私の攻撃の相談は、休んだ後に聞いて"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "澪はベンチに座り、空いていた自分の休憩欄に時刻を書いた。琴子の相談も、その隣に忘れず残した。"
+        }
+      ],
+      "response_lines": [],
+      "view_context": {
+        "P": null,
+        "T": null
+      }
+    },
+    "EV_C02_COMMON_03": {
+      "choice_id": "",
+      "date": "Y1-04-20",
+      "day": 19,
+      "lines": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "練習で試すオーダー案を挟んで、澪とめぐみが向かい合った。一毅は二人の言葉を一つの結論にまとめようとして、ペンを止めた。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C03",
+          "text": "団体のために私の順番を変える理由は分かる。でも、強い相手に挑む希望まで取り下げたつもりはない"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "私は、部を全国へ連れていきたい。そのための案として聞いてほしかった"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C03",
+          "text": "澪自身は？　いつも部の希望しか言わないから、私も決めつける"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "澪は一度めぐみを見てから、自分の名前の横に丸を付けた。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "私も出たい。勝ちたいから。この案でいいかは、私も選手として話したい"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C01",
+          "text": "二人の希望と、起用の理由を別々に書きます。篠宮先生にも、この形で相談しましょう"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C03",
+          "text": "それなら反対も言える。親友だから察して、で終わらせないで"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "C02",
+          "text": "うん。私もめぐみの希望を聞いたつもりでいた。練習で確かめる所から決めよう"
+        }
+      ],
+      "response_lines": [],
+      "view_context": {
+        "P": null,
+        "T": null
+      }
+    }
+  },
   "ending": {},
   "ending_read": false,
   "error": "",
@@ -5364,5 +5739,214 @@
   },
   "status": "PASS",
   "target_skill": "C02",
-  "transcript": []
+  "transcript": [
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 0,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "一毅が練習案を読み終える前に、澪は手を挙げた。配られた紙の「全員」の二文字に、細い線を引いている。"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 1,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "この練習、みんなが何に困っているか聞いてから決めたい。高瀬くんの見立ても、その後に聞かせて"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 2,
+      "speaker_id": "C01",
+      "stage": "lines",
+      "text": "先に決めすぎました。俺を推薦してくれたから、任せてもらえると思っていました"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 3,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "任せたいよ。だから、私が違うと思った時も話したい。選手の返事を待つ時間を入れてくれる？"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 4,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "澪は自分の紙を裏返した。空欄に部員の名前を書き、最後に小さく自分の名前を足す。"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 5,
+      "speaker_id": "C01",
+      "stage": "lines",
+      "text": "御影先輩の分も、順番に聞きます"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 6,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "私のは後で……ううん。今、書いておくね。強い球を返す時、構え直すのが遅れている"
+    },
+    {
+      "date": "Y1-04-01",
+      "event_id": "EV_C02_COMMON_01",
+      "index": 7,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "主将の説明が終わるのを待っていた一毅は、今度は一人の選手の言葉を書き留めた。"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 0,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "球籠の横で澪がヘアピンを留め直した。同じ角度への返球が続けて短くなり、琴子が球を拾う手を止める。"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 1,
+      "speaker_id": "C04",
+      "stage": "lines",
+      "text": "休憩の順番。澪だけ二周目に入ってる"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 2,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "先に一年生を見ておこうと思って。私は、あと少しなら"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 3,
+      "speaker_id": "C04",
+      "stage": "lines",
+      "text": "あと少しを、さっきも聞いた。私には隠さなくていいよ"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 4,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "今日は構えが戻らない。皆の予定を詰めたのに、私から休むと言いにくくて"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 5,
+      "speaker_id": "C01",
+      "stage": "lines",
+      "text": "予定を直しましょう。先輩の体調を聞かずに、表だけ完成にしていました"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 6,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "じゃあ、休憩を取りたい。琴子、片づけの声かけを頼める？"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 7,
+      "speaker_id": "C04",
+      "stage": "lines",
+      "text": "できる。私の攻撃の相談は、休んだ後に聞いて"
+    },
+    {
+      "date": "Y1-04-10",
+      "event_id": "EV_C02_COMMON_02",
+      "index": 8,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "澪はベンチに座り、空いていた自分の休憩欄に時刻を書いた。琴子の相談も、その隣に忘れず残した。"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 0,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "練習で試すオーダー案を挟んで、澪とめぐみが向かい合った。一毅は二人の言葉を一つの結論にまとめようとして、ペンを止めた。"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 1,
+      "speaker_id": "C03",
+      "stage": "lines",
+      "text": "団体のために私の順番を変える理由は分かる。でも、強い相手に挑む希望まで取り下げたつもりはない"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 2,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "私は、部を全国へ連れていきたい。そのための案として聞いてほしかった"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 3,
+      "speaker_id": "C03",
+      "stage": "lines",
+      "text": "澪自身は？　いつも部の希望しか言わないから、私も決めつける"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 4,
+      "speaker_id": "NARRATOR",
+      "stage": "lines",
+      "text": "澪は一度めぐみを見てから、自分の名前の横に丸を付けた。"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 5,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "私も出たい。勝ちたいから。この案でいいかは、私も選手として話したい"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 6,
+      "speaker_id": "C01",
+      "stage": "lines",
+      "text": "二人の希望と、起用の理由を別々に書きます。篠宮先生にも、この形で相談しましょう"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 7,
+      "speaker_id": "C03",
+      "stage": "lines",
+      "text": "それなら反対も言える。親友だから察して、で終わらせないで"
+    },
+    {
+      "date": "Y1-04-20",
+      "event_id": "EV_C02_COMMON_03",
+      "index": 8,
+      "speaker_id": "C02",
+      "stage": "lines",
+      "text": "うん。私もめぐみの希望を聞いたつもりでいた。練習で確かめる所から決めよう"
+    }
+  ]
 }

@@ -10,7 +10,7 @@ func run() -> void:
 	var app = packed.instantiate()
 	root.add_child(app)
 	await process_frame
-	if app.session == null or app.master.events.size() != 64:
+	if app.session == null or app.master.events.size() != 1 + 21 * app.master.annual.owners.size() + 2 * app.master.annual.owners.filter(func(id): return id in ["C02","C03","C04"]).size():
 		printerr("PACKAGE_FAIL story or master missing"); quit(2); return
 	if app.session.state.save_schema_version != 3 or app.master.tables.skill_runtime.size() != 24 or app.master.tables.objective_runtime.size() != 24 or app.session.state.year.schools.size() != 6:
 		printerr("PACKAGE_FAIL M3 systems missing"); quit(2); return
@@ -24,5 +24,5 @@ func run() -> void:
 	var restored: Dictionary = app.saves.decode(app.Save.encode(app.session.state))
 	if not restored.ok:
 		printerr("PACKAGE_FAIL save ", restored); quit(4); return
-	print("PACKAGE_CONTENT_PASS 64 events; 24 skills/objectives; six schools; real day command -> common story; schema 3 roundtrip; content=", app.master.manifest.content_version)
+	print("PACKAGE_CONTENT_PASS ", app.master.events.size(), " events; 24 skills/objectives; six schools; real day command -> common story; schema 3 roundtrip; content=", app.master.manifest.content_version)
 	quit(0)

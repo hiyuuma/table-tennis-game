@@ -1,0 +1,3785 @@
+{
+  "schema_version": "2.0",
+  "source_document": "docs/03_story_and_content_guide.md",
+  "status": "integrated",
+  "owner_id": "C07",
+  "events": [
+    {
+      "event_id": "EV_C07_COMMON_01",
+      "owner_id": "C07",
+      "title": "見つかった反復",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "人が減った練習場で、莉緒は同じ動きを繰り返していた。一毅に気づくと、すぐにいつもの笑顔になる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "自主公演へようこそ。今日の観客は一名かな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "練習の途中でしたか。必要なら、球を出します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "うわ、真面目な返事。ちょっと体を動かしてただけ、と言うつもりだったのに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はラケットを下ろした。脇に置いた練習メモには、打点と足の位置を直した跡が重なっている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "できない所を見られるの、あんまり得意じゃないんだ。だからって、見ていないふりを頼むのも変か",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "姫島さんが見てほしい所を教えてください",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "じゃあ、次の一球。失敗して笑っても、ちゃんと見てて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がうなずくと、莉緒は結んでいたリボンを直し、もう一度構えた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_COMMON_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_COMMON_02",
+      "owner_id": "C07",
+      "title": "笑顔の前の相談",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_COMMON_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C25"
+      ],
+      "relationship_ids": [
+        "r22"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ほのかが作った部紹介の案に、莉緒は楽しそうに言葉を足していた。途中で、練習風景の項目を読み返す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C25",
+          "text": "人前で話す所は莉緒先輩にお願いしたいです。練習の紹介も入れたいんですが、どこまで見せますか？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "見栄えのいい一球だけ、って言いたい所だね。でも、それだと何を練習してるか伝わらないか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "見せる場面を決めてから、撮る時間を相談しましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "うん。私が出る所は、私にも見せて。明るい紹介にしたいけど、ふざけてるだけにはしたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ほのかは撮影前に本人へ確認する項目を足した。莉緒は表ソフトの打ち方を紹介する案を選ぶ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C25",
+          "text": "それなら、説明する場面から一緒に考えましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "任せて。話すのも卓球も、どっちも本気だから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_COMMON_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_COMMON_03",
+      "owner_id": "C07",
+      "title": "同じ枠を望む",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-20",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_COMMON_02",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r21"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "次の起用案を話す場で、莉緒とひよりの希望が重なった。莉緒が冗談を言いかけると、ひよりが先に口を開く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "莉緒が出たいなら、私が別の所を……でも、まだそう決めたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "譲られたら、私も冗談にできなくなるね。出たいよ。ひよりが相手でも",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "二人の希望は両方残します。実際の起用は、練習の記録と編成の理由を説明して決めます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はひよりの顔を見た。相手が気を悪くしていないかを確かめる笑顔を、途中でやめる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私が必死になると、気まずくなると思ってた",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私は、莉緒が本気か聞く前に譲ろうとしていた。二人とも出たいって、今日は言っておこう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人の名が同じ欄に残った。親友の関係も、選考の結論も、その一言で勝手に決まりはしなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_COMMON_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_COMMON_04",
+      "owner_id": "C07",
+      "title": "笑わせなくても",
+      "type": "common",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_COMMON_03",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "練習の片づけを手伝った一毅に、莉緒は失敗した動きの話を面白く聞かせた。一毅は笑った後、どこを直したいのか尋ねる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "その話、まだ続けてくれるんだ。笑って終われば、悔しかった所は説明しなくて済むと思った",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "聞かれたくなければ、そう言ってください。でも、話すなら聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日は少し聞いてほしい。次は同じ所で止まりたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒の言葉が短くなった。一毅が急いで励まさずにいると、本人が次の練習で試したいことを話す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "高瀬くんって、私が盛り上げなくても帰らないんだね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "姫島さんと話したくて来ていますから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "interest",
+          "label": "笑顔だけでなく、莉緒自身をもっと知りたい",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "それ、少し照れる。でもうれしい。今日は照れ隠しの一言、付けないでおく",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_interest",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C07",
+              "stat": "affection",
+              "delta": 10
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "friend",
+          "label": "楽しい話も弱音も聞ける友人でいたい",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "うん。じゃあ、次に悔しいって言った時も、笑うまで待たないで聞いてね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_COMMON_05"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_SKILL_01",
+      "owner_id": "C07",
+      "title": "速く打つ前の足",
+      "type": "skill",
+      "window": {
+        "start": "Y1-05-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 60,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "completed.EV_C07_COMMON_02",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C07.bond",
+                "op": "gte",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒の前陣攻撃が続けてネットにかかり、本人が大げさに肩をすくめた。一毅は、打つ前の足が遅れていたことを伝える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "手だけ速くして、追いついた顔をしてた。そりゃ雑になるか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "レシーブ練習で、打点に入れた時と遅れた時を分けて見ましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "お願い。決まった一本だけ拍手する係には、ならないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は受ける位置を確かめ、足を動かしてからラケットを出した。疲れて崩れた時には、一度休むと自分で決める。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "派手に決めたいから、地味な所から直す。今のは、ちゃんと本音",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "skill_task",
+          "owner_id": "C07",
+          "value": "in_progress"
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 5
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_SKILL_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_SKILL_02",
+      "owner_id": "C07",
+      "title": "一瞬のスポットライト",
+      "type": "skill",
+      "window": {
+        "start": "Y1-06-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 70,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_SKILL_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "レシーブ練習の記録を見ながら、莉緒は短い打球時間に入るための足の位置を説明した。急いで手を出した時との差が、本人にも分かる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "一瞬のスポットライト。名前に負けないように、って力むと足が止まるから気をつける",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "疲れて動けない時や、球に合わない時まで押し切る技ではないですね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "うん。相手の回転もコースも変わる。準備できた一球を、自分で選びたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はラケットを回して笑った後、きちんと握り直した。明るい表情と、練習してきた動きは、同じ本人のものだった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "learn",
+          "owner_id": "C07"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "learn": true
+    },
+    {
+      "event_id": "EV_C07_COMMON_05",
+      "owner_id": "C07",
+      "title": "夏の感想を撮る前に",
+      "type": "common",
+      "window": {
+        "start": "Y1-09-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_COMMON_04",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C25"
+      ],
+      "relationship_ids": [
+        "r22"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夏の記録をまとめる相談で、ほのかが莉緒に感想を尋ねた。莉緒は紹介向けの明るい言葉を選びかけ、止める。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "撮る前に、普通に話していい？　使う言葉だけ考えると、自分がどう思ったか飛ばしそう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C25",
+          "text": "はい。今は撮りません。載せる時には、先輩に内容を確認してもらいます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "団体の結果と、姫島さん自身の記録を分けて聞きましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は二枚の紙を見た。明るく紹介できる所も、悔しさが残る所も、本人が選ぶ言葉で話したかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "おしゃれも笑顔もやめないよ。それで本気じゃないと思われたら、私の言葉で訂正したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_COMMON_06"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_COMMON_06",
+      "owner_id": "C07",
+      "title": "憧れの相手へ挑む",
+      "type": "common",
+      "window": {
+        "start": "Y2-01-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_COMMON_05",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C15"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夕凪の結衣から、莉緒へ質問が届いた。前陣で止まる癖について聞いた後、次の交流ではそこを狙ってよいかと続いている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ファンですって言ってくれる子に、弱点を見つけられた。これは喜んでいいのかな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C15",
+          "text": "好きな選手だから、ちゃんと勝ちたいです。失礼なら、別の組み立てにしようか迷いました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "狙って。私も準備する。遠慮されて格好よく見えるより、そっちがいい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "実際に対戦する機会は日程と編成で相談しましょう。先に勝負があったことにはせずに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は自分の課題を書き足した。結衣の憧れを便利な応援に変えず、対等な挑戦として受け取った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次に見せるなら、直そうとしてる所まで見せたい。まだ完璧じゃないけどね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C07_R_01",
+      "owner_id": "C07",
+      "title": "買い物の短い相談",
+      "type": "romance",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は二つの小さなリボンを並べ、一毅にどちらが好きかと尋ねた。答えを聞く前に、自分で片方へ手を伸ばす。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "先に私の好みが出ちゃった。聞いた意味ある？　って顔しないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "していません。姫島さんが選ぶ理由も聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "練習の時に邪魔にならなくて、気分が上がる方。どっちも大事",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がもう一方の色も好きだと言うと、莉緒はその理由を聞いた。正解を合わせる遊びにはしなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "こういう話も、高瀬くんとしたかった。卓球の相談がついでに付かなくても",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も聞きたいです。次に見せる時は、選んだ方を教えてください",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "affection",
+          "delta": 20
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 8
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_R_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_R_02",
+      "owner_id": "C07",
+      "title": "励ましを待たない日",
+      "type": "romance",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒が練習の失敗を話した後、一毅は返す言葉を探した。本人は笑いを足さず、ベンチの端を見つめている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "大丈夫って言ってほしい日もある。でも今日は、悔しいって言ったままでいたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "すぐに元気になったことにしなくていいと思います",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "隣にいる人を困らせたくなくて、先に笑ってた。高瀬くんにも、面倒だと思われたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は莉緒の顔を見た。次の練習案を出す前に、今どう過ごしたいのかを聞く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "少しここにいてほしい。答えは、今なくていい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "respect",
+          "label": "そばにいて、どう聞いてほしいかを本人に尋ねる",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "ここにいます。話したいことがあれば聞きます。助言が欲しくなった時も教えてください",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C07",
+              "text": "うん。じゃあ今は、うまく話せなくても最後まで聞いて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_R_key",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C07",
+              "stat": "affection",
+              "delta": 20
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "postpone",
+          "label": "今日は気持ちを受け止める約束まではしない",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。隣にいてくれると決めつけない。今の話を笑い話に戻すつもりもないけど",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_R_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_R_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_R_03",
+      "owner_id": "C07",
+      "title": "冗談の後へ隠さない",
+      "type": "romance",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y1-12-31",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_R_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は話し始めに冗談を一つ言った。一毅が笑うと、本人も笑い、それから声を落とす。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ここからは、今の続きの冗談じゃない。分けて聞いて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "はい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "高瀬くんが好き。格好よく見せたい日も、悔しい日も、恋人として会いたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は相手が返しやすい軽口を探さず、一毅を見た。人前で話す時より、次の言葉を待つ時間が長く感じられた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "confess",
+          "label": "姫島さんが好きです。恋人として付き合いたい",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "うれしい。今なら大げさに喜べそうだけど、最初はこれだけ言いたい。私も、好き",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C01",
+              "text": "俺もです。これからは、俺の気持ちも話します",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C07",
+              "value": "accepted"
+            }
+          ],
+          "requires": {
+            "all": [
+              {
+                "fact": "flag.C07_R_key",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C07.trust",
+                "op": "gte",
+                "value": 60
+              },
+              {
+                "fact": "relation.C07.affection",
+                "op": "gte",
+                "value": 40
+              }
+            ]
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "今は恋人としての返事ができない",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。冗談だったって戻すのはやめる。今日はそういう返事だったと、ちゃんと受け取る",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C07",
+              "value": "declined"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_R_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_R_04",
+      "owner_id": "C07",
+      "title": "見てほしい姿を選ぶ",
+      "type": "romance",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_R_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C07.romance_status",
+                "op": "eq",
+                "value": "accepted"
+              },
+              {
+                "fact": "completed.EV_C07_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は二人で会う前に、新しいリボンを見せた。似合うと言われると素直に喜び、その後で練習の相談もした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "飾らない自分だけを好きになって、って言い方も違うんだよね。飾るのが好きな私もいるから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "どちらも姫島さんです。見せたくない時は、そう言ってください",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ありがとう。弱音を話せるようになったからって、毎回全部見せる約束にはしないでおきたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も自分の話せることを伝えた。二人が知っていることは増えても、相手の気持ちを全部代わりに決めることはできない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日は褒められたい。それと、練習で見えた所は正直に言って",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分けて話します。どちらも、俺が思ったこととして",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C07",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C07_F_01",
+      "owner_id": "C07",
+      "title": "親友にも言えないこと",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r21"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はひよりと希望が重なった話を、笑い話として一毅に聞かせようとした。途中で自分から言葉を止める。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今の言い方だと、私はどっちでもいいみたいだね。違う。出たい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "その言葉で、千船さんにも伝えますか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "本人には自分で言う。でも、その前に少し聞いて。親友と競うの、平気な顔ほど平気じゃない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は選考の結論を出さず、莉緒が何を心配しているのか尋ねた。相手に勝ちたいと言うことも、友達でいたいと言うことも、本人には必要だった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ひよりが頑張るのは応援したい。私より先に決まってほしい、とは思っていない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "両方、話していいと思います。俺は起用の理由を別に説明します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C07",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_F_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_F_02",
+      "owner_id": "C07",
+      "title": "笑って引き分けにしない",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r21"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "次の練習の組み合わせを前に、莉緒とひよりが同じ希望を出した。莉緒はまた冗談で話を畳もうとして、口を閉じる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私が譲れば早いけれど、今日はそうしたくない。莉緒の希望も聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私も出たい。二人でほどほどに、って言って、負けた時の言い訳を用意したくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "では、二人の希望と選考で見る点をそれぞれ記録します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "その前に、悔しくなるのが怖いって話も聞いて。仲よくするために勝ちたい気持ちを消したくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はひよりの返事を待った。一毅も、どちらかの希望を先に消す役にはならなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "compete_honestly",
+          "label": "二人の本音を聞き、希望を残したまま公平に競う",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "二人とも出たいと記録します。悔しさを話しても、選考の基準が変わるわけではありません",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C07",
+              "text": "それでいい。友達として聞いてくれて、コーチとして理由も言ってくれるなら、私は競いたい",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_F_key",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold_competition",
+          "label": "今日は競う約束をせず、希望を持ち帰る",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。笑って同じ気持ちだったことにはしない。私が出たいと言ったことは、残しておいて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_F_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_F_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_F_03",
+      "owner_id": "C07",
+      "title": "試合の後にも聞く",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_F_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "flag.C07_F_key",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r21"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は次の選考で何が決まっても、その後に話す時間が欲しいと言った。ひよりも、勝った方が何も言えなくなるのは嫌だと答える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "うれしかったら、うれしいと言いたい。相手が悔しいと思うのも聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私も。負けたら明るくしなきゃ、って勝手に決めたくない。うれしい時の笑顔まで我慢するのも違うし",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "選考の理由を説明した後、二人が話したいことを聞きます。友達としての時間も作りたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は少し考え、先に自分が話す練習をすると言った。見てもらう姿を、余裕のある時だけに限らない約束だった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "promise",
+          "label": "勝ちたい気持ちも悔しさも話せる友人でいる",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "うん。高瀬くんの弱音も聞く。私だけ励まされる側で固定するのは、つまらないから",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "friendship",
+              "owner_id": "C07",
+              "value": "promised"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "これからの聞き役を約束するのは保留にする",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。いつでも聞けると決めつけない。今日は話せたことを、今日は話せたと覚えておく",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C07_F_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C07_F_04",
+      "owner_id": "C07",
+      "title": "広報の言葉を選び直す",
+      "type": "friendship",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C07_F_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C07.friendship_status",
+                "op": "eq",
+                "value": "promised"
+              },
+              {
+                "fact": "completed.EV_C07_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C25"
+      ],
+      "relationship_ids": [
+        "r22"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ほのかが持って来た部紹介の原稿を、莉緒は声に出して読んだ。明るい一言の後に、自分が何を練習しているかを足す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "余裕があるから楽しめる、みたいな紹介になっていたね。必死でも、おしゃれして来ていいって言いたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C25",
+          "text": "それなら、準備している所と練習の説明を両方入れたいです。見せる範囲は、もう一度相談しましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "姫島さんの言葉で説明できています。俺の紹介文も、直していいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "もちろん。格好よく盛るより、何をしているか分かる方がいい。笑える所は、その後で足そう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は練習の話を読み終えてから笑った。失敗を隠すためではなく、ほのかの新しい案が面白かったからだった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C07",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C07_RECONSIDER",
+      "owner_id": "C07",
+      "title": "冗談にしない言い直し",
+      "type": "message",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-12-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C07"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "fact": "flag.C07_reconsider_requested",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は友情として続けたいという一毅の話を聞いた。場を軽くしようとする言葉が浮かんでも、口には出さなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "前の気持ちまで冗談だったことにはしないでね。今どうしたいかは、別に話したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "はい。姫島さんの希望も聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私は、弱音も勝ちたい気持ちも話せる友達でいたい。それで二人が同意できるなら、ここから始めよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "consent",
+          "label": "二人で同意し、友人としての話を始める",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "私も同意する。前の返事を軽く扱わずに、今の約束を作ろう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "reconsider",
+              "owner_id": "C07"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "wait",
+          "label": "今日は関係を変える返事をしない",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。今日はここまで。笑って済んだことにしないでおくね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C07_END_R",
+      "owner_id": "C07",
+      "title": "リボンを選ぶ声",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C07"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C07_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C07_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C07.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C07.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末の待ち合わせで、莉緒は一毅にリボンの色を見せた。前に二人で話した色とは違う。本人が気に入って選んだのだと、聞く前から表情で分かった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "どう？　今日は褒めてもらう準備をしてきた",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "似合っています。姫島さんも、その色が好きですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "好き。練習でも邪魔にならない結び方にした。そこまで話すと、少し真面目すぎるかな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が聞きたいと言うと、莉緒は笑って説明を続けた。おしゃれの話をしている時にも、競技への工夫が混ざる。それを隠す必要はなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "最初に自主練を見られた時、たまたま残ってただけって言おうとした。必死な所まで知られたら、負けた時に恥ずかしいと思って",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "見せてくれたから、球を出せました。今も、見てほしい所を聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日は、練習の続きをお願いする話じゃないよ。ただ会いたかった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は短く言って、一毅の返事を待った。二人だけの時にも、面白い一言で全部の間を埋めなくてよくなっていた。一毅も会いたかったと答えると、今度の笑顔はすぐに出た。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "好きな人の前で格好よくいたい。それは変わらない。でも、いつも余裕があるふりは、続けなくていいんだね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺にも余裕のない日はあります。話せる時は、俺からも伝えます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はうなずき、自分も聞くと言った。練習で何を直すかを尋ねる日も、ただ悔しいと話す日も、二人で会う約束とは別に選べる。恋人になったから、一方が全部の答えを持つわけではなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次にうまくいかない日が来たら、先に言う。今日は励ましより話を聞いて、って",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分かりました。楽しい話の日も待っています",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "それは任せて。あと、次の待ち合わせは高瀬くんから誘ってほしい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が日付の候補を挙げると、莉緒は自分の予定を話した。会えない日に軽い冗談を添えた後、別の日なら会いたいと真面目に付け足す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "笑うことをやめたのではなかった。笑顔の前にも後にも、本気の言葉を置けるようになった。莉緒は選んだリボンを直し、決めた予定をもう一度うれしそうに口にした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C07_R_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C07_END_R_OPEN",
+      "owner_id": "C07",
+      "title": "笑って済ませない保留",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C07"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C07_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C07_R_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C07.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C07.romance_status",
+                      "op": "eq",
+                      "value": "accepted"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末、莉緒はまだ話していない相談を一毅に伝えた。楽しく過ごした時間があっても、その先の約束を済ませたことにはできなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日は冗談にしないで言う。決めていない所がある。それを、仲よくしてるから大丈夫で片づけたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分かりました。俺も返事を先に延ばしたことがあります",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次に話すなら、そこからにしよう。試合の結果がどうでも、勝手に恋人や親友になったことにはしないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は最後に少し笑った。笑顔が戻ったことと、関係の約束が完成したことは、同じではなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C07_R_OPEN",
+      "success": false
+    },
+    {
+      "event_id": "EV_C07_END_F",
+      "owner_id": "C07",
+      "title": "次も本気で競う",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C07"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C07_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C07_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C07.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C07.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07",
+        "C08",
+        "C25"
+      ],
+      "relationship_ids": [
+        "r21",
+        "r22"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新年度に向けた練習案を前に、莉緒とひよりはそれぞれ出たい場面を書いた。二人の希望が重なっている所を、莉緒が指でたたく。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ここ、また同じだ。親友割引で譲る予定はありません、と先に言っておこうかな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私も譲る予定はないよ。まだ試していない所があるから、練習して決めたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は笑った後、練習で確かめたいことを話した。ひよりも自分の希望を引っ込めずに聞く。一毅は両方を記録し、選考の時に見る点を説明した。誰と仲がいいかを、その理由へ入れることはなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "この話、前ならどっちでもいいって言ってたと思う。本当は気にするのに、後から気にしてない顔をするの、疲れるんだよね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今は二人の希望が分かります。結果が出た後も、本人の言葉で聞きたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私も、勝ちたいと言えたことだけで話を終えたくない。その後どう思ったかまで話す",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒はうなずいた。競った後にいつでも同じ気分で笑えるとは限らない。悔しい時には悔しいと話し、友達だからと相手の喜びまで消さない。その約束を、三人でもう一度確かめた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "高瀬くんも、説明がうまくいかなかったら言って。私だけ格好悪い所を見せる役は嫌だから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "話します。分かったふりをした時には、聞き返してください",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ほのかが部紹介の案を持って来ると、莉緒は競技の希望を書いた紙を片づけ、今度は紹介の声を試した。場を明るくするのが好きなことは変わらない。さっきの真剣な顔と、どちらかを本物として選ぶ必要もなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C25",
+          "text": "この説明なら、練習で何をするかも伝わりそうです。先輩、もう一度読んでもらえますか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "もちろん。次はひよりも、自分の言葉で一つ入れてみない？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひよりが考え始めると、莉緒は代わりに答えを作らず待った。一毅も原稿を読み、自分が説明する所に印を付ける。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次の一年も、勝ちたいって言うよ。練習で失敗したら、笑う前に一回は悔しいって言ってみる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は聞くと答えた。友人として弱音を聞くことと、コーチとして公平に競う場を作ることを、両方続ける約束だった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C07_F_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C07_END_F_OPEN",
+      "owner_id": "C07",
+      "title": "笑って済ませない保留",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C07"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C07_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C07_F_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C07.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C07.friendship_status",
+                      "op": "eq",
+                      "value": "promised"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末、莉緒はまだ話していない相談を一毅に伝えた。楽しく過ごした時間があっても、その先の約束を済ませたことにはできなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日は冗談にしないで言う。決めていない所がある。それを、仲よくしてるから大丈夫で片づけたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分かりました。俺も返事を先に延ばしたことがあります",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次に話すなら、そこからにしよう。試合の結果がどうでも、勝手に恋人や親友になったことにはしないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は最後に少し笑った。笑顔が戻ったことと、関係の約束が完成したことは、同じではなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の夏は県上位に届かなかった。明るい紹介文だけで、この悔しさを消したくない。団体で何を準備するか、ちゃんと話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は県上位まで進んだ。全国へは届かなかった。ここまで来たうれしさも、その先へ行きたかった気持ちも、両方言いたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風は全国へ進んだ。優勝には届かなかったけど、全国へ行けたことは誇りに思う。私自身の結果とは分けて話すね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "汐風の全国優勝は、思いきり喜びたい。でも、その笑顔で一人ずつの課題まで隠れないようにしたいんだ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は、実対戦一勝の目標に届いていない。笑って平気と言う前に、私がどう思ったかを話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦では実対戦の一勝を記録した。県ベスト16の目標はまだ先。うれしい所と、足りない所を分けて話そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C07",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。努力した成果として喜びたい。余裕だった、で済ませるのはもったいない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦には出ていない。選考や準備の気持ちは話せるけど、打っていない試合で負けた話にはしないよ",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "不戦で進んだ記録は、実際に決めた一球と分ける。見せ場を後から作って紹介するのは違うから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C07",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "個人戦の棄権は、そのまま残して。最後まで打った敗戦として笑い話に変えるつもりはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "莉緒は個人戦の実対戦と順位を確かめ、自分の感想を話した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C07_F_OPEN",
+      "success": false
+    }
+  ]
+}

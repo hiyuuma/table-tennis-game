@@ -1,6 +1,6 @@
-# 実行環境（第1ラン最終）
+# 実行環境と各ランの確認記録
 
-確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
+以下の最初の表は第1ランの記録。最新は末尾「第4ランの確認」と `reports/environment_m4.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
 
 | 対象 | 観測結果 | 証拠・確認方法 |
 |---|---|---|
@@ -70,3 +70,13 @@ M2の司令塔検収記録とPNGは `reports/m3_start/STATE.md`、`reports/m3_st
 日本語フォントはClubSans M3へ再生成し、1,237文字の要求に対して欠字0、609,096 bytes。字形の包含確認で、実描画の目視とは別である。ゲームは0.3.0 / schema 3、周回プロフィールは別schema 1。ネイティブの保存結果はM3試験へ記録する。
 
 最終の集約検査は `reports/checks.json`、Web出力とソースZIPは `reports/web_export.json` / `reports/source_archive.json` で特定する。.gitの書込みは試行せず、コミット待ち。公開・push・新規支出・外部送信は行っていない。
+
+## 第4ランの確認（2026-11-12）
+
+`reports/environment_m4.json` でGodot 4.7.2の実体、版、単一スレッドWebテンプレートの版とハッシュ、ブラウザ本体の版を再確認した。実行ファイルとテンプレートのハッシュは第3ランと同一。ブラウザは `--version` のみで、ゲーム実行・保存永続性は未検証。
+
+第3ランの22状態の実描画はMuseが検収済み。その記録を `reports/m4_start/STATE.md` と `reports/m4_start/capture_m3_rendering.json` に保持する。第4ランは利用者の指示どおり `capture_m4.py --prepare-only` と `capture_m3.py --prepare-only` までとし、新規本文の実描画はMuseへ引き継ぐ。画像取得、ブラウザ起動、実タッチ試験は実行しない。
+
+全原稿に合わせてClubSans M4を生成。要求1,291文字、欠字0、639,960 bytes、SHA256は `ff5bf7be8f98ff8945e18735fb2117c202b9685cb2a51c748ef347406e328c60`。これは字形の収録確認であり、実画面の見え方の検査ではない。
+
+保存は既存のゲーム0.3.0 / schema 3、プロフィールschema 1を維持。今回の本文追加でコンテンツ版は変わるため、第3ラン保存も版不一致として元を保持して拒否する。移行は追加しない。M4-1のWeb・ソースZIPは旧版を残して別名で出力し、最終値は `reports/web_export.json` / `reports/source_archive.json` を参照する。コミット待ち。

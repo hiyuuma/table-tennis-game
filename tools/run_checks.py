@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Run reproducible M0/M1/M2/M3 checks, preserving output and exact return codes."""
+"""Run reproducible M0 through M4 checks, preserving output and exact return codes."""
 from pathlib import Path
+import argparse
 import datetime
 import hashlib
 import json
@@ -10,6 +11,55 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = os.environ.get('GODOT_BIN', '/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64')
+CHECKPOINT = ROOT/'reports/checks_in_progress.json'
+
+
+def source_files():
+    return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for directory in ('game','data','tools') for p in sorted((ROOT/directory).rglob('*'))
+            if p.is_file() and '.godot' not in p.parts and '__pycache__' not in p.parts}
+
+
+def persist(results, current=None):
+    files=source_files()
+    payload={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+             'checks':results,'current_stage':current,'source_files':files,
+             'source_digest':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
+    temporary=CHECKPOINT.with_suffix('.tmp')
+    temporary.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
+    temporary.replace(CHECKPOINT)
+    return payload
+
+
+def recovered_stages(commands):
+    """Explicit recovery from the user-confirmed interrupted M4 run, not a new run."""
+    baseline=json.loads((ROOT/'reports/m4_resume/baseline.json').read_text())
+    current=source_files()
+    allowed={'tools/run_checks.py','game/tests/m4_runner.gd'}
+    changed={name for name in set(current)|set(baseline['source_files_at_restart'])
+             if current.get(name)!=baseline['source_files_at_restart'].get(name)}
+    if changed-allowed:
+        raise SystemExit('Restart source changed outside checkpoint helpers: '+str(sorted(changed-allowed)))
+    version=json.loads((ROOT/'game/content/master/manifest.json').read_text())['content_version']
+    if version!=baseline['content_version']: raise SystemExit('Restart content version changed.')
+    for name in ('m2_tests','m3_tests'):
+        result=json.loads((ROOT/f'reports/m4_resume/{name}.json').read_text())
+        if result['status']!='PASS' or result['content_version']!=version:
+            raise SystemExit('Recorded annual result is not current: '+name)
+    recovered={}
+    for name,args in commands:
+        if name not in baseline['passed_stage_logs'] or name=='godot_import': continue
+        path=ROOT/f'reports/m4_resume/{name}.log'
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=baseline['passed_stage_logs'][name]['sha256']:
+            raise SystemExit('Preserved log mismatch: '+name)
+        output=path.read_text()
+        if 'FAIL' in output or 'SCRIPT ERROR' in output or (name.endswith('_tests') and 'RESULT PASS' not in output):
+            raise SystemExit('Recorded stage did not pass: '+name)
+        recovered[name]={'name':name,'command':args,'started_utc':None,'exit_code':0,'status':'PASS',
+                         'log':str(path.relative_to(ROOT)),'result_origin':'reused actual completed stage from interrupted run',
+                         'recovery_evidence':'reports/m4_resume/baseline.json',
+                         'source_provenance':'Snapshot taken on restart; original success recorded in log and user-confirmed progress, not a retrospective execution-time hash.'}
+    return recovered
 
 
 def run(name, args, timeout=120):
@@ -28,7 +78,7 @@ def run(name, args, timeout=120):
     if name == 'godot_import':
         errors = [line for line in output.splitlines() if line.startswith('ERROR:')]
         passed = code == 0 and 'SCRIPT ERROR' not in output and all('_sock == -1' in line or 'err != OK' in line for line in errors)
-    if name in ('m1_tests','ui_tests','m2_tests','m3_tests'):
+    if name in ('m1_tests','ui_tests','m2_tests','m3_tests','m4_tests'):
         passed = passed and ('RESULT PASS' in output)
     item = {'name':name,'command':args,'started_utc':started,'exit_code':code,
             'status':'PASS' if passed else 'FAIL','log':f'reports/{name}.log'}
@@ -37,10 +87,15 @@ def run(name, args, timeout=120):
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--resume',action='store_true',help='Reuse completed stages only when the checkpoint source hashes match.')
+    parser.add_argument('--resume-recorded-m4',action='store_true',help='Recover the user-confirmed 11 stages interrupted before checkpoint support.')
+    options=parser.parse_args()
     (ROOT/'reports').mkdir(exist_ok=True)
     commands = [
         ('input_validation_run',[sys.executable,'tools/validate_inputs.py']),
         ('data_sync_check',[sys.executable,'tools/sync_data.py','--check']),
+        ('content_ledger',[sys.executable,'tools/build_content_ledger.py']),
         ('story_validation',[sys.executable,'tools/validate_story.py']),
         ('m3_data_validation',[sys.executable,'tools/validate_m3.py']),
         ('m3_text_binding',[sys.executable,'tools/extract_m3_text.py','--check']),
@@ -49,18 +104,30 @@ def main():
         ('ui_tests',[ENGINE,'--headless','--path','game','--script','res://tests/ui_runner.gd']),
         ('m2_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m2_runner.gd']),
         ('m3_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m3_runner.gd']),
+        ('m4_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m4_runner.gd']),
+        ('m4_evidence',[sys.executable,'tools/validate_m4.py']),
+        ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
     ]
+    if options.resume or options.resume_recorded_m4:
+        commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]
+    previous={}
+    if options.resume_recorded_m4:
+        previous=recovered_stages(commands)
+    elif options.resume:
+        checkpoint=json.loads(CHECKPOINT.read_text())
+        if checkpoint['source_files']!=source_files(): raise SystemExit('Source changed since checkpoint; run without --resume.')
+        previous={x['name']:x for x in checkpoint['checks'] if x['status']=='PASS'}
     results=[]
     for name,args in commands:
-        results.append(run(name,args,timeout=3600 if name in ('m2_tests','m3_tests') else (1000 if name == 'm3_capture_preparation' else 600)))
-    files={}
-    for directory in ('game','data','tools'):
-        for path in sorted((ROOT/directory).rglob('*')):
-            if path.is_file() and '.godot' not in path.parts and '__pycache__' not in path.parts:
-                files[str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()
-    result={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checks':results,'source_files':files,
-            'source_digest':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
+        persist(results,name)
+        if name in previous:
+            results.append(previous[name])
+            print(name,'PASS (preserved completed evidence)',flush=True)
+        else:
+            results.append(run(name,args,timeout=3600 if name in ('m2_tests','m3_tests','m4_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation') else 600)))
+        persist(results)
+    result=persist(results)
     (ROOT/'reports/checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     return 0 if all(x['status']=='PASS' for x in results) else 1
 

@@ -1,0 +1,4560 @@
+{
+  "schema_version": "2.0",
+  "source_document": "docs/03_story_and_content_guide.md",
+  "status": "integrated",
+  "owner_id": "C02",
+  "events": [
+    {
+      "event_id": "EV_C02_COMMON_01",
+      "owner_id": "C02",
+      "title": "推薦した相手に",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が練習案を読み終える前に、澪は手を挙げた。配られた紙の「全員」の二文字に、細い線を引いている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "この練習、みんなが何に困っているか聞いてから決めたい。高瀬くんの見立ても、その後に聞かせて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "先に決めすぎました。俺を推薦してくれたから、任せてもらえると思っていました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "任せたいよ。だから、私が違うと思った時も話したい。選手の返事を待つ時間を入れてくれる？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は自分の紙を裏返した。空欄に部員の名前を書き、最後に小さく自分の名前を足す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "御影先輩の分も、順番に聞きます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私のは後で……ううん。今、書いておくね。強い球を返す時、構え直すのが遅れている",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "主将の説明が終わるのを待っていた一毅は、今度は一人の選手の言葉を書き留めた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_COMMON_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_COMMON_02",
+      "owner_id": "C02",
+      "title": "空いた休憩欄",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-10",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C04"
+      ],
+      "relationship_ids": [
+        "r16"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "球籠の横で澪がヘアピンを留め直した。同じ角度への返球が続けて短くなり、琴子が球を拾う手を止める。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "休憩の順番。澪だけ二周目に入ってる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "先に一年生を見ておこうと思って。私は、あと少しなら",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "あと少しを、さっきも聞いた。私には隠さなくていいよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "今日は構えが戻らない。皆の予定を詰めたのに、私から休むと言いにくくて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "予定を直しましょう。先輩の体調を聞かずに、表だけ完成にしていました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "じゃあ、休憩を取りたい。琴子、片づけの声かけを頼める？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "できる。私の攻撃の相談は、休んだ後に聞いて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪はベンチに座り、空いていた自分の休憩欄に時刻を書いた。琴子の相談も、その隣に忘れず残した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_COMMON_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_COMMON_03",
+      "owner_id": "C02",
+      "title": "二つの出場希望",
+      "type": "common",
+      "window": {
+        "start": "Y1-04-20",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_02",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "relationship_ids": [
+        "r13",
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "練習で試すオーダー案を挟んで、澪とめぐみが向かい合った。一毅は二人の言葉を一つの結論にまとめようとして、ペンを止めた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "団体のために私の順番を変える理由は分かる。でも、強い相手に挑む希望まで取り下げたつもりはない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私は、部を全国へ連れていきたい。そのための案として聞いてほしかった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "澪自身は？　いつも部の希望しか言わないから、私も決めつける",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は一度めぐみを見てから、自分の名前の横に丸を付けた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私も出たい。勝ちたいから。この案でいいかは、私も選手として話したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "二人の希望と、起用の理由を別々に書きます。篠宮先生にも、この形で相談しましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "それなら反対も言える。親友だから察して、で終わらせないで",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。私もめぐみの希望を聞いたつもりでいた。練習で確かめる所から決めよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_COMMON_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_COMMON_04",
+      "owner_id": "C02",
+      "title": "相談の終わった夜",
+      "type": "common",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_03",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "放課後に交わした練習案の相談が、夜の短い連絡まで続いた。澪から届いた最後の一行には、珍しく予定の話がなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "今日は私の希望を先に聞いてくれてありがとう。主将の仕事がなくても、こうして話せるかな",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "話せます。先輩は、何をしてみたいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "用事を決めずに寄り道してみたい。行き先まで私が決めたら、いつもの相談になるね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "途中で決めてもいいと思います",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "では、途中決裁。……今のは忘れて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が笑ったと返すと、少し遅れて澪からも笑った顔の代わりに「失敗」と二文字だけ届いた。返事を考える間、練習表は机の端に置いた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "interest",
+          "label": "主将としてだけでなく、先輩のことをもっと知りたい",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "私も、高瀬くん自身の話を聞きたい。相談を片づけるためだけに会うのは、少し惜しいから",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C02_interest",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C02",
+              "stat": "affection",
+              "delta": 10
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "friend",
+          "label": "仕事が終わっても相談し合える友達でいたい",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "うん。私だけが相談される役では困るね。次は、私の迷っている話を聞いて",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_COMMON_05"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_SKILL_01",
+      "owner_id": "C02",
+      "title": "返す前に戻る",
+      "type": "skill",
+      "window": {
+        "start": "Y1-05-10",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 60,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "completed.EV_C02_COMMON_02",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C02.bond",
+                "op": "gte",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は強打を受ける練習の前に、足元へ短い目印を置いた。相手の速さに合わせようとして、打った後の姿勢が崩れていた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "強い球ほど、早く何とかしようとしてしまう。戻る位置を一つ決めて、そこから見たい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "守備の練習で確かめましょう。相手が打つ前の構えから記録します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "疲れて動けない時は、先に言う。主将だから平気、という返事はやめたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は練習表に自分の確認欄を作った。一毅が合図を添えると、本人が声に出して読み、長すぎる説明を二人で短くした。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "skill_task",
+          "owner_id": "C02",
+          "value": "in_progress"
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 5
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_SKILL_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_SKILL_02",
+      "owner_id": "C02",
+      "title": "凪のカウンター",
+      "type": "skill",
+      "window": {
+        "start": "Y1-06-01",
+        "end": "Y1-08-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 70,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_SKILL_01",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "守備練習の記録を開き、澪は強い球を受ける時の構えを確かめた。押し返そうと肩を上げるより、相手の勢いを見て面を合わせる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "戻る場所が分かると、次の球を待てる。強打する相手には、この返し方を試したい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "合図は「構えを戻す」。打つのは先輩が判断してください",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。凪のカウンター、だね。名前ほど静かな気持ちではないけれど",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は小さく笑ってラケットを握り直した。覚えた返球を使う場面と、無理をせずつなぐ場面を、自分で選ぶための確認が終わった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "learn",
+          "owner_id": "C02"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "learn": true
+    },
+    {
+      "event_id": "EV_C02_COMMON_05",
+      "owner_id": "C02",
+      "title": "主将の名札を外して",
+      "type": "common",
+      "window": {
+        "start": "Y1-09-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_04",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r14"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "引退後の相談で、澪は夏の記録と引き継ぎ用の紙を並べた。ひよりは白紙の役割欄を見つめ、まだ何も書かずにいる。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私と同じようにする必要はないよ。まとめ役を引き受けるかも、先に自分で考えて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私が試合に出たい時も、話していいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "もちろん。私が言えなかった分まで、あなたに我慢してもらうのは違うね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今日は夏の結果を確認してから、引き継ぐ仕事を選びましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪はひよりの返事を待ち、連絡係の説明だけを渡した。主将という肩書は、その紙にはまだ書かなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_COMMON_06"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_COMMON_06",
+      "owner_id": "C02",
+      "title": "頼みごとの練習",
+      "type": "common",
+      "window": {
+        "start": "Y2-01-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_05",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r14",
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新年度の予定を相談する席に、澪は自分の手帳だけを持って来た。部の連絡帳はひよりが管理している。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "この日は私の用事があるから、来られない。説明を頼まれた所は、前の日までに送るね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "分かりました。足りなかったら聞きます。先輩の予定を動かさなくても、大丈夫です",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪はうなずいた後、一毅の手帳が空白のままなのに気づいた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "高瀬くんも、全部空いていることにしていない？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "自分のことを考える時間を入れ忘れていました。俺も一日、予定を空けておきます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "それなら、私が寂しがる暇もあるね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ひよりが笑うまで、澪は真面目な顔をしていた。冗談を説明しかけた口を閉じ、頼まれていた資料だけを鞄から出す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "bond",
+          "delta": 15
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C02_R_01",
+      "owner_id": "C02",
+      "title": "目的のない寄り道",
+      "type": "romance",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "校門を出た澪が、部室の方向を振り返った。忘れ物ではなく、誰かに呼ばれる気がしたのだと笑う。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "行き先を決めない約束だったね。高瀬くんは、どちらへ行きたい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "少し遠い方の道を歩きたいです。今日は話の続きを聞けそうだから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私も。その返事を聞く前に、近道を選ぶところだった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は歩幅を緩めた。一毅の話が途切れても、次の用件を探さずに待つ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "いつも私から相談しているね。今日は、君が困っていることを聞いてもいい？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "何をしたいか聞かれると、うまく答えられません。先輩には、ちゃんと話してみたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は分かれ道で立ち止まった。澪は結論を求めず、また続きを聞くと言った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "affection",
+          "delta": 20
+        },
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 8
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_R_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_R_02",
+      "owner_id": "C02",
+      "title": "会いたい日の返事",
+      "type": "romance",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "引退してからの澪は、部の相談に呼ばれる日だけ一毅と会っていた。待ち合わせの紙を見て、本人が一つの日時を消す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "これ、相談があることにして時間を作ったの。資料はもう渡せる状態なのに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "会いたいと言ってくれたら、俺も予定を考えます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "言って断られたら、理由がなくなる気がした。主将としてなら、お願いしやすかったから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は紙を一毅へ向けた。空いた欄に書くかどうかは、まだ決めていない。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "来週、私と会いたい？　仕事の相談は別の日に済ませる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺の返事も、先輩の予定も聞いてから決めたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪はうなずき、手帳を開いたまま待った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "respect",
+          "label": "二人とも会いたい日を相談する",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "俺も会いたいです。空いている日を二人で探しましょう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C02",
+              "text": "ありがとう。役に立つ用事は持っていかないかもしれない。それでも、楽しみにしていていい？",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C02_R_key",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "owner_id": "C02",
+              "stat": "affection",
+              "delta": 20
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "postpone",
+          "label": "今は二人で会う約束を決めない",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "分かった。相談の名目で予約し直すのはやめるね。私の希望として、聞いてくれたことは覚えておく",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C02_R_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_R_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_R_03",
+      "owner_id": "C02",
+      "title": "名札のない告白",
+      "type": "romance",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y1-12-31",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_R_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は鞄の口から出かけていた部の資料をしまった。一毅が来ると、いつもの相談よりゆっくりと言葉を選んだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "仕事が終わってからも、君に話すことを考えている。頼ってもらうだけでは、足りなくなった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、先輩と話す時間を待っていました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "主将だった私を推薦のお礼で支える、と考えないで。今、会いたい相手として返事を聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はうなずいた。競技の評価にも、あの日の推薦にも返せない、自分の言葉が必要だった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "confess",
+          "label": "御影先輩が好きです。恋人として会いたい",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "私も好き。君の困っている話も、うれしかった話も聞きたい。恋人として、これからも会おう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C01",
+              "text": "はい。自分の予定も希望も、俺から話します",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C02",
+              "value": "accepted"
+            }
+          ],
+          "requires": {
+            "all": [
+              {
+                "fact": "flag.C02_R_key",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "fact": "relation.C02.trust",
+                "op": "gte",
+                "value": 60
+              },
+              {
+                "fact": "relation.C02.affection",
+                "op": "gte",
+                "value": 40
+              }
+            ]
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "今は恋人になる返事ができない",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "分かった。推薦したことへの返事を求めたくはないから。今日は、二人の気持ちが違うと受け止めるね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "romance",
+              "owner_id": "C02",
+              "value": "declined"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_R_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_R_04",
+      "owner_id": "C02",
+      "title": "自分の予定を書いて",
+      "type": "romance",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_R_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C02.romance_status",
+                "op": "eq",
+                "value": "accepted"
+              },
+              {
+                "fact": "completed.EV_C02_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪の手帳には、自分で決めた用事と、二人で相談した日が並んでいた。一毅も空いている欄を指さす。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "その日は、俺のことを考える時間にしたいです。まだ、先の希望をうまく話せなくて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "聞かせてもらうのは、その後でいいよ。私の予定も先に伝えておくね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は会えない日の説明をした後、別の日に会いたいと続けた。断るだけで終わらず、頼む言葉も自分で選ぶ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "卒業したら、毎日同じ場所にはいないね。それでも、私から連絡する",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "待つだけにしません。俺からも会いたい日を聞きます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人はそれぞれの手帳へ書き込んだ。片方が全部覚えておく役目を引き受けずに済んだ。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C02",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C02_F_01",
+      "owner_id": "C02",
+      "title": "議事録の余白",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-05-05",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "relationship_ids": [
+        "r13",
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪がまとめた相談のメモに、一毅は自分の反対意見が載っていないことを見つけた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "この案に賛成していない理由も残してください。後で確かめたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "結論が出たから省いてしまった。まとまった形だけを見せたくなったのかもしれない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "私の希望も書いて。澪に任せたら分かってくれる、とはもう言わないから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は余白を広く取り直した。めぐみが理由を書き、一毅も自分の見立てを添える。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "二人とも、私が急いでまとめたら止めて。頼める相手がほしい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺が先に決めた時も止めてください。お互いの案を聞けるように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。全会一致だけを、仲がいい証拠にしないでおこう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "relationship",
+          "owner_id": "C02",
+          "stat": "trust",
+          "delta": 12
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_F_02"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_F_02",
+      "owner_id": "C02",
+      "title": "引き継がない仕事",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-09-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C08"
+      ],
+      "relationship_ids": [
+        "r14",
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "引き継ぎの説明を読んだひよりが、澪に一枚の紙を返した。「困ったら主将が全部確認する」と書かれている。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "ここは、一人ではできないと思います。担当を決めてもいいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私もできていなかった。引き継ぎの中に、無理をしたやり方まで入れてしまったね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "先輩が卒業した後に、誰が決めるかも話しましょう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私がずっと確認を受ける案なら、安心だと思っていた。でも、二人はどう思う？",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は相談のメモを開いた。かつて消された反対意見の欄を、澪が自分から指で示す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "ここへ書いて。友達としてでも、違うと思った所は聞きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "delegate",
+          "label": "後輩が決める範囲を残し、先輩の案にも反対する",
+          "response_lines": [
+            {
+              "speaker_id": "C01",
+              "text": "連絡の順番は今の部員で決めて、相談したい所を先輩に聞く形にしたいです",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            },
+            {
+              "speaker_id": "C02",
+              "text": "分かった。任せると言いながら確認し続けるところだった。ひよりさんの案から聞こう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C02_F_key",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold_plan",
+          "label": "今回は先輩の案を預かり、議論を見送る",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "じゃあ、これは決定にしないでおこう。私が全部引き受ける約束にも、まだしないね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C02_F_key",
+              "value": false
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_F_03"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_F_03",
+      "owner_id": "C02",
+      "title": "元主将同士の連絡",
+      "type": "friendship",
+      "window": {
+        "start": "Y1-11-01",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_F_02",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "flag.C02_F_key",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r31"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪が茜との通話をつなぐと、先に相手から相談が始まった。夕凪で話すべきことを抱え込んでいた、と茜は自分で区切りを付ける。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "澪に聞く前に、結衣にも聞かなきゃね。今、口にして気づいた",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "私も、ひよりさんの返事を待つ練習中。卒業してから全部口を出す友達にはなりたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "困った時に案を持ち寄る相手でいましょう。決める人の代わりにはならずに",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "いいね。自分の学校の内緒の作戦は持ち寄らないけど、相談の失敗なら話せる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は笑って、次は自分の失敗から話すと言った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "promise",
+          "label": "卒業後も、頼まれた相談と自分の近況を持ち寄る",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "約束しよう。部の報告だけで終わったら、私から高瀬くん自身の話も聞くね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "friendship",
+              "owner_id": "C02",
+              "value": "promised"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "hold",
+          "label": "続け方はまだ約束せずにおく",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "分かった。続くと決めつけて、予定を埋めないようにするね",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": [
+          "EV_C02_F_04"
+        ]
+      }
+    },
+    {
+      "event_id": "EV_C02_F_04",
+      "owner_id": "C02",
+      "title": "先生にも頼む",
+      "type": "friendship",
+      "window": {
+        "start": "Y2-01-10",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_F_03",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C02"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "all": [
+              {
+                "fact": "relation.C02.friendship_status",
+                "op": "eq",
+                "value": "promised"
+              },
+              {
+                "fact": "completed.EV_C02_COMMON_06",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C26"
+      ],
+      "relationship_ids": [
+        "r29"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "引き継ぎの相談で、真琴が学校への説明まで澪の用紙に書きかけた。澪がその欄を指さす。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "そこは先生にお願いしたいです。私たちは、部員の希望をまとめて渡します",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "そうね。私も、頼み慣れた相手に集めてしまった。学校との話は私が引き受ける",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺が説明を急いだ時は、先輩にも指摘してほしいです。卒業した後でも",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "もちろん。私が後輩の分まで答えていたら、高瀬くんからも言って",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は自分の担当にだけ印を付けた。空いた欄を見ても、もう慌てて名前を足さなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [
+        {
+          "op": "growth",
+          "owner_id": "C02",
+          "value": "reached"
+        }
+      ],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C02_RECONSIDER",
+      "owner_id": "C02",
+      "title": "相談相手として話し直す",
+      "type": "message",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-12-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "major",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C02"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "fact": "flag.C02_reconsider_requested",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は一毅の連絡を読んでから、自分の考えを話す時間を取った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "友達として話し直したい、という希望は聞いたよ。今までの返事をなかったことにはしないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "はい。先輩がどうしたいかも聞いて、改めて約束を作りたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "友情の話は、その相談から始めよう。前の約束を、そのまま移すことはできないから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "consent",
+          "label": "二人で同意して、友達としての約束を作り直す",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "私も同意する。相談相手として、反対意見も言えるかをまた確かめよう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [
+            {
+              "op": "reconsider",
+              "owner_id": "C02"
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        },
+        {
+          "choice_id": "wait",
+          "label": "今日は関係を変える結論を出さない",
+          "response_lines": [
+            {
+              "speaker_id": "C02",
+              "text": "うん。決めたことにして先へ進めるのはやめておこう",
+              "expression_id": "placeholder",
+              "background_id": "BG_CODE_GYM"
+            }
+          ],
+          "effects": [],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": "前の選択と、信頼60・好意40を確認してください。"
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C02_END_R",
+      "owner_id": "C02",
+      "title": "私から誘う春",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C02"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C02_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C02_R_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C02.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C02.romance_status",
+                    "op": "eq",
+                    "value": "accepted"
+                  },
+                  {
+                    "fact": "completed.EV_C02_GRADUATION_01",
+                    "op": "eq",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "卒業した澪からの連絡には、部の資料が付いていなかった。歩きたい道と、会える時刻、それから一毅の都合を尋ねる文がある。一毅は自分の予定を確認して返事を送った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "待ち合わせに来た澪は細いヘアピンを直し、いつものように部の近況を尋ねかけて笑った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "今日は、君が何をしていたかから聞きたい。主将への報告は、もう受け取らなくていいから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "新しい練習案を考えていました。けれど、先に自分の予定も入れました。先輩に言われたことを、忘れないように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "言った私も、まだ忘れるよ。手伝えると言いかけて、手帳を見ることがある",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人はゆっくり歩いた。澪の返事が途切れた時、一毅は相談への答えを探す癖を抑えた。澪も、彼が黙る理由を先に決めなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "推薦した時、部のために力を貸してほしかった。それは本当。でも今、こうして会いたいのは私の希望だよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、御影先輩といたいです。役に立てることを探してから連絡するのは、少しずつやめたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "じゃあ、今日は寄り道を頼もうかな。もう少し一緒に歩きたい",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がうなずくと、澪は先に道を指した。かつて全員の都合をそろえるために開いていた手帳は、鞄の中にある。次の予定を決める時に、二人で取り出せばよかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺からも、また誘っていいですか",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "もちろん。断る日があったら、別の日に会いたいかも、ちゃんと言うね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "会えない日まで二人の失敗に数える必要はなかった。卒業後の生活も、進路の準備も、それぞれが話して初めて相手に伝わる。澪は途中の店先で足を止め、一毅の顔を見てから行きたいと言った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "主将の決定ではありません。私の希望です",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "分かっています。俺も、入ってみたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "冗談の説明が今度は間に合った。二人は笑い、同じ入口へ並んで向かった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "career",
+          "variants": [
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "study"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は進学。何を学びたいか、部を離れた自分の言葉でも説明できるように調べている",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "competition"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は競技を続けること。主将として皆を連れていく話とは分けて、私の練習の場を探したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "work"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は仕事をする道。必要な準備を先生と相談している。部の手伝いで決まる話ではないから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "undecided"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "進路はまだ考えている。未定のまま話してもいいと言ってもらえて、調べたいことを一つずつ書けた",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C02_R_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C02_END_R_OPEN",
+      "owner_id": "C02",
+      "title": "言えなかった希望",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C02"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "romance"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C02_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C02_R_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C02.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C02.romance_status",
+                      "op": "eq",
+                      "value": "accepted"
+                    },
+                    {
+                      "fact": "completed.EV_C02_GRADUATION_01",
+                      "op": "eq",
+                      "value": true
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末、澪は引き継ぎの紙を読み返し、まだ一毅に話せていない希望があると連絡してきた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "仕事は渡せても、自分のことを話すのは難しいね。言いかけたままの話を、終わったことにはしたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、先輩の返事を分かったつもりにした所がありました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "今日は、そのことを伝えておくね。次にどう話すかは、改めて二人で決めよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "交わしていない約束を、卒業の勢いで付け足すことはしなかった。一毅は返事を送り、澪からの言葉を読み直した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C02_R_OPEN",
+      "success": false
+    },
+    {
+      "event_id": "EV_C02_END_F",
+      "owner_id": "C02",
+      "title": "返事を待てる相棒",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-25",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 100,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C02"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "all": [
+                  {
+                    "fact": "completed.EV_C02_COMMON_06",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "completed.EV_C02_F_04",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C02.growth_status",
+                    "op": "eq",
+                    "value": "reached"
+                  },
+                  {
+                    "fact": "relation.C02.friendship_status",
+                    "op": "eq",
+                    "value": "promised"
+                  },
+                  {
+                    "fact": "completed.EV_C02_GRADUATION_01",
+                    "op": "eq",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [
+        "r14",
+        "r01"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新年度の相談メモが届くと、澪は卒業前の資料を全部送り直しかけた。けれど、ひよりからの質問は一つだけだった。澪は必要なページを探し、自分の説明で分かるか、一毅にも読んでもらった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "前なら、聞かれていない所まで直していたと思う。今の部員が決める分まで",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "この答えなら、続きを自分たちで考えられます。俺にも反対意見があったので、別に書きました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は一毅の文章を読み、納得できない所へ質問を返した。二人の案が同じになるまで待たず、違う案としてひよりへ渡す。ひよりからは、部員に聞いて決めると返事が来た。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "頼られたら、すぐ一つにまとめたくなるね。高瀬くんが止めてくれて助かった",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、先輩の答えを正解にしてしまいそうでした。選手の返事を待つのは、まだ練習中です",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の向こうで、澪が自分の手帳を開く音がした。後輩の予定を確認するためではなく、次に話せる日を探しているのだと澪が付け足す。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "次は私の近況も聞いて。めぐみと琴子には話したけれど、君にも相談したいことがある",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "聞きます。俺の方も、うまく説明できなかった話を持っていきます",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "それなら、議事録は結論だけにしないでね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は春に書いたメモを取り出した。澪が彼を推薦した理由と、最初に反対した練習案が残っている。あの反対を聞けたからこそ、今も彼女の返事を求められると思った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "意見が違う所も残しましょう。後から確かめられるように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。私が抱え込みそうな時も、遠慮しないで。卒業したからって、急に何でもできるわけじゃないから",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は次の相談を約束し、それぞれの用事に戻った。部の連絡は今の部員が進める。澪には、自分の迷いを持って会える相棒が残った。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "career",
+          "variants": [
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "study"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は進学。何を学びたいか、部を離れた自分の言葉でも説明できるように調べている",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "competition"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は競技を続けること。主将として皆を連れていく話とは分けて、私の練習の場を探したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "work"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は仕事をする道。必要な準備を先生と相談している。部の手伝いで決まる話ではないから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "undecided"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "進路はまだ考えている。未定のまま話してもいいと言ってもらえて、調べたいことを一つずつ書けた",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C02_F_SUCCESS",
+      "success": true
+    },
+    {
+      "event_id": "EV_C02_END_F_OPEN",
+      "owner_id": "C02",
+      "title": "言えなかった希望",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 90,
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "fact": "route.owner",
+                "op": "eq",
+                "value": "C02"
+              },
+              {
+                "fact": "route.mode",
+                "op": "eq",
+                "value": "friendship"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "fact": "completed.EV_C02_COMMON_06",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "completed.EV_C02_F_04",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "fact": "relation.C02.growth_status",
+                      "op": "eq",
+                      "value": "reached"
+                    },
+                    {
+                      "fact": "relation.C02.friendship_status",
+                      "op": "eq",
+                      "value": "promised"
+                    },
+                    {
+                      "fact": "completed.EV_C02_GRADUATION_01",
+                      "op": "eq",
+                      "value": true
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末、澪は引き継ぎの紙を読み返し、まだ一毅に話せていない希望があると連絡してきた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "仕事は渡せても、自分のことを話すのは難しいね。言いかけたままの話を、終わったことにはしたくない",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、先輩の返事を分かったつもりにした所がありました",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "今日は、そのことを伝えておくね。次にどう話すかは、改めて二人で決めよう",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "交わしていない約束を、卒業の勢いで付け足すことはしなかった。一毅は返事を送り、澪からの言葉を読み直した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "T",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の夏は県上位に届かなかった。皆を全国へ連れていきたかった気持ちも、できなかったことも、引き継ぎに残したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩一人に理由を預けず、部の練習と起用を確かめます",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風は県上位まで進んだ。全国の枠へ届かなかった所を、次の主将一人に任せないで考えたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は部員から聞いた意見の欄を指で確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.T",
+                "op": "eq",
+                "value": "T3"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "汐風の全国優勝を誇りに思う。私が全部背負った結果、という説明にはしたくない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "一人ずつの判断と準備も、記録に残しましょう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "P",
+          "variants": [
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P0"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は個人の目標欄を閉じずに残した。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P1"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦で実戦一勝の目標は満たした。県ベスト8には届かなかったけれど、私の成果として話したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "澪は団体の記録とは別のページに印を付けた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "summer.P.C02",
+                "op": "eq",
+                "value": "P2"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦は実戦一勝と県ベスト8の目標を満たした。自分のために喜ぶ時間もあってよかったんだね",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                },
+                {
+                  "speaker_id": "C01",
+                  "text": "先輩が望んでいたこととして、聞かせてください",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "夏の個人戦には出ていない。練習や仲間との相談の記録を、打っていない試合の話に変えずに残そう",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "不戦で進んだ記録だね。実際に打った回数とは分けておきたい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C02",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "棄権した記録も残そう。休む判断を、普通に打って負けた試合の話に変えないで",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "NARRATOR",
+                  "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_C02_F_OPEN",
+      "success": false
+    },
+    {
+      "event_id": "EV_C02_CAREER_01",
+      "owner_id": "C02",
+      "title": "主将欄のない用紙",
+      "type": "message",
+      "window": {
+        "start": "Y1-10-02",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 45,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_COMMON_05",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "student.C02.status",
+            "op": "in",
+            "value": [
+              "retired",
+              "graduated"
+            ]
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C26"
+      ],
+      "relationship_ids": [
+        "r29"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "進路相談の用紙を前に、澪は部の予定帳を鞄へしまった。真琴は空いた机に、本人が書いた希望だけを置く。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "部の引き継ぎとは分けて話しましょう。御影さんが次に何をしたいか、聞かせて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "部が困らない道から選ぼうとしていました。引退しても、その考え方が残っていて",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺が希望を決めることはできません。話を整理する相手にはなりたいです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。これから調べることも、自分の用事として頼んでみる",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は用紙の上に自分の名前を書いた。まだ決めていない欄も、部の仕事で埋めなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "career",
+          "variants": [
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "study"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は進学。何を学びたいか、部を離れた自分の言葉でも説明できるように調べている",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "competition"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は競技を続けること。主将として皆を連れていく話とは分けて、私の練習の場を探したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "work"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は仕事をする道。必要な準備を先生と相談している。部の手伝いで決まる話ではないから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "undecided"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "進路はまだ考えている。未定のまま話してもいいと言ってもらえて、調べたいことを一つずつ書けた",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C02_GRADUATION_01",
+      "owner_id": "C02",
+      "title": "鍵を返した後で",
+      "type": "message",
+      "window": {
+        "start": "Y2-03-02",
+        "end": "Y2-03-30",
+        "on_expire": "reschedule_equivalent"
+      },
+      "slot": "major",
+      "priority": 45,
+      "requires": {
+        "all": [
+          {
+            "fact": "completed.EV_C02_CAREER_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "completed.EV_C02_COMMON_06",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "student.C02.status",
+            "op": "eq",
+            "value": "graduated"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C02"
+      ],
+      "relationship_ids": [
+        "r13",
+        "r16"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "卒業後、澪から部の鍵を返した日の話が届いた。引き継ぎの質問にはひよりが返事をしており、澪が代わりに答える用事はなかった。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "鍵を返したら、鞄が少し軽くなった。慣れた重さだったんだね",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "これから連絡する理由は、部の用事だけじゃないです",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "うん。今日は私の方から話したかった。めぐみと琴子にも、そう言って連絡したよ",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "澪は次の予定を一つ伝え、返事を急がなくていいと添えた。卒業しても続けたい会話を、自分から選んで送ってきた。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group": "career",
+          "variants": [
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "study"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は進学。何を学びたいか、部を離れた自分の言葉でも説明できるように調べている",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "competition"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は競技を続けること。主将として皆を連れていく話とは分けて、私の練習の場を探したい",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "work"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "今の希望は仕事をする道。必要な準備を先生と相談している。部の手伝いで決まる話ではないから",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "student.C02.career",
+                "op": "eq",
+                "value": "undecided"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C02",
+                  "text": "進路はまだ考えている。未定のまま話してもいいと言ってもらえて、調べたいことを一つずつ書けた",
+                  "expression_id": "placeholder",
+                  "background_id": "BG_CODE_GYM"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      }
+    }
+  ]
+}

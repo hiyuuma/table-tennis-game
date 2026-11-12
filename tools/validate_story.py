@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M2 authored content contract. This is not a reachability test."""
+"""Authored content contract. This is not a reachability test."""
 from pathlib import Path
 import hashlib
 import json
@@ -11,7 +11,9 @@ def read(path):
     return json.loads((ROOT / path).read_text())
 
 def main():
-    people = {x['id'] for x in read('data/characters.json')['items']}
+    owners = read('data/annual_rules.json')['items'][0]['owners']
+    profiles = {x['id']:x for x in read('data/characters.json')['items']}
+    people = set(profiles)
     relations = {x['id'] for x in read('data/relationships.json')['items']}
     days = {x['id'] for x in read('game/content/master/calendar.json')['items']}
     assets = {x['id'] for x in read('game/assets/ASSET_MANIFEST.json')['items']}
@@ -32,7 +34,7 @@ def main():
         else:
             require(c.get('op') in ['eq','ne','gte','lte','in','exists'], 'unknown operator ' + str(c))
             fact = c.get('fact', '')
-            require(bool(re.fullmatch(r'(completed\.EV_[A-Z0-9_]+|flag\.[A-Za-z0-9_]+|relation\.C\d{2}\.(bond|trust|affection|growth_status|romance_status|friendship_status)|skill\.C\d{2}\.(learned|skill_task)|route\.(owner|mode)|summer\.(T|frozen|P\.C\d{2})|year\.[a-z_]+|entry\.C\d{2}|school\.SCH_A_qualified)', fact)), 'unknown fact ' + fact)
+            require(bool(re.fullmatch(r'(completed\.EV_[A-Z0-9_]+|flag\.[A-Za-z0-9_]+|relation\.C\d{2}\.(bond|trust|affection|growth_status|romance_status|friendship_status)|skill\.C\d{2}\.(learned|skill_task)|route\.(owner|mode)|summer\.(T|frozen|P\.C\d{2})|year\.[a-z_]+|student\.C\d{2}\.(status|career|career_stage|interaction)|entry\.C\d{2}|school\.SCH_A_qualified)', fact)), 'unknown fact ' + fact)
             if fact.startswith('completed.'): require(fact[10:] in events, 'missing predecessor ' + fact)
     def lines(items, eid):
         require(bool(items), 'empty text ' + eid)
@@ -44,7 +46,7 @@ def main():
     def effects(items):
         for effect in items:
             require(effect['op'] in ['relationship','flag','growth','romance','friendship','skill_task','learn','reconsider'], 'effect allowlist ' + str(effect))
-            if effect['op'] != 'flag': require(effect.get('owner_id') in ['C05','C14','C24'], 'effect owner')
+            if effect['op'] != 'flag': require(effect.get('owner_id') in owners, 'effect owner')
     counts = {}
     for eid,e in events.items():
         require(e['content_status'] == 'integrated', 'status ' + eid)
@@ -63,12 +65,20 @@ def main():
         for nxt in e['completion']['next_candidates']: require(nxt in events, 'dangling next ' + eid)
         require(e['completion'].get('mark_completed', eid) == eid and not e['completion']['repeatable'], 'completion ' + eid)
         counts[eid] = sum(len(l['text']) for l in e['lines'])
-    for owner in ['C05','C14','C24']:
+    for owner in owners:
         for kind,n in [('COMMON',6),('R',4),('F',4),('SKILL',2)]:
             for i in range(1,n+1): require(f'EV_{owner}_{kind}_{i:02}' in events, 'missing design unit')
         r,f = events[f'EV_{owner}_END_R'],events[f'EV_{owner}_END_F']
         require(r['lines'] != f['lines'], 'friendship ending must be independent')
         require(events[f'EV_{owner}_R_02']['choices'] != events[f'EV_{owner}_F_02']['choices'], 'important choice must be independent')
+        if owner in ['C02','C03','C04','C06','C07','C08']:
+            used = {rid for e in events.values() if e['owner_id']==owner for rid in e['relationship_ids']}
+            require(set(profiles[owner]['relationship_ids']) <= used, 'missing original relationship ' + owner)
+    require({e['owner_id'] for e in events.values() if e['owner_id']} == set(owners), 'selectable owners match authored files')
+    expected = 1 + 21*len(owners) + 2*len(set(owners) & {'C02','C03','C04'})
+    require(len(events) == expected, 'authored event count')
+    for owner in set(owners) & {'C02','C03','C04'}:
+        for key in ['CAREER_01','GRADUATION_01']: require(f'EV_{owner}_{key}' in events, 'senior chapter')
     # Predecessor references must have no cycles.
     visiting, done = set(), set()
     def predecessors(value):
@@ -88,8 +98,8 @@ def main():
         visiting.remove(eid); done.add(eid)
     for eid in events: visit(eid)
     ledger = read('reports/content_ledger.json')['routes']
-    require(len(ledger) == 48 and sum(x['status']=='integrated' for x in ledger) == 6, '48 ledger / six integrated')
-    result = {'status':'FAIL' if errors else 'PASS','scope':'content/reference/schema checks, not playthroughs','event_count':len(events),'integrated_routes':6,'remaining_outline_routes':42,'files':files,'base_text_characters':counts,'relationship_ids_used':sorted(set(r for e in events.values() for r in e['relationship_ids'])),'errors':errors}
+    require(len(ledger) == 48 and sum(x['status']=='integrated' for x in ledger) == 2*len(owners), '48 ledger / authored owners')
+    result = {'status':'FAIL' if errors else 'PASS','scope':'content/reference/schema checks, not playthroughs','event_count':len(events),'integrated_routes':2*len(owners),'remaining_outline_routes':48-2*len(owners),'files':files,'base_text_characters':counts,'relationship_ids_used':sorted(set(r for e in events.values() for r in e['relationship_ids'])),'errors':errors}
     (ROOT/'reports/story_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(result['status'],len(events),'events;',len(errors),'errors')
     for error in errors: print(error)

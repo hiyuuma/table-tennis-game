@@ -36,7 +36,7 @@ def main():
             for key in ['p1','p2']: require(profile[key]['metric'] in ['wins','games','prefecture_rank','national_rank','national_entry'] and profile[key]['threshold']>0,profile['id']+': predicate')
     annual=load('annual_rules')[0]
     require(set(annual['evaluation_owners'])==owners,'summer/year scope')
-    require(annual['owners']==['C05','C14','C24'],'only authored M2 routes selectable')
+    require(set(annual['owners'])=={p.stem for p in (ROOT/'game/content/story').glob('C*.json')},'only authored routes selectable')
     schools=load('schools')
     require({x['id'] for x in annual['schools']} == {x['id'] for x in schools},'six annual schools')
     support=load('support_players')
@@ -46,7 +46,7 @@ def main():
     require(annual['schools'][0]['region_id']==annual['schools'][1]['region_id']=='HYOGO','single shared prefecture')
     require(len({x['region_id'] for x in annual['schools']})==5,'five regions')
     require(set(annual['seniors'])=={'C02','C03','C04','C16'},'four seniors')
-    report={'status':'FAIL' if errors else 'PASS','errors':errors,'runtime_skills':len(skills),'runtime_objectives':len(objectives),'annual_schools':6,'authored_routes':6,'not_authored_routes':42,'source_hashes':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'data').glob('*.json'))}}
+    report={'status':'FAIL' if errors else 'PASS','errors':errors,'runtime_skills':len(skills),'runtime_objectives':len(objectives),'annual_schools':6,'authored_routes':2*len(annual['owners']),'not_authored_routes':48-2*len(annual['owners']),'source_hashes':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'data').glob('*.json'))}}
     (ROOT/'reports/m3_data_validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(report['status'],'M3 runtime references;',len(errors),'errors')
     return bool(errors)

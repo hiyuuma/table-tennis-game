@@ -1,0 +1,490 @@
+{
+  "content_version": "b0cf020e00509e680ac7f928655f47e89286a8cfdd27d3828f4554f6a60a5d35",
+  "method": "calendar_commands_only; new Session, public commands, save/read only",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "interest",
+          "date": "Y1-05-01",
+          "event_id": "EV_C03_COMMON_04",
+          "text": "練習以外の先輩のことも知りたい"
+        },
+        {
+          "choice_id": "respect",
+          "date": "Y1-09-10",
+          "event_id": "EV_C03_R_02",
+          "text": "競技継続の希望と、二人の会い方を分けて相談する"
+        },
+        {
+          "choice_id": "confess",
+          "date": "Y1-11-01",
+          "event_id": "EV_C03_R_03",
+          "text": "芦屋先輩が好きです。恋人として付き合いたい"
+        }
+      ],
+      "command_count": 1777,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C03_END_R",
+        "id": "EN_C03_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C03",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT03_R.json",
+      "manuscript_sha256": "78c4fd33b12d51cc8d7107b3893599ceb514224fee59ebd37855f5ca69169ac7",
+      "read_lines": 129,
+      "route_id": "RT03_R",
+      "status": "PASS"
+    },
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C03_COMMON_04",
+          "text": "遠慮なく意見を言える競技仲間でいたい"
+        },
+        {
+          "choice_id": "show_revisions",
+          "date": "Y1-09-10",
+          "event_id": "EV_C03_F_02",
+          "text": "修正前と後を両方載せ、質問を受ける"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C03_F_03",
+          "text": "卒業後も練習と説明の記録を送り合う"
+        }
+      ],
+      "command_count": 1775,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C03_END_F",
+        "id": "EN_C03_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C03",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT03_F.json",
+      "manuscript_sha256": "78c4fd33b12d51cc8d7107b3893599ceb514224fee59ebd37855f5ca69169ac7",
+      "read_lines": 128,
+      "route_id": "RT03_F",
+      "status": "PASS"
+    }
+  ],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C03_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "進路の情報を集めているめぐみが、一毅に一枚の紙を見せた。希望の欄と、そのために確かめることが分かれている。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "大学でも卓球を続けたい。その希望を話すと、絶対うまくいくよって返事をもらう。でも、まだ分からないことが多い"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺にも合否は分かりません。先輩が今、何を確かめたいかは聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "会う時間が減るかもしれない。その時、応援するって言ったから我慢しなきゃ、とは思いたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは紙を置いた。競技を続ける希望も、一毅と話したい気持ちも、本人の声で並べられていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "寂しかったらそう言って。その上で、私の希望を聞いてほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "汐風が全国へ進んだ記録はうれしい。優勝まで届かなかったことも、団体の課題として残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみはチームへの感想を、個人の紙とは別に書いた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "夏の個人戦は県ベスト4と全国ベスト16の目標を満たした。進路の相談に使える成果として、自分で説明したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "大会の成果と、これからの希望を一緒に整理しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは夏の個人戦の実対戦と順位を読み分けた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1311965,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_R:lines",
+      "sha256": "6ab0b90574180c87bab3a3e57b23774ad49004e3e674f9bf18c64d5146629195",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C03_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "進路の情報を集めているめぐみが、一毅に一枚の紙を見せた。希望の欄と、そのために確かめることが分かれている。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "大学でも卓球を続けたい。その希望を話すと、絶対うまくいくよって返事をもらう。でも、まだ分からないことが多い"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺にも合否は分かりません。先輩が今、何を確かめたいかは聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "会う時間が減るかもしれない。その時、応援するって言ったから我慢しなきゃ、とは思いたくない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは紙を置いた。競技を続ける希望も、一毅と話したい気持ちも、本人の声で並べられていた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "寂しかったらそう言って。その上で、私の希望を聞いてほしい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "汐風が全国へ進んだ記録はうれしい。優勝まで届かなかったことも、団体の課題として残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみはチームへの感想を、個人の紙とは別に書いた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "夏の個人戦は県ベスト4と全国ベスト16の目標を満たした。進路の相談に使える成果として、自分で説明したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "大会の成果と、これからの希望を一緒に整理しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは夏の個人戦の実対戦と順位を読み分けた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1312286,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_R:choices",
+      "sha256": "d098be91ffc661656e99aa8d731749177c5c1a60355e4e7700906cd56c4e6e41",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "respect",
+        "event_id": "EV_C03_R_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "応援したいです。会いたい気持ちも伝えます。予定が分かったら、二人で話しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "それなら頼める。進路を決めてもらうために、この紙を見せたわけじゃないから"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1310445,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_R:response",
+      "sha256": "4e596f4441e1dd835f56ccd2faaddd8b6a5360675eac91015da83e8c00a8061e",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2705837,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT03_R:year_complete",
+      "sha256": "cceca650ceb6ad1f1f20163da4497ec490864818c61d4fc20012140c15ca8e74",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C03_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "後輩向けの練習資料を作る相談で、めぐみはうまくできた説明だけを並べた。一毅が、修正前の紙はどうするかと尋ねる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "私ができなかった説明を見せると、後輩を迷わせるかと思った"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "何が分かりにくかったかもあると、質問しやすい気がします。でも、先輩が見せたくない所は聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "努力してきたと言っておいて、基本で止まった記録を出すのは怖い。でも、そこから直したんだよね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは破棄するつもりだった紙を取り戻した。成功の証拠にするかどうかとは別に、誰かの練習で使える形を考え始める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "私の失敗も、高瀬くんの説明不足も、二人の名前で載せる？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "汐風が全国へ進んだ記録はうれしい。優勝まで届かなかったことも、団体の課題として残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみはチームへの感想を、個人の紙とは別に書いた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "夏の個人戦は県ベスト4と全国ベスト16の目標を満たした。進路の相談に使える成果として、自分で説明したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "大会の成果と、これからの希望を一緒に整理しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは夏の個人戦の実対戦と順位を読み分けた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1312060,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_F:lines",
+      "sha256": "6e3380db969745bc6ee0718dab5bee3b686968ed4a3b66690e8783a0c23fab49",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C03_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "後輩向けの練習資料を作る相談で、めぐみはうまくできた説明だけを並べた。一毅が、修正前の紙はどうするかと尋ねる。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "私ができなかった説明を見せると、後輩を迷わせるかと思った"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "何が分かりにくかったかもあると、質問しやすい気がします。でも、先輩が見せたくない所は聞きたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "努力してきたと言っておいて、基本で止まった記録を出すのは怖い。でも、そこから直したんだよね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは破棄するつもりだった紙を取り戻した。成功の証拠にするかどうかとは別に、誰かの練習で使える形を考え始める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "私の失敗も、高瀬くんの説明不足も、二人の名前で載せる？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "汐風が全国へ進んだ記録はうれしい。優勝まで届かなかったことも、団体の課題として残したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみはチームへの感想を、個人の紙とは別に書いた。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "夏の個人戦は県ベスト4と全国ベスト16の目標を満たした。進路の相談に使える成果として、自分で説明したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "大会の成果と、これからの希望を一緒に整理しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "めぐみは夏の個人戦の実対戦と順位を読み分けた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1312381,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_F:choices",
+      "sha256": "a96f8050c9d06c933c1a6c6082fa72d213075e7173118ad1b46973590fd3de38",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "show_revisions",
+        "event_id": "EV_C03_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "二人で説明しましょう。失敗の理由がまだ分からない所は、分からないと書きます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C03",
+            "text": "それなら出せる。私だけが教える側の顔をしていなくて済む"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1310505,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT03_F:response",
+      "sha256": "2993ff929c44209cc2e2e9be34f45a8171731f245721f368955f6075a3b8316e",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2705675,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT03_F:year_complete",
+      "sha256": "bccfa7b6c4caefe02995463d9a7250d8324c09b218a0c778be97bf57e2bbe363",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "scope": "preparation",
+  "command": [
+    "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "game",
+    "--script",
+    "res://tests/capture_m4.gd",
+    "--",
+    "--prepare-only"
+  ],
+  "exit_code": 1,
+  "log": "reports/capture_m4_preparation.log"
+}

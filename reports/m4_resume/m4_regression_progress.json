@@ -1,0 +1,26 @@
+{
+  "status": "RUNNING",
+  "updated_utc": "2026-11-12T03:42:28.155687+00:00",
+  "command": "python3 tools/run_checks.py",
+  "passed_stages_observed": [
+    "input_validation_run",
+    "data_sync_check",
+    "content_ledger",
+    "story_validation",
+    "m3_data_validation",
+    "m3_text_binding",
+    "godot_import",
+    "m1_tests",
+    "ui_tests",
+    "m2_tests",
+    "m3_tests"
+  ],
+  "current_stage": "m4_tests",
+  "remaining": [
+    "m4_tests",
+    "m4_evidence",
+    "m4_capture_preparation",
+    "m3_capture_preparation"
+  ],
+  "note": "Progress only; final gate is reports/checks.json after this run finishes. All six individual manuscripts, reviews and R/F years already complete."
+}

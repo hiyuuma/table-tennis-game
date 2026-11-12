@@ -1,0 +1,269 @@
+{
+  "content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C02_COMMON_04",
+          "text": "仕事が終わっても相談し合える友達でいたい"
+        },
+        {
+          "choice_id": "delegate",
+          "date": "Y1-09-10",
+          "event_id": "EV_C02_F_02",
+          "text": "後輩が決める範囲を残し、先輩の案にも反対する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C02_F_03",
+          "text": "卒業後も、頼まれた相談と自分の近況を持ち寄る"
+        }
+      ],
+      "command_count": 1800.0,
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C02_END_F",
+        "id": "EN_C02_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C02",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT02_F.json",
+      "manuscript_sha256": "53cae3b3a085385ec0e4854b3697dde0e95b726a0e6d4bee81c0c33cca2ce537",
+      "read_lines": 131,
+      "reuse": "existing current-content full calendar; actual final-chapter save replayed to year end",
+      "route_id": "RT02_F",
+      "status": "FAIL"
+    }
+  ],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C02_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "引き継ぎの説明を読んだひよりが、澪に一枚の紙を返した。「困ったら主将が全部確認する」と書かれている。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "ここは、一人ではできないと思います。担当を決めてもいいですか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私もできていなかった。引き継ぎの中に、無理をしたやり方まで入れてしまったね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "先輩が卒業した後に、誰が決めるかも話しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私がずっと確認を受ける案なら、安心だと思っていた。でも、二人はどう思う？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は相談のメモを開いた。かつて消された反対意見の欄を、澪が自分から指で示す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "ここへ書いて。友達としてでも、違うと思った所は聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "澪は個人の目標欄を閉じずに残した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1256350.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_C02_playthroughs.json",
+      "route": "RT02_F:lines",
+      "sha256": "58ad06f54ff0730846ad7c40c9a82c9fb10aaee237879908f430ed8c8c6027d2",
+      "source_content_version": "0f6483b74c8df7c8cf955bd011472a0e50863e80d8a77be7f6ddaa4185f8e3f6",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C02_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "引き継ぎの説明を読んだひよりが、澪に一枚の紙を返した。「困ったら主将が全部確認する」と書かれている。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "ここは、一人ではできないと思います。担当を決めてもいいですか"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私もできていなかった。引き継ぎの中に、無理をしたやり方まで入れてしまったね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "先輩が卒業した後に、誰が決めるかも話しましょう"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私がずっと確認を受ける案なら、安心だと思っていた。でも、二人はどう思う？"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "一毅は相談のメモを開いた。かつて消された反対意見の欄を、澪が自分から指で示す。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "ここへ書いて。友達としてでも、違うと思った所は聞きたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "汐風が全国へ進んだことはうれしい。優勝へ届かなかった所も、出場だけで済ませずに話したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "澪はチームの記録を開き、後輩に伝えたいことを選んだ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "私の夏の個人戦は、実戦一勝の目標に届いていない。主将の仕事を理由に、私の望みを消したくはない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "澪は個人の目標欄を閉じずに残した。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "二人は夏の公式個人戦の順位と実対戦の記録を確かめた。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1256700.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_C02_playthroughs.json",
+      "route": "RT02_F:choices",
+      "sha256": "0f7240fb6cb73d13c701f67f248abe64f9b735d89eb778978c25adeb3aec41e1",
+      "source_content_version": "0f6483b74c8df7c8cf955bd011472a0e50863e80d8a77be7f6ddaa4185f8e3f6",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "delegate",
+        "event_id": "EV_C02_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "連絡の順番は今の部員で決めて、相談したい所を先輩に聞く形にしたいです"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C02",
+            "text": "分かった。任せると言いながら確認し続けるところだった。ひよりさんの案から聞こう"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1254821.0,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "reused_from": "reports/m4_C02_playthroughs.json",
+      "route": "RT02_F:response",
+      "sha256": "cc96be3b3f3ba5f6a3298ad1bcf054592c62d53db36a815c97aebe5e99350b64",
+      "source_content_version": "0f6483b74c8df7c8cf955bd011472a0e50863e80d8a77be7f6ddaa4185f8e3f6",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2605349,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT02_F:year_complete",
+      "sha256": "9c460139d5f139d170ac71ed6065beadad318baffec4663747fe3cbea4f1b44c",
+      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Persisted route result; each reused save retains its original content version"
+}

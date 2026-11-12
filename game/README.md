@@ -1,11 +1,11 @@
-# M3実装とAPI
+# M4-1の本文統合と既存API
 
-Godot 4.7.2 / GDScript / Compatibility、ゲーム0.3.0。起動と画面操作は `../release/README.md`。24名のシステムを実装し、本文はM2のC05・C14・C24の6系統を維持する。残る21名42系統の本文はM4で制作する。
+Godot 4.7.2 / GDScript / Compatibility、ゲーム0.3.0。起動と画面操作は `../release/README.md`。M3の24名のシステムを使い、M2のC05・C14・C24にC02・C03・C04・C06・C07・C08を追加。本文は9名18系統・196イベント。残る15名30系統は未制作。
 
 | 境界 | ファイル | 責任 |
 |---|---|---|
 | 入力 | `../data/`、`../tools/sync_data.py` | JSONとハッシュを生成。masterを手で編集しない |
-| 本文 | `content/story/{C05,C14,C24,team}.json` | M2の64イベントの正本。話者ID・条件・選択・許可済み効果 |
+| 本文 | `content/story/Cxx.json`、`team.json` | 196イベントの正本。話者ID・条件・選択・許可済み効果。M2の64イベントは保持 |
 | マスター | `src/infrastructure/master_data.gd` | ID結合・索引・コンテンツ版 |
 | 状態・コマンド | `src/domain/game_state.gd`、`src/application/game_session.gd` | G・奥義課題・交際・T/Pを分離。revision・ID・日付を検査し、複製へ原子的に適用 |
 | 日次・育成 | `daily_resolver.gd`、`training_resolver.gd` | 主人公行動と練習の独立入力、小数成長、疲労、日次の重複排除 |
@@ -43,7 +43,7 @@ plan_actions → plan_training → resolve_day → daily_result → next_day
 | `career` | `{owner_id:ID,choice:"study"/"competition"/"work"/"undecided"}`。高3の10/1〜卒業前の朝に希望を記録 |
 | `skip_read` | 既読と同じevent/stage/choice/本文だけを進める。選択肢と未読の結果差分では拒否 |
 
-M2のselect_route、request_friendship、advance_event、choose_event、defer_event、skill、personal_entry、support_attendanceは継続する。主要ルートの解禁は本文のある3名に限る。既存のpersonal_entryは桜の個人登録と同期する。
+M2のselect_route、request_friendship、advance_event、choose_event、defer_event、skill、personal_entry、support_attendanceは継続する。主要ルートの解禁は本文のある9名に限る。既存のpersonal_entryは桜の個人登録と同期する。
 
 ## 年間と評価
 
@@ -55,7 +55,7 @@ Tは汐風団体だけを参照する。Pは `objective_runtime.json` の本人�
 
 奥義の正本は `skill_runtime.json`。CP2・1対戦1回・1〜3得点の効果、能力補正合計20%上限を維持する。団体の支援奥義はマネージャー合計1回。C25は準備済みのゲーム間に基礎休息4へ20%を加え、最大4.8の疲労を回復する。他校の発動は所属校AIが判断する。恋愛感情・起用判断・技術指導は別状態。
 
-高3のC02・C03・C04・C16は引退後に公式戦から外れる。進路未定でも年度を終えられる。引退後は相談、卒業後は年度末まで連絡でき、個別の卒業本文はM4で追加する。
+高3のC02・C03・C04・C16は引退後に公式戦から外れる。進路未定でも年度を終えられる。C02・C03・C04は10月の個別進路相談と3月の卒業後連絡を追加した。`student.Cxx.status/career`は既存状態を読む条件で、保存領域の追加はない。現役の練習を描く共通01〜04・奥義01〜02は8月31日まで。成功終章は個別の卒業章読了も必要。C16の個別本文は未制作。
 
 ## 回想と保存
 
@@ -69,7 +69,7 @@ Tは汐風団体だけを参照する。Pは `objective_runtime.json` の本人�
 
 ## 検査と撮影
 
-ルートディレクトリで `python3 tools/run_checks.py` を実行する。入力整合、変換一致、本文参照、M3データ、新規文言と推敲対象の一致、import、M1、UI、M2、M3、撮影準備を別段階で記録する。
+ルートディレクトリで `python3 tools/run_checks.py` を実行する。入力整合、変換一致、本文台帳・参照、M3データ、文言とソースの一致、import、M1、UI、M2、M3、M4、推敲・到達証拠のハッシュ照合、M4/M3撮影準備を別段階で記録する。
 
 `tests/m3_bot.gd` は新規Sessionへ通常コマンドだけを送る。通常・両校全国不出場・マネージャー支援中心の3年度と、残り21名の習得・実発動を検査する。既存6系統は `m2_runner.gd` で回帰検査。条件を直接設定する境界検査は `CONDITION_TEST_ONLY` とし、年間到達とは分ける。
 
@@ -81,4 +81,8 @@ python3 tools/capture_m3.py
 
 M3の撮影スクリプトは通常コマンドで到達した11画面を390×844と1280×720で準備する。朝・登録・学校・回想・ルートに加え、試合・結果・団体回戦前・年度後半の状態を含む。準備だけの場合はPNGを作らない。記録は `reports/capture_m3_preparation.json`、実描画時は別の `reports/capture_m3_rendering.json`。M2の司令塔撮影画像と記録を上書きしない。
 
-M4では `annual_rules.owners` が本文のある3名、`evaluation_owners` が24名である点に注意する。本文追加時に前者を広げ、各原稿の全条件・選択・結果本文・実到達を検査してから台帳をintegratedへ進める。システムやoutlineの存在だけで本文完成としない。
+`tests/m4_bot.gd` は人物別の練習メニューと通常コマンドで12年度を進める。`m4_runner.gd` は成功終章、奥義実発動、会話3段階と年度末の保存復帰、夏固定を検査。T4×P3、出場6区分、競合・保留・期限・進路4種は条件検査として別報告にする。原稿ハッシュ・CLIレビュー・実到達・条件報告を `tools/validate_m4.py` で照合する。
+
+`python3 tools/capture_m4.py --prepare-only` は12系統の成功終章を390×844と1280×720で準備する。入力状態は実年度中の保存 `reports/m4_capture_RTxx_R/F.json`。実描画はMuseが `python3 tools/capture_m4.py` を実行し、`reports/screenshots_m4/` へ保存する。今回のCodex作業ではPNGを取得しない。
+
+`annual_rules.owners` は本文のある9名、`evaluation_owners` は全24名。次の人物も本文・推敲・R/F到達まで1名ずつ完成させ、検査してから台帳を進める。原要件の48系統・53関係は維持する。`reports/m4_authoring/` のスクリプトは初稿の作成記録であり、推敲後の正本へ再実行しない。

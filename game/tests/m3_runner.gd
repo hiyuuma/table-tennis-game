@@ -397,7 +397,11 @@ func annual_path(policy: String, seed_value: int = 20261111) -> void:
 	for id in master.annual.seniors:
 		check(s.autumn_winter_records.filter(func(r): return r.owner_id == id).all(func(r): return r.entry_status in ["absent","not_entered"]),policy + " retired no official play " + id)
 		if policy in ["both_absent","manager"]:
-			check(s.event_history.has("contact:%d:%s" % [160+master.annual.seniors.find(id),id]) and s.event_history.has("contact:%d:%s" % [340+master.annual.seniors.find(id),id]),policy + " post-retirement/graduation contact " + id)
+			for day in [160+master.annual.seniors.find(id),340+master.annual.seniors.find(id)]:
+				var visited: bool = s.daily_history.any(func(d): return d.day == day and ("visit_"+id) in d.actions)
+				var contact: bool = s.event_history.has("contact:%d:%s" % [day,id])
+				var read_chapter: bool = s.story.completed.keys().any(func(eid): return eid.begins_with("EV_"+id+"_") and s.story.completed[eid].day == day)
+				check(visited and (contact or read_chapter),policy + " post-retirement/graduation contact " + id + " day " + str(day))
 	if policy == "both_absent":
 		var national: Dictionary = s.year.school_results[1]
 		check(not national.ranks.has("SCH_SHIOKAZE") and not national.ranks.has("SCH_A"),"both Shio and Yunagi absent from national")
@@ -491,7 +495,7 @@ func run() -> void:
 		quit(0 if failures.is_empty() else 1)
 		return
 	for owner in master.annual.evaluation_owners:
-		if owner not in master.annual.owners: await skill_playthrough(owner)
+		if owner not in ["C05","C14","C24"]: await skill_playthrough(owner)
 	for policy in ["normal","both_absent","manager"]: await annual_path(policy)
 	report("m3_objective_boundaries.json",{"method":"CONDITION_TEST_ONLY, not annual reachability","cases":objective_cases})
 	report("m3_playthroughs.json",{"method":"new Session -> public commands and native save restore only","annual_patterns":paths,"skill_paths":skills,"m2_regression":"reports/m2_playthroughs.json","content_version":master.manifest.content_version})

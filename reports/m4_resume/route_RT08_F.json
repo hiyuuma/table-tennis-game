@@ -1,0 +1,229 @@
+{
+  "content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+  "paths": [
+    {
+      "choices": [
+        {
+          "choice_id": "friend",
+          "date": "Y1-05-01",
+          "event_id": "EV_C08_COMMON_04",
+          "text": "互いの希望を話せる友人でいたいと伝える"
+        },
+        {
+          "choice_id": "share_decision_roles",
+          "date": "Y1-09-10",
+          "event_id": "EV_C08_F_02",
+          "text": "反対案も残し、進行・記録・判断を分担する"
+        },
+        {
+          "choice_id": "promise",
+          "date": "Y1-11-01",
+          "event_id": "EV_C08_F_03",
+          "text": "互いの希望を聞き、意見が違っても話し続ける"
+        }
+      ],
+      "command_count": 1824,
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C08_END_F",
+        "id": "EN_C08_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C08",
+        "success": true
+      },
+      "evidence": "reports/playthrough_RT08_F.json",
+      "manuscript_sha256": "b0f498191778be9958686d9bad937bc6d29a3066f71a8c57bd8652539dd091c8",
+      "read_lines": 105,
+      "route_id": "RT08_F",
+      "status": "PASS"
+    }
+  ],
+  "saves": [
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C08_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "相談が長引き、ひよりは自分の案を引っ込めて決着させようとした。紙を重ねる途中で、自分から一毅を呼ぶ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "今、皆が疲れたから私が譲ろうとした。でも、試したい理由はまだ変わっていない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "その理由をもう一度話しますか。決める役を、一人で持たなくてもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "うん。進行と記録も分けたい。私が全部引き受けると、自分の意見を話す順番がなくなる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひよりは自分の案を、他の人の紙と同じ所へ戻した。相手の希望を尊重することと、自分の案を消すことを、同じ作業にはしないと決める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "高瀬くんの案と違う所もある。そこまで話してから、皆で選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。この結果を大切にしながら、自分が望む次の準備も話したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。私の成果として喜びたい。その上で、次も出たいと言っていいんだね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひよりは個人戦の実対戦と順位を読み、自分が希望したことと分けて話した。"
+          }
+        ],
+        "stage": "lines"
+      },
+      "bytes": 1256100,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT08_F:lines",
+      "sha256": "39adeb43bf460f9303e77c9f97cda9e489e658da91a1d4336eff46d32fa0ef50",
+      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "",
+        "event_id": "EV_C08_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "相談が長引き、ひよりは自分の案を引っ込めて決着させようとした。紙を重ねる途中で、自分から一毅を呼ぶ。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "今、皆が疲れたから私が譲ろうとした。でも、試したい理由はまだ変わっていない"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "その理由をもう一度話しますか。決める役を、一人で持たなくてもいいと思います"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "うん。進行と記録も分けたい。私が全部引き受けると、自分の意見を話す順番がなくなる"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひよりは自分の案を、他の人の紙と同じ所へ戻した。相手の希望を尊重することと、自分の案を消すことを、同じ作業にはしないと決める。"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "高瀬くんの案と違う所もある。そこまで話してから、皆で選びたい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "汐風は全国へ進んだ。優勝には届かなかった。この結果を大切にしながら、自分が望む次の準備も話したい"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "夏の個人戦は実対戦一勝と県ベスト16の目標を満たした。私の成果として喜びたい。その上で、次も出たいと言っていいんだね"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "NARRATOR",
+            "text": "ひよりは個人戦の実対戦と順位を読み、自分が希望したことと分けて話した。"
+          }
+        ],
+        "stage": "choices"
+      },
+      "bytes": 1256363,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT08_F:choices",
+      "sha256": "a3c932f5a1330093e2eef260b8b28205856a2fb3ef93039a3b68d1cffb38497b",
+      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "status": "PASS"
+    },
+    {
+      "active": {
+        "choice_id": "share_decision_roles",
+        "event_id": "EV_C08_F_02",
+        "index": 0.0,
+        "lines": [
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C01",
+            "text": "俺が記録をします。千船さんの案も議題に戻しましょう。決める理由は、皆で確かめます"
+          },
+          {
+            "background_id": "BG_CODE_GYM",
+            "expression_id": "placeholder",
+            "speaker_id": "C08",
+            "text": "ありがとう。私も意見を言う。場を丸くするためだけに、引き受ける答えは選ばない"
+          }
+        ],
+        "stage": "response"
+      },
+      "bytes": 1254804,
+      "date": "Y1-09-10",
+      "phase": "event",
+      "route": "RT08_F:response",
+      "sha256": "f2b83d7f1804069bffb23cbb2e46d7a117f4df1f36f02d63bd89a02e5929d81a",
+      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "status": "PASS"
+    },
+    {
+      "active": {},
+      "bytes": 2605320,
+      "date": "Y2-03-31",
+      "phase": "year_complete",
+      "route": "RT08_F:year_complete",
+      "sha256": "bfa79039c9ef5cb03fe7466d0a1449e9c070d0f901ab0b928f5c4d7e95294cfc",
+      "source_content_version": "43866d0c0f5f7db670d3face26d052480d1a8d05c4659be984a95d383400fe4b",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Persisted route result; each reused save retains its original content version"
+}
