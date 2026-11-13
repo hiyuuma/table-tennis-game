@@ -1,26 +1,18 @@
-# 卓球部育成ゲーム・第8ラン 素材組込み
+# 卓球部育成ゲーム — 第9ラン RC1
 
-Godot 4.7.2製の育成ADVです。対象24名・全48系統・513イベントの本文を維持し、Museが用意した30名の水彩立ち絵と体育館背景を組み込みました。会話は現在の話者を上半身で表示し、ホームは体育館と青木桜を重ねます。画像が読めない場合は手続き描画に戻ります。表情差分、追加背景、音、CG、PC最適化と全要件の最終検収は残工程です。
-
-成果物は `release/table-tennis-run8-web.zip`、`release/table-tennis-run8-source.zip`、`build/table-tennis-run8-windows.zip`、`build/table-tennis-run8-linux.zip`。公開は行っていません。実描画はXvfbの待受ソケット制限で未検証です。画像の読込み・配置検査を実画面の目視確認とは数えていません。
+Windows x86_64版を主成果物とするローカルのリリース候補です。対象24名・恋愛と友達48系統・513イベント、人物30名・関係53件・本人固有奥義24種を収録しています。30名の水彩肖像と体育館を使用します。公開済み・全環境検収済みの完成版ではありません。
 
 ## 起動
 
-Windows試作ZIPは同じフォルダーへ全展開して `table-tennis.exe` を起動します。Linuxは全展開して `./table-tennis.x86_64` を起動します。Windows実機での起動は未検証です。
+- Windows：ZIPをすべて同じフォルダーへ展開し、`table-tennis.exe` をダブルクリックします。`table-tennis.pck` を同じ場所に置いてください。Godotのインストールは不要です。**Windows実機での初回起動確認は未了です。**
+- Linux：全展開後 `chmod +x table-tennis.x86_64`、続いて `./table-tennis.x86_64`。x86_64とOpenGL互換の描画環境が必要です。
+- Web：ZIPの `web/` を展開し、`python3 -m http.server 8000 --bind 127.0.0.1 --directory web` でローカル配信して `http://127.0.0.1:8000/` を開きます。ブラウザ実行・保存永続性は未検証です。
 
-ソースZIPを展開した場所で、Godotの絶対パスを指定します。
+## PCでの操作
 
-```bash
-/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path game
-```
+クリックまたはタップで選びます。Tab／Shift+Tab・矢印キーでフォーカスを移動し、Enter／Spaceで決定、Escまたは「戻る」で前の画面へ戻ります。確認画面のEscは取り消しです。本文は「次へ」またはEnter／Spaceで送り、選択肢はフォーカスした返答を決定します。キーの長押しは本文を連続して送りません。選択メニューでは矢印で候補を選びEnterで確定します。マウスホイールで縦にスクロールできます。
 
-Web ZIPの `web/` 以下を全て展開し、HTTPで配信します。
-
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-ブラウザで `http://127.0.0.1:8000/` を開きます。WebAssembly・WebGL2が必要な単一スレッド出力です。本ランではブラウザ実行・保存の永続性・iPhone/Android実機を検証していません。Web生成物と同梱PCKの検査結果は `reports/web_export.json` にあります。
+ホームの行動と練習は別々に確定します。入力途中の計画は戻っても保持します。「保存」画面で文字拡大と試合の動きの停止を切り替えられます。動きを止めても自動得点・声援・試合速度は同じです。表示設定はアプリを閉じると標準へ戻ります。キーとポインターはGodotの合成入力で検査し、OS上の実操作は未検証です。
 
 ## 遊び方
 
@@ -36,31 +28,45 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 
 24名の個別本文は9月の振り返り、11月の約束、1月の共通06と個別04、3月25日からの最終章へ進みます。澪・めぐみ・琴子・九葉は10月以降の進路相談と3月の卒業後連絡も読了が必要です。進路未定でも進められます。条件未達なら3月31日に個別未完の結末を読んで年度を終えられます。各人物の友達ルートにも独立した重要選択と成功最終章があります。
 
-## 保存
+## 保存と互換性
 
-「保存」に手動20枠・オート3枠、前世代からの復元、JSON書出し・貼付読込みがあります。会話の台詞・選択肢・応答の途中や団体大会の回戦前も保存できます。
+「保存」から手動20枠・オート3枠・クイック1枠を使えます。「選んだ保存から復元」と「この枠の前世代から復元」、JSON書出し・貼付読込みを用意しています。保留した会話もオート保存します。保存済みの枠は上書き前に確認します。
 
-ゲーム0.3.0、schema 3、同じコンテンツ版に対応し、上限は8 MiBです。第8ランではコンテンツ版を変更しておらず、第7ラン保存と互換です。M4-3以前など別コンテンツ版の保存とM1・M2保存は移行せず読込みを拒否し、元ファイルを保持します。保存場所はM3と同じです。周回プロフィールは別のschema 1ファイルで、こちらも同一コンテンツ版が必要です。回想画面から書出し・読込み・前世代の復元ができます。新しい一年へプロフィールを引き継いでも、能力・成績・日付・交際状態は新規開始時の値です。
+| OS | 保存フォルダー（標準環境） |
+|---|---|
+| Windows | `%APPDATA%\table-tennis-game-m3\` |
+| Linux | `~/.local/share/table-tennis-game-m3/`（XDG_DATA_HOME指定時はその下） |
 
-ブラウザ保存の永続性は未検証です。書き出したゲームとプロフィールのJSONも手元に保管できます。
+ゲーム保存は `saves/manual1.json`〜`manual20.json`、`auto0.json`〜`auto2.json`、`quick.json`。正常な前世代は `.bak`、破損した元ファイルは `.corrupt` です。周回プロフィールは `profile-m3.json`。JSON書出しはこのフォルダーの `table-tennis-save.json`／`table-tennis-profile.json` へ保存します。Webではダウンロードします。保存先の規則は [Godot公式文書](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html) とproject.godotの固定名に従います。
 
-## 再ビルドと検証
+ゲーム0.3.0／schema 3、プロフィールschema 1を維持します。第7・8ランの同じ本文版の保存と互換です。本文版 `9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5`。M4-3以前など異なる本文版の保存は移行せず、理由を表示して元ファイルを保持します。ゲームJSONは8MiB、プロフィールは4MiBまで。新周回へ持ち越すのは閲覧履歴だけです。
+
+期限の近い予定や、期限を過ぎた保留会話はホーム・日次結果の「期限のお知らせ」から確認できます。9月30日の主要ルート選択、12月31日の友情見直しも対象です。期限終了後も一年を続けられます。未読の結末本文は通知へ表示しません。
+
+## 既知の制限
+
+- Windows実機の初回起動・実操作、ブラウザ実行・保存永続性・通信断、iPhone/Androidと実機タッチは未検証です。
+- 第9ランの3解像度の実描画とLinux配布版のホーム撮影はXvfbの待受ソケット制限により未完です。構造検査は実画面の目視検収ではありません。
+- 表情差分、体育館以外の背景、CG、完成版の奥義演出、BGM・SEは未制作。試合と代替表示には手続き描画が残ります。現在は無音です。提供画像の生成サービス・モデル・別途の利用条件証跡は素材台帳上未提供です。
+- 性能目標（通常操作95%が200ms以内・日次1秒・30fps）は基準実機で未計測。Webの圧縮前生成物は約105MBで、初期取得50MB目標への圧縮・分割と実通信量の検証は未実施です。
+- 48系統の年度到達と、576名目T/P枠すべての実到達は異なります。未到達組合せはUNRESOLVEDとして残します。数値バランスの長期調整も未実施です。
+
+## ソースからの再現
+
+Godot `4.7.2.stable.official.ed1daf0bf` と同版のWindows/Linux/Web export templatesを使います。Python 3・fontTools、描画撮影にはX11/Xvfb・ImageMagickが必要です。エンジンの場所は `GODOT_BIN` で指定できます。
 
 ```bash
 python3 tools/sync_data.py --check
-python3 tools/run_checks.py --reuse-unchanged-gameplay
-python3 tools/capture_art.py
-python3 tools/export_web.py
+python3 tools/run_checks.py
+python3 tools/capture_rc.py
 python3 tools/export_native.py
+python3 tools/export_web.py
+python3 tools/capture_linux.py
+python3 tools/finalize_rc.py --preservation-only
 python3 tools/package_source.py
+python3 tools/finalize_rc.py
 ```
 
-`--reuse-unchanged-gameplay` は同梱した第7ランのM2/M3/M4証拠について、ゲーム処理・本文・年度テストと証拠のハッシュ一致を確認して保持します。UI・画像・配置等は再実行します。年度全体を新規実行する場合は `python3 tools/run_checks.py` を使います。中断後は同一ソースで `--resume`。コンテンツ版やゲーム処理を変更した場合は保持を拒否します。
+`run_checks.py` は既存21段階にPC操作・RC撮影準備を追加した23段階です。中断時だけ同一ソースで `--resume` を使えます。第9ランの実行内訳は `reports/checks.json` と `reports/run9_delivery.md` を正とします。`capture_rc.py --prepare-only` は配置と文字の検査で、画像を生成しません。撮影対象と手順は `reports/run9_visual_handoff.md` を参照してください。
 
-`capture_art.py` は実描画を行うためX11/Xvfbが必要です。`--prepare-only` は10名のイベント画面20状態、ホーム2状態、フォールバック8状態、試合描画2状態を準備し、PNGは取得しません。狭幅390×844はiPhone実機の代替ではありません。実画面の検収状況は `reports/run8_visual_review.md` を参照してください。
-
-Godotが別の場所なら `GODOT_BIN` に絶対パスを指定します。生成元は `data/` と原稿正本 `game/content/story/`。`game/content/master/` は手で編集しません。元PNGはlosslessでimportし、各 `.png.import` を同梱しています。フォント検査にはfontToolsが必要です。フォントを再生成する場合はNoto Sans CJK JPも必要で、OFLを同梱しています。
-
-全48系統の現版成功読了は `reports/m4_4_all_48_routes.json`、年間3パターンと24奥義は `reports/m3_playthroughs.json`、追加18年度は `reports/m4_independent_paths.json`。保持証拠と変更範囲は `reports/run8_gameplay_reuse.json`、全checksは `reports/checks.json`、31画像の検査は `reports/art_validation.json` と `reports/art_tests.json` に記録します。
-
-Web/Windows/Linuxの各PCKをネイティブで読み、31テクスチャの復号ピクセルSHAを検査時と照合します。Linuxは書出した実行ファイルでヘッドレス起動も確認します。Windows exeの実行、ブラウザ実行・永続保存、実機・タッチ・性能の試験とは別です。正式リリース候補の梱包は最終ランに残ります。
+出力は `release/table-tennis-run9-rc1-{windows,linux,web,source}.zip`。各PCKの31画像・データ件数とZIP内容を照合し、最終SHA-256はZIP外の `reports/run9_release_manifest.json` に記録します。ソースZIPの全ファイル照合は `reports/source_archive.json`。FR35・AC39の個別判断と残件は `docs/TRACEABILITY.md`。元データは `data/`、原稿は `game/content/story/`、変換先 `game/content/master/` は直接編集しません。

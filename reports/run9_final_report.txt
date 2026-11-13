@@ -1,0 +1,40 @@
+残りの検査・RC梱包・最終記録を完了しました。**実描画はMuseへ引継ぎ、全要件・全環境の検収完了とはしていません。** コミット・push・公開・課金は行っていません。
+
+[最終報告](/home/hatch/workspace/table-tennis-game/reports/run9_delivery.md)に、変更内容、段階別の継承理由、検証範囲、残課題を記載しました。[変更ファイル全615件](/home/hatch/workspace/table-tennis-game/reports/run9_changes.json)も確定済みです。今回の再開では固定済みのgame/data/toolsを変更していません。
+
+- **チェック：23/23 PASS。** フル実行中の再起動後、ソースと元ログSHAが一致した14段階を保持し、残り9段階を実行。M4は35系統を実セーブから再照合、残り7年度と不出場18年度を新規実行しました。
+- **件数・互換：維持。** 人物30・対象24・48系統・53関係・奥義24・513イベント。保護167ファイルは不変、旧実セーブ42件の互換も確認済みです。
+- **PC最適化：** 第8ランの横余白の指摘に対応し、ワイド時は左320px肖像＋本文、ホームは2列配置と3列リンク。Enter／Space／Esc等、フォーカス保持、quick保存を実装。UI1,131項目・PC403項目PASSです。
+- **期限通知：解消。** FR07/32・AC07/32/33の対象として、3日前予告、期限終了理由、次の操作を専用画面へ実装しました。
+
+[全74項目の最終対応表](/home/hatch/workspace/table-tennis-game/docs/TRACEABILITY.md)は完成し、対象外扱いは0件です。
+
+| 対象 | PASS | PARTIAL | BLOCKED |
+|---|---:|---:|---:|
+| FR35件 | 31 | 3（25・34・35） | 1（31） |
+| AC39件 | 32 | 3（25・34・35） | 4（31・36・37・38） |
+
+成果物は以下です。全ZIPのCRC・内容・SHA照合PASS。3種のPCKで31画像とデータ件数を照合し、ソースZIPは3,725ファイルすべてを原本と照合しました。
+
+| 成果物 | bytes | SHA-256 |
+|---|---:|---|
+| [Windows・主成果物](/home/hatch/workspace/table-tennis-game/release/table-tennis-run9-rc1-windows.zip) | 98,972,027 | `0d267946b708d5c04e30407ddf62caa73b9724e64b0fac28610b70bcdb470270` |
+| [Linux](/home/hatch/workspace/table-tennis-game/release/table-tennis-run9-rc1-linux.zip) | 89,449,287 | `8c304c5953656bce46200c95d186751ecd910f74c5b38b3561492545b562d9ac` |
+| [Web](/home/hatch/workspace/table-tennis-game/release/table-tennis-run9-rc1-web.zip) | 71,367,773 | `f3bd782026e575a1dc31212e1f930c8f6f9e57f709233908bc6d869611b7c9b2` |
+| [ソース一式](/home/hatch/workspace/table-tennis-game/release/table-tennis-run9-rc1-source.zip) | 214,605,352 | `b0161903ebbd97572183205337708e5007dc79576f2ded06b0d206a0847cf35a` |
+
+撮影構造は **390×844＝29状態、1280×720＝27状態、1920×1080＝24状態、計80状態PASS**。新PNGは0枚です。Linux配布版は展開後のheadless単体起動までPASS。実撮影80状態＋Linuxホーム1状態の一覧・手順は[撮影引継ぎ](/home/hatch/workspace/table-tennis-game/reports/run9_visual_handoff.md)に確定しました。
+
+残課題は次のとおりです。
+
+- RC80状態とLinuxホームの実描画・目視。
+- Windows実機の起動・保存復帰・入力・DPI確認。
+- ブラウザの起動、通信断、保存永続性・容量不足・再起動、通信監視。
+- 実機タッチ、Safari、セーフエリア・スクロール等。
+- 実端末性能・転送量測定。Web容量の圧縮・分割は未実施。
+- T/P名目576枠中、到達確認68枠、残る508枠の到達可否分類。
+- 表情差分・追加背景・CG・奥義演出・BGM/SEの制作、提供画像の利用条件証跡の確認。
+- 表示設定の実画面での視認性、長期プレイによるバランス・学校AIの調整。
+- Museによる最終検収・リリース判断・コミット。
+
+STATE／TASKS／TRACEABILITY／DECISIONSと[最終台帳](/home/hatch/workspace/table-tennis-game/reports/run9_release_manifest.json)を、この状態に更新済みです。

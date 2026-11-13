@@ -1,0 +1,1934 @@
+{
+  "status": "FINAL_MAPPING",
+  "timestamp_utc": "2026-11-13T08:39:07.239577+00:00",
+  "release": "run9-rc1",
+  "counts": {
+    "FR": {
+      "PASS": 31,
+      "PARTIAL": 3,
+      "BLOCKED": 1
+    },
+    "AC": {
+      "PASS": 32,
+      "PARTIAL": 3,
+      "BLOCKED": 4
+    }
+  },
+  "source_digest": "cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b",
+  "items": [
+    {
+      "implementation": [
+        "data/characters.json",
+        "game/src/infrastructure/master_data.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "data_sync_check",
+        "m3_data_validation"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "C01〜C30の30名、C02〜C25の24対象（自校12・他校10・マネ2）。48系統・53関係・24奥義・513イベントを維持。",
+      "limitations": "人物・本文・画像とゲーム計算/保存コード167ファイルを開始時SHAと照合。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR01",
+      "requirement": "30名の人物と24名の対象範囲を保持する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/characters.json",
+        "data/relationships.json",
+        "game/src/infrastructure/master_data.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "story_validation",
+        "art_validation",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/story_validation.json",
+        "reports/art_validation.json",
+        "reports/run9_preservation.json",
+        "docs/STATE.md"
+      ],
+      "proven_scope": "指定氏名・読み・字形とr01〜r53の参照を検査。人物IDで結合し、候補関係を初期成立扱いしない。第7ラン原稿検収後の本文SHA不変。",
+      "limitations": "新レイアウトの字形目視は撮影引継ぎ。フォント収録とテキスト検査は自動実行。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR02",
+      "requirement": "53関係、指定読み・字形、候補と成立の区別を保持する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/daily_resolver.gd",
+        "game/src/domain/game_state.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m2_playthroughs.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/m4_4_all_48_routes.json"
+      ],
+      "proven_scope": "4/1の新規Sessionから365日を通常コマンドで進行。大会・夏固定・引退・卒業・年度末一回の終章を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR03",
+      "requirement": "4月〜翌3月の年度進行と固定日程を管理する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/planning_screen.gd",
+        "game/src/application/game_session.gd",
+        "game/src/domain/daily_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "行動と練習の別入力、未確定拒否、日次トランザクション重複排除。画面を戻っても未確定入力を保持。",
+      "limitations": "PC合成入力とGodot headless検査。実タッチはAC31に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR04",
+      "requirement": "主人公行動とチーム練習を別に決め、日次を1回だけ確定する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/planning_screen.gd",
+        "game/src/domain/training_resolver.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "12名の個別重点・負荷・休養・週予約と再利用。対象別の更新と日次編集を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR05",
+      "requirement": "12名の個別重点、負荷、休養、計画再利用を設定できる",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/training_resolver.gd",
+        "game/src/domain/match_simulator.gd",
+        "data/balance_defaults.json"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "能力・疲労・体調・戦型補正、成長上限と負荷、本人練習日数・活動不可者の除外を検査。",
+      "limitations": "初期数値バランス。人間の長期プレイによる難易度評価は未実施。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR06",
+      "requirement": "能力・疲労・体調・戦型が練習と実効能力に反映される",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/daily_resolver.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/deadline_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "場所・予定・欠員・優先処理と拒否理由、保留・再開、3日前予告と期限切れ専用通知。期限終了後も日次/交流へ戻れる。",
+      "limitations": "固定イベントの全組合せ総当たりではない。期限画面の実描画は引継ぎ。",
+      "status": "PASS",
+      "judgment": "従来の期限通知未実装を今回解消。FR07/FR32・AC07/AC32/AC33に含め、対象外にはしない。",
+      "id": "FR07",
+      "requirement": "予定衝突・場所・欠員・期限を事前検証し、行動不能で詰まない",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/match_simulator.gd",
+        "game/src/domain/match_rules.gd",
+        "game/src/ui/match_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "打球は能力・状態・相性・保存乱数から自動解決。声援なしでも終局し、得点理由をログ表示。",
+      "limitations": "物理的な球のラリー再現は仕様に含めない。ゲームロジックと演出を分離。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR08",
+      "requirement": "打球操作なしで能力・相性・状態に基づき試合を進める",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/match_rules.gd",
+        "game/src/domain/tournament_service.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "10対10からの2点差、3ゲーム先取、団体3勝打切り、残り対戦の未実施扱いを境界検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR09",
+      "requirement": "得点・ゲーム・団体の決着と未実施対戦を正しく確定する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/tournament_service.gd",
+        "game/src/domain/annual_service.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "団体5〜12名登録、重複S拒否、合法なS/D兼任、ペア・欠員・活動不可・交代・棄権、個人登録を検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR10",
+      "requirement": "大会別の登録・重複・ペア・オーダー条件を検証する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/cheer_resolver.gd",
+        "game/src/application/game_session.gd",
+        "game/src/ui/match_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "CP0〜5、得点間、対象・間隔・タイムアウトと使用回数、拒否時の無消費、重複コマンドを検査。",
+      "limitations": "本作はラリー操作入力を持たず、声援の受付は得点間。実機操作はAC31に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR11",
+      "requirement": "CP、対象、間隔、タイムアウトに従い声援を実行する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/cheer_resolver.gd",
+        "game/src/domain/skill_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "声援の操作対象は汐風のみ。他校へ介入を拒否し、他校AI奥義と交流・独立R/F進行を保持。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR12",
+      "requirement": "汐風との対戦中に他校へ操作介入せず、他校交流を継続できる",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/seeded_rng.gd",
+        "game/src/domain/match_simulator.gd",
+        "game/src/application/game_session.gd",
+        "game/src/infrastructure/save_repository.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "通常/高速/スキップ・保存復帰で同じ状態/乱数と次の結果。PCのマウス/キーも同じ入力で同一状態。",
+      "limitations": "ブラウザ実行時の保存復帰はAC38に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR13",
+      "requirement": "速度・スキップ・中断後も同じ入力と乱数で結果を再現する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/skills.json",
+        "data/skill_runtime.json",
+        "game/src/domain/skill_service.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "24名各本人固有1種、効果・発動条件・費用/回数/支援上限。通常年度の習得/発動証拠を照合。",
+      "limitations": "専用カットイン等の完成演出素材は未制作。ロジックの判定と分ける。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR14",
+      "requirement": "対象24名に本人固有の奥義を実装する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/skill_service.gd",
+        "game/src/domain/progression_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "絆・信頼・固有課題から習得。恋愛/友情/未固定を条件比較し同じ性能。G・奥義課題・交際を別保存。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR15",
+      "requirement": "絆・固有課題による奥義習得を恋愛・友情・共通交流で同等にする",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/objective_service.gd",
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/skill_service.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m3_annual_manager.json",
+        "reports/playthrough_RT25_R.json",
+        "reports/playthrough_RT25_F.json"
+      ],
+      "proven_scope": "C24/C25の職務Pを仕事記録から評価し勝利数と分離。支援奥義の上限と非選手の公式不出場を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR16",
+      "requirement": "マネージャーの職務成果と支援奥義を競技能力から分離する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/tournament_service.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_playthroughs.json",
+        "reports/m3_annual_normal.json",
+        "reports/m4_independent_paths.json"
+      ],
+      "proven_scope": "全6校の独立日次、他5校の育成・休養・奥義・登録・5地域予選・全国・秋冬。公開情報で確認可能。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR17",
+      "requirement": "他校の育成・大会・奥義を自律進行させる",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/content/story",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "story_validation",
+        "m2_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m4_4_all_48_routes.json",
+        "reports/m2_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/run9_preservation.json",
+        "docs/STATE.md"
+      ],
+      "proven_scope": "24名×独立R/Fの48系統、513イベント。固有重要選択・関係変化・成功終章へ通常年度で到達。第7ラン原稿検収済み本文を保持。",
+      "limitations": "全T/P枠の到達判定はFR25に残す。48件のoutlineを本文完成の証拠にしない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR18",
+      "requirement": "24名全員に固有の恋愛・友情の2系統を用意する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/route_screen.gd",
+        "game/src/domain/game_state.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "主対象1名・系統を確認して確定し自動変更なし。恋愛選択と交際acceptedは別状態。9/30期限も検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR19",
+      "requirement": "主対象と系統を明示操作で確定し、交際成立を別に管理する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/content/story",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "告白拒否・本人同意と友情条件・12/31見直し期限・個別未完終章を条件検査。無条件の友情クリアや年途中終了なし。",
+      "limitations": "未完・見直しの全入力列を年間完走したわけではない。条件注入試験を通常到達証拠へ算入しない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR20",
+      "requirement": "告白不成立・友情への見直し・個別未完を明示して進行する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/content/story"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m4_independent_paths.json",
+        "reports/run9_independent/result.json",
+        "reports/run9_independent/m4_independent_paths.json",
+        "reports/m4_4_all_48_routes.json"
+      ],
+      "proven_scope": "他校10名C14〜C23のR/F全20例で汐風・対象校とも団体全国不出場の通常年度を完走。C14両系統を本ラン補足実行。",
+      "limitations": "通常登録・休養・訪問と初期seedによる到達。全国出場/不出場の全登録/乱数組合せの網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR21",
+      "requirement": "大会結果に依存しない他校10名の交流・到達経路を用意する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/content/story"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "T4×P3の夏振り返り・秋・終章を含む7場面差分を条件比較。実年度では夏T/P固定と秋冬別保存。自校T/本人P/所属校を分離。",
+      "limitations": "条件の組合せ検査と各T/Pの通常年度到達は別。未到達枠はUNRESOLVEDのまま。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR22",
+      "requirement": "夏のTとPを独立して確定し、途中の物語と結末へ反映する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/objective_runtime.json",
+        "game/src/domain/objective_service.gd",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m3_objective_boundaries.json",
+        "reports/m3_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "24名の種目・閾値を事前表示。境界直前/到達/超過、P2優先、公式成績・マネ職務からPを再計算。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR23",
+      "requirement": "人物別の成績基準を事前表示し、公式結果・活動成果から判定する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/tournament_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json"
+      ],
+      "proven_scope": "未出場・実戦0勝・不戦勝・棄権・通常敗退等6区分とマネ職務6状態を本文選択へ反映。未実施の勝敗を捏造しない。",
+      "limitations": "全区分を通常年度で発生させた証拠ではなく、条件試験を含む。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR24",
+      "requirement": "未出場・不戦・棄権・通常敗退・役割を区別する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/content/story",
+        "tools/build_content_ledger.py",
+        "tools/validate_m4.py"
+      ],
+      "checks": [
+        "content_ledger",
+        "story_validation",
+        "m2_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/ending_ledger.json",
+        "reports/run9_ending_reachability.json",
+        "reports/m4_4_all_48_routes.json",
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json"
+      ],
+      "proven_scope": "576名目枠に成功/未完本文を定義。48系統と追加20年度のT/P実到達証拠を別索引で照合。未定義本文0。",
+      "limitations": "元台帳の48例に追加年度を結び付け、68名目T/P枠を確認。残る508枠は到達可能/不可能がUNRESOLVED。全有効分岐の証明ではない。",
+      "status": "PARTIAL",
+      "judgment": "全枠の有効/不可能分類を要件として維持。今回48到達例をもって全分岐検収とはしない。未確定枠の証明が残る。",
+      "id": "FR25",
+      "requirement": "有効な分岐に結末を1つ選び、不可能な戦績を語らない",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/result_ledger.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_annual_both_absent.json",
+        "reports/m3_annual_normal.json",
+        "reports/m4_independent_paths.json"
+      ],
+      "proven_scope": "夏予選・全国敗退後も年度末まで継続。8月末のT/Pを保持し秋冬・年度最終評価を別保存。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR26",
+      "requirement": "予選・全国敗退後も年度末へ進み、秋冬実績を別保存する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_tests.json",
+        "reports/m3_annual_both_absent.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "C02/C03/C04/C16の引退・進路・卒業、公式主力除外と交流/実績/固有ルートの存続。C16現役限定場面の期限も確認。",
+      "limitations": "進路希望と全競技成績の全組合せの通常年度網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR27",
+      "requirement": "高3引退後も本人の個別ルート・進路・卒業を継続する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/infrastructure/save_repository.gd",
+        "game/src/infrastructure/state_validator.gd",
+        "game/src/ui/records_screen.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/pc_tests.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "朝・得点間・会話行/選択/応答・ルート/年度末の全状態とRNGを保存復元。20手動/3自動/quick、JSON書出し読込み。開始時実セーブ42件の互換を再検査。",
+      "limitations": "schema3 / game0.3.0 / profile1 / 本文版/保存先を維持。ブラウザ永続性・容量不足・再起動は未検証（AC38）。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR28",
+      "requirement": "日次・試合・会話・分岐の保存と復元、外部書出しを行う",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/infrastructure/save_repository.gd",
+        "game/src/infrastructure/state_validator.gd",
+        "game/src/infrastructure/m2_state_validator.gd",
+        "game/src/infrastructure/m3_state_validator.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m3_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "破損・型不正・不正ID・版不一致を理由付き拒否。元ファイルと正常世代を保持し、JSONをコード実行しない。",
+      "limitations": "本ラン前の現行本文版セーブは互換。過去の本文版不一致を自動変換しない既存仕様は保持。ブラウザ障害は未検証。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR29",
+      "requirement": "破損・非互換・不正な読込みで既存の正常保存を失わない",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/profile_service.gd",
+        "game/src/infrastructure/profile_repository.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/m3_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/m3_playthroughs.json"
+      ],
+      "proven_scope": "履歴・既読のみスキップ（選択で停止）・回想、プロフィール独立保存、新規周回は閲覧情報だけ継承。回想前後の状態/RNG不変。",
+      "limitations": "新RCの回想/周回の実描画は未検証。通常年度から撮影状態を準備済み。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR30",
+      "requirement": "会話履歴、既読スキップ、回想、周回プロフィールを管理する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/main.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "ui_tests",
+        "pc_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/ui_tests.json",
+        "reports/pc_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/capture_rc_rendering.json",
+        "reports/run9_visual_handoff.md"
+      ],
+      "proven_scope": "幅360〜430とPCのGodot配置・主要44px以上・合成クリック/キーを検査。390/1280/1920の80撮影状態を準備。",
+      "limitations": "Xvfbの待受ソケット作成不可。新RCの実描画と実機タッチ/OSキーボードは未検証。旧32PNGは新RC検収に流用しない。",
+      "status": "BLOCKED",
+      "judgment": "対象外にしない。司令塔が80状態の撮影/目視を実施し、実機タッチで全主要操作を確認する。",
+      "id": "FR31",
+      "requirement": "スマートフォンで全主要操作をタップのみで完了できる",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/src/domain/daily_resolver.gd",
+        "game/src/ui/deadline_screen.gd",
+        "game/src/ui/main.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "大会・奥義・個別会話の優先/保留/繰越、保留操作の自動保存。期限3日前の告知と終了後の専用画面を追加。完了済/等価再配置は除外し通知重複なし。",
+      "limitations": "日付・pending_events・story.deferralsの既存保存状態から読み取り専用で生成。通知を閉じても理由は消えない。",
+      "status": "PASS",
+      "judgment": "AC32「最終期限に黙って消さない」を実装で解決。専用画面通知を未実装のまま先送りしない。",
+      "id": "FR32",
+      "requirement": "同日イベントの優先・保留・繰越・期限を管理する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/route_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/deadline_screen.gd"
+      ],
+      "checks": [
+        "ui_tests",
+        "pc_tests",
+        "m1_tests"
+      ],
+      "evidence": [
+        "reports/ui_tests.json",
+        "reports/pc_tests.json",
+        "reports/m1_tests.json"
+      ],
+      "proven_scope": "CP/絆/予定/目標の不足理由と次の操作、期限後の再開不能理由を表示。未読終章本文や未到達の会話題名を通知へ露出しない。",
+      "limitations": "Godotノードの内容・配置検査。実描画の視認性はAC36へ残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "FR33",
+      "requirement": "状況、利用不可理由、目標と次の手掛かりを表示する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "tools/validate_inputs.py",
+        "tools/validate_story.py",
+        "tools/validate_art.py",
+        "tools/validate_m4.py",
+        "game/assets/ASSET_MANIFEST.json"
+      ],
+      "checks": [
+        "input_validation_run",
+        "story_validation",
+        "art_validation",
+        "art_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/story_validation.json",
+        "reports/art_validation.json",
+        "reports/art_tests.json",
+        "reports/m4_4_all_48_routes.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "現統合データのID/参照/循環/53関係・旧名・欠字検査、production31画像とGodot復号ピクセル照合PASS。原稿検収済み本文保持。",
+      "limitations": "全素材要件の表情差分・体育館以外の背景・CG・奥義カットイン・BGM/SEは未制作。508分岐の到達分類も未完。提供画像の生成サービス/モデル・別途利用条件の証跡は台帳上未提供。",
+      "status": "PARTIAL",
+      "judgment": "既存素材の参照欠落0と全素材制作済みを区別。原要件9.3の制作範囲を削除せず、未制作を残課題として記録。",
+      "id": "FR34",
+      "requirement": "人物・イベント・ルート・結末・素材の参照と到達性を検査する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/records_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/court_view.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "pc_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/capture_rc_rendering.json"
+      ],
+      "proven_scope": "無音でも得点/奥義ログ/会話/選択をテキスト表示。球の動きを止める設定を追加し状態/RNG不変、速度/スキップ同値、文字拡大配置を検査。",
+      "limitations": "新設定の実描画と実機での重要情報視認は未検証。完成音源/専用演出素材は未制作。設定は起動中のみ保持。",
+      "status": "PARTIAL",
+      "judgment": "演出簡略の操作は実装済み。最終視認性を司令塔の撮影で確認する。素材未制作を完成扱いしない。",
+      "id": "FR35",
+      "requirement": "無音・演出簡略・速度変更でも情報と進行を保持する",
+      "source": "docs/00_requirements.md 第11章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/characters.json",
+        "game/src/infrastructure/master_data.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "data_sync_check",
+        "m3_data_validation"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "C01〜C30の30名、C02〜C25の24対象（自校12・他校10・マネ2）。48系統・53関係・24奥義・513イベントを維持。",
+      "limitations": "人物・本文・画像とゲーム計算/保存コード167ファイルを開始時SHAと照合。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC01",
+      "requirement": "C01〜C30が30名、対象はC02〜C25の24名、自校12・他校10・マネ2となる。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/characters.json",
+        "data/relationships.json",
+        "game/src/infrastructure/master_data.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "story_validation",
+        "art_validation",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/story_validation.json",
+        "reports/art_validation.json",
+        "reports/run9_preservation.json",
+        "docs/STATE.md"
+      ],
+      "proven_scope": "指定氏名・読み・字形とr01〜r53の参照を検査。人物IDで結合し、候補関係を初期成立扱いしない。第7ラン原稿検収後の本文SHA不変。",
+      "limitations": "新レイアウトの字形目視は撮影引継ぎ。フォント収録とテキスト検査は自動実行。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC02",
+      "requirement": "指定の氏名・読みが一致し、r01〜r53の53件を保持。旧名は移行・履歴以外へ表示されず、候補ペア等を初期の確定事項にしない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/daily_resolver.gd",
+        "game/src/domain/game_state.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m2_playthroughs.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/m4_4_all_48_routes.json"
+      ],
+      "proven_scope": "4/1の新規Sessionから365日を通常コマンドで進行。大会・夏固定・引退・卒業・年度末一回の終章を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC03",
+      "requirement": "大会・引退・卒業の順が成立し、翌3月末に一度だけ年度の結末が出る。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/planning_screen.gd",
+        "game/src/application/game_session.gd",
+        "game/src/domain/daily_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "行動と練習の別入力、未確定拒否、日次トランザクション重複排除。画面を戻っても未確定入力を保持。",
+      "limitations": "PC合成入力とGodot headless検査。実タッチはAC31に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC04",
+      "requirement": "両方が1回実行され、日付は1日だけ進む。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/planning_screen.gd",
+        "game/src/domain/training_resolver.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "12名の個別重点・負荷・休養・週予約と再利用。対象別の更新と日次編集を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC05",
+      "requirement": "対象だけ休養し、予約を日次で編集でき、全員へ誤った負荷を一括適用しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/training_resolver.gd",
+        "game/src/domain/match_simulator.gd",
+        "data/balance_defaults.json"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "能力・疲労・体調・戦型補正、成長上限と負荷、本人練習日数・活動不可者の除外を検査。",
+      "limitations": "初期数値バランス。人間の長期プレイによる難易度評価は未実施。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC06",
+      "requirement": "定義された疲労・戦型補正が適用され、負荷増加が常に得になる挙動にしない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/daily_resolver.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/deadline_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "場所・予定・欠員・優先処理と拒否理由、保留・再開、3日前予告と期限切れ専用通知。期限終了後も日次/交流へ戻れる。",
+      "limitations": "固定イベントの全組合せ総当たりではない。期限画面の実描画は引継ぎ。",
+      "status": "PASS",
+      "judgment": "従来の期限通知未実装を今回解消。FR07/FR32・AC07/AC32/AC33に含め、対象外にはしない。",
+      "id": "AC07",
+      "requirement": "空き枠・場所・競合を示し、代替枠や選び直しにより日付を進められる。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/match_simulator.gd",
+        "game/src/domain/match_rules.gd",
+        "game/src/ui/match_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "打球は能力・状態・相性・保存乱数から自動解決。声援なしでも終局し、得点理由をログ表示。",
+      "limitations": "物理的な球のラリー再現は仕様に含めない。ゲームロジックと演出を分離。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC08",
+      "requirement": "打球操作なしで試合が終了し、得点理由と能力・相性を参照したログが残る。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/match_rules.gd",
+        "game/src/domain/tournament_service.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json"
+      ],
+      "proven_scope": "10対10からの2点差、3ゲーム先取、団体3勝打切り、残り対戦の未実施扱いを境界検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC09",
+      "requirement": "2点差、3ゲーム先取、団体3勝を正しく判定。3勝後の対戦を未実施とし、全対戦の勝敗を捏造しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/tournament_service.gd",
+        "game/src/domain/annual_service.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "団体5〜12名登録、重複S拒否、合法なS/D兼任、ペア・欠員・活動不可・交代・棄権、個人登録を検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC10",
+      "requirement": "違反箇所を示し、代替選手または規定の棄権へ進める。合法なSとDの重複は許可する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/cheer_resolver.gd",
+        "game/src/application/game_session.gd",
+        "game/src/ui/match_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "ui_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/ui_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "CP0〜5、得点間、対象・間隔・タイムアウトと使用回数、拒否時の無消費、重複コマンドを検査。",
+      "limitations": "本作はラリー操作入力を持たず、声援の受付は得点間。実機操作はAC31に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC11",
+      "requirement": "無効時はコストを消費せず、有効な次の得点間で1回だけ実行。CPは0〜5、効果時間と使用回数を守る。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/cheer_resolver.gd",
+        "game/src/domain/skill_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "声援の操作対象は汐風のみ。他校へ介入を拒否し、他校AI奥義と交流・独立R/F進行を保持。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC12",
+      "requirement": "操作先は汐風のみ。相手のAI奥義と試合後交流は有効で、関係ルートが自動中断しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/seeded_rng.gd",
+        "game/src/domain/match_simulator.gd",
+        "game/src/application/game_session.gd",
+        "game/src/infrastructure/save_repository.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "通常/高速/スキップ・保存復帰で同じ状態/乱数と次の結果。PCのマウス/キーも同じ入力で同一状態。",
+      "limitations": "ブラウザ実行時の保存復帰はAC38に残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC13",
+      "requirement": "得点、勝敗、資源、疲労が一致。重複得点や乱数の引き直しがない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/skills.json",
+        "data/skill_runtime.json",
+        "game/src/domain/skill_service.gd"
+      ],
+      "checks": [
+        "input_validation_run",
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "24名各本人固有1種、効果・発動条件・費用/回数/支援上限。通常年度の習得/発動証拠を照合。",
+      "limitations": "専用カットイン等の完成演出素材は未制作。ロジックの判定と分ける。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC14",
+      "requirement": "本人固有の奥義が各1種以上あり、役割と効果・発動条件が一致する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/skill_service.gd",
+        "game/src/domain/progression_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "絆・信頼・固有課題から習得。恋愛/友情/未固定を条件比較し同じ性能。G・奥義課題・交際を別保存。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC15",
+      "requirement": "同じ性能の奥義を習得でき、告白成功や主対象固定を要求しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/objective_service.gd",
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/skill_service.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m3_annual_manager.json",
+        "reports/playthrough_RT25_R.json",
+        "reports/playthrough_RT25_F.json"
+      ],
+      "proven_scope": "C24/C25の職務Pを仕事記録から評価し勝利数と分離。支援奥義の上限と非選手の公式不出場を確認。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC16",
+      "requirement": "Pが適切に変化。勝利数を代用せず、支援の人数・回数上限を守り、非選手が打球しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/tournament_service.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_playthroughs.json",
+        "reports/m3_annual_normal.json",
+        "reports/m4_independent_paths.json"
+      ],
+      "proven_scope": "全6校の独立日次、他5校の育成・休養・奥義・登録・5地域予選・全国・秋冬。公開情報で確認可能。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC17",
+      "requirement": "各校AIが育成・出場・奥義を進め、データが自校へコピーされず、公開情報で成長を知れる。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/content/story",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "story_validation",
+        "m2_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m4_4_all_48_routes.json",
+        "reports/m2_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/run9_preservation.json",
+        "docs/STATE.md"
+      ],
+      "proven_scope": "24名×独立R/Fの48系統、513イベント。固有重要選択・関係変化・成功終章へ通常年度で到達。第7ラン原稿検収済み本文を保持。",
+      "limitations": "全T/P枠の到達判定はFR25に残す。48件のoutlineを本文完成の証拠にしない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC18",
+      "requirement": "48系統に固有の重要選択・関係の変化・最終章があり、名前だけの差し替えにならない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/route_screen.gd",
+        "game/src/domain/game_state.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "主対象1名・系統を確認して確定し自動変更なし。恋愛選択と交際acceptedは別状態。9/30期限も検査。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC19",
+      "requirement": "確認した1名・1系統が保存され、最高値の人物へ自動変更しない。恋愛選択だけで交際済みにしない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/content/story",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "告白拒否・本人同意と友情条件・12/31見直し期限・個別未完終章を条件検査。無条件の友情クリアや年途中終了なし。",
+      "limitations": "未完・見直しの全入力列を年間完走したわけではない。条件注入試験を通常到達証拠へ算入しない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC20",
+      "requirement": "自動で友情クリアにしない。本人同意と友情側条件がある場合のみ移行し、未完でも年間進行する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/content/story"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/m4_independent_paths.json",
+        "reports/run9_independent/result.json",
+        "reports/run9_independent/m4_independent_paths.json",
+        "reports/m4_4_all_48_routes.json"
+      ],
+      "proven_scope": "他校10名C14〜C23のR/F全20例で汐風・対象校とも団体全国不出場の通常年度を完走。C14両系統を本ラン補足実行。",
+      "limitations": "通常登録・休養・訪問と初期seedによる到達。全国出場/不出場の全登録/乱数組合せの網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC21",
+      "requirement": "全員に勝敗非依存の連絡・合宿・再会導線があり、選択した1名の両系統を完走できる。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/content/story"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "T4×P3の夏振り返り・秋・終章を含む7場面差分を条件比較。実年度では夏T/P固定と秋冬別保存。自校T/本人P/所属校を分離。",
+      "limitations": "条件の組合せ検査と各T/Pの通常年度到達は別。未到達枠はUNRESOLVEDのまま。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC22",
+      "requirement": "3箇所すべてに当該成績の意味が反映される。所属校・種目を混同しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "data/objective_runtime.json",
+        "game/src/domain/objective_service.gd",
+        "game/src/ui/route_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "ui_tests"
+      ],
+      "evidence": [
+        "reports/m3_objective_boundaries.json",
+        "reports/m3_tests.json",
+        "reports/ui_tests.json"
+      ],
+      "proven_scope": "24名の種目・閾値を事前表示。境界直前/到達/超過、P2優先、公式成績・マネ職務からPを再計算。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC23",
+      "requirement": "P2優先でP1/P0が重複せず、目標は事前表示どおり。マネ成果も記録から再計算可能。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/result_ledger.gd",
+        "game/src/domain/tournament_service.gd",
+        "game/src/domain/story_resolver.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json"
+      ],
+      "proven_scope": "未出場・実戦0勝・不戦勝・棄権・通常敗退等6区分とマネ職務6状態を本文選択へ反映。未実施の勝敗を捏造しない。",
+      "limitations": "全区分を通常年度で発生させた証拠ではなく、条件試験を含む。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC24",
+      "requirement": "元の状態を区別し、未出場の敗北・実戦0勝の初勝利等を語らない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/content/story",
+        "tools/build_content_ledger.py",
+        "tools/validate_m4.py"
+      ],
+      "checks": [
+        "content_ledger",
+        "story_validation",
+        "m2_tests",
+        "m4_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/ending_ledger.json",
+        "reports/run9_ending_reachability.json",
+        "reports/m4_4_all_48_routes.json",
+        "reports/m2_result_variants.json",
+        "reports/m4_all_tests.json"
+      ],
+      "proven_scope": "576名目枠に成功/未完本文を定義。48系統と追加20年度のT/P実到達証拠を別索引で照合。未定義本文0。",
+      "limitations": "元台帳の48例に追加年度を結び付け、68名目T/P枠を確認。残る508枠は到達可能/不可能がUNRESOLVED。全有効分岐の証明ではない。",
+      "status": "PARTIAL",
+      "judgment": "全枠の有効/不可能分類を要件として維持。今回48到達例をもって全分岐検収とはしない。未確定枠の証明が残る。",
+      "id": "AC25",
+      "requirement": "有効な状態には適切な結末が1つ。未定義0件。同種目の両校優勝、未対戦の敗戦回想が0件。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/result_ledger.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_annual_both_absent.json",
+        "reports/m3_annual_normal.json",
+        "reports/m4_independent_paths.json"
+      ],
+      "proven_scope": "夏予選・全国敗退後も年度末まで継続。8月末のT/Pを保持し秋冬・年度最終評価を別保存。",
+      "limitations": "全入力列・全乱数種の直積網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC26",
+      "requirement": "ゲームを早期終了せず、夏のT/Pを保持して秋冬実績を別保存する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/annual_service.gd",
+        "game/src/domain/story_resolver.gd",
+        "game/src/ui/annual_screen.gd"
+      ],
+      "checks": [
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/m3_tests.json",
+        "reports/m3_annual_both_absent.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "C02/C03/C04/C16の引退・進路・卒業、公式主力除外と交流/実績/固有ルートの存続。C16現役限定場面の期限も確認。",
+      "limitations": "進路希望と全競技成績の全組合せの通常年度網羅ではない。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC27",
+      "requirement": "公式主力から退いてもプロフィール・実績・個別ルートが残る。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/infrastructure/save_repository.gd",
+        "game/src/infrastructure/state_validator.gd",
+        "game/src/ui/records_screen.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m3_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_playthroughs.json",
+        "reports/m4_all_playthroughs.json",
+        "reports/pc_tests.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "朝・得点間・会話行/選択/応答・ルート/年度末の全状態とRNGを保存復元。20手動/3自動/quick、JSON書出し読込み。開始時実セーブ42件の互換を再検査。",
+      "limitations": "schema3 / game0.3.0 / profile1 / 本文版/保存先を維持。ブラウザ永続性・容量不足・再起動は未検証（AC38）。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC28",
+      "requirement": "全状態と乱数・保留イベントが一致し、反映済み効果が二重加算されない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/infrastructure/save_repository.gd",
+        "game/src/infrastructure/state_validator.gd",
+        "game/src/infrastructure/m2_state_validator.gd",
+        "game/src/infrastructure/m3_state_validator.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m3_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m2_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "破損・型不正・不正ID・版不一致を理由付き拒否。元ファイルと正常世代を保持し、JSONをコード実行しない。",
+      "limitations": "本ラン前の現行本文版セーブは互換。過去の本文版不一致を自動変換しない既存仕様は保持。ブラウザ障害は未検証。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC29",
+      "requirement": "理由を表示し、正常世代と元データを保持。不正内容を実行しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/profile_service.gd",
+        "game/src/infrastructure/profile_repository.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m3_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/m3_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/m3_playthroughs.json"
+      ],
+      "proven_scope": "履歴・既読のみスキップ（選択で停止）・回想、プロフィール独立保存、新規周回は閲覧情報だけ継承。回想前後の状態/RNG不変。",
+      "limitations": "新RCの回想/周回の実描画は未検証。通常年度から撮影状態を準備済み。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC30",
+      "requirement": "未読を無断で飛ばさず、回想が現行の能力・日付・成績へ影響しない。閲覧履歴だけ引き継ぐ。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/main.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/records_screen.gd"
+      ],
+      "checks": [
+        "ui_tests",
+        "pc_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/ui_tests.json",
+        "reports/pc_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/capture_rc_rendering.json",
+        "reports/run9_visual_handoff.md"
+      ],
+      "proven_scope": "幅360〜430とPCのGodot配置・主要44px以上・合成クリック/キーを検査。390/1280/1920の80撮影状態を準備。",
+      "limitations": "Xvfbの待受ソケット作成不可。新RCの実描画と実機タッチ/OSキーボードは未検証。旧32PNGは新RC検収に流用しない。",
+      "status": "BLOCKED",
+      "judgment": "対象外にしない。司令塔が80状態の撮影/目視を実施し、実機タッチで全主要操作を確認する。",
+      "id": "AC31",
+      "requirement": "タップ・通常クリックのみで完了でき、主要ボタンが画面外へ欠けず、ホバーが不要。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/domain/story_resolver.gd",
+        "game/src/domain/daily_resolver.gd",
+        "game/src/ui/deadline_screen.gd",
+        "game/src/ui/main.gd"
+      ],
+      "checks": [
+        "m2_tests",
+        "m4_tests",
+        "pc_tests"
+      ],
+      "evidence": [
+        "reports/m2_tests.json",
+        "reports/m4_all_tests.json",
+        "reports/pc_tests.json"
+      ],
+      "proven_scope": "大会・奥義・個別会話の優先/保留/繰越、保留操作の自動保存。期限3日前の告知と終了後の専用画面を追加。完了済/等価再配置は除外し通知重複なし。",
+      "limitations": "日付・pending_events・story.deferralsの既存保存状態から読み取り専用で生成。通知を閉じても理由は消えない。",
+      "status": "PASS",
+      "judgment": "AC32「最終期限に黙って消さない」を実装で解決。専用画面通知を未実装のまま先送りしない。",
+      "id": "AC32",
+      "requirement": "優先順に処理。必要な場面は保留され、次の適切な枠で読める。最終期限に黙って消さない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/route_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/planning_screen.gd",
+        "game/src/ui/deadline_screen.gd"
+      ],
+      "checks": [
+        "ui_tests",
+        "pc_tests",
+        "m1_tests"
+      ],
+      "evidence": [
+        "reports/ui_tests.json",
+        "reports/pc_tests.json",
+        "reports/m1_tests.json"
+      ],
+      "proven_scope": "CP/絆/予定/目標の不足理由と次の操作、期限後の再開不能理由を表示。未読終章本文や未到達の会話題名を通知へ露出しない。",
+      "limitations": "Godotノードの内容・配置検査。実描画の視認性はAC36へ残す。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC33",
+      "requirement": "不可理由と次にできる行動・条件が分かり、未来の結末本文は先に表示しない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "tools/validate_inputs.py",
+        "tools/validate_story.py",
+        "tools/validate_art.py",
+        "tools/validate_m4.py",
+        "game/assets/ASSET_MANIFEST.json"
+      ],
+      "checks": [
+        "input_validation_run",
+        "story_validation",
+        "art_validation",
+        "art_tests",
+        "m4_evidence"
+      ],
+      "evidence": [
+        "reports/input_validation.json",
+        "reports/story_validation.json",
+        "reports/art_validation.json",
+        "reports/art_tests.json",
+        "reports/m4_4_all_48_routes.json",
+        "reports/run9_preservation.json"
+      ],
+      "proven_scope": "現統合データのID/参照/循環/53関係・旧名・欠字検査、production31画像とGodot復号ピクセル照合PASS。原稿検収済み本文保持。",
+      "limitations": "全素材要件の表情差分・体育館以外の背景・CG・奥義カットイン・BGM/SEは未制作。508分岐の到達分類も未完。提供画像の生成サービス/モデル・別途利用条件の証跡は台帳上未提供。",
+      "status": "PARTIAL",
+      "judgment": "既存素材の参照欠落0と全素材制作済みを区別。原要件9.3の制作範囲を削除せず、未制作を残課題として記録。",
+      "id": "AC34",
+      "requirement": "ID重複・参照切れ・条件循環・未収録rID・表示旧名・欠字・素材欠落が0件。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/records_screen.gd",
+        "game/src/ui/match_screen.gd",
+        "game/src/ui/court_view.gd",
+        "game/src/application/game_session.gd"
+      ],
+      "checks": [
+        "m1_tests",
+        "m3_tests",
+        "pc_tests",
+        "rc_capture_preparation"
+      ],
+      "evidence": [
+        "reports/m1_tests.json",
+        "reports/m3_tests.json",
+        "reports/pc_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/capture_rc_rendering.json"
+      ],
+      "proven_scope": "無音でも得点/奥義ログ/会話/選択をテキスト表示。球の動きを止める設定を追加し状態/RNG不変、速度/スキップ同値、文字拡大配置を検査。",
+      "limitations": "新設定の実描画と実機での重要情報視認は未検証。完成音源/専用演出素材は未制作。設定は起動中のみ保持。",
+      "status": "PARTIAL",
+      "judgment": "演出簡略の操作は実装済み。最終視認性を司令塔の撮影で確認する。素材未制作を完成扱いしない。",
+      "id": "AC35",
+      "requirement": "重要情報・得点・選択肢が分かり、設定によって勝敗や進行が変わらない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/ui_theme.gd",
+        "game/src/ui/main.gd",
+        "game/src/ui/story_screen.gd"
+      ],
+      "checks": [
+        "ui_tests",
+        "pc_tests",
+        "rc_capture_preparation",
+        "art_validation"
+      ],
+      "evidence": [
+        "reports/ui_tests.json",
+        "reports/pc_tests.json",
+        "reports/capture_rc_preparation.json",
+        "reports/run9_contrast.json",
+        "reports/capture_rc_rendering.json",
+        "reports/run9_visual_handoff.md"
+      ],
+      "proven_scope": "本文16px以上、主要操作44px以上、通常/大文字、スクロール範囲・戻る・色以外のラベルを構造検査。テーマ文字コントラスト最小5.32:1。",
+      "limitations": "新RC80状態のピクセル・顔の欠け・画面端・OS拡大率と実機表示は未検証。GDScript非対応のUIスキャナー0ファイルをPASSにはしない。",
+      "status": "BLOCKED",
+      "judgment": "NFR01を維持し、撮影と目視・実機確認を司令塔へ引き継ぐ。",
+      "id": "AC36",
+      "requirement": "主要領域44相当以上、本文16相当以上を確認し、色以外の状態表現とスクロール導線がある。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/project.godot",
+        "game/src/ui/main.gd",
+        "tools/export_web.py"
+      ],
+      "checks": [
+        "art_validation"
+      ],
+      "evidence": [
+        "reports/environment_run9.json",
+        "reports/web_export.json",
+        "reports/run9_visual_handoff.md"
+      ],
+      "proven_scope": "Godot/テンプレート/OS/ブラウザversion-onlyと配布容量を記録。フレーム描画と処理ロジックを分離。",
+      "limitations": "基準スマートフォン・ブラウザで100操作/30日/10試合の応答、30fps、初回/キャッシュ取得量は未測定。Web無圧縮生成物は50MB目標超。",
+      "status": "BLOCKED",
+      "judgment": "NFR02/NFR03の測定を要件として維持。基準端末を決めて実測し、容量圧縮/分割の必要性を判断。数値目標達成とは報告しない。",
+      "id": "AC37",
+      "requirement": "95%応答200ms・日次1秒・通常30fps等の目標に対する実測と未達理由を報告する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/ui/art_resources.gd",
+        "game/src/infrastructure/save_repository.gd",
+        "game/export_presets.cfg"
+      ],
+      "checks": [
+        "art_tests",
+        "m1_tests"
+      ],
+      "evidence": [
+        "reports/art_tests.json",
+        "reports/native_export.json",
+        "reports/web_export.json",
+        "reports/environment_run9.json"
+      ],
+      "proven_scope": "ネイティブ版は必要データ/31画像をPCK内に同梱。画像の欠落/不正型/読込不可で代替を選ぶ処理を検査。",
+      "limitations": "ブラウザの通信切断・未取得素材・IndexedDB永続保存・容量不足/再起動は未検証。",
+      "status": "BLOCKED",
+      "judgment": "NFR04とWeb保存保証は対象外に変更しない。実ブラウザで通信断と保存復帰を確認する。",
+      "id": "AC38",
+      "requirement": "進行と保存が継続。未取得素材では再試行または明示した代替を表示する。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    },
+    {
+      "implementation": [
+        "game/src/application/game_session.gd",
+        "game/src/infrastructure/master_data.gd",
+        "game/src/infrastructure/save_repository.gd",
+        "game/export_presets.cfg"
+      ],
+      "checks": [
+        "m1_tests",
+        "m2_tests",
+        "m3_tests",
+        "m4_tests"
+      ],
+      "evidence": [
+        "reports/run9_network_audit.json",
+        "reports/m2_playthroughs.json",
+        "reports/m3_playthroughs.json",
+        "reports/m4_all_playthroughs.json"
+      ],
+      "proven_scope": "ゲームにアカウント/個人情報登録/LLM API設定なし。外部通信APIのソース監査とローカル年度/保存試験。",
+      "limitations": "ブラウザの実通信監視は未実施。起動資産の取得以外の通信コードがないことは静的確認。",
+      "status": "PASS",
+      "judgment": "実装・記載範囲の検証を完了。要件を維持する。",
+      "id": "AC39",
+      "requirement": "個人情報・外部アカウント・LLM APIが不要で、初期仕様の範囲外の外部送信がない。",
+      "source": "docs/00_requirements.md 第13章",
+      "release": "run9-rc1"
+    }
+  ],
+  "note": "PASSは記載した実装/検証範囲。原要件全体のリリース認証ではない。条件試験、実年度到達、構造準備、実描画を分ける。原定義JSONのnot_run_game_not_implementedは初期定義であり実行結果は本書。"
+}

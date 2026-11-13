@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-13T08:40:57.401824+00:00",
+  "scope": "Final local ZIP CRC, entry hashes, real PCK evidence binding and source counts; not all-environment or visual certification.",
+  "artifacts": [
+    {
+      "platform": "windows",
+      "archive": "release/table-tennis-run9-rc1-windows.zip",
+      "bytes": 98972027,
+      "sha256": "0d267946b708d5c04e30407ddf62caa73b9724e64b0fac28610b70bcdb470270",
+      "zip_crc": "PASS",
+      "pck_sha256": "7a0415a120639fa085dc068cf651913c27f82999b8081cf43fb83d0af9803c63",
+      "pck_matches_probed_file": true,
+      "pck_probe_log": "reports/windows_package_probe.log",
+      "pck_probe_log_sha256": "37b585c832a853452ae23af2c8988dca6b591fb3799d7a8bf4bceedd71d7a300",
+      "production_images": 31,
+      "counts": {
+        "characters": 30,
+        "targets": 24,
+        "routes": 48,
+        "relationships": 53,
+        "skills": 24,
+        "events": 513
+      },
+      "scope": "PCK loaded by Linux Godot editor; Windows/Web executable environment verification is NOT_RUN"
+    },
+    {
+      "platform": "linux",
+      "archive": "release/table-tennis-run9-rc1-linux.zip",
+      "bytes": 89449287,
+      "sha256": "8c304c5953656bce46200c95d186751ecd910f74c5b38b3561492545b562d9ac",
+      "zip_crc": "PASS",
+      "pck_sha256": "7a0415a120639fa085dc068cf651913c27f82999b8081cf43fb83d0af9803c63",
+      "pck_matches_probed_file": true,
+      "pck_probe_log": "reports/linux_package_probe.log",
+      "pck_probe_log_sha256": "37b585c832a853452ae23af2c8988dca6b591fb3799d7a8bf4bceedd71d7a300",
+      "production_images": 31,
+      "counts": {
+        "characters": 30,
+        "targets": 24,
+        "routes": 48,
+        "relationships": 53,
+        "skills": 24,
+        "events": 513
+      },
+      "scope": "PCK loaded by Linux Godot editor; Windows/Web executable environment verification is NOT_RUN"
+    },
+    {
+      "platform": "web",
+      "archive": "release/table-tennis-run9-rc1-web.zip",
+      "bytes": 71367773,
+      "sha256": "f3bd782026e575a1dc31212e1f930c8f6f9e57f709233908bc6d869611b7c9b2",
+      "zip_crc": "PASS",
+      "pck_sha256": "7a0415a120639fa085dc068cf651913c27f82999b8081cf43fb83d0af9803c63",
+      "pck_matches_probed_file": true,
+      "pck_probe_log": "reports/web_package_probe.log",
+      "pck_probe_log_sha256": "37b585c832a853452ae23af2c8988dca6b591fb3799d7a8bf4bceedd71d7a300",
+      "production_images": 31,
+      "counts": {
+        "characters": 30,
+        "targets": 24,
+        "routes": 48,
+        "relationships": 53,
+        "skills": 24,
+        "events": 513
+      },
+      "scope": "PCK loaded by Linux Godot editor; Windows/Web executable environment verification is NOT_RUN"
+    },
+    {
+      "platform": "source",
+      "archive": "release/table-tennis-run9-rc1-source.zip",
+      "bytes": 214605352,
+      "sha256": "b0161903ebbd97572183205337708e5007dc79576f2ded06b0d206a0847cf35a",
+      "zip_crc": "PASS",
+      "source_entry_hashes": "PASS",
+      "source_file_count": 3725,
+      "counts": {
+        "characters": 30,
+        "routes": 48,
+        "relationships": 53,
+        "skills": 24,
+        "targets": 24,
+        "events": 513
+      },
+      "production_images": 31,
+      "image_raw_hashes": "PASS",
+      "tested_source_digest": "cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b"
+    }
+  ]
+}

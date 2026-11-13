@@ -9,7 +9,7 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.label(body, "4月1日から翌3月31日までの活動を終えました。読んだ結末と夏・秋冬の記録を確認できます。")
 		var court := Court.new()
 		body.add_child(court)
-		UI.label(body, "この版の個別本文は桜・茜・楓子の恋愛と友達です。残り21人の物語は制作を続けます。", 16, UI.MUTED)
+		UI.label(body, "別の人物や友達ルートを選ぶと、新しい一年を過ごせます。読んだ会話は回想から振り返れます。", 16, UI.MUTED)
 		UI.button(body, "結末と成績の記録", "OpenRecords", func(): app.navigate("records"), true)
 		UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"), true)
 		UI.button(body, "保存して振り返る", "OpenSaveEnd", func(): app.navigate("save"))
@@ -24,6 +24,7 @@ static func build(app, body: VBoxContainer) -> void:
 	UI.label(body, "%d日目 / 365日" % (int(s.day) + 1), 16, UI.MUTED)
 	var area: Container = UI.row(body) if app.wide else UI.column(body)
 	var scene := UI.column(area)
+	if app.wide: scene.size_flags_stretch_ratio = 1.2
 	var court := Court.new()
 	court.custom_minimum_size.y = 260 if app.wide else 210
 	scene.add_child(court)
@@ -50,10 +51,13 @@ static func build(app, body: VBoxContainer) -> void:
 		var execute := UI.button(plan, "今日の計画を実行", "ResolveDay", func(): app.send(command), true)
 		execute.disabled = not ready
 		if not ready: UI.label(plan, "行動と練習を確定すると進められます。", 16, UI.MUTED)
-	UI.button(body, "部員と能力", "OpenMembers", func(): app.navigate("members"))
-	UI.button(body, "交流と主要ルート", "OpenRoutes", func(): app.navigate("routes"))
-	UI.button(body, "大会と活動の記録", "OpenRecords", func(): app.navigate("records"))
+	var links := GridContainer.new()
+	links.columns = 3 if app.wide else 1
+	body.add_child(links)
+	UI.button(links, "部員と能力", "OpenMembers", func(): app.navigate("members"))
+	UI.button(links, "交流と主要ルート", "OpenRoutes", func(): app.navigate("routes"))
+	UI.button(links, "大会と活動の記録", "OpenRecords", func(): app.navigate("records"))
 
-	UI.button(body, "大会の登録とオーダー", "OpenTournament", func(): app.navigate("tournament"))
-	UI.button(body, "学校と進路", "OpenSchools", func(): app.navigate("schools"))
-	UI.button(body, "回想と周回プロフィール", "OpenRecollections", func(): app.navigate("recollections"))
+	UI.button(links, "大会の登録とオーダー", "OpenTournament", func(): app.navigate("tournament"))
+	UI.button(links, "学校と進路", "OpenSchools", func(): app.navigate("schools"))
+	UI.button(links, "回想と周回プロフィール", "OpenRecollections", func(): app.navigate("recollections"))

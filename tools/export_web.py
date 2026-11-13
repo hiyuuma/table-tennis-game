@@ -13,14 +13,14 @@ ENGINE = os.environ.get('GODOT_BIN','/home/hatch/.local/opt/godot-4.7.2/Godot_v4
 
 
 def main():
-    target = ROOT/'build/web'
+    target = ROOT/'build/run9-rc1/web'
     target.mkdir(parents=True,exist_ok=True)
     template_dir=Path.home()/'.local/share/godot/export_templates/4.7.2.stable'
     template=template_dir/'web_nothreads_release.zip'
     if not template.is_file():
         print('BLOCKED: 単一スレッドWebテンプレート導入中につき未実施')
         return 2
-    command=[ENGINE,'--headless','--path','game','--export-release','Web','../build/web/index.html']
+    command=[ENGINE,'--headless','--path','game','--export-release','Web',str(target/'index.html')]
     run=subprocess.run(command,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     (ROOT/'reports/web_export.log').write_text(run.stdout)
     required=['index.html','index.js','index.wasm','index.pck']
@@ -40,7 +40,7 @@ def main():
     if passed:
         release=ROOT/'release'
         release.mkdir(exist_ok=True)
-        archive=release/'table-tennis-run8-web.zip'
+        archive=release/'table-tennis-run9-rc1-web.zip'
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as output:
             for name in files:
                 info=zipfile.ZipInfo('web/'+name,date_time=(2026,11,13,0,0,0))

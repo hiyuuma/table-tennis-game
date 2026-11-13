@@ -78,7 +78,7 @@ def run(name, args, timeout=120):
     if name == 'godot_import':
         errors = [line for line in output.splitlines() if line.startswith('ERROR:')]
         passed = code == 0 and 'SCRIPT ERROR' not in output and all('_sock == -1' in line or 'err != OK' in line for line in errors)
-    if name in ('m1_tests','ui_tests','m2_tests','m3_tests','m4_tests','art_tests'):
+    if name in ('m1_tests','ui_tests','m2_tests','m3_tests','m4_tests','art_tests','pc_tests'):
         passed = passed and ('RESULT PASS' in output)
     item = {'name':name,'command':args,'started_utc':started,'exit_code':code,
             'status':'PASS' if passed else 'FAIL','log':f'reports/{name}.log'}
@@ -111,6 +111,7 @@ def main():
         ('art_tests',[ENGINE,'--headless','--path','game','--script','res://tests/art_runner.gd']),
         ('m1_tests',[ENGINE,'--headless','--path','game','--script','res://tests/test_runner.gd']),
         ('ui_tests',[ENGINE,'--headless','--path','game','--script','res://tests/ui_runner.gd']),
+        ('pc_tests',[ENGINE,'--headless','--path','game','--script','res://tests/pc_runner.gd']),
         ('m2_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m2_runner.gd']),
         ('m3_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m3_runner.gd']),
         ('m4_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m4_runner.gd']),
@@ -121,6 +122,7 @@ def main():
         ('m4_4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-4']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
         ('art_capture_preparation',[sys.executable,'tools/capture_art.py','--prepare-only']),
+        ('rc_capture_preparation',[sys.executable,'tools/capture_rc.py','--prepare-only']),
     ]
     if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix or options.resume_after_timeout_change:
         commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]

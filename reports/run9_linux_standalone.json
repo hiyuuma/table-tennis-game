@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-13T05:49:38.140367+00:00",
+  "command": [
+    "/home/hatch/workspace/table-tennis-game/build/run9-standalone-linux/table-tennis.x86_64",
+    "--headless",
+    "--quit-after",
+    "3"
+  ],
+  "cwd": "build/run9-standalone-linux",
+  "archive": "release/table-tennis-run9-rc1-linux.zip",
+  "archive_sha256": "d5bda26c0e2eccd4560e2619651e2cb8fb044d8893719026dc7b454d108cee6a",
+  "files": {
+    "table-tennis.x86_64": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63",
+    "table-tennis.pck": "7a0415a120639fa085dc068cf651913c27f82999b8081cf43fb83d0af9803c63"
+  },
+  "log": "reports/run9_linux_standalone.log",
+  "scope": "extracted shipped executable + PCK startup for 3 headless iterations; not a screenshot or interaction test",
+  "exit_code": 0,
+  "imagemagick_import": null,
+  "rendering": "BLOCKED_ENVIRONMENT",
+  "final_archive_sha256": "8c304c5953656bce46200c95d186751ecd910f74c5b38b3561492545b562d9ac",
+  "final_archive_file_identity": "Same executable and PCK bytes as the extracted files actually started; final ZIP differs only in documentation."
+}

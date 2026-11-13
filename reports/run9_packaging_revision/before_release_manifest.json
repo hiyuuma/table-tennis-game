@@ -1,0 +1,324 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-13T08:37:12.669811+00:00",
+  "release": "run9-rc1",
+  "scope": "local package and evidence integrity; not all acceptance criteria or environment certification",
+  "counts": {
+    "characters": 30,
+    "routes": 48,
+    "relationships": 53,
+    "skills": 24,
+    "targets": 24,
+    "events": 513
+  },
+  "source_digest": "cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b",
+  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "artifacts": [
+    {
+      "path": "release/table-tennis-run9-rc1-windows.zip",
+      "bytes": 98972027,
+      "sha256": "0d267946b708d5c04e30407ddf62caa73b9724e64b0fac28610b70bcdb470270",
+      "entries_match_export": true,
+      "platform": "windows"
+    },
+    {
+      "path": "release/table-tennis-run9-rc1-linux.zip",
+      "bytes": 89449287,
+      "sha256": "8c304c5953656bce46200c95d186751ecd910f74c5b38b3561492545b562d9ac",
+      "entries_match_export": true,
+      "platform": "linux"
+    },
+    {
+      "path": "release/table-tennis-run9-rc1-web.zip",
+      "bytes": 71367773,
+      "sha256": "f3bd782026e575a1dc31212e1f930c8f6f9e57f709233908bc6d869611b7c9b2",
+      "entries_match_export": true,
+      "platform": "web"
+    },
+    {
+      "path": "release/table-tennis-run9-rc1-source.zip",
+      "bytes": 214448320,
+      "sha256": "c2013938bfdcba10e24d70ea142d90f33350ae1e6469a612461d9756305e3482",
+      "platform": "source"
+    }
+  ],
+  "requirements": {
+    "FR": {
+      "BLOCKED": 1,
+      "PARTIAL": 3,
+      "PASS": 31
+    },
+    "AC": {
+      "BLOCKED": 4,
+      "PARTIAL": 3,
+      "PASS": 32
+    }
+  },
+  "checks": [
+    {
+      "name": "input_validation_run",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_inputs.py"
+      ]
+    },
+    {
+      "name": "data_sync_check",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/sync_data.py",
+        "--check"
+      ]
+    },
+    {
+      "name": "content_ledger",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/build_content_ledger.py"
+      ]
+    },
+    {
+      "name": "story_validation",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_story.py"
+      ]
+    },
+    {
+      "name": "m3_data_validation",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_m3.py"
+      ]
+    },
+    {
+      "name": "m3_text_binding",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/extract_m3_text.py",
+        "--check"
+      ]
+    },
+    {
+      "name": "godot_import",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--editor",
+        "--import"
+      ]
+    },
+    {
+      "name": "art_validation",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_art.py"
+      ]
+    },
+    {
+      "name": "art_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/art_runner.gd"
+      ]
+    },
+    {
+      "name": "m1_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/test_runner.gd"
+      ]
+    },
+    {
+      "name": "ui_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/ui_runner.gd"
+      ]
+    },
+    {
+      "name": "pc_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/pc_runner.gd"
+      ]
+    },
+    {
+      "name": "m2_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/m2_runner.gd"
+      ]
+    },
+    {
+      "name": "m3_tests",
+      "status": "PASS",
+      "origin": "retained completed Run 9 stage after user-confirmed runtime restart",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/m3_runner.gd"
+      ]
+    },
+    {
+      "name": "m4_tests",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/m4_runner.gd",
+        "--",
+        "--resume"
+      ]
+    },
+    {
+      "name": "m4_evidence",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_m4.py"
+      ]
+    },
+    {
+      "name": "m4_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only"
+      ]
+    },
+    {
+      "name": "m4_2_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-2"
+      ]
+    },
+    {
+      "name": "m4_3_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-3"
+      ]
+    },
+    {
+      "name": "m4_4_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-4"
+      ]
+    },
+    {
+      "name": "m3_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m3.py",
+        "--prepare-only"
+      ]
+    },
+    {
+      "name": "art_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_art.py",
+        "--prepare-only"
+      ]
+    },
+    {
+      "name": "rc_capture_preparation",
+      "status": "PASS",
+      "origin": "executed",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_rc.py",
+        "--prepare-only"
+      ]
+    }
+  ],
+  "source_archive_manifest": "reports/source_archive.json",
+  "rendering": "BLOCKED_ENVIRONMENT",
+  "linux_rendering": "BLOCKED_ENVIRONMENT",
+  "windows_execution": "NOT_RUN",
+  "browser_execution": "NOT_RUN",
+  "device_touch": "NOT_RUN",
+  "content_audit": "release/CONTENTS-run9-rc1.json",
+  "content_audit_sha256": "9f4fd0f749bb3bee735ad256217f4475bb4c1afc9fb74a20a7fc7a681bc14a01",
+  "checksums": "release/SHA256SUMS-run9-rc1.txt"
+}

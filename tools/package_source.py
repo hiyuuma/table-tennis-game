@@ -7,7 +7,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / 'release/table-tennis-run8-source.zip'
+ARCHIVE = ROOT / 'release/table-tennis-run9-rc1-source.zip'
 REPORT = ROOT / 'reports/source_archive.json'
 IGNORED_PARTS = {'.git', '.godot', '__pycache__', 'browser-profile', 'test-user-data'}
 
@@ -20,8 +20,8 @@ def main():
     candidates = [p for p in ROOT.iterdir() if p.is_file() and (p.suffix in ('.md', '.json') or p.name == '.gitignore')]
     for folder in ('data', 'docs', 'game', 'prompts', 'tools', 'reports'):
         candidates.extend((ROOT / folder).rglob('*'))
-    candidates.append(ROOT / 'release/README.md')
-    files = sorted(p for p in candidates if p.is_file() and p != REPORT
+    candidates.extend((ROOT / 'release').glob('*.md'))
+    files = sorted(p for p in candidates if p.is_file() and p != REPORT and p.name != 'run9_release_manifest.json'
                    and not IGNORED_PARTS.intersection(p.relative_to(ROOT).parts)
                    and p.suffix not in ('.pyc', '.tmp', '.zip'))
     checks = json.loads((ROOT / 'reports/checks.json').read_text())
@@ -63,7 +63,7 @@ def main():
         'runtime_matches_verified_evidence': True,
         'supplemental_export_verification': {'files':supplemental,'evidence':'reports/web_export.json','log':'reports/web_package_probe.log'},
         'runtime_files_compared': len(runtime), 'archive_entries_match_sources': True,
-        'excluded': ['.git', '.godot', 'build/', 'run*.log', 'release/*.zip', 'reports/source_archive.json'],
+        'excluded': ['.git', '.godot', 'build/', 'run*.log', 'release/*.zip', 'reports/source_archive.json', 'reports/run9_release_manifest.json'],
         'local_git_commit': 'NOT_REQUESTED: Muse owns commits; no commit attempted',
     }
     REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')

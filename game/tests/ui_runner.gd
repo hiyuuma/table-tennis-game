@@ -122,11 +122,11 @@ func run() -> void:
 		await click("NextDay")
 	check(app.session.state.phase == "planning", "pointer path completes seven days; year continues")
 	var final_state: Dictionary = app.session.state.duplicate(true)
-	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(699,720),Vector2i(700,720),Vector2i(1280,720),Vector2i(844,390)]:
+	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(699,720),Vector2i(700,720),Vector2i(1280,720),Vector2i(1920,1080),Vector2i(844,390)]:
 		viewport.size = dimensions
 		for enlarge in [false,true]:
 			app.large_text = enlarge
-			for page in ["home","actions","training","members","save","result","match","tournament","schools","recollections","routes"]:
+			for page in ["home","actions","training","members","save","result","match","tournament","schools","recollections","routes","records","deadlines"]:
 				app.session.state = (day_result if page == "result" else (match_ready if page == "match" else initial)).duplicate(true)
 				app.reset_drafts()
 				app.show_individuals = page == "training"

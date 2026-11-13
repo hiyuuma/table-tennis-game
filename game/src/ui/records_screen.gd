@@ -66,8 +66,9 @@ static func members(app, body: VBoxContainer) -> void:
 
 static func save_screen(app, body: VBoxContainer) -> void:
 	UI.label(body, "保存・復元", 28)
-	UI.label(body, "手動20枠、オート3枠。正常な前世代を別に保持します。", 16, UI.MUTED)
+	UI.label(body, "手動20枠、オート3枠、クイック1枠。正常な前世代を別に保持します。", 16, UI.MUTED)
 	var slots: Array = []
+	slots.append({"id": "quick", "name": "クイック"})
 	for i in range(1, 21): slots.append({"id": "manual%d" % i, "name": "手動 %02d" % i})
 	for i in range(3): slots.append({"id": "auto%d" % i, "name": "オート %d" % (i + 1)})
 	var option := UI.select(body, "SaveSlot", slots, app.save_slot)
@@ -87,7 +88,7 @@ static func save_screen(app, body: VBoxContainer) -> void:
 	var save_button := UI.button(body, "この枠へ保存", "SaveSlotNow", func():
 		if existing.ok: app.confirm("選んだ枠を上書きします。前の正常データは前世代として保持します。", store)
 		else: store.call(), true)
-	save_button.disabled = not app.save_slot.begins_with("manual")
+	save_button.disabled = not (app.save_slot.begins_with("manual") or app.save_slot == "quick")
 	UI.button(body, "選んだ保存から復元", "LoadSlot", func(): app.load_slot())
 	UI.button(body, "この枠の前世代から復元", "LoadBackup", func(): app.load_slot(true))
 	UI.button(body, "保存JSONを書き出す", "ExportSave", func():
@@ -121,6 +122,10 @@ static func save_screen(app, body: VBoxContainer) -> void:
 	UI.button(body, "文字を標準に戻す" if app.large_text else "文字を大きくする", "LargeText", func():
 		app.large_text = not app.large_text
 		app.render())
+	UI.button(body, "試合の動きを戻す" if app.reduced_motion else "試合の動きを止める", "ReducedMotion", func():
+		app.reduced_motion = not app.reduced_motion
+		app.render())
+	UI.label(body, "操作：クリック・タップで選択。Tab・矢印で移動、Enter・Spaceで決定、Escで戻ります。会話はEnter・Spaceでも送れます。", 16, UI.MUTED)
 	if OS.has_feature("web"):
 		UI.label(body, "ブラウザの保存領域が消去される場合に備え、JSONも書き出して保管できます。", 16, UI.MUTED)
 

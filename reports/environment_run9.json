@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-11-13T05:35:22.492616+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "engine": "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "commands": [
+    {
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "4.7.2.stable.official.ed1daf0bf\n"
+    },
+    {
+      "command": [
+        "/opt/meta-chromium/chrome",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Muse Browser 157.0.8103.77 \n"
+    }
+  ],
+  "template_version": "4.7.2.stable",
+  "templates": {
+    "windows_release_x86_64.exe": {
+      "path": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/windows_release_x86_64.exe",
+      "exists": true,
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562"
+    },
+    "linux_release.x86_64": {
+      "path": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/linux_release.x86_64",
+      "exists": true,
+      "sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63"
+    },
+    "web_nothreads_release.zip": {
+      "path": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip",
+      "exists": true,
+      "sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
+    }
+  },
+  "browser_execution": "NOT_RUN per Run 9 scope",
+  "windows_execution": "NOT_RUN: no Windows host",
+  "xcrun": null,
+  "xvfb_probe": {
+    "status": "BLOCKED_ENVIRONMENT",
+    "exit_code": 1,
+    "logs": [
+      "reports/run9_render_probe.log",
+      "reports/run9_xvfb_probe.log"
+    ]
+  }
+}

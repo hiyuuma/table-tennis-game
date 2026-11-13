@@ -11,6 +11,7 @@ const Records = preload("res://src/ui/records_screen.gd")
 const StoryScreen = preload("res://src/ui/story_screen.gd")
 const RouteScreen = preload("res://src/ui/route_screen.gd")
 const AnnualScreen = preload("res://src/ui/annual_screen.gd")
+const Deadlines = preload("res://src/ui/deadline_screen.gd")
 const ProfileRepo = preload("res://src/infrastructure/profile_repository.gd")
 var profile_repo
 var team_draft := {}
@@ -36,12 +37,17 @@ var auto_play := false
 var speed := 1.0
 var choosing_cheer := false
 var large_text := false
+var reduced_motion := false
 var timer := Timer.new()
 var scroll: ScrollContainer
 var content: VBoxContainer
 var wide := false
 var qa_enabled := false
 var rendering := false
+var back_stack: Array[String] = []
+var rendered_page := ""
+var keyboard_mode := false
+var render_serial := 0
 
 func _ready() -> void:
 	theme = UI.create()
@@ -78,9 +84,65 @@ func reset_drafts() -> void:
 func navigate(destination: String) -> void:
 	auto_play = false
 	timer.stop()
+	if destination != page: back_stack.append(page)
 	page = destination
 	notice = ""
 	render()
+
+func go_back() -> void:
+	if choosing_cheer:
+		choosing_cheer = false
+		render()
+		return
+	auto_play = false
+	timer.stop()
+	page = back_stack.pop_back() if not back_stack.is_empty() else "home"
+	notice = ""
+	render()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		keyboard_mode = false
+	if not event is InputEventKey: return
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
+	keyboard_mode = true
+	# Dialogs and option popups own their keyboard input, including Escape.
+	if get_viewport().gui_get_focus_owner() == null: return
+	var focused := get_viewport().gui_get_focus_owner()
+	if not is_instance_valid(content) or not content.is_ancestor_of(focused): return
+	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and focused is Button and not focused is OptionButton:
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo and not focused.disabled:
+			if focused.toggle_mode: focused.button_pressed = not focused.button_pressed
+			focused.pressed.emit()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey: return
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
+	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and page == "event":
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo:
+			var next := content.find_child("AdvanceEvent", true, false)
+			if next != null: next.pressed.emit()
+	elif event.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo: go_back()
+
+func restore_focus(id: String, vertical: int, serial: int) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if serial != render_serial: return
+	if id != "":
+		var target := content.find_child(id, true, false)
+		if target is BaseButton and not target.disabled: target.grab_focus()
+		elif keyboard_mode and page == "event":
+			for button in content.find_children("Choice_*", "Button", true, false):
+				if not button.disabled:
+					button.grab_focus()
+					break
+	scroll.scroll_vertical = vertical
+	if keyboard_mode and get_viewport().gui_get_focus_owner() != null and scroll.is_ancestor_of(get_viewport().gui_get_focus_owner()):
+		scroll.ensure_control_visible(get_viewport().gui_get_focus_owner())
 
 func send(cmd: Dictionary, destination: String = "") -> void:
 	var response: Dictionary = session.dispatch(cmd)
@@ -90,7 +152,7 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 	else:
 		notice = ""
 		if response.get("duplicate", false): return
-		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match", "advance_event", "choose_event", "select_route", "skill", "skip_read", "advance_tournament", "register_team", "register_individual", "substitute", "career", "learn_skill", "start_skill_task", "support_owner", "practice_lineup"]:
+		if cmd.kind in ["resolve_day", "next_day", "start_match", "point", "cheer", "absent_match", "advance_event", "choose_event", "defer_event", "select_route", "skill", "skip_read", "advance_tournament", "register_team", "register_individual", "substitute", "career", "learn_skill", "start_skill_task", "support_owner", "practice_lineup"]:
 			var saved: Dictionary = saves.save("auto%d" % (int(session.state.day) % 3), session.state)
 			if not saved.ok:
 				notice = "自動保存に失敗しました。" + str(saved.error)
@@ -159,6 +221,7 @@ func load_slot(backup: bool = false) -> void:
 	confirm("現在の進行を、選んだ保存から復元します。", func(): restore(result.state))
 
 func restore(restored: Dictionary) -> void:
+	back_stack.clear()
 	session.state = restored
 	session.Profile.collect(session.profile, restored, master)
 	reset_drafts()
@@ -173,12 +236,16 @@ func restore(restored: Dictionary) -> void:
 
 func _on_resize() -> void:
 	if session != null:
-		var now_wide := size.x >= 700
-		if now_wide != wide: render.call_deferred()
+		render.call_deferred()
 
 func render() -> void:
 	if rendering or session == null: return
 	rendering = true
+	render_serial += 1
+	var focused := get_viewport().gui_get_focus_owner()
+	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
+	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
+	rendered_page = page
 	timer.stop()
 	wide = size.x >= 700
 	theme.default_font_size = 18 if large_text else 16
@@ -189,22 +256,28 @@ func render() -> void:
 	scroll.name = "PageScroll"
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
 	add_child(scroll)
 	var margin := MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 24 if wide else 16)
+	if wide:
+		for side in ["left", "right"]: margin.add_theme_constant_override("margin_" + side, maxi(24, int((size.x - 1232) / 2)))
 	scroll.add_child(margin)
 	content = UI.column(margin)
 	content.add_theme_constant_override("separation", 16)
 	var header := UI.row(content)
-	UI.label(header, "卓球部育成ゲーム", 18)
+	UI.label(header, "卓球部育成ゲーム", 18 if wide else 16)
+	if page != "home":
+		var back := UI.button(header, "戻る", "BackHome", go_back)
+		back.size_flags_horizontal = Control.SIZE_SHRINK_END
+		back.custom_minimum_size.x = 64
 	var save_button := UI.button(header, "保存", "OpenSave", func(): navigate("save"))
 	save_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	save_button.custom_minimum_size.x = 64
 	UI.label(content, "交流と育成", 16, UI.MUTED)
-	if page != "home":
-		UI.button(content, "ホームへ", "BackHome", func(): navigate("home"))
 	if notice != "": UI.label(content, notice, 16, UI.WARM)
+	if page in ["home", "result"]: Deadlines.banner(self, content)
 	match page:
 		"home": Home.build(self, content)
 		"actions": Planning.actions(self, content)
@@ -219,7 +292,9 @@ func render() -> void:
 		"tournament": AnnualScreen.tournament(self, content)
 		"schools": AnnualScreen.schools(self, content)
 		"recollections": AnnualScreen.recollections(self, content)
+		"deadlines": Deadlines.build(self, content)
 	rendering = false
+	restore_focus.call_deferred(focus_id, vertical, render_serial)
 	if auto_play and page == "match" and session.state.phase == "match":
 		timer.start(1.2 / speed)
 	if qa_enabled: publish_qa.call_deferred()
@@ -247,6 +322,7 @@ func new_year() -> void:
 		render()
 		return
 	session = Session.new(master,20261111,session.profile)
+	back_stack.clear()
 	reset_drafts()
 	navigate("home")
 

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "scope": "Static inspection of game source; native normal play requires no account, personal data, or external API. Not browser packet capture.",
+  "network_api_or_url_matches": [],
+  "javascript_bridge_review": {
+    "status": "REVIEWED",
+    "entries": [
+      {
+        "path": "game/src/ui/main.gd",
+        "line": 69,
+        "text": "qa_enabled = JavaScriptBridge.eval(\"new URLSearchParams(location.search).has('qa')\") == true"
+      },
+      {
+        "path": "game/src/ui/main.gd",
+        "line": 315,
+        "text": "JavaScriptBridge.eval(\"window.__TT_QA__=\" + JSON.stringify(payload))"
+      },
+      {
+        "path": "game/src/ui/main.gd",
+        "line": 332,
+        "text": "JavaScriptBridge.download_buffer(raw.to_utf8_buffer(),\"table-tennis-profile.json\",\"application/json\")"
+      },
+      {
+        "path": "game/src/ui/records_screen.gd",
+        "line": 97,
+        "text": "JavaScriptBridge.download_buffer(payload.to_utf8_buffer(), \"table-tennis-save.json\", \"application/json\")"
+      }
+    ],
+    "conclusion": "Two local download_buffer operations; query-string qa flag and window-local __TT_QA__ diagnostic object. No outbound request."
+  },
+  "sources": {
+    "game/src/application/game_session.gd": "013dca06fe2c74ef9096455fdc659bc49fad19cb6d2c84f42bcc75ea2c243420",
+    "game/src/domain/annual_service.gd": "8cbe760e566467d04302979ea2e063299607793efc25cf23a4882033c57d9a11",
+    "game/src/domain/cheer_resolver.gd": "e439e46c1baab33b17be91be3d4ea5ce8acb48b3d334daaa8eb0a71a9b7cefc2",
+    "game/src/domain/daily_resolver.gd": "8f9ac80daf0481ef36b9d7d2dbef2cbe9b9704063a195daae5260ceb63ac3093",
+    "game/src/domain/deterministic_json.gd": "93c29e418a402dfb81260a5170410eb5759f915dab1b889b27b34e51a616396c",
+    "game/src/domain/game_state.gd": "2753ff81b6b0ab3f7e0d7c99fada6f390e76d1c87a03b59186bb68f06ed787ca",
+    "game/src/domain/match_rules.gd": "0b93795104bd3a856a4cfa1d4434109a7c22f7440e1a561899c29636c2dd0239",
+    "game/src/domain/match_simulator.gd": "3111b6b2d36ffab3cead60ef5d151a1b19376b2b49cbc110f2cf647008d11fa9",
+    "game/src/domain/objective_service.gd": "66e52c3b9707c7e11211e3e54e753510485d298f211a26c87eeee70c35d5ad30",
+    "game/src/domain/profile_service.gd": "39d502c5821a4e348299cde124a45ba69e6e49d12160a64e20f8436d5e27eaa8",
+    "game/src/domain/progression_service.gd": "82b9f70f198c712e4c3db0fba15f73390394b54fe3eda2340c79a979ddcca7e0",
+    "game/src/domain/result_ledger.gd": "ccb823dd0ce9b63093c962e5adf7285591d29295a0f2e82ff5b64a4fd1d5e475",
+    "game/src/domain/seeded_rng.gd": "b83fb21e12d004af5b48b36885b637a664dbc344ed3462ccef92347dbf86bc4d",
+    "game/src/domain/skill_service.gd": "c875a8df395d27b3da46e2e509abbbffe2625e4220d29d453a5e5e60d7db3c7c",
+    "game/src/domain/story_resolver.gd": "df30bf3e6d79ea7e2a03911b9d468b3391ea453871b42ce9790f74efc0f1446b",
+    "game/src/domain/tournament_service.gd": "007ddbb2e392d155d9ecc96b4b052b0e0ed1a9b3516579cf8dbb31a7a2dc4c79",
+    "game/src/domain/training_resolver.gd": "d771f05dae776d534f443c215bcda7091c6f9eae6628fd254c2aceb3827a2825",
+    "game/src/infrastructure/m2_state_validator.gd": "337dd1297f2cf4f0a1e835161f422adaecbd6a595d148191895612df402cb2a6",
+    "game/src/infrastructure/m3_state_validator.gd": "326c3688640e5cb8fc82b7d8cadc66eb8466a36f1bf36992460986fb5db96c3f",
+    "game/src/infrastructure/master_data.gd": "c65e3b3cda3a48ad7ca65a47aba776a1389bba788776aa00f1712d9ba5d77df0",
+    "game/src/infrastructure/profile_repository.gd": "fde0ba2e4913e14a4f4ac825dc9031c7e7d4c72b8d2090bb3bf2f4405e8d99d7",
+    "game/src/infrastructure/save_repository.gd": "a82b7cd1d337f545471d974e34ff28665bb514b004e7c9f7d83723d3e8f35253",
+    "game/src/infrastructure/state_validator.gd": "0c4e703c2f8f2f27b19ad5024320d37144e23f8822e2eefd1df3fbcec1dbd303",
+    "game/src/ui/annual_screen.gd": "e0b2c2137dc48e589a24e0ed009c0248597f21d9f19a85462d858ac4f7a4b4aa",
+    "game/src/ui/art_resources.gd": "1f5de0349b5cb93e770dbcead2722cb4c7ef4c69c30eae0a23c20a76b642b052",
+    "game/src/ui/court_view.gd": "e1cdd2fb29eae318b849823481596ed2a8de7f52f0b32d04939310e84c95e814",
+    "game/src/ui/deadline_screen.gd": "d529e970b6db8192bf51c99e8f2d1a8758095fd3f43995e8e0d8ecbd2499c5bb",
+    "game/src/ui/home_screen.gd": "f53731f6c8493140f7ae894c0ddc40ba8053a501f9837ef7093e2e793d78073f",
+    "game/src/ui/main.gd": "3d203a2efadd7a755d83a9b3c36c895d13d67fd45992da8fa5812ccb6f23d9a5",
+    "game/src/ui/match_screen.gd": "f9ffddd1201e22be4453f7922f49b6a86d4b079197432c6ac7f353b5dfe274dc",
+    "game/src/ui/planning_screen.gd": "51b70c90b8b7a47055cd359dcdc9d3d0e1e8cab8018d5ea5f594149e54516192",
+    "game/src/ui/records_screen.gd": "6cb6cdd09d61fe46d82ada5d1a69a0af039210a55bccf3df4be6050b707929dd",
+    "game/src/ui/route_screen.gd": "e773ee68520bc27885d4528dde135d63e3f62ab99f8068e1ba3b8b973bce2846",
+    "game/src/ui/story_portrait.gd": "476e4a528984913f23350c75d7facd662e9554b2afa2b9ca207a37992528f541",
+    "game/src/ui/story_screen.gd": "1dc47bc7249682abe966efbea9af2ca03a3be21f2963eac50937566cb4886e11",
+    "game/src/ui/ui_theme.gd": "23648d4dd0320bbbb775c61afc4c5a78532f75c2eee97962d9f2a2f9e08d1124",
+    "game/project.godot": "270e01dbbe6f6cbabf4bc279735d4b627e66aff867937b93d32a82e859dab1ea",
+    "game/export_presets.cfg": "1873f192ed2bcc851f8977f868e254d3dc3c03c3062e64d73d4bead32914cbb2"
+  },
+  "browser_network_monitor": "NOT_RUN"
+}

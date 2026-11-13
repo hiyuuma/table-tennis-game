@@ -1,6 +1,6 @@
 # 実行環境と各ランの確認記録
 
-以下の最初の表は第1ランの記録。最新は末尾「第7ラン M4-4の環境確認」と `reports/environment_m4_4.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
+以下の最初の表は第1ランの記録。最新は末尾「第9ラン RC1の環境確認」と `reports/environment_run9.json` を参照する。第1ランの確認日: 2026-11-11 UTC。利用者の事前確認とは別に実行した。初回は `reports/environment_initial.json`、当ランの最終確認は `reports/environment.json`。入力検査はゲーム試験と区別する。
 
 | 対象 | 観測結果 | 証拠・確認方法 |
 |---|---|---|
@@ -115,3 +115,25 @@ reports/environment_run8.jsonにGodot 4.7.2.stable.official.ed1daf0bfの実体�
 第8ラン終了: 最終checks 21 PASS（18を実行、3は開始時証拠とソース依存のSHA照合付き保持）。実行前後ソース不変。31画像のGodot復号検査と32状態のheadless配置準備PASS。Xvfb実描画は待受ソケット作成不可でBLOCKED_ENVIRONMENT、新PNG 0。再開は `python3 tools/capture_art.py`。実機・ブラウザ実行・保存永続性は未検証。
 
 Web/Windows/Linuxを4.7.2 templatesで再書出し。各PCKをGodot本体で読み、31画像ピクセルSHAと日次/保存往復を確認した。Linuxの出力exeは `--headless --quit-after 3` で起動PASS。release exeは外部 `--script` 検査に対応しなかったため初回が120秒でタイムアウトし、PCK検査とexe起動を分離した（run8_linux_probe_diagnostic.json、run8_native_revision/）。Windows exe実行はNOT_RUN。書出し時のeditor listenソケット診断は各ログに保存し、成功したPCK検査・終了コードと区別する。正式な画面描画・性能・RC検収の合格とはしない。
+
+## 第9ラン RC1の環境確認
+
+Godotは `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`、`4.7.2.stable.official.ed1daf0bf`。実体・Windows/Linux/Web release templatesの版とSHAを `reports/environment_run9.json` に記録した。Muse Browser 157.0.8103.77はversion-onlyで、ゲームは未実行。xcrun/iOS Simulatorなし。実行日時は環境時計のUTCをそのまま記録する。
+
+ユーザー申告のランタイム再起動により最初のフル検査が11段階PASS後のpc_testsで中断。ソースハッシュの完全一致を確認し、旧ログ/チェックポイントを `reports/run9_restart_1/` に保存した。継承フラグなしで全23段階を再実行し、前後のソースを別記録で照合する。最終結果は `reports/run9_checks_execution.json` / `checks.json`。
+
+`python3 tools/capture_rc.py` はXvfbソケット作成不可で `BLOCKED_ENVIRONMENT`、新PNG0。ソース変更なしを記録した。再起動後の `tools/capture_linux.py` ではImageMagick `import` が見つからないことも確認した。配布Linux ZIPを展開したexe＋PCKの3フレームheadless起動は `reports/run9_linux_standalone.json` に記録し、ホームの実ピクセル撮影とは区別する。撮影手順と80状態＋配布Linux1状態の一覧は `reports/run9_visual_handoff.md`。権限変更・環境制限の回避は行っていない。
+
+テーマ色の静的コントラストは8組すべて4.5:1以上、最小5.3277:1（run9_contrast.json）。UIスキャナーはGDScriptを対象にできず0ファイルのため検査合格と呼ばない。Godotの構造検査・欠字検査と、未実施の実画面目視を分ける。
+
+Windows/Linux/Webを同版templatesから出力し、各PCKの31画像・件数・保存をネイティブGodotで検査。Linux配布exe起動PASS。Windows実機起動、ブラウザ/永続保存/通信断、実機タッチ、基準端末の応答/FPSは未検証。Web生成物の圧縮前合計は105,086,622 bytesで、50MB目標の実通信量達成とはしない。
+
+## 第9ラン 2度目のランタイム再起動
+
+フル再実行は14段階PASS・M4通常35年度完了時に再び中断。実行プロセス消失を確認し、同一ソースとログSHAを照合したうえで `python3 tools/run_checks.py --resume` を実行中。最終検査は14段階保持＋9段階実行、M4は35実保存から再生照合＋残り7新規年度＋18不出場年度となる。元証拠は `reports/run9_restart_2/restart.json`、現実行は `reports/run9_checks_execution.json`。ゲーム・data・toolsのダイジェストは `cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b` で不変。描画環境の制約は変わらず、再度の回避試行はせず既存の撮影引継ぎを採る。
+
+## 第9ラン 最終検証の終了
+
+`python3 tools/run_checks.py --resume` が終了し23段階PASS。14段階は同一ソース上で完了済みの本ラン証拠を保持、9段階は再開後に実行した。実行前後のソースダイジェスト `cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b` は一致。元ログ・再起動・実行時刻は `reports/run9_checks_execution.json` と `reports/run9_restart_2/restart.json` を参照。
+
+RC80状態の構造準備PASS。Xvfb待受ソケット制限とLinux撮影用ImageMagick不足による実描画/目視未実施は変わらない。Windows実機・ブラウザ・実タッチ・実端末性能は未検証。Linuxは配布ZIPから展開したexe＋PCKのheadless単体起動までPASS。全配布ファイルの版とハッシュは `reports/run9_release_manifest.json` / `release/SHA256SUMS-run9-rc1.txt`、撮影の引継ぎは `reports/run9_visual_handoff.md`。

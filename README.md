@@ -1,10 +1,12 @@
 # 卓球部育成ゲーム：AI開発入力パック v1.0
 
-## 第8ラン：素材組込み
+## 第9ラン：Windows主成果物のRC1
 
-30名の水彩立ち絵と体育館背景をGodotへ組み込み、イベントの話者に応じた肖像とホームに使用します。対象24名・48系統・513イベント、本文データと保存用コンテンツ版は第7ランから変更していません。
+対象24名・48系統・513イベント、人物30名・関係53件・本人固有奥義24種を収録。30名の水彩肖像と体育館を使用し、PCのワイド配置・キー操作・期限通知を実装しました。本文・画像・保存形式は変更していません。
 
-起動と再ビルドは [release/README.md](release/README.md)、現在の検証状況と残作業は [docs/STATE.md](docs/STATE.md) を参照してください。Web/ソースZIPは `release/table-tennis-run8-*.zip`、Windows/Linux試作ZIPは `build/table-tennis-run8-*.zip` です。実描画はXvfbの待受ソケット制限で未検証。自動検査のPASSとピクセルの目視検収は区別しています。コミットはMuseが担当し、公開・pushは行っていません。
+Windows x86_64版を主成果物とし、Linux・Web・ソースも `release/table-tennis-run9-rc1-*.zip` に梱包します。起動・操作・保存場所は [利用者向け説明](release/README.md)、最終結果は [第9ラン納品記録](reports/run9_delivery.md)、FR35/AC39の個別判定は [対応表](docs/TRACEABILITY.md) を参照してください。成果物のサイズ・SHA-256は [release manifest](reports/run9_release_manifest.json) を正とします。
+
+Windows実機・ブラウザ・実タッチと新RCの実描画は未検証です。Xvfb制限による撮影の引継ぎは [撮影対象と手順](reports/run9_visual_handoff.md)。自動検査、画面構造準備、実描画を区別し、全環境検収済みの完成版とは報告しません。コミットはMuseが担当します。公開・push・課金は行っていません。
 
 以下は元の入力パックの説明を保持したものです。
 

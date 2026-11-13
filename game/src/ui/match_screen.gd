@@ -39,7 +39,7 @@ static func build(app, body: VBoxContainer) -> void:
 	UI.label(body, "サーブ：%s　CP %d / 5" % [names[server], int(m.cp)], 16)
 	var court := Court.new()
 	court.match_mode = true
-	court.moving = app.auto_play
+	court.moving = app.auto_play and not app.reduced_motion
 	court.expression = "focused"
 	court.custom_minimum_size.y = 180
 	body.add_child(court)

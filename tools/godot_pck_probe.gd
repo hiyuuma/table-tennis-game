@@ -35,6 +35,9 @@ func run() -> void:
 	var authored_owners: Array = ["C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25"]
 	if app.master.annual.owners != authored_owners:
 		printerr("PACKAGE_FAIL M4-4 requires all 24 owners"); quit(2); return
+	if app.master.tables.characters.size() != 30 or app.master.tables.routes.size() != 48 or app.master.tables.relationships.size() != 53 or app.master.tables.skills.size() != 24:
+		printerr("PACKAGE_FAIL character/route/relationship/skill counts"); quit(2); return
+	print("PACKAGE_COUNTS_PASS characters=30 targets=24 routes=48 relationships=53 skills=24 events=",app.master.events.size())
 	if app.session == null or app.master.events.size() != 1 + 21 * app.master.annual.owners.size() + 2 * app.master.annual.owners.filter(func(id): return id in ["C02","C03","C04","C16"]).size():
 		printerr("PACKAGE_FAIL story or master missing"); quit(2); return
 	if app.session.state.save_schema_version != 3 or app.master.tables.skill_runtime.size() != 24 or app.master.tables.objective_runtime.size() != 24 or app.session.state.year.schools.size() != 6:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild local Windows/Linux prototypes and verify artwork inside each PCK."""
+"""Build versioned local Windows/Linux release candidates; verify actual PCKs."""
 from pathlib import Path
 import datetime
 import hashlib
@@ -29,7 +29,7 @@ def run_logged(command, log, timeout):
 def main():
     results = []
     for platform, preset, binary in [('windows', 'Windows Desktop', 'table-tennis.exe'), ('linux', 'Linux', 'table-tennis.x86_64')]:
-        target = ROOT/'build'/platform
+        target = ROOT/'build/run9-rc1'/platform
         target.mkdir(parents=True, exist_ok=True)
         command = [ENGINE, '--headless', '--path', 'game', '--export-release', preset, str(target/binary)]
         log = ROOT/f'reports/{platform}_export.log'
@@ -60,9 +60,9 @@ def main():
                   'scope': platform+' PCK loaded by native Linux Godot: gameplay/save and 31 texture pixel hashes; not a platform executable test'},
                   'executable_startup':startup, 'rendering': 'NOT_RUN'}
         if passed:
-            archive = ROOT/f'build/table-tennis-run8-{platform}.zip'
+            archive = ROOT/f'release/table-tennis-run9-rc1-{platform}.zip'
             entries = {p.name: p for p in files}
-            entries.update({'README.md':ROOT/'release/README.md','FONT_LICENSE.txt':ROOT/'game/assets/fonts/LICENSE.txt',
+            entries.update({'README.md':ROOT/f'release/README-{platform}.md','PLAYING.md':ROOT/'release/README.md','FONT_LICENSE.txt':ROOT/'game/assets/fonts/LICENSE.txt',
                             'ASSET_MANIFEST.json':ROOT/'game/assets/ASSET_MANIFEST.json','ART_DIRECTION.md':ROOT/'reports/art_samples/ART_DIRECTION.md'})
             with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
                 for name, path in entries.items():

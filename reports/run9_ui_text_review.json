@@ -1,0 +1,118 @@
+{
+  "status": "REVIEWED",
+  "scope": "UI literals only; no story JSON changes; manual review, not an automated prose-quality score",
+  "added": [
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "12月31日"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "9月30日"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "この一年はチームの物語を続けられます。別の一年で主要ルートを選べます。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "との保留した会話"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "主要ルートの選択"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "交流と主要ルートで、共通交流・絆・信頼の条件を確認して選んでください。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "交流の条件を確認"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "今の関係のまま一年を続けられます。友達ルートが自動で成立することはありません。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "今日の計画へ"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "友達ルートへの見直し"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限 · "
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限が近い予定や、期限を過ぎた保留会話はありません。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限が近づいています"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限のお知らせ"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限のお知らせを確認"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限までに今日の計画を進め、保留した会話を再開してください。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限を過ぎた予定があります"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "期限終了 · "
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "相手との交流で、本人の同意と友情側の条件を確かめてください。"
+    },
+    {
+      "source": "game/src/ui/deadline_screen.gd",
+      "text": "開催期間を過ぎたため、この会話は再開できません。今日の計画や、ほかの交流は続けられます。"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "text": "別の人物や友達ルートを選ぶと、新しい一年を過ごせます。読んだ会話は回想から振り返れます。"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "text": "クイック"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "text": "手動20枠、オート3枠、クイック1枠。正常な前世代を別に保持します。"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "text": "操作：クリック・タップで選択。Tab・矢印で移動、Enter・Spaceで決定、Escで戻ります。会話はEnter・Spaceでも送れます。"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "text": "試合の動きを戻す"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "text": "試合の動きを止める"
+    }
+  ],
+  "removed": [],
+  "binding": "reports/system_review/source_binding.json",
+  "decisions": [
+    "期限は再開不能と継続可能な操作を併記し、未来の章題・結末本文は出さない。",
+    "確定期限の3日前予告、交際成立済みの見直し通知を除外。",
+    "キー操作・設定は保存画面へ集約。年度末の未制作21名という旧文を撤去。",
+    "キャラクター本文と命名を改稿しない。"
+  ]
+}

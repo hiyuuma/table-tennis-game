@@ -1,0 +1,7 @@
+{
+  "reason": "Final diff whitespace check found one extra blank line at the end of generated TRACEABILITY.md. All 23 runtime checks and package integrity checks had passed.",
+  "fix": "Strip trailing blank lines in the report generator. Regenerate final documents and source ZIP only. No game/data/tools changes; native/Web packages remain byte-identical.",
+  "initial_pipeline_exit_code": 1,
+  "initial_failing_command": "git diff --check",
+  "initial_diff_exit_code": 2
+}

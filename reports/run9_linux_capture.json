@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED_ENVIRONMENT",
+  "scope": "extracted standalone Linux executable; home pixels and human review are separate",
+  "started_utc": "2026-11-13T05:48:56.038890+00:00",
+  "archive": "release/table-tennis-run9-rc1-linux.zip",
+  "visual_review": "NOT_RUN",
+  "reason": "ImageMagick import is unavailable in this runtime. RC capture separately confirmed Xvfb socket creation blocked; no screenshot attempted after missing capture dependency.",
+  "standalone_startup_evidence": "reports/run9_linux_standalone.json",
+  "archive_exists": true,
+  "imagemagick_import": null,
+  "xvfb_evidence": "reports/capture_rc_rendering.json"
+}
