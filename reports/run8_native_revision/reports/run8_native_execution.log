@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/table-tennis-game/tools/export_native.py", line 63, in <module>
+    if __name__ == '__main__': raise SystemExit(main())
+                                                ^^^^^^
+  File "/home/hatch/workspace/table-tennis-game/tools/export_native.py", line 31, in main
+    probe = subprocess.run(probe_command, cwd=ROOT, capture_output=True, text=True, timeout=120) if passed else None
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/hatch/workspace/table-tennis-game/build/linux/table-tennis.x86_64', '--headless', '--script', '/home/hatch/workspace/table-tennis-game/tools/godot_pck_probe.gd', '--', '--expected-art=/home/hatch/workspace/table-tennis-game/reports/art_tests.json']' timed out after 120 seconds

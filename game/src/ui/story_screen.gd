@@ -14,6 +14,9 @@ static func build(app, body: VBoxContainer) -> void:
 	UI.label(body, event.title, 24)
 	var portrait := Portrait.new()
 	portrait.character_id = event.owner_id
+	if active.stage != "choices":
+		var speaker: String = active.lines[int(active.index)].speaker_id
+		if speaker != "NARRATOR": portrait.character_id = speaker
 	body.add_child(portrait)
 	if active.stage == "choices":
 		UI.label(body, "返答を選ぶ", 20)

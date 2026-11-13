@@ -1,6 +1,10 @@
 extends Control
-## Procedural placeholders: not final character art. Presentation only; no RNG.
+## Home artwork and procedural match presentation. No gameplay state or RNG.
 const UI = preload("res://src/ui/ui_theme.gd")
+const Art = preload("res://src/ui/art_resources.gd")
+var character_id := "C05"
+var background_texture: Texture2D
+var portrait_texture: Texture2D
 var match_mode := false
 var moving := false
 var presentation_time := 0.0
@@ -8,8 +12,13 @@ var expression := "neutral"
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size.y = 220
+	if match_mode or custom_minimum_size.y == 0: custom_minimum_size.y = 220
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if not match_mode:
+		background_texture = Art.texture(Art.GYM)
+		portrait_texture = Art.portrait(character_id)
+	resized.connect(queue_redraw)
 
 func _process(delta: float) -> void:
 	if moving:
@@ -17,6 +26,22 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
+	if match_mode:
+		draw_procedural()
+		return
+	if background_texture != null:
+		draw_texture_rect_region(background_texture, Rect2(Vector2.ZERO, size), Art.cover_source(background_texture.get_size(), size))
+	else:
+		draw_procedural(false)
+	if portrait_texture != null:
+		var source := Art.upper_body(portrait_texture.get_size())
+		# The supplied RGB artwork retains its watercolor paper, including white clothing.
+		var area := Rect2(size.x * 0.55, 8, size.x * 0.43, size.y - 16)
+		draw_texture_rect_region(portrait_texture, Art.contain(source.size, area), source)
+	else:
+		figure(Vector2(size.x * 0.76, size.y * 0.80), size.y * 0.0078, false, true)
+
+func draw_procedural(with_figure: bool = true) -> void:
 	var w := size.x
 	var h := size.y
 	draw_rect(Rect2(0, 0, w, h), Color("e4eae5"))
@@ -44,7 +69,7 @@ func _draw() -> void:
 		var ball := Vector2(w * lerpf(0.24, 0.73, t), h * lerpf(0.77, 0.48, t) - sin(t * PI) * 18)
 		draw_circle(ball + Vector2(2, 3), 4, Color(0, 0, 0, 0.15))
 		draw_circle(ball, 4, UI.WHITE)
-	else:
+	elif with_figure:
 		figure(Vector2(w * 0.76, h * 0.80), h * 0.0078, false, true)
 
 func figure(origin: Vector2, scale_value: float, away: bool, left_handed: bool) -> void:

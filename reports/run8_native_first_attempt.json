@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "scope": "Initial native export automation; superseded only after corrected tool rerun",
+  "recorded_utc": "2026-11-13T04:58:33.315184+00:00",
+  "export_status": {
+    "windows": "export and PCK pixel/gameplay probes completed",
+    "linux": "export completed; external-script probe on release executable timed out after 120s"
+  },
+  "failure_log": "reports/run8_native_revision/reports/run8_native_execution.log",
+  "diagnostics": "reports/run8_linux_probe_diagnostic.json",
+  "diagnostic_finding": "Release executable --help does not list --script; bounded launch with --script exits without PACKAGE markers. Use editor binary for PCK script verification, and release executable separately for bounded startup.",
+  "successful_linux_pck_probe": "reports/run8_linux_pck_diagnostic.log",
+  "not_a_render_test": true
+}

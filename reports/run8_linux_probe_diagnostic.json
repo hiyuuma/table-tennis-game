@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-11-13T04:56:21.264633+00:00",
+  "commands": [
+    {
+      "command": [
+        "/home/hatch/workspace/table-tennis-game/build/linux/table-tennis.x86_64",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "reports/run8_linux_probe_diagnostic_0.log"
+    },
+    {
+      "command": [
+        "/home/hatch/workspace/table-tennis-game/build/linux/table-tennis.x86_64",
+        "--headless",
+        "--quit-after",
+        "2",
+        "--script",
+        "/home/hatch/workspace/table-tennis-game/tools/godot_pck_probe.gd",
+        "--",
+        "--expected-art=/home/hatch/workspace/table-tennis-game/reports/art_tests.json"
+      ],
+      "exit_code": 0,
+      "log": "reports/run8_linux_probe_diagnostic_1.log"
+    }
+  ]
+}

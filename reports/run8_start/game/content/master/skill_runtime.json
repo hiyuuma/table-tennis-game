@@ -1,0 +1,516 @@
+{
+  "items": [
+    {
+      "bond": 60,
+      "bonuses": {
+        "block": 0.16,
+        "receive": 0.1
+      },
+      "conditions": {
+        "opponent_attack_min": 55
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK02",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C02",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_DEFENSE"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "drive": 0.14,
+        "focus": 0.12
+      },
+      "conditions": {
+        "fatigue_max": 65,
+        "observed_points": 2
+      },
+      "cost": 2,
+      "duration": 3,
+      "id": "SK03",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C03",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_BASIC"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "cut": 0.1,
+        "finish": 0.16
+      },
+      "conditions": {
+        "observed_points": 2,
+        "receiver_only": true
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK04",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C04",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_DEFENSE"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "drive": 0.16,
+        "finish": 0.12
+      },
+      "conditions": {
+        "server_only": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK05",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C05",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_TACTICS"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "serve": 0.16,
+        "tactics": 0.12
+      },
+      "conditions": {
+        "observed_points": 4,
+        "server_only": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK06",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C06",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_SERVE"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "finish": 0.16,
+        "footwork": 0.1
+      },
+      "conditions": {
+        "fatigue_max": 70
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK07",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C07",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_RECEIVE"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "block": 0.18,
+        "calm": 0.08
+      },
+      "conditions": {
+        "opponent_attack_min": 60,
+        "receiver_only": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK08",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C08",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_DEFENSE"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.1,
+        "footwork": 0.18
+      },
+      "conditions": {
+        "after_lost_point": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK09",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C09",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_FOOTWORK"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "block": 0.12,
+        "drive": 0.14
+      },
+      "conditions": {
+        "fatigue_max": 60
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK10",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C10",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_BASIC"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "focus": 0.18,
+        "receive": 0.08
+      },
+      "conditions": {
+        "after_lost_point": true
+      },
+      "cost": 2,
+      "duration": 3,
+      "id": "SK11",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C11",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_BASIC"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.14,
+        "tactics": 0.16
+      },
+      "conditions": {
+        "agreement_required": true,
+        "minimum_coordination": 50
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK12",
+      "kind": "doubles",
+      "max_uses": 1,
+      "owner_id": "C12",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_DOUBLES"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "calm": 0.14,
+        "finish": 0.16
+      },
+      "conditions": {
+        "fatigue_max": 65,
+        "server_only": true
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK13",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C13",
+      "task": {
+        "minimum_days": 5,
+        "training_menu": "TR_FOOTWORK"
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.16,
+        "tactics": 0.12
+      },
+      "conditions": {
+        "agreement_required": true,
+        "minimum_coordination": 50
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK14",
+      "kind": "doubles",
+      "max_uses": 1,
+      "owner_id": "C14",
+      "task": {
+        "rival_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.12,
+        "drive": 0.16
+      },
+      "conditions": {
+        "observed_points": 4
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK15",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C15",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "cut": 0.18,
+        "tactics": 0.1
+      },
+      "conditions": {
+        "observed_points": 2
+      },
+      "cost": 2,
+      "duration": 3,
+      "id": "SK16",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C16",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "calm": 0.12,
+        "finish": 0.16
+      },
+      "conditions": {
+        "observed_points": 4,
+        "receiver_only": true
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK17",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C17",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "receive": 0.1,
+        "tactics": 0.18
+      },
+      "conditions": {
+        "observed_points": 6
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK18",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C18",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.16,
+        "serve": 0.14
+      },
+      "conditions": {
+        "fatigue_max": 65,
+        "server_only": true
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK19",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C19",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "focus": 0.14,
+        "footwork": 0.16
+      },
+      "conditions": {
+        "observed_points": 6
+      },
+      "cost": 2,
+      "duration": 3,
+      "id": "SK20",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C20",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.16,
+        "block": 0.14
+      },
+      "conditions": {
+        "agreement_required": true,
+        "minimum_coordination": 50,
+        "observed_points": 2
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK21",
+      "kind": "doubles",
+      "max_uses": 1,
+      "owner_id": "C21",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "finish": 0.14,
+        "tactics": 0.16
+      },
+      "conditions": {
+        "fatigue_max": 70,
+        "observed_points": 8
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK22",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C22",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "block": 0.16,
+        "serve": 0.1
+      },
+      "conditions": {
+        "observed_points": 2
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK23",
+      "kind": "singles",
+      "max_uses": 1,
+      "owner_id": "C23",
+      "task": {
+        "school_training_days": 5
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {
+        "adapt": 0.08,
+        "tactics": 0.1
+      },
+      "conditions": {
+        "observed_points": 4,
+        "prepared_required": true
+      },
+      "cost": 2,
+      "duration": 2,
+      "id": "SK24",
+      "kind": "support",
+      "max_uses": 1,
+      "owner_id": "C24",
+      "task": {
+        "verified_reports": 2
+      },
+      "trust": 50
+    },
+    {
+      "bond": 60,
+      "bonuses": {},
+      "conditions": {
+        "game_interval": true,
+        "prepared_required": true
+      },
+      "cost": 2,
+      "duration": 1,
+      "id": "SK25",
+      "kind": "support",
+      "max_uses": 1,
+      "owner_id": "C25",
+      "recovery": {
+        "base_rest": 4.0,
+        "bonus_rate": 0.2
+      },
+      "task": {
+        "prepared_operations": true
+      },
+      "trust": 50
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_document": {
+    "path": "docs/02_technical_contract.md"
+  },
+  "status": "M3_runtime_initial_balance"
+}

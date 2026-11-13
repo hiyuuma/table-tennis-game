@@ -83,3 +83,37 @@ Webは `release/table-tennis-m4-4-web.zip`（11,357,874 bytes）。実PCKをネ�
 - 実描画：`tools/capture_m4.py --batch m4-4` を司令塔が実描画で実行し、新規8系統のイベント画面16状態すべて PASS。C25（白石ほのか）の終章シーンを目視確認。M4-4実描画は PASS に繰り上げる。
 - **本文ゲート：PASS。対象24名・全48系統・513イベントのシナリオ本文が完成した**（各系統とも実プレイボットが通常操作で成功最終章を読了し年度末到達、yomiyasu推敲済み）。
 - 残工程：素材フェーズ（立ち絵・背景等の生成と組み込み。現状の絵は court_view.gd / story_portrait.gd の手続き描画による仮素材で、画像素材の読み込み基盤から実装する）、最終ラン（PC最適化・FR/AC全件対応・Windows exe を主成果物とするリリース候補）。ブラウザ実行・保存永続性は未検証のまま。
+
+## 第8ラン着手・素材組込みの節目
+
+Codex 1名がUI画像ローダー、story_portrait/story_screen/court_view/main、小見出し期待値、ASSET_MANIFEST、素材検査・撮影・梱包tools、reportsと引継ぎ文書を担当し最終統合する。コミットはMuse。原画像30枚+背景1枚はMuse提供のRGB水彩紙地、原本は変更しない。data/・game/content/・ゲーム処理・セーブ版を維持する。開始時ソースと第7ランの証拠はreports/run8_startへ保全。31テクスチャのGodot読込み初期検査はPASS。Xvfbは待受ソケットを作れず、実描画はBLOCKED_ENVIRONMENT（reports/run8_xvfb.log）。残作業は全checks、証拠ハッシュ照合、各形式の書出し、最終記録。
+
+
+## 第8ラン終了記録（2026-11-13、Codex：実描画検収は未完）
+
+素材の組込み・自動検査・Web/Windows/Linux試作の書出しを完了した。必須の実描画撮影と目視検収は環境制限で未完のため、第8ラン全体を検収PASSとはしない。詳細と変更ファイル一覧は `reports/run8_delivery.md`、機械可読一覧は `reports/run8_changes.json`。コミットはMuse担当。コミット・push・公衆公開・課金なし。
+
+実装済み: Texture2Dローダー、話者IDに追従する30名の肖像、体育館＋従来のC05固定ホーム、欠落/読込不可時の手続き描画、小見出し「交流と育成」、31枚のlossless/mipmap import。原画上端から高さ45%（1120×1008）を取り、アスペクトを保つcontainで上半身を表示。体育館は中央cover。RGB紙地を保ち、透過素材とは称さない。試合の手続き描画・最小高さ220を維持する。台帳は39項目のうちproduction 31（人物30＋背景1）、fallback等7、既存フォント1。
+
+検証済み: 最終 `tools/run_checks.py --reuse-unchanged-gameplay` は21段階すべてPASS。18段階を今回実行、M2/M3/M4の3段階は第7ランの実行結果をゲーム依存29ファイル・年間証拠246ファイルと照合して保持した。出所・元時刻・元ソースSHAは `reports/run8_gameplay_reuse.json`。新規素材3段階をchecks/checkpointへ統合。素材108項目、M1 1,887項目、UI 903項目、新素材の32状態の撮影準備もPASS。全48系統の到達・年間検証を保持し、本文と証拠の結合を再検査した。年度assertion数を新規実行として加算していない。実行前後のソースが不変だったことは `reports/run8_checks_execution.json`。
+
+保護対象123ファイルと供給PNG31枚は開始時SHAと一致。data/・game/content/・シナリオ期待値・ゲーム処理を変更していない。人物30・対象24・48系統・53関係・固有奥義24・513イベントを維持。コンテンツ版 `9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5`、ゲーム0.3.0/schema 3・プロフィールschema 1は不変。現行本文/UIから抽出した1,326文字は欠字0。旧フォント生成時の1,336文字とは集計対象が異なり、フォントSHAは不変。
+
+実描画はBLOCKED_ENVIRONMENT、目視はNOT_RUN、新PNGは0枚。Xvfbが待受ソケットを作れずGodotがX11/Waylandへ接続できない。10名（C01/C05/C14/C16/C18/C20/C22/C24/C26/C28：6校・主人公・C26を含む）×390×844/1280×720の20イベント状態、ホーム2、フォールバック8、共用courtの試合モード2の計32状態を準備した。試合モードは部品検査で、試合画面全体の撮影ではない。構造上のはみ出し・収録字形検査を顔・文字の目視合格とはしない。第7ランMuse実描画PASSは履歴として保持し、新素材へ流用していない。`reports/run8_visual_review.md` と `capture_art_rendering.json` を参照。
+
+書出し: `release/table-tennis-run8-web.zip` 71,360,294 bytes、`build/table-tennis-run8-windows.zip` 98,963,853 bytes、`build/table-tennis-run8-linux.zip` 89,441,091 bytes。各PCK内で31画像の寸法・復号ピクセルSHA・台帳、513イベントと日次会話・schema 3保存往復を確認。ZIPと生成物のSHA一致もPASS。Linux exeの3フレームheadless起動PASS、Windows exe起動は未検証。最終ソースZIPは `release/table-tennis-run8-source.zip`。本記録を含めて梱包し、サイズ・SHA・全エントリー照合は自己参照しない `reports/source_archive.json` を正とする。
+
+初回native検査のLinux release exeへの外部スクリプト指定は120秒でタイムアウトしたため、PCK検査とexe起動検査を分離した。失敗と修正前PASSは `reports/run8_native_revision/`。court高さの修正前PASSは `reports/run8_layout_revision/`。途中結果を最終ソースへ書き換えず、最終版でchecksを再実行した。
+
+残工程: 実描画できる環境で `python3 tools/capture_art.py` を実行し、32 PNGを目視検収する。`reports/checks_in_progress.json` に自動21 PASSを保持したまま実描画未完の再開情報を残す。ブラウザ/永続保存・実機/タッチ・性能とWindows実起動は未検証。Web生成物は圧縮前合計105,079,922 bytesで、50MB目標への圧縮/分割と実通信量測定は未実施。表情差分・追加背景・CG・BGM/SEは未制作。正式RC・全FR/AC検収は最終ラン。既存の年度末ホーム `game/src/ui/home_screen.gd:12` に残る「残り21人」説明は今回の指定小見出しと別箇所のため未変更で、最終UI文言整理へ引き継ぐ。
+
+最終検査ソースダイジェスト `80a1cb6c4f4e4026a13537cb9300cc22bc09e4913ee6b4d5af0d21766ade7d42`。
+
+## 司令塔検収記録（2026-11-13、Muse、第8ラン＝素材組み込み）
+
+- 素材生成（司令塔）：立ち絵30名（C01〜C30、`game/assets/portraits/`）＋体育館背景（`game/assets/backgrounds/gym.png`）を確定画風で生成し、全点の目視QAを通過。C24 は桜ピンが C05 の署名と競合したため再生成して解消。
+- Codex 組み込み：画像ローダー、会話・ホーム表示（原画上端45％切り出し＋contain、ホームは背景 cover＋立ち絵パネル）、小見出しから「絵は仮素材」を除去、素材台帳を production 31件（全39件）に更新、新規検査2段階（art_validation／art_tests）を追加。本文・件数・セーブ版は不変。
+- 検証：run_checks **21段階すべてPASS**（Codex が18段階を新規実行＋3段階継承。司令塔の再実行では全段階がソースハッシュ照合つきで証拠継承され整合を確認）。台帳の production 31件と実ファイルの対応を司令塔が独立に照合し欠落0。
+- 実描画：Codex 環境では Xvfb が起動できず未完だったため、司令塔が `tools/capture_art.py` を実行し **32状態すべて撮影PASS・目視確認済み**（詳細は reports/run8_visual_review.md の司令塔追記）。素材フェーズのゲートは PASS とする。
+- 書き出し：Web／ソース／Windows／Linux の4種を再ビルドし、各PCK内の31画像照合PASS。Windows 実起動・ブラウザ・性能は未検証（従来どおり）。
+- 残工程：最終ランのみ（PC最適化＝ワイド表示の余白詰め・キーボード/マウス確認、FR35/AC39 全件対応表、Windows exe を主成果物とするリリース候補の梱包、期限切れ専用画面通知の扱いの確定）。

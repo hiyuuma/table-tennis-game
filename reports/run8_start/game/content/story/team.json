@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "source_document": "docs/03_story_and_content_guide.md",
+  "status": "integrated",
+  "owner_id": "",
+  "events": [
+    {
+      "event_id": "EV_TEAM_END",
+      "owner_id": "",
+      "title": "学生コーチの一年",
+      "type": "ending",
+      "window": {
+        "start": "Y2-03-31",
+        "end": "Y2-03-31",
+        "on_expire": "expire_with_notice"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "fact": "route.owner",
+        "op": "eq",
+        "value": ""
+      },
+      "characters": [
+        "C01",
+        "C26"
+      ],
+      "relationship_ids": [
+        "r05"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月最後の練習を終え、一毅は一年分の計画と選手たちの返事を読み返した。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "出来たことと、まだ説明できていないことを分けておこう。来年の部員にも、自分の希望を話してもらえるように",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "はい。俺が先に全員の答えを決めないようにします",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "主対象を選ばなかった一年にも、日々の練習と交流が残った。誰かとの交際や親友の約束を補わず、次の年度の計画へ進む。",
+          "expression_id": "placeholder",
+          "background_id": "BG_CODE_GYM"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "ending_id": "EN_TEAM_NORMAL",
+      "success": false
+    }
+  ]
+}

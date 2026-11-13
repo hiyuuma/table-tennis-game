@@ -25,3 +25,23 @@ Codexが執筆・実装・共有設定・最終統合、Museが検収・コミ�
 | コミット | コミット待ち | Muse担当。.git読取専用、公開・push・課金・外部送信なし |
 
 全体の制限はSTATE、FR35件・AC39件の要件別残件はTRACEABILITYを参照。本文完成とゲーム全体のリリース完了を分ける。
+
+## 第8ラン（Codex終了記録、コミットはMuse）
+
+| 対象 | 状態 | 証拠・範囲 |
+|---|---|---|
+| 30肖像＋体育館・話者追従・ホーム・小見出し | 実装済み | 原PNG不変、上端45%をcontain。欠落/読込不可の代替図を維持 |
+| 台帳・import・Godot読込み | 検証済み | production 31、全台帳39項目。素材108項目PASS |
+| 全checks | 21段階PASS | 新規実行18、M2/M3/M4はソースと証拠SHAを照合して保持3 |
+| 本文・ゲーム・保存互換 | 保持確認済み | 123保護ファイルと31原画は開始時SHA一致。48系統/513イベント、版不変 |
+| 撮影準備 | 32状態PASS | イベント10名×2サイズ20、ホーム2、代替8、試合部品2 |
+| 実描画・顔/はみ出し/文字の目視 | BLOCKED_ENVIRONMENT / 未検証 | PNG 0。Xvfb待受ソケット不可。capture_art.pyで再開 |
+| Web/Windows/Linux試作 | 書出し・PCK検査・ZIP照合PASS | 各PCKの31画像ピクセルSHAと日次/保存往復を確認。native_export.json / web_export.json |
+| Linux exe / Windows exe | headless起動PASS / 未検証 | Linuxは3フレーム起動。描画とWindows実起動の検収ではない |
+| ソースZIP | 最終梱包記録を参照 | source_archive.jsonをサイズ・SHA・全エントリー照合の正とする |
+| ブラウザ・永続保存・実機・性能 | 未検証 | 105,079,922 bytesのWeb生成物。50MB目標への圧縮/分割は未実施 |
+| 表情差分・他背景・CG・BGM/SE | 未制作 | 基本立ち絵30＋体育館に含めない |
+| 年度末ホームの旧「残り21人」説明 | 範囲外の既存残件 | home_screen.gd:12。指定小見出しとは別箇所、今回は未変更 |
+| コミット・正式RC・最終FR/AC検収 | Muse / 最終ラン | Codexはコミット・公開・push・課金をしていない |
+
+自動検査と実描画を分離して `reports/checks_in_progress.json` に再開情報を残した。全変更・保持証拠・書出しの詳細は `reports/run8_delivery.md`。

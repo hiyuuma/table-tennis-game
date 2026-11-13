@@ -78,7 +78,7 @@ def run(name, args, timeout=120):
     if name == 'godot_import':
         errors = [line for line in output.splitlines() if line.startswith('ERROR:')]
         passed = code == 0 and 'SCRIPT ERROR' not in output and all('_sock == -1' in line or 'err != OK' in line for line in errors)
-    if name in ('m1_tests','ui_tests','m2_tests','m3_tests','m4_tests'):
+    if name in ('m1_tests','ui_tests','m2_tests','m3_tests','m4_tests','art_tests'):
         passed = passed and ('RESULT PASS' in output)
     item = {'name':name,'command':args,'started_utc':started,'exit_code':code,
             'status':'PASS' if passed else 'FAIL','log':f'reports/{name}.log'}
@@ -94,7 +94,10 @@ def main():
     parser.add_argument('--resume-after-type-guard',action='store_true',help='Retain completed valid-state checks only with the one-line type-guard proof; rerun source binding and import.')
     parser.add_argument('--resume-after-timeout-change',action='store_true',help='Retain completed stages only with the recorded M4 timeout-capacity proof; gameplay and test sources must be unchanged.')
     parser.add_argument('--resume-completed-m4',action='store_true',help='Continue the recorded third Run 7 interruption: retain verified route and independent-year checkpoints, execute the missing year and all conditions.')
+    parser.add_argument('--reuse-unchanged-gameplay',action='store_true',help='Run 8 only: retain completed M2/M3/M4 evidence after verifying source dependency and saved evidence hashes; rerun UI and art checks.')
     options=parser.parse_args()
+    if options.reuse_unchanged_gameplay and any((options.resume, options.resume_recorded_m4, options.resume_after_encounter_fix, options.resume_after_type_guard, options.resume_after_timeout_change, options.resume_completed_m4)):
+        parser.error('--reuse-unchanged-gameplay cannot be combined with a checkpoint recovery option')
     (ROOT/'reports').mkdir(exist_ok=True)
     commands = [
         ('input_validation_run',[sys.executable,'tools/validate_inputs.py']),
@@ -104,6 +107,8 @@ def main():
         ('m3_data_validation',[sys.executable,'tools/validate_m3.py']),
         ('m3_text_binding',[sys.executable,'tools/extract_m3_text.py','--check']),
         ('godot_import',[ENGINE,'--headless','--path','game','--editor','--import']),
+        ('art_validation',[sys.executable,'tools/validate_art.py']),
+        ('art_tests',[ENGINE,'--headless','--path','game','--script','res://tests/art_runner.gd']),
         ('m1_tests',[ENGINE,'--headless','--path','game','--script','res://tests/test_runner.gd']),
         ('ui_tests',[ENGINE,'--headless','--path','game','--script','res://tests/ui_runner.gd']),
         ('m2_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m2_runner.gd']),
@@ -115,13 +120,17 @@ def main():
         ('m4_3_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-3']),
         ('m4_4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only','--batch','m4-4']),
         ('m3_capture_preparation',[sys.executable,'tools/capture_m3.py','--prepare-only']),
+        ('art_capture_preparation',[sys.executable,'tools/capture_art.py','--prepare-only']),
     ]
     if options.resume or options.resume_recorded_m4 or options.resume_after_encounter_fix or options.resume_after_timeout_change:
         commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]
     if options.resume_completed_m4:
         commands=[(name,[ENGINE,'--headless','--path','game','--script',str(ROOT/'tools/m4_checkpoint_resume.gd')] if name=='m4_tests' else args) for name,args in commands]
     previous={}
-    if options.resume_completed_m4:
+    if options.reuse_unchanged_gameplay:
+        from reuse_gameplay_checks import recover
+        previous=recover(source_files())
+    elif options.resume_completed_m4:
         proof=json.loads((ROOT/'reports/m4_4_checks_restart_3/compatibility.json').read_text())
         restart=json.loads((ROOT/'reports/m4_4_checks_restart_3/restart.json').read_text())
         baseline=json.loads((ROOT/'reports/m4_4_checks_restart_3/before/reports/checks_in_progress.json').read_text())

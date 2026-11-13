@@ -78,7 +78,7 @@ func run() -> void:
 	app.saves = app.Save.new(app.master,"user://ui_test_m1_saves")
 	measure("initial_home")
 	var headings: Array = app.content.find_children("*", "Label", true, false).map(func(node): return node.text)
-	check("交流と育成 · 絵は仮素材" in headings, "home subtitle covers current authored cast without a fixed count")
+	check("交流と育成" in headings, "home subtitle covers current authored cast without a fixed count")
 	check(not headings.any(func(text): return "3人の物語" in text), "home has no stale three-person subtitle")
 	var initial: Dictionary = app.session.state.duplicate(true)
 	await click("OpenTournament")

@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-11-12T20:54:37.501297+00:00",
+  "command": [
+    "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "game",
+    "--export-release",
+    "Web",
+    "../build/web/index.html"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "export_inputs": {
+    "game/export_presets.cfg": "5d792b3ef3749b236aea109c344a6122fa59600edbd3884203a753473951c87e",
+    "tools/export_web.py": "c793cc72d8326a49702051a035716e1a8d39e255d471261900c0a65e09f909b2",
+    "tools/godot_pck_probe.gd": "1ef4b4f76a1a81831299dfc313cc07bf3b197e0fa9181920f316139d3a5b47e3"
+  },
+  "template": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip",
+  "template_sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0",
+  "template_version": "4.7.2.stable",
+  "single_threaded": true,
+  "files": {
+    "index.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.html": {
+      "bytes": 5434,
+      "sha256": "0fafb0dca9290dc4a2543d25f4fa692aafc1a788b1668a73afd1bc3e8a346568"
+    },
+    "index.js": {
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "index.pck": {
+      "bytes": 5099872,
+      "sha256": "2dc4a63b729c6bf2fc6ed0952b71644a6d9fb6f44d36221427dbb26a50c8a10a"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.wasm": {
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    }
+  },
+  "total_bytes": 44931589,
+  "browser_game_test": "NOT_RUN",
+  "browser_save_persistence": "NOT_RUN",
+  "package_content_probe": {
+    "status": "PASS",
+    "command": [
+      "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--main-pack",
+      "/home/hatch/workspace/table-tennis-game/build/web/index.pck",
+      "--script",
+      "/home/hatch/workspace/table-tennis-game/tools/godot_pck_probe.gd"
+    ],
+    "exit_code": 0,
+    "log": "reports/web_package_probe.log",
+    "scope": "native headless load of exported PCK, not a browser test"
+  },
+  "archive": {
+    "path": "release/table-tennis-m4-4-web.zip",
+    "bytes": 11357874,
+    "sha256": "c0abc719f9ee475c7be2d723fcaed45123fd92a037cfe94f32376fcd1490fe81",
+    "entries_match_export": true
+  }
+}

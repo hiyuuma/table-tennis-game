@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-11-13T04:32:33.499915+00:00",
+  "commands": [
+    {
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "4.7.2.stable.official.ed1daf0bf\n"
+    },
+    {
+      "command": [
+        "/opt/meta-chromium/chrome",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Muse Browser 157.0.8103.77 \n"
+    }
+  ],
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "template_version": "4.7.2.stable",
+  "templates": {
+    "web_nothreads_release.zip": {
+      "bytes": 10245903,
+      "sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
+    },
+    "windows_release_x86_64.exe": {
+      "bytes": 109268480,
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562"
+    },
+    "linux_release.x86_64": {
+      "bytes": 73519416,
+      "sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63"
+    }
+  },
+  "xvfb": "/usr/bin/xvfb-run",
+  "ios_simulator": null,
+  "browser_execution": "NOT_RUN",
+  "browser_save_persistence": "NOT_RUN"
+}

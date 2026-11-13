@@ -7,7 +7,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / 'release/table-tennis-m4-4-source.zip'
+ARCHIVE = ROOT / 'release/table-tennis-run8-source.zip'
 REPORT = ROOT / 'reports/source_archive.json'
 IGNORED_PARTS = {'.git', '.godot', '__pycache__', 'browser-profile', 'test-user-data'}
 
@@ -64,7 +64,7 @@ def main():
         'supplemental_export_verification': {'files':supplemental,'evidence':'reports/web_export.json','log':'reports/web_package_probe.log'},
         'runtime_files_compared': len(runtime), 'archive_entries_match_sources': True,
         'excluded': ['.git', '.godot', 'build/', 'run*.log', 'release/*.zip', 'reports/source_archive.json'],
-        'local_git_commit': 'BLOCKED_READ_ONLY_GIT',
+        'local_git_commit': 'NOT_REQUESTED: Muse owns commits; no commit attempted',
     }
     REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'files'}, ensure_ascii=False))

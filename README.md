@@ -1,12 +1,10 @@
 # 卓球部育成ゲーム：AI開発入力パック v1.0
 
-**用途：Manus、Claude Code等へ、要件定義に加えて渡す開発用の入力一式。**
+## 第8ラン：素材組込み
 
-## 第7ラン M4-4の実装（2026-11-13指示）
+30名の水彩立ち絵と体育館背景をGodotへ組み込み、イベントの話者に応じた肖像とホームに使用します。対象24名・48系統・513イベント、本文データと保存用コンテンツ版は第7ランから変更していません。
 
-`game/` はGodot 4.7.2製です。既存の本文とM3の24奥義・成果評価・6校の年間進行・大会・回想を使い、C21・C22・C23・C25の恋愛と友達、8系統を追加しました。対象24名・全48系統の本文が揃い、合計513イベントです。完成絵・音は素材フェーズ、PC最適化とFR/AC全件対応、リリース候補の梱包は最終ランに残っています。起動・操作は [release/README.md](release/README.md)、検証と引き継ぎは [docs/STATE.md](docs/STATE.md) を参照してください。
-
-今回のローカル成果物は `release/table-tennis-m4-4-web.zip` と `release/table-tennis-m4-4-source.zip`。ハッシュは `reports/web_export.json`・`reports/source_archive.json`、検査対象ソースは `reports/checks.json`、全48系統の最終版到達は `reports/m4_4_all_48_routes.json` で特定します。旧ZIPとMuseの過去の実描画証拠は保持しています。`PACKAGE_MANIFEST.json` は元の入力パックの記録です。新8終章の撮影は準備まで。実描画はMuseへ引き継ぎ、ブラウザ実行・保存永続性・実機は未検証です。コミット待ち、公開・pushなし。
+起動と再ビルドは [release/README.md](release/README.md)、現在の検証状況と残作業は [docs/STATE.md](docs/STATE.md) を参照してください。Web/ソースZIPは `release/table-tennis-run8-*.zip`、Windows/Linux試作ZIPは `build/table-tennis-run8-*.zip` です。実描画はXvfbの待受ソケット制限で未検証。自動検査のPASSとピクセルの目視検収は区別しています。コミットはMuseが担当し、公開・pushは行っていません。
 
 以下は元の入力パックの説明を保持したものです。
 

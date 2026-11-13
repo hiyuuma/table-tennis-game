@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0",
-  "scope": "M2 placeholders; no completed production art",
+  "scope": "Run 8: 30 production portraits + 1 production gym background; procedural fallbacks and match art retained",
   "items": [
     {
       "id": "BG_SHIOKAZE_GYM_M1",
-      "status": "placeholder",
+      "status": "fallback_and_match_placeholder",
       "source": "game/src/ui/court_view.gd",
       "method": "original procedural Godot drawing",
-      "description": "体育館・卓球台・ネット。背景画像の完成品ではない",
+      "description": "体育館・卓球台・ネット。背景画像の完成品ではない。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。",
       "created": "2026-11-11",
-      "visual_review": "BLOCKED_ENVIRONMENT"
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)"
     },
     {
       "id": "C05_M1_FIGURE",
       "character_id": "C05",
-      "status": "placeholder",
+      "status": "fallback_and_match_placeholder",
       "source": "game/src/ui/court_view.gd",
       "method": "original procedural Godot drawing",
-      "description": "青みの黒髪・白ピン・左手ラケットの仮図。正式立ち絵に算入しない",
-      "visual_review": "BLOCKED_ENVIRONMENT"
+      "description": "青みの黒髪・白ピン・左手ラケットの仮図。正式立ち絵に算入しない。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。",
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)"
     },
     {
       "id": "C14_M1_FIGURE",
       "character_id": "C14",
-      "status": "placeholder",
+      "status": "match_placeholder",
       "source": "game/src/ui/court_view.gd",
       "method": "original procedural Godot drawing",
-      "description": "赤茶の髪・夕凪色・右手ラケットの仮図。正式立ち絵に算入しない",
-      "visual_review": "BLOCKED_ENVIRONMENT"
+      "description": "赤茶の髪・夕凪色・右手ラケットの仮図。正式立ち絵に算入しない。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。",
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)"
     },
     {
       "id": "FONT_CLUBSANS_M2",
@@ -41,46 +41,573 @@
     },
     {
       "id": "BG_CODE_GYM",
-      "status": "placeholder",
+      "status": "fallback",
       "source": "game/src/ui/story_portrait.gd",
       "method": "original procedural Godot drawing",
-      "visual_review": "NOT_RUN"
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "description": "手続き描画による仮素材。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。"
     },
     {
       "id": "C05_STORY_PLACEHOLDER",
       "character_id": "C05",
       "expression_id": "placeholder",
-      "status": "placeholder",
+      "status": "fallback",
       "source": "game/src/ui/story_portrait.gd",
       "method": "original procedural Godot drawing",
-      "visual_review": "NOT_RUN"
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "description": "手続き描画による仮素材。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。"
     },
     {
       "id": "C14_STORY_PLACEHOLDER",
       "character_id": "C14",
       "expression_id": "placeholder",
-      "status": "placeholder",
+      "status": "fallback",
       "source": "game/src/ui/story_portrait.gd",
       "method": "original procedural Godot drawing",
-      "visual_review": "NOT_RUN"
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "description": "手続き描画による仮素材。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。"
     },
     {
       "id": "C24_STORY_PLACEHOLDER",
       "character_id": "C24",
       "expression_id": "placeholder",
-      "status": "placeholder",
+      "status": "fallback",
       "source": "game/src/ui/story_portrait.gd",
       "method": "original procedural Godot drawing",
-      "visual_review": "NOT_RUN"
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "description": "手続き描画による仮素材。ホーム／会話の通常表示は本番画像へ置換。試合用または読込失敗時の代替として残存。"
+    },
+    {
+      "id": "C01_PORTRAIT",
+      "character_id": "C01",
+      "path": "game/assets/portraits/C01.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "62ceb0665928f92d46d8e442fd75ee991a373ec53a2ab8420a7a1b54df8a70d3",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C02_PORTRAIT",
+      "character_id": "C02",
+      "path": "game/assets/portraits/C02.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "ff04ee945376f282a01fc3b5e3b6ba98e135d5e880f1df01c0cd69d0e29a7dad",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C03_PORTRAIT",
+      "character_id": "C03",
+      "path": "game/assets/portraits/C03.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "410504279f95872d46a53cd86af2e59f693689e89c89d9c689778c6d0c13b1a0",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C04_PORTRAIT",
+      "character_id": "C04",
+      "path": "game/assets/portraits/C04.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "8ba30dac206bc2b9cd951420c65595bbe309849c6fbcb630ef2fbd8ddad4476c",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C05_PORTRAIT",
+      "character_id": "C05",
+      "path": "game/assets/portraits/C05.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "bd955289e3a28e3f1d7f1135513e9bb2e80380a249c314c556e5b2676f8e41ca",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C06_PORTRAIT",
+      "character_id": "C06",
+      "path": "game/assets/portraits/C06.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "a0c2525e9edddeac200b631e8e87a47667d85a326f7b8935d3ce420dba603d3a",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C07_PORTRAIT",
+      "character_id": "C07",
+      "path": "game/assets/portraits/C07.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "e77d03032a2feed281dff7a81efefa5fcdb9553af22d6753831b0fc38f65c4cb",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C08_PORTRAIT",
+      "character_id": "C08",
+      "path": "game/assets/portraits/C08.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "9f4bc9cbda38dcef560a8e6de29178d291ef41ffe4c765c8009cd7f10b542c6d",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C09_PORTRAIT",
+      "character_id": "C09",
+      "path": "game/assets/portraits/C09.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "4b300c65065a0344b0dda0c25a6fd653004298174e280bc8b6a947326d7bc9bc",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C10_PORTRAIT",
+      "character_id": "C10",
+      "path": "game/assets/portraits/C10.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "3863a12456def69bb3a75bd2d5346d99ff5a0eaff05c2efd8d375d38f1f2e660",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C11_PORTRAIT",
+      "character_id": "C11",
+      "path": "game/assets/portraits/C11.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "c57c9035b963c0eda5214b4b145b4f5777e1f31d3e46f18e8e6c2ed44d8ddd13",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C12_PORTRAIT",
+      "character_id": "C12",
+      "path": "game/assets/portraits/C12.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "aee61d96de1dc22e41855af5e1874a539f0e7aec9eb7a46d85b9227466c53799",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C13_PORTRAIT",
+      "character_id": "C13",
+      "path": "game/assets/portraits/C13.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "5db1c3a3daebd292979cc8a18776aee9da3a921ae0500721508bdd670e00e808",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C14_PORTRAIT",
+      "character_id": "C14",
+      "path": "game/assets/portraits/C14.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "b54f35200c34da6e95639b7b45549ec000aaf9a42f4c01c92ce2bb47c73abd58",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C15_PORTRAIT",
+      "character_id": "C15",
+      "path": "game/assets/portraits/C15.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "1777963d4b2f342ba191f26093560339e5d0669b72bf1e3ceaaada514c21885f",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C16_PORTRAIT",
+      "character_id": "C16",
+      "path": "game/assets/portraits/C16.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "b4d1a1b2fa0a263a3242b5419141cce3c9931673ca188aa2b41db100cbf276c1",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C17_PORTRAIT",
+      "character_id": "C17",
+      "path": "game/assets/portraits/C17.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "2cf1cd5ebf3958b177bb2e194b1fc60537d3b249a51ecd509355727873ebb55e",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C18_PORTRAIT",
+      "character_id": "C18",
+      "path": "game/assets/portraits/C18.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "de1563173d0f3f34d361d9b1e0a3f95cff3e42f4e57518dfb378fffe5e46863c",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C19_PORTRAIT",
+      "character_id": "C19",
+      "path": "game/assets/portraits/C19.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "0f98552c8dfeb2aca47b6bd083053fdf7c29bd6919be4b6ccbafcf62d65dedf4",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C20_PORTRAIT",
+      "character_id": "C20",
+      "path": "game/assets/portraits/C20.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "080b01a3ffb0e46b7a93993dc96f8a6d5e9efa858494d2a91eab03c1190d4b04",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C21_PORTRAIT",
+      "character_id": "C21",
+      "path": "game/assets/portraits/C21.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "97b04f8fb813dc93fa9db934fcefeebe870c92e7ccf92b762b050962252f9d11",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C22_PORTRAIT",
+      "character_id": "C22",
+      "path": "game/assets/portraits/C22.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "1dacadd9519cfda1713de6e8e1f013a6bb509e82707c462259e75523bb1b522f",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C23_PORTRAIT",
+      "character_id": "C23",
+      "path": "game/assets/portraits/C23.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "2d9eebab2a788abe35ff33fc9139516ce6f6509ed98d4a7f9f55fb12fb3761f4",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C24_PORTRAIT",
+      "character_id": "C24",
+      "path": "game/assets/portraits/C24.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "bf91bd3e981a62cf82827ddc17073501ce9c84ae77d37cef144882077b0b4cb0",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C25_PORTRAIT",
+      "character_id": "C25",
+      "path": "game/assets/portraits/C25.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "5a68915a924399d3335d2fab72a13441d3c2a342757f0939ddd4f1028f27169d",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C26_PORTRAIT",
+      "character_id": "C26",
+      "path": "game/assets/portraits/C26.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "653bdbb512cd3dca308b5980389fa2eff6587ec480fe407c38107b6fc88a4a5a",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C27_PORTRAIT",
+      "character_id": "C27",
+      "path": "game/assets/portraits/C27.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "a3728ac07dea1bd59df8f3054aec8dc4f17b2c79a4cd79fa8400b200d1309a0e",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C28_PORTRAIT",
+      "character_id": "C28",
+      "path": "game/assets/portraits/C28.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "7be2d63983cefb1b1d6a93ca76331006f263f0ac79f6f34fce0999ab2af74d47",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C29_PORTRAIT",
+      "character_id": "C29",
+      "path": "game/assets/portraits/C29.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "0a758842108745a035a62c10d3237c493cf73273f7cd7192c95cd594ee55e190",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "C30_PORTRAIT",
+      "character_id": "C30",
+      "path": "game/assets/portraits/C30.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "c0ba333deef7b9d950fd5fc2a58ca51289b287f5d4daf524a1a5c2535ae831f6",
+      "dimensions": [
+        1120,
+        2240
+      ],
+      "background": "opaque watercolor paper (RGB); original retained",
+      "expressions": 1,
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
+    },
+    {
+      "id": "BG_SHIOKAZE_GYM",
+      "path": "game/assets/backgrounds/gym.png",
+      "status": "production",
+      "method": "Muse の画像生成パイプラインによる生成。画風基準: reports/art_samples/ART_DIRECTION.md",
+      "created": "2026-11-13",
+      "sha256": "b3bbeb0a53293441a1c28750fb7fe6f2ac8f3f50382e0c48af4c25b69fdebfef",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "visual_review": "reports/run8_visual_review.md (review status is recorded there)",
+      "provenance": "Supplied by Muse for Run 8; generation service/model and separate license evidence were not provided."
     }
   ],
   "not_produced": [
-    "30名の正式プロフィール絵",
-    "対象24名の基本立ち絵・6表情以上",
-    "24奥義演出",
-    "完成背景・CG",
+    "対象24名の6表情差分（各1枚の基本立ち絵のみ統合）",
+    "24奥義演出の完成素材",
+    "体育館以外の背景・時間帯差分・イベントCG",
     "BGM",
     "効果音"
   ],
-  "cost_or_publication": "none"
+  "cost_or_publication": "Run 8 integration: none; supplied image generation costs are not recorded here"
 }

@@ -106,3 +106,12 @@ reports/environment_m4_4.jsonに実体と版を記録。Godot 4.7.2.stable.offic
 第7ランの全本文をClubSans M4-4へ収録。要求1,336文字、欠字0、668,552 bytes、SHA256 `285287f898c2aec061407a42935c960be56e8c05b71afef294eab3f0109c83e7`。字形の包含確認であり、実描画の検収ではない。
 
 第7ラン最終確認: 中断前の11完了段階とソースSHAを保持し、最終の `run_checks.py --resume-completed-m4` で全18段階PASS。M4段階の時間枠変更と三度のランタイム再起動の証拠・出所はSTATEに記録した。42系統・168保存・追加17年度の完了記録を照合して保持し、残り1年度と全21名の条件検査を既存関数で実行した。Web書出し、実PCKのネイティブ読込み・保存往復、ZIP内SHA照合はPASS。新16状態を含む108状態はheadlessの準備までで、新しいPNGは取得していない。ブラウザ実行・保存永続性は未検証。Windows/Linuxプリセットを保持し、正式なネイティブ梱包は最終ラン。コミット待ち。
+
+## 第8ランの環境確認
+
+reports/environment_run8.jsonにGodot 4.7.2.stable.official.ed1daf0bfの実体とSHA、Web/Windows/Linux release templatesの実在・版・SHAを記録。Muse Browser 157.0.8103.77は版のみ確認。xcrun/iOS Simulatorなし。xvfb-runでネイティブ描画を試したがXvfbが待受ソケットを作成できず、GodotがX11/Waylandへ接続できない（reports/run8_render_probe.log、run8_xvfb.log）。構造検査と実描画を分け、回避や権限変更は行わない。
+
+
+第8ラン終了: 最終checks 21 PASS（18を実行、3は開始時証拠とソース依存のSHA照合付き保持）。実行前後ソース不変。31画像のGodot復号検査と32状態のheadless配置準備PASS。Xvfb実描画は待受ソケット作成不可でBLOCKED_ENVIRONMENT、新PNG 0。再開は `python3 tools/capture_art.py`。実機・ブラウザ実行・保存永続性は未検証。
+
+Web/Windows/Linuxを4.7.2 templatesで再書出し。各PCKをGodot本体で読み、31画像ピクセルSHAと日次/保存往復を確認した。Linuxの出力exeは `--headless --quit-after 3` で起動PASS。release exeは外部 `--script` 検査に対応しなかったため初回が120秒でタイムアウトし、PCK検査とexe起動を分離した（run8_linux_probe_diagnostic.json、run8_native_revision/）。Windows exe実行はNOT_RUN。書出し時のeditor listenソケット診断は各ログに保存し、成功したPCK検査・終了コードと区別する。正式な画面描画・性能・RC検収の合格とはしない。

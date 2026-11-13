@@ -4,6 +4,28 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
+	var expected_path := ""
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--expected-art="): expected_path = argument.trim_prefix("--expected-art=")
+	if expected_path.is_empty():
+		printerr("PACKAGE_FAIL missing texture evidence argument"); quit(5); return
+	var expected: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(expected_path))
+	if expected.get("status") != "PASS" or expected.get("textures", []).size() != 31 or FileAccess.get_sha256("res://assets/ASSET_MANIFEST.json") != expected.get("manifest_sha256"):
+		printerr("PACKAGE_FAIL production ledger/evidence mismatch"); quit(5); return
+	for item in expected.textures:
+		var texture := ResourceLoader.load(item.path, "Texture2D") as Texture2D
+		if texture == null or texture.get_width() != item.width or texture.get_height() != item.height:
+			printerr("PACKAGE_FAIL texture missing ", item.path); quit(5); return
+		var pixels := texture.get_image()
+		if pixels == null or pixels.is_empty():
+			printerr("PACKAGE_FAIL texture cannot decode ", item.path); quit(5); return
+		pixels.clear_mipmaps()
+		var hash := HashingContext.new()
+		hash.start(HashingContext.HASH_SHA256)
+		hash.update(pixels.get_data())
+		if hash.finish().hex_encode() != item.pixel_sha256 or pixels.get_format() != item.format:
+			printerr("PACKAGE_FAIL texture pixels differ ", item.path); quit(5); return
+	print("PACKAGE_ART_PASS 31 production textures: dimensions, decoded pixel hashes and ledger match checked source imports")
 	var packed = load("res://scenes/main.tscn")
 	if packed == null:
 		printerr("PACKAGE_FAIL main scene missing"); quit(2); return

@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-11-11T12:17:14.658652+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "disk_free_bytes": 156111745024,
+  "commands": [
+    {
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "4.7.2.stable.official.ed1daf0bf\n"
+    },
+    {
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/hatch/workspace/table-tennis-game/game",
+        "--script",
+        "res://tests/environment_probe.gd"
+      ],
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nHEADLESS_OK 4.7.2-stable (official) display=headless\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tools/validate_inputs.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"validation\": \"passed\",\n  \"scope\": \"development_input_structural_consistency_only\",\n  \"source_sha256\": \"4b15b08c59d5743069c4e034c5795eef5ff63bc6cb521c8f57248c15a2051f41\",\n  \"counts\": {\n    \"characters.json\": 30,\n    \"schools.json\": 6,\n    \"relationships.json\": 53,\n    \"routes.json\": 48,\n    \"skills.json\": 24,\n    \"result_profiles.json\": 24,\n    \"feature_traceability.json\": 74,\n    \"balance_defaults.json\": 1\n  },\n  \"functional_requirements\": 35,\n  \"acceptance_criteria_definitions\": 39,\n  \"balance_player_initials\": 22,\n  \"balance_style_profiles\": 14,\n  \"balance_training_menus\": 10,\n  \"errors\": [],\n  \"game_tests\": \"not_executed\"\n}\n"
+    },
+    {
+      "command": [
+        "/opt/meta-chromium/chrome",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Muse Browser 157.0.8103.77 \n"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "v24.22.1\n"
+    }
+  ],
+  "templates": [
+    {
+      "path": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/web_debug.zip",
+      "exists": false
+    },
+    {
+      "path": "/home/hatch/.local/share/godot/export_templates/4.7.2.stable/web_release.zip",
+      "exists": false
+    }
+  ],
+  "ios_simulator": null,
+  "gpu_devices": [],
+  "image_generation": "tool available, not invoked; M1 uses procedural placeholders",
+  "audio": "not produced or auditioned",
+  "browser_test": "NOT_RUN",
+  "web_export": "BLOCKED: templates installation pending"
+}

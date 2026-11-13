@@ -40,7 +40,7 @@ func capture(bot, page: String) -> void:
 			record["method"] = "new_session_initial_state"
 			record["command_evidence"] = "initial state; no annual playthrough required"
 			var labels: Array = app.content.find_children("*", "Label", true, false).map(func(node): return node.text)
-			record["subtitle_present"] = "交流と育成 · 絵は仮素材" in labels
+			record["subtitle_present"] = "交流と育成" in labels
 			if not record.subtitle_present: failures.append("home subtitle missing")
 		if not overflow.is_empty(): failures.append(stem + ": horizontal overflow " + str(overflow))
 		if not dry:

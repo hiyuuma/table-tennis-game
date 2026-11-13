@@ -1,0 +1,32 @@
+{
+  "reason": "Correct native export verification: release executable does not expose --script. Probe both PCKs using the editor binary; test Linux executable startup separately. Preserve timeout and repeat final-source checks.",
+  "prior_checks": "21/21 PASS",
+  "snapshots": {
+    "reports/art_capture_preparation.log": "4d78731a90874efc0ef14411ae94ff4744f0957037f9e2f1666c50e904107a15",
+    "reports/art_tests.log": "88c4c5f955318442c8059182951aad72bfa6ba31f76c12f07a5bba4054e4c0bd",
+    "reports/art_validation.log": "828bb4473b6cd02d807612e00b9bb4ea71457a077c9fb6e106486b46812cd4ef",
+    "reports/checks.json": "a551ca045af53a77b21e052129734677cf9bd2ee99cf18db72d112d28824d0df",
+    "reports/checks_in_progress.json": "a551ca045af53a77b21e052129734677cf9bd2ee99cf18db72d112d28824d0df",
+    "reports/content_ledger.log": "23dcfd4c8c38d7626e48cbfe3b3e2cedb13a181ed603273c545c0bfeafcf8628",
+    "reports/data_sync_check.log": "144db541ac14b923d36b04b9cd7bf119f2d019506e44b87b203655b3b2947b74",
+    "reports/godot_import.log": "095bcd1cc985c155cd8fbf852fb0896a16a7f66cd7a11af6b3c6d84fa5ae6872",
+    "reports/input_validation_run.log": "1c12a6621cffb4f2de3b9bc24620e2c19296e38631ebcacac1efd33254693829",
+    "reports/m1_tests.log": "51bd2f74977472485ef8a7353e7797a93a2a37b03f15df86bf9b6129a4ad65fb",
+    "reports/m3_capture_preparation.log": "17c99384d628d9193bcfdc19739dbd10c35a63856a2f80b41675df52c241684c",
+    "reports/m3_data_validation.log": "14f2b0059457299281dc550c5c920126c766f447021c2ed584ae6e23b2ca3a09",
+    "reports/m3_text_binding.log": "7c93236616a3ba521024059f9d78432d10230f7bbc3b9ce8051058adf3f0fa99",
+    "reports/m4_2_capture_preparation.log": "d29e66b4115458e2947218e24d71ebf5935b97e017afd762e3fe3bb67fb13e02",
+    "reports/m4_3_capture_preparation.log": "d29e66b4115458e2947218e24d71ebf5935b97e017afd762e3fe3bb67fb13e02",
+    "reports/m4_4_capture_preparation.log": "d29e66b4115458e2947218e24d71ebf5935b97e017afd762e3fe3bb67fb13e02",
+    "reports/m4_capture_preparation.log": "d29e66b4115458e2947218e24d71ebf5935b97e017afd762e3fe3bb67fb13e02",
+    "reports/m4_evidence.log": "11058671d9c5c05b668a63c0d8ec4335b4ecafccde1c9caa11cef3c1a7a49968",
+    "reports/run8_checks_execution.json": "74559f5b2073a815efe82e78dc8c360fc7fbf4614cc75e2fb12959a277e34cf5",
+    "reports/run8_checks_execution.log": "55ad77d4070dd6dc1ac414f8c7ee0645c203c6c18c8ae83fcf9af65393c9bcc9",
+    "reports/run8_gameplay_reuse.json": "2caf2d920e4d80b9eb86aeac20fc5776fa2518fcba0bdd11e524f4a4db1c7e5a",
+    "reports/run8_native_execution.log": "02deb48d7dd250a52a24e2189c06a558e9426ba6209bf8ff7ff7503a1b57400f",
+    "reports/run8_native_first_attempt.json": "c48f4156d8452b60faa337c3b0ddfbf915e6750811c5e223f78852c1cc124775",
+    "reports/story_validation.log": "8111503761bc479260994970830f4eac65cc65a3a60a57a18cd72618965b9052",
+    "reports/ui_tests.log": "babc1936ae03ca05d0946f3ae9725a1e36027c694737728a699d2484ab0bf8c8",
+    "tools/export_native.py": "0a22b378ea70c49d6b1611f094c1e98732ace60be2cf252ca205b9c898883bfa"
+  }
+}

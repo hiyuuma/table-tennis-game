@@ -1,0 +1,16 @@
+素材の組込み・自動検査・再書き出しは完了しました。**実描画の撮影・目視検収は環境制限で未完です。**
+
+- 変更：画像ローダー、会話・ホームUI、小見出し、素材台帳、検査・書出しツール、記録類。[変更ファイル一覧・検証報告](/home/hatch/workspace/table-tennis-game/reports/run8_delivery.md)
+- 表示：原画上端45%を切り出し、縦横比を維持して配置。ホーム背景はcover表示。読込み失敗時は従来の手続き描画へ戻ります。
+- 台帳：**production 31件**（立ち絵30＋体育館1）、全39件。
+- checks：**21段階PASS**。今回実行18段階、保存証拠とソースのハッシュ照合による継承3段階。本文・件数・セーブ版は変更していません。
+- 撮影準備：6校・C01・C26を含む10名のイベント20状態、ホーム2、代替8、試合部品2を両サイズで準備済み。実PNGは0枚です。Xvfbが起動できず、顔・文字の目視検収は未完としてチェックポイントに記録しました。
+
+| 書き出し物 | サイズ（bytes） |
+|---|---:|
+| `release/table-tennis-run8-web.zip` | 71,360,294 |
+| `release/table-tennis-run8-source.zip` | 179,172,380 |
+| `build/table-tennis-run8-windows.zip` | 98,963,853 |
+| `build/table-tennis-run8-linux.zip` | 89,441,091 |
+
+各PCKの31画像照合、ZIP内容照合はPASS。Linuxはヘッドレス起動済みです。Windows実起動・ブラウザ・性能は未検証で、Web容量の最適化も残っています。実描画の再開手順は[検収引継ぎ](/home/hatch/workspace/table-tennis-game/reports/run8_visual_review.md)に記録しました。コミット・push・公開・課金は行っていません。

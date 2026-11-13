@@ -1,0 +1,41 @@
+extends RefCounted
+## Presentation-only resources. Never part of game state or content_version.
+const PORTRAITS := "res://assets/portraits/"
+const GYM := "res://assets/backgrounds/gym.png"
+const PAPER := Color("f6f3eb")
+static var textures: Dictionary = {}
+
+static func portrait_path(character_id: String) -> String:
+	if character_id.length() != 3 or not character_id.begins_with("C"): return ""
+	var number := character_id.substr(1).to_int()
+	if number < 1 or number > 30 or character_id != "C%02d" % number: return ""
+	return PORTRAITS + character_id + ".png"
+
+static func texture(path: String) -> Texture2D:
+	if textures.has(path): return textures[path]
+	if path.is_empty() or not ResourceLoader.exists(path, "Texture2D"): return null
+	var loaded := ResourceLoader.load(path, "Texture2D") as Texture2D
+	if loaded == null or loaded.get_width() <= 0 or loaded.get_height() <= 0: return null
+	# Bound memory across conversations. Failed loads are not cached.
+	if textures.size() >= 4: textures.erase(textures.keys()[0])
+	textures[path] = loaded
+	return loaded
+
+static func portrait(character_id: String) -> Texture2D:
+	return texture(portrait_path(character_id))
+
+static func upper_body(image_size: Vector2) -> Rect2:
+	# Keep the original top edge/headroom, cropping only below the waist.
+	return Rect2(Vector2.ZERO, Vector2(image_size.x, image_size.y * 0.45))
+
+static func contain(source_size: Vector2, area: Rect2) -> Rect2:
+	if source_size.x <= 0 or source_size.y <= 0 or not area.has_area(): return Rect2()
+	var scale_value := minf(area.size.x / source_size.x, area.size.y / source_size.y)
+	var fitted := source_size * scale_value
+	return Rect2(area.position + (area.size - fitted) / 2.0, fitted)
+
+static func cover_source(image_size: Vector2, target_size: Vector2) -> Rect2:
+	if image_size.x <= 0 or image_size.y <= 0 or target_size.x <= 0 or target_size.y <= 0: return Rect2()
+	var scale_value := maxf(target_size.x / image_size.x, target_size.y / image_size.y)
+	var visible := target_size / scale_value
+	return Rect2((image_size - visible) / 2.0, visible)

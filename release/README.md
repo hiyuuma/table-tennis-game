@@ -1,8 +1,12 @@
-# 卓球部育成ゲーム・第7ラン M4-4
+# 卓球部育成ゲーム・第8ラン 素材組込み
 
-Godot 4.7.2製の育成ADVです。C02〜C25の対象24名に恋愛と友達、全48系統の本文があります。今回、瀬戸奈穂・朝比奈碧・沢渡蓮花・白石ほのかの8系統を追加しました。澪・めぐみ・琴子・九葉には個別の進路と卒業場面があります。24名の奥義と成果評価、6校の年間進行、大会、回想は既存の仕組みを継続しています。完成絵・音は素材フェーズ、PC最適化と全要件の最終確認、正式なリリース候補の梱包は後続工程です。
+Godot 4.7.2製の育成ADVです。対象24名・全48系統・513イベントの本文を維持し、Museが用意した30名の水彩立ち絵と体育館背景を組み込みました。会話は現在の話者を上半身で表示し、ホームは体育館と青木桜を重ねます。画像が読めない場合は手続き描画に戻ります。表情差分、追加背景、音、CG、PC最適化と全要件の最終検収は残工程です。
+
+成果物は `release/table-tennis-run8-web.zip`、`release/table-tennis-run8-source.zip`、`build/table-tennis-run8-windows.zip`、`build/table-tennis-run8-linux.zip`。公開は行っていません。実描画はXvfbの待受ソケット制限で未検証です。画像の読込み・配置検査を実画面の目視確認とは数えていません。
 
 ## 起動
+
+Windows試作ZIPは同じフォルダーへ全展開して `table-tennis.exe` を起動します。Linuxは全展開して `./table-tennis.x86_64` を起動します。Windows実機での起動は未検証です。
 
 ソースZIPを展開した場所で、Godotの絶対パスを指定します。
 
@@ -36,23 +40,27 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 
 「保存」に手動20枠・オート3枠、前世代からの復元、JSON書出し・貼付読込みがあります。会話の台詞・選択肢・応答の途中や団体大会の回戦前も保存できます。
 
-ゲーム0.3.0、schema 3、同じコンテンツ版に対応し、上限は8 MiBです。本文追加でコンテンツ版が変わったため、M4-3を含む別コンテンツ版の保存とM1・M2保存は移行せず読込みを拒否し、元ファイルを保持します。保存場所はM3と同じです。周回プロフィールは別のschema 1ファイルで、こちらも同一コンテンツ版が必要です。回想画面から書出し・読込み・前世代の復元ができます。新しい一年へプロフィールを引き継いでも、能力・成績・日付・交際状態は新規開始時の値です。
+ゲーム0.3.0、schema 3、同じコンテンツ版に対応し、上限は8 MiBです。第8ランではコンテンツ版を変更しておらず、第7ラン保存と互換です。M4-3以前など別コンテンツ版の保存とM1・M2保存は移行せず読込みを拒否し、元ファイルを保持します。保存場所はM3と同じです。周回プロフィールは別のschema 1ファイルで、こちらも同一コンテンツ版が必要です。回想画面から書出し・読込み・前世代の復元ができます。新しい一年へプロフィールを引き継いでも、能力・成績・日付・交際状態は新規開始時の値です。
 
 ブラウザ保存の永続性は未検証です。書き出したゲームとプロフィールのJSONも手元に保管できます。
 
 ## 再ビルドと検証
 
 ```bash
-python3 tools/sync_data.py
-python3 tools/build_font.py
-python3 tools/run_checks.py
-python3 tools/build_content_ledger.py
+python3 tools/sync_data.py --check
+python3 tools/run_checks.py --reuse-unchanged-gameplay
+python3 tools/capture_art.py
 python3 tools/export_web.py
+python3 tools/export_native.py
 python3 tools/package_source.py
 ```
 
-Godotが別の場所なら `GODOT_BIN` に絶対パスを指定します。生成元は `data/` と原稿正本 `game/content/story/`。`game/content/master/` は手で編集しません。フォント生成にはfontToolsとNoto Sans CJK JPが必要で、OFLを同梱しています。
+`--reuse-unchanged-gameplay` は同梱した第7ランのM2/M3/M4証拠について、ゲーム処理・本文・年度テストと証拠のハッシュ一致を確認して保持します。UI・画像・配置等は再実行します。年度全体を新規実行する場合は `python3 tools/run_checks.py` を使います。中断後は同一ソースで `--resume`。コンテンツ版やゲーム処理を変更した場合は保持を拒否します。
 
-M4の42系統は `reports/m4_all_playthroughs.json`、原稿と推敲・到達の照合は `reports/m4_evidence.json`。M2の6系統と合わせた全48系統の最終版到達は `reports/m4_4_all_48_routes.json`、年間3パターンと奥義到達は `reports/m3_playthroughs.json` を参照してください。C15〜C23の両校団体全国不出場の追加18年度は `reports/m4_independent_paths.json` に分けて記録します。新8終章×2サイズの撮影準備は `reports/capture_m4_4_preparation.json`、推敲は `reports/story_review/Cxx/`。実描画はMuseへ引き継ぎます。現在の制限と次工程への引き継ぎは `docs/STATE.md`、APIと撮影手順は `game/README.md` に記録しています。
+`capture_art.py` は実描画を行うためX11/Xvfbが必要です。`--prepare-only` は10名のイベント画面20状態、ホーム2状態、フォールバック8状態、試合描画2状態を準備し、PNGは取得しません。狭幅390×844はiPhone実機の代替ではありません。実画面の検収状況は `reports/run8_visual_review.md` を参照してください。
 
-Windows Desktop／Linuxのプリセットは保持しています。既存の試作バイナリと本ランのWeb/ソースZIPは版が異なります。ネイティブ版の正式梱包は最終ランです。
+Godotが別の場所なら `GODOT_BIN` に絶対パスを指定します。生成元は `data/` と原稿正本 `game/content/story/`。`game/content/master/` は手で編集しません。元PNGはlosslessでimportし、各 `.png.import` を同梱しています。フォント検査にはfontToolsが必要です。フォントを再生成する場合はNoto Sans CJK JPも必要で、OFLを同梱しています。
+
+全48系統の現版成功読了は `reports/m4_4_all_48_routes.json`、年間3パターンと24奥義は `reports/m3_playthroughs.json`、追加18年度は `reports/m4_independent_paths.json`。保持証拠と変更範囲は `reports/run8_gameplay_reuse.json`、全checksは `reports/checks.json`、31画像の検査は `reports/art_validation.json` と `reports/art_tests.json` に記録します。
+
+Web/Windows/Linuxの各PCKをネイティブで読み、31テクスチャの復号ピクセルSHAを検査時と照合します。Linuxは書出した実行ファイルでヘッドレス起動も確認します。Windows exeの実行、ブラウザ実行・永続保存、実機・タッチ・性能の試験とは別です。正式リリース候補の梱包は最終ランに残ります。
