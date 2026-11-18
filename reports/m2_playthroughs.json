@@ -1,5 +1,5 @@
 {
-  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "content_version": "8f6b857f9d495944ed20c5b18465af2213c5c7a2350228528ff93731c6914587",
   "method": "calendar_commands_only; new game -> command/dispatch -> save/read restoration only",
   "paths": [
     {
@@ -18,12 +18,24 @@
         },
         {
           "choice_id": "confess",
-          "date": "Y1-11-01",
+          "date": "Y1-10-18",
           "event_id": "EV_C05_R_03",
           "text": "桜が好きだ。恋人として付き合いたい"
+        },
+        {
+          "choice_id": "tell",
+          "date": "Y1-10-21",
+          "event_id": "EV_C05_LOVER_01",
+          "text": "部の仲間に話す日を決める"
+        },
+        {
+          "choice_id": "walk",
+          "date": "Y1-12-25",
+          "event_id": "EV_C05_LOVER_02",
+          "text": "駅の角まで一緒に歩く"
         }
       ],
-      "command_count": 1889,
+      "command_count": 1926,
       "ending": {
         "G": "reached",
         "P": "P1",
@@ -37,7 +49,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT05_R.json",
-      "read_lines": 116,
+      "read_lines": 151,
       "route_id": "RT05_R",
       "status": "PASS"
     },
@@ -57,12 +69,24 @@
         },
         {
           "choice_id": "promise",
-          "date": "Y1-11-01",
+          "date": "Y1-10-18",
           "event_id": "EV_C05_F_03",
           "text": "次の年も、三人それぞれの記録を持ち寄る"
+        },
+        {
+          "choice_id": "ask",
+          "date": "Y1-10-21",
+          "event_id": "EV_C05_BUDDY_01",
+          "text": "気になった日に一言聞く"
+        },
+        {
+          "choice_id": "map",
+          "date": "Y2-01-03",
+          "event_id": "EV_C05_BUDDY_02",
+          "text": "見取り図を先に作る"
         }
       ],
-      "command_count": 1886,
+      "command_count": 1922,
       "ending": {
         "G": "reached",
         "P": "P1",
@@ -76,7 +100,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT05_F.json",
-      "read_lines": 113,
+      "read_lines": 147,
       "route_id": "RT05_F",
       "status": "PASS"
     },
@@ -101,7 +125,7 @@
           "text": "桐谷が好きだ。恋人として会いたい"
         }
       ],
-      "command_count": 1890,
+      "command_count": 1893,
       "ending": {
         "G": "reached",
         "P": "P1",
@@ -115,7 +139,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT14_R.json",
-      "read_lines": 118,
+      "read_lines": 121,
       "route_id": "RT14_R",
       "status": "PASS"
     },
@@ -140,7 +164,7 @@
           "text": "互いのチームを本気で応援し、対戦では本気で競う"
         }
       ],
-      "command_count": 1886,
+      "command_count": 1889,
       "ending": {
         "G": "reached",
         "P": "P1",
@@ -154,7 +178,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT14_F.json",
-      "read_lines": 114,
+      "read_lines": 117,
       "route_id": "RT14_F",
       "status": "PASS"
     },
@@ -179,7 +203,7 @@
           "text": "黒柳が好きだ。恋人として付き合いたい"
         }
       ],
-      "command_count": 1883,
+      "command_count": 1886,
       "ending": {
         "G": "reached",
         "P": "P2",
@@ -193,7 +217,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT24_R.json",
-      "read_lines": 109,
+      "read_lines": 112,
       "route_id": "RT24_R",
       "status": "PASS"
     },
@@ -218,7 +242,7 @@
           "text": "互いの見立てを確かめ、訂正も共有する仲間でいる"
         }
       ],
-      "command_count": 1878,
+      "command_count": 1881,
       "ending": {
         "G": "reached",
         "P": "P2",
@@ -232,7 +256,7 @@
         "success": true
       },
       "evidence": "reports/playthrough_RT24_F.json",
-      "read_lines": 104,
+      "read_lines": 107,
       "route_id": "RT24_F",
       "status": "PASS"
     }
@@ -325,11 +349,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1193487,
+      "bytes": 1202218,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:lines",
-      "sha256": "b13b29fcec3b1e15376d075441a715fa4f04e58d23f3d24f4c7ab7b6d4035ad3",
+      "sha256": "a4b42d0a0b302594780a01745be5ca9d1080483b42543dc69e91f1102aa93298",
       "status": "PASS"
     },
     {
@@ -419,11 +443,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1193866,
+      "bytes": 1202597,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:choices",
-      "sha256": "daef10797657a2c83725e6c2fa0e465b94163e6cd6d5805670ca57e65dbabedb",
+      "sha256": "e4585db32c3e2e4b1991829a6182b3d5f5932e9c7af3a77a964e6bc63b368213",
       "status": "PASS"
     },
     {
@@ -447,20 +471,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1191532,
+      "bytes": 1200263,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_R:response",
-      "sha256": "81561787c6dd5cdaf4c72cfed3d8106a20d763b1e9855226a23009672a4563da",
+      "sha256": "b2b4e15c8da6b13bfb2b5a1e3fd8f34f443ba6c75b23407ba9492b1e270c90c1",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2470718,
+      "bytes": 2490736,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT05_R:year_complete",
-      "sha256": "282207a71ad46fd0a107f986cbde4c827d82737702286be609259e7d0d0c1b8c",
+      "sha256": "ed66aee9a34f35db3463553f70665eb46c4cbc0bf88d87dbd41c4e3ac2c2b356",
       "status": "PASS"
     },
     {
@@ -544,11 +568,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1193377,
+      "bytes": 1202108,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:lines",
-      "sha256": "ab91af6025ba4d51110c43e4a75cd96f95aa5f2a53258dd4b3bb329dced0e72e",
+      "sha256": "423584ba3d0f1451837c53d4a640e7bc71d2f25074e2b9770b98930efe694658",
       "status": "PASS"
     },
     {
@@ -632,11 +656,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1193727,
+      "bytes": 1202458,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:choices",
-      "sha256": "97923b33357da3642d49cfa09db91bbb7af49a951ca01289d93fafe4590b0ec4",
+      "sha256": "f6619216496ab4421cd91e515a0c5c891dcbf216a7644bdbdfdf730b22c8d550",
       "status": "PASS"
     },
     {
@@ -660,20 +684,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1191666,
+      "bytes": 1200397,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT05_F:response",
-      "sha256": "8944ff628603d35bc6a85a1404a98ac58e2bc6482e2c22a582524462afc85101",
+      "sha256": "022fcd3d05234c15f9ce62daf8311000ce6b64cfb68e1c5b11e3d1582afc617e",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2470345,
+      "bytes": 2490159,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT05_F:year_complete",
-      "sha256": "c7db7b418a8c41937accb6fccdb9c03f25e153240a3e9543aa734428fe3d17c4",
+      "sha256": "f1de2f279b23906d92b9cf61e52088b06f8b1e862f350215b4a7996136748d01",
       "status": "PASS"
     },
     {
@@ -769,11 +793,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1194415,
+      "bytes": 1203146,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:lines",
-      "sha256": "0689df5312617d0de90d8a0d036eaab565a9da1331c43450ea4e77a445c24460",
+      "sha256": "ff02a1294d6a75190268bf23529cf0704bcb1d23abe938fe08fe8b06f7150f57",
       "status": "PASS"
     },
     {
@@ -869,11 +893,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1194823,
+      "bytes": 1203554,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:choices",
-      "sha256": "97f143a21fff9667fb0769d9576b7c8f4580c8ea96c91cfcc7e2bd5fd86a67af",
+      "sha256": "da37058510e771b28bbb6055770576988fdda8b4dc02248d87bc38a7d0eb63e8",
       "status": "PASS"
     },
     {
@@ -897,20 +921,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1192161,
+      "bytes": 1200892,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_R:response",
-      "sha256": "7be683f90dc6e17c1d4b311a352db727343e8ead63cb9e0f969545f8c02f0478",
+      "sha256": "b1852ac2284f0595754e848911a6cb76f1d83d8ad75bef5253410421e0a519e4",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2471544,
+      "bytes": 2481493,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT14_R:year_complete",
-      "sha256": "36ba2d2ea8bf2b40c944714820e7b2e0a4b015ce7cc87c0701b851c732869746",
+      "sha256": "0433d1775735b56b292a2b61cf4b7cf7843b08a181da38be5657c8a49ab7f488",
       "status": "PASS"
     },
     {
@@ -1006,11 +1030,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1194465,
+      "bytes": 1203196,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:lines",
-      "sha256": "58f4c35ad525bf5c4e11027c8c1d3d3b01939e4d780486c8bb5730abb3768ea0",
+      "sha256": "4c7ba4a1ea30c78efb9f30248a2ad9198fabc78acacc02e2a1c4edce45e2ea3b",
       "status": "PASS"
     },
     {
@@ -1106,11 +1130,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1194873,
+      "bytes": 1203604,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:choices",
-      "sha256": "ec3800221a563c33a3c2bb016eb688cad06b5b5ef5e2daa1250d2791a7a84d72",
+      "sha256": "c4d01804409d5a619c7b79c5962fa0e95dec46f96c4aed36325c67a0ca96221f",
       "status": "PASS"
     },
     {
@@ -1134,20 +1158,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1192093,
+      "bytes": 1200824,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT14_F:response",
-      "sha256": "a9faa934dbebbe2461b3816090e1ee8766f66840c11ec4fb56f883436e4170ba",
+      "sha256": "130611bb2edb693a6d43f07000048a27548a072aa58696d5f5e57aef364a80c0",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2470906,
+      "bytes": 2480855,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT14_F:year_complete",
-      "sha256": "a2b371b0f8dd4e6ad8357c7001ee1656378ac5d9ba6bf977b9858ea2035451b7",
+      "sha256": "a504dd1655aa4100a8cd7203f565d6be0a13e6bf230c851ec888541d99c516cf",
       "status": "PASS"
     },
     {
@@ -1225,11 +1249,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1201623,
+      "bytes": 1210354,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:lines",
-      "sha256": "e1088351ec118d1c2fdf870e229e9d2674e44ac3fef4c5438e976e1f7dfb3bdf",
+      "sha256": "4f26fc797c308eb2c8ccbadf287bc7cfbc7a526dc08fc60c559cb2abccbaab71",
       "status": "PASS"
     },
     {
@@ -1307,11 +1331,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1201944,
+      "bytes": 1210675,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:choices",
-      "sha256": "af762532c5d42c0fa4852943d0473188930624b846e7cb36b5638462e4e2ba6d",
+      "sha256": "9cf900f30b0eed2eb47c9d252a653c9df25874097b40fa9a17ec52a6f40aa598",
       "status": "PASS"
     },
     {
@@ -1335,20 +1359,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1199820,
+      "bytes": 1208551,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_R:response",
-      "sha256": "40335db80efa9bb3bd69c2589236bb9e4d5e97cc11284fa089d68612e0e6b4d0",
+      "sha256": "de90d45b918555396bce5b45882a08ad44cdb91222ae20391bb238906e32885c",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2505709,
+      "bytes": 2515528,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT24_R:year_complete",
-      "sha256": "058af7c9b680b1cbc884e5d44a76aa452e33f249ec80f88bc6a63ccdb3b7aa39",
+      "sha256": "862c74f15af652be4471b200f6340212a975b9869429757f34e3e14d6d2cf67d",
       "status": "PASS"
     },
     {
@@ -1432,11 +1456,11 @@
         ],
         "stage": "lines"
       },
-      "bytes": 1201690,
+      "bytes": 1210421,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:lines",
-      "sha256": "8a4e16d9cfad1de31529eea0be033deff8c516d99af2e375cca049ba8609f240",
+      "sha256": "7c64c7bd8309ecc5f9518f8f683a948e044dd1c130dcd777da41b2a455b2c9a1",
       "status": "PASS"
     },
     {
@@ -1520,11 +1544,11 @@
         ],
         "stage": "choices"
       },
-      "bytes": 1202040,
+      "bytes": 1210771,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:choices",
-      "sha256": "42fff5a93e748c36206b51a4390317fac52da3b1053d65de4d16871165fc3f88",
+      "sha256": "620e8c2c98053cc0e450f66281659a7131edea7a06bfdb6abe98164aadcca050",
       "status": "PASS"
     },
     {
@@ -1548,20 +1572,20 @@
         ],
         "stage": "response"
       },
-      "bytes": 1199737,
+      "bytes": 1208468,
       "date": "Y1-09-10",
       "phase": "event",
       "route": "RT24_F:response",
-      "sha256": "01fa0a116c213663ade8bddab27336973d0d18d6538a17415467fd75e2dc5bfe",
+      "sha256": "d64b2a48446abc193f6bd9ccae95d26c0175c47c1e16f5ee989a42317669777f",
       "status": "PASS"
     },
     {
       "active": {},
-      "bytes": 2505308,
+      "bytes": 2515127,
       "date": "Y2-03-31",
       "phase": "year_complete",
       "route": "RT24_F:year_complete",
-      "sha256": "294257e121fe73197511daeffff369adfc2c3d41f8088990ebd37377c4e92e71",
+      "sha256": "77cc8dbd0595272864783ec2f42c2978c671d67bea722dbf030308da80202869",
       "status": "PASS"
     }
   ]

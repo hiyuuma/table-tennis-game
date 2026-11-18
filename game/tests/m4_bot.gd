@@ -25,9 +25,9 @@ func step() -> bool:
 			return send("practice_lineup", {"home":["C05"],"away":["C14"]})
 		if s.day == 200 and master.annual.seniors.has(owner) and s.year.students[owner].career != career_choice:
 			return send("career", {"owner_id":owner,"choice":career_choice})
-		if owner == "C25" and s.plan.actions.is_empty():
+		if owner == "C25" and s.plan.night.is_empty():
 			var actions: Array = []
-			for slot in int(master.tables.calendar[int(s.day)].major_slots):
+			for slot in preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(s.day)], master):
 				if slot == 0 and not Story.candidates(s, owner, master).is_empty(): actions.append("visit_"+owner)
 				elif s.year.operation_stage < 8: actions.append("organization_work")
 				elif s.year.analysis_stage < 6: actions.append("analysis_work")
@@ -42,9 +42,9 @@ func step() -> bool:
 				plan.primary = "TR_REST"
 				plan.secondary = ""
 			return send("plan_training", plan)
-		if policy == "both_absent" and s.plan.actions.is_empty():
+		if policy == "both_absent" and s.plan.night.is_empty():
 			var actions: Array = []
-			for slot in int(master.tables.calendar[int(s.day)].major_slots):
+			for slot in preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(s.day)], master):
 				if slot == 0 and not Story.candidates(s, owner, master).is_empty(): actions.append("visit_" + owner)
 				elif s.year.analysis_stage < 6: actions.append("analysis_work")
 				else: actions.append("rest")

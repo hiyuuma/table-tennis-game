@@ -1,13 +1,30 @@
 extends RefCounted
+const Youth = preload("res://src/domain/youth_service.gd")
 const Training = preload("res://src/domain/training_resolver.gd")
 const Annual = preload("res://src/domain/annual_service.gd")
 
-static func validate_actions(actions: Array, night: String, day: Dictionary, master) -> String:
-	if actions.size() != int(day.major_slots):
-		return "この日は主要行動を%d件選んでください。" % int(day.major_slots)
+static func validate_actions(actions: Array, night: String, day: Dictionary, master, state: Dictionary = {}) -> String:
+	var total := 0
+	var outings := 0
 	for id in actions:
-		if not id is String or master.option("actions", id).is_empty():
-			return "主人公行動が不正です。"
+		if not id is String: return "主人公行動が不正です。"
+		if id.begins_with("outing_"):
+			var parts: PackedStringArray = id.trim_prefix("outing_").split(":")
+			if parts.size() != 2 or master.find("outing_profiles", parts[0]).is_empty(): return "おでかけの相手が不正です。"
+			var place: Dictionary = master.find("outing_destinations", parts[1])
+			if not place.get("asset_ready", false): return "行き先が不正です。"
+			outings += 1
+			if outings > int(master.tables.youth_rules[0].limits.day): return "おでかけは1日%d回までです。" % int(master.tables.youth_rules[0].limits.day)
+			if not state.is_empty():
+				var reason := Youth.unavailable(state, parts[0], parts[1], master)
+				if reason != "": return reason
+			total += int(place.slots)
+		else:
+			if master.option("actions", id).is_empty(): return "主人公行動が不正です。"
+			total += 1
+	var available := Youth.slots(day, master)
+	if total != available and (not state.is_empty() or outings > 0 or total != int(day.major_slots)):
+		return "この日の主要行動は%d枠です。" % available
 	if master.option("night_actions", night).is_empty():
 		return "夜の行動を選んでください。"
 	return ""
@@ -36,7 +53,7 @@ static func resolve(state: Dictionary, master) -> String:
 	var transaction := "daily:" + str(day.id)
 	if state.day_transactions.has(transaction):
 		return "この日は実行済みです。"
-	var error := validate_actions(state.plan.actions, state.plan.night, day, master)
+	var error := validate_actions(state.plan.actions, state.plan.night, day, master, state)
 	if error == "":
 		error = validate_training(state.plan.training, master)
 	if error != "":
@@ -49,7 +66,18 @@ static func resolve(state: Dictionary, master) -> String:
 	if "coach" in state.plan.actions:
 		bonus += float(master.rules.coaching_bonus)
 	var action_log: Array = []
+	var outing_result := {}
+	# Capture the offered gain before another action can change the day's relationship values.
 	for id in state.plan.actions:
+		if id.begins_with("outing_"):
+			var parts: PackedStringArray = id.trim_prefix("outing_").split(":")
+			outing_result = Youth.resolve(state, parts[0], parts[1], master)
+			break
+	for id in state.plan.actions:
+		if id.begins_with("outing_"):
+			state.coach.fatigue = minf(100.0, state.coach.fatigue + outing_result.fatigue)
+			action_log.append(id)
+			continue
 		var action: Dictionary = master.option("actions", id)
 		apply_action(state.coach, action)
 		action_log.append(action.id)

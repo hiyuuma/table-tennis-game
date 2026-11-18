@@ -17,6 +17,12 @@ static func after_training(state: Dictionary, master) -> String:
 	if "analysis_work" in state.plan.actions: analysis_work(state)
 	for action in state.plan.actions:
 		if action.begins_with("visit_"): Story.reserve_visit(state, action.trim_prefix("visit_"), master)
+		elif action.begins_with("outing_"):
+			var owner: String = action.trim_prefix("outing_").get_slice(":", 0)
+			for event in Story.candidates(state, owner, master):
+				if event.type in ["lover", "buddy"] and event.event_id not in state.pending_events:
+					state.pending_events.append(event.event_id)
+					break
 	var dates: Dictionary = master.annual.dates
 	for kind in ["singles", "team_prefecture", "individual_national", "team_national", "autumn_singles", "autumn_team"]:
 		if today != dates[kind] or state.year.processed.has(kind): continue
@@ -35,7 +41,7 @@ static func after_training(state: Dictionary, master) -> String:
 	if today == master.annual.dates.end: Objectives.finalize(state, master)
 	if today == master.annual.route_deadline: state.story.selection_closed = true
 	if today in [dates.doubles_exchange, dates.singles_exchange]: state.phase = "match_ready"
-	Story.queue_endings(state, master)
+	Story.queue_fixed(state, master)
 	Story.begin_pending(state, master)
 	return ""
 

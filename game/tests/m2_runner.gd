@@ -271,7 +271,7 @@ func condition_tests() -> void:
 		check(session.state.relationships[owner].romance_status == "declined" and session.state.relationships[owner].friendship_status == "not_promised", "no automatic friendship after declined confession")
 		session.state.day = 364
 		session.state.phase = "daily_result"
-		Story.queue_endings(session.state, master)
+		Story.queue_fixed(session.state, master)
 		check(session.state.pending_events.size() == 1 and session.state.pending_events[0] == "EV_" + owner + "_END_R_OPEN", "one explicit unfinished ending")
 		Story.begin_pending(session.state, master)
 		while session.state.phase == "event": session.dispatch(session.command("advance_event"))
@@ -295,7 +295,7 @@ func condition_tests() -> void:
 		plan.primary = "TR_REST"
 		plan.secondary = ""
 		var actions: Array = []
-		for slot in int(master.tables.calendar[int(session.state.day)].major_slots): actions.append("rest")
+		for slot in preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(session.state.day)], master): actions.append("rest")
 		session.dispatch(session.command("plan_actions", {"actions":actions,"night":"journal"}))
 		session.dispatch(session.command("plan_training", plan))
 		check(session.dispatch(session.command("resolve_day")).ok and session.state.phase == "event", "deferred event resumes next day without second visit")

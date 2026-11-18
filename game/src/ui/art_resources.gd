@@ -39,3 +39,63 @@ static func cover_source(image_size: Vector2, target_size: Vector2) -> Rect2:
 	var scale_value := maxf(target_size.x / image_size.x, target_size.y / image_size.y)
 	var visible := target_size / scale_value
 	return Rect2((image_size - visible) / 2.0, visible)
+
+static var manifest: Dictionary = {}
+static var composite: Dictionary = {}
+
+static func asset_manifest() -> Dictionary:
+	if manifest.is_empty():
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://assets/ASSET_MANIFEST.json"))
+		if parsed is Dictionary: manifest = parsed
+	return manifest
+
+static func background(id: String) -> Texture2D:
+	if id == "BG_CODE_GYM": id = "BG_SHIOKAZE_GYM"
+	for item in asset_manifest().get("items", []):
+		if item.id == id and item.get("kind", "background") == "background":
+			var loaded := texture("res://" + str(item.path).trim_prefix("game/"))
+			if loaded != null: return loaded
+	return texture(GYM)
+
+static func cg(id: String, event_id: String) -> Texture2D:
+	if id == "": return null
+	for item in asset_manifest().get("items", []):
+		if item.id == id and item.get("kind") == "cg" and event_id in item.get("allowed_events", []):
+			return texture("res://" + str(item.path).trim_prefix("game/"))
+	return null
+
+static func expression(owner: String, id: String) -> Texture2D:
+	if not id.begins_with(owner + "_"): return portrait(owner)
+	var catalog := asset_manifest()
+	var method: String = catalog.get("preferred_expression_method", "head_full_replacement")
+	for item in catalog.get("items", []):
+		if item.get("logical_id") != id or item.get("method_detail") != method: continue
+		var overlay := texture("res://" + str(item.path).trim_prefix("game/"))
+		if overlay == null: break
+		if method == "face_patch":
+			var result := patch(owner, overlay, item)
+			return result if result != null else portrait(owner)
+		return overlay
+	return portrait(owner)
+
+static func patch(owner: String, overlay: Texture2D, item: Dictionary) -> Texture2D:
+	if composite.has(item.id): return composite[item.id]
+	var base := portrait(owner)
+	if base == null: return null
+	var image := base.get_image()
+	var face := overlay.get_image()
+	if image == null or face == null: return null
+	var rect: Array = item.patch_rect
+	var origin := Vector2i(rect[0], rect[1])
+	if origin.x < 0 or origin.y < 0 or origin.x + face.get_width() > image.get_width() or origin.y + face.get_height() > image.get_height(): return null
+	for y in face.get_height():
+		for x in face.get_width():
+			var edge := mini(mini(x, y), mini(face.get_width() - 1 - x, face.get_height() - 1 - y))
+			var alpha := clampf(float(edge) / maxf(1.0, item.feather_px), 0, 1)
+			var pixel := face.get_pixel(x, y)
+			pixel.a *= alpha
+			var point := origin + Vector2i(x, y)
+			image.set_pixelv(point, image.get_pixelv(point).blend(pixel))
+	if composite.size() >= 4: composite.erase(composite.keys()[0])
+	composite[item.id] = ImageTexture.create_from_image(image)
+	return composite[item.id]

@@ -1,5 +1,6 @@
 extends RefCounted
 const UI = preload("res://src/ui/ui_theme.gd")
+const Sheet = preload("res://src/ui/outing_sheet.gd")
 const Training = preload("res://src/domain/training_resolver.gd")
 
 static func result(app, body: VBoxContainer) -> void:
@@ -22,12 +23,16 @@ static func result(app, body: VBoxContainer) -> void:
 		UI.label(body, "練習試合：欠場。勝敗は記録していません。", 18)
 	var last: Dictionary = s.daily_history.back()
 	var actions: Array = []
-	for id in last.actions: actions.append(app.master.option("actions", id).name)
+	for id in last.actions: actions.append(Sheet.label_for(id, app.master))
 	UI.label(body, "主人公：" + " / ".join(actions), 18)
 	UI.label(body, "夜：" + app.master.option("night_actions", last.night).name, 16)
 	if "talk" in last.actions:
 		UI.label(body, app.master.display_name("C05") + "\n「今の一本、足を戻すところから見てほしい。私がどう動いたか、一緒に確かめよう。」", 16)
 		UI.label(body, "練習の振り返り · 絆+2、信頼+1（同日1回）", 16, UI.MUTED)
+	for entry in s.youth.outing.log:
+		if entry.day == s.day:
+			var remaining: int = app.master.tables.youth_rules[0].limits.year - s.youth.outing.count_by_owner[entry.owner_id]
+			UI.label(body, "絆 +%d　信頼 +%d　好意 +%d　今年の残り %d回" % [entry.gain.bond, entry.gain.trust, entry.gain.affection, remaining])
 	UI.label(body, "練習後の変化", 22)
 	for entry in last.growth:
 		var total := 0.0
@@ -75,18 +80,18 @@ static func save_screen(app, body: VBoxContainer) -> void:
 	option.item_selected.connect(func(item):
 		app.save_slot = option.get_item_metadata(item)
 		app.render())
-	var existing: Dictionary = app.saves.read(app.save_slot)
+	var existing: Dictionary = app.saves.read(app.save_slot, false, false)
 	if existing.ok:
 		var day: Dictionary = app.master.tables.calendar[mini(int(existing.state.day), 364)]
 		UI.label(body, "保存内容：%d月%d日 · %s" % [day.month, day.day, phase_name(existing.state.phase)], 16)
 	else:
-		UI.label(body, existing.error, 16, UI.MUTED)
+		UI.label(body, "旧形式 · 復元時に変換" if existing.get("legacy", false) else existing.get("error", "旧形式の保存"), 16, UI.MUTED)
 	var store := func():
 		var response: Dictionary = app.saves.save(app.save_slot, app.session.state)
 		app.notice = "保存しました。" if response.ok else response.error
 		app.render()
 	var save_button := UI.button(body, "この枠へ保存", "SaveSlotNow", func():
-		if existing.ok: app.confirm("選んだ枠を上書きします。前の正常データは前世代として保持します。", store)
+		if existing.ok or existing.get("legacy", false): app.confirm("選んだ枠を上書きします。前の正常データは前世代として保持します。", store)
 		else: store.call(), true)
 	save_button.disabled = not (app.save_slot.begins_with("manual") or app.save_slot == "quick")
 	UI.button(body, "選んだ保存から復元", "LoadSlot", func(): app.load_slot())
@@ -122,7 +127,7 @@ static func save_screen(app, body: VBoxContainer) -> void:
 	UI.button(body, "文字を標準に戻す" if app.large_text else "文字を大きくする", "LargeText", func():
 		app.large_text = not app.large_text
 		app.render())
-	UI.button(body, "試合の動きを戻す" if app.reduced_motion else "試合の動きを止める", "ReducedMotion", func():
+	UI.button(body, "演出を通常に戻す" if app.reduced_motion else "演出を簡略にする", "ReducedMotion", func():
 		app.reduced_motion = not app.reduced_motion
 		app.render())
 	UI.label(body, "操作：クリック・タップで選択。Tab・矢印で移動、Enter・Spaceで決定、Escで戻ります。会話はEnter・Spaceでも送れます。", 16, UI.MUTED)

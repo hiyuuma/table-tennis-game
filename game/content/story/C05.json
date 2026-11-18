@@ -1591,7 +1591,7 @@
       "title": "昔から、の続き",
       "type": "romance",
       "window": {
-        "start": "Y1-11-01",
+        "start": "Y1-10-17",
         "end": "Y1-12-31",
         "on_expire": "reschedule_equivalent"
       },
@@ -1613,6 +1613,34 @@
             "fact": "route.mode",
             "op": "eq",
             "value": "romance"
+          },
+          {
+            "any": [
+              {
+                "fact": "calendar.day",
+                "op": "gte",
+                "value": 214
+              },
+              {
+                "all": [
+                  {
+                    "fact": "flag.C05_R_key",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C05.trust",
+                    "op": "gte",
+                    "value": 60
+                  },
+                  {
+                    "fact": "relation.C05.affection",
+                    "op": "gte",
+                    "value": 40
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -2352,7 +2380,7 @@
       "title": "負けた案も持ってくる",
       "type": "friendship",
       "window": {
-        "start": "Y1-11-01",
+        "start": "Y1-10-17",
         "end": "Y2-03-30",
         "on_expire": "reschedule_equivalent"
       },
@@ -3101,6 +3129,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C05_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "来年度も、部には話したときと同じように二人で伝えよう",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C05_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "聞かれたら答えるって決めたこと、来年度もそれでいいかまた話そう",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C05_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "駅の角まで歩いた日みたいに、次も時間を決めて会おう",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C05_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "体育館前で分けたクッキー、来年も持ってくるね",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3836,6 +3934,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C05_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "来年も、気になったら私から先に聞くよ",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C05_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "来年も、話せる日は私から時間を聞くよ",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C05_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "例の見取り図、来年は入口から確かめよう",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C05_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C05",
+                  "text": "見学の案内、来年は部のみんなにも聞いてみよう",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "C05_NEUTRAL"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -4183,6 +4351,1104 @@
       },
       "ending_id": "EN_C05_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C05_DATE_R_01",
+      "owner_id": "C05",
+      "title": "波打ち際まで",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C05_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C05.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "C05",
+          "text": "ここ、前は弟と来たんだ。今日は一毅と来たって覚えてたいな。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は欄干から手を離し、一毅の歩幅に合わせた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D01"
+    },
+    {
+      "event_id": "EV_C05_DATE_R_02",
+      "owner_id": "C05",
+      "title": "信号が変わるまで",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C05_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C05.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "C05",
+          "text": "近所だから付き合ってくれるんだと思ってた。今は、次も誘っていいか気になる。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "信号は青になった。桜は返事を待ってから歩き出した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C05_DATE_F_01",
+      "owner_id": "C05",
+      "title": "港までの近道",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C05_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C05.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "C05",
+          "text": "弟の迎えがない日は、港まで遠回りするんだ。一毅にも教えとく。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "坂を下りきったら、今度は一毅が帰りの道を選んだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D01"
+    },
+    {
+      "event_id": "EV_C05_DATE_F_02",
+      "owner_id": "C05",
+      "title": "帰り道の相談",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C05_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C05.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "C05",
+          "text": "今度は私の話だけで時間を使い切らないよ。一毅が今困ってることも聞かせて。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は次の信号で曲がって、もう少し話していくことにした。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C05_LOVER_01",
+      "owner_id": "C05",
+      "title": "ふたりの呼び方",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "体育館の鍵を返して校門に向かうと、桜が自転車置き場のそばにいた。弟の迎えまであと二十分あるという。二人は正門を出て、途中まで同じ道を歩いた。前にも何度も歩いた道だったが、今日は桜が足を止めるたびに、一毅も立ち止まった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "一毅、さっき体育館で私のこと、青木って呼んだでしょ。家の前では桜って呼ぶのに。今までどおりなんだろうけど、付き合うって決めてから、呼ばれ方のほうが気になる",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "みんなの前では名字のほうが落ち着くかと思った。俺が決めていい話でもなかったな。桜は、どう呼ばれたい？",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "練習中は青木でいいよ。呼ばれて振り向いたら次のメニューの話、って分かるから。帰りは桜がいい。私も一毅って呼ぶ。そこは付き合う前から気に入ってたし",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "横断歩道で信号を待つ間、桜は鞄から携帯を出した。家から届いたメッセージに、迎えの時間には間に合うと返した。そのあと画面を伏せて、部の仲間に交際を話すかどうかを切り出した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "そのうち聞かれたら、私は答えたい。でも私から先に話すなら、一毅にも聞いておきたい。みんなに言う日を作るか、当分は聞いてきた人にだけ答えるか、どっちが楽？",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_FRUSTRATED"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "どっちに決めても、俺は部で急に呼び方を変えないよ。あとで気が変わったら、そのときまた話そう",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "うん。じゃあ次に呼ぶとき、練習の用だったら青木ね。帰りに待ってるときは、一毅が先に私を見つけてよ",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_JOY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "部の仲間に話す日を決める",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "うん。二人とも練習が終わった日にしよう",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "聞かれたときに答える",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "そうしよう。先に聞かれたら、あとで一毅にも知らせる",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C05_LOVER_02",
+      "owner_id": "C05",
+      "title": "二十五日の体育館前",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "クリスマス会の翌日、体育館では昨日の飾りが外されていた。窓の上に残ったテープを一毅が剥がしていると、入口で靴音がした。桜は部の鞄と別に、小さな紙袋を持っていた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "一毅、まだ片付けてたんだ。手伝うよ。その前に、これ渡していい？　うちで焼いたクッキー。弟が最後の一枚まで欲しがったから、自分の分は先によけておいた",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "ありがとう。ここで開けてもいい？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "いいよ。昨日はみんなの分を持ってくるので手いっぱいだったけど、今日は一毅の分だけ。形が少し変なのは、袋の中で割れたんじゃなくて、最初からそう",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "袋の中には丸いクッキーと、端がへこんだ星が一枚入っていた。一毅が星を取ると、桜も同じ形の一枚を自分の袋から出した。二人は戸口の段に座り、冷えた手を袋の下に入れた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "このあと、時間があれば寄り道しないか。帰る時間が決まってるなら、ここで少し食べてからでもいい",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "家にはいつもの時間に戻るって言ってある。遠くまでなら今日じゃなくていいよ。外を歩くなら、駅の角まで。ここにいるなら、もう一枚ずつ食べられる",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "窓の下に貼りついた最後のテープは、桜が指で端を起こすとすぐ剥がれた。一毅は手に付いた紙くずを取ってから、残ったクッキーの袋を折り直した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "決まったら言って。私はどっちでも嬉しいよ。寒くなったら途中で戻ろう",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_SHY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "駅の角まで一緒に歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "じゃあ手袋してくる。角までならゆっくり歩こう",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "ここでもう一枚食べる",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "じゃあ半分こ。星が残ってたらそっちを取って",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C05_LOVER_03",
+      "owner_id": "C05",
+      "title": "返礼の包み",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三月十四日、駅の改札の外で桜が待っていた。暖かいと思って出てきたらしく、鞄から薄い上着を出して腕を通した。一毅は渡すつもりで持ってきた包みを、そのまま鞄の底にしまっていたことに気づいた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "これ、この前のお返し。もう少し早く渡すつもりだったけど、会って渡したかった",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "あ、ありがとう。今開けていい？　家まで持って帰ると弟が横からのぞくんだ。先に私が見ておきたい",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_UNCERTAIN"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は包みから小さな布の袋を出した。中身を確認してから紐を結び直し、今度は自分の鞄の外ポケットに入れた。改札の向こうに人が集まりだしたので、二人は壁際に寄った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "来年、進路の話が増えたら、帰りが毎日同じにはならないかもね。私も練習に行ける日は行くし、家の都合で行けない日はある。今日みたいに、待てる時間は先に言うよ",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も、予定を決める前に聞く。会える日を探すときに、練習を休んでって言わないようにしたい",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "それはお互いさま。時間が合わない週は、帰ったあとに電話でもいい。話すことができるまで黙って待つと、一毅はたぶん月末まで連絡しないから",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が携帯を取り出すと、桜は電車の時刻を調べ始めた。次の約束はその場で決まらなかった。桜が改札に入る前に、来月の予定が分かったほうから連絡すると二人で決めた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C05_BUDDY_01",
+      "owner_id": "C05",
+      "title": "頼むことの境目",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "放課後、教室に戻った一毅は、机を二つ合わせていた桜に呼ばれた。机には白紙が二枚と鉛筆が二本置いてあった。桜は片方の紙を引き寄せ、上の方に自分の名字を書いた。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "一毅、次も記録を持ち寄ろうって言ったけど、会うたびに卓球の話だけするって決めたわけじゃないよね。頼みたいことと、自分でやることを一回書いてみない？",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "どういうのを書く？　俺は、自分の考えを口で説明したあと、どう聞こえたか確かめてほしいときがある",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "それなら聞くよ。私も、話が途中で飛んだら教えてほしい。家のことを一人で決めにくい日があって、考えてるうちに話が変わるから。でも弟に何を言うかは私が決める",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C05_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は「聞いてほしい」と紙に書いた。その下に何か書きかけて消すと、消しゴムのかすを紙の隅に寄せた。一毅も自分の紙に、説明が伝わらないときのことを書いた。二人とも先に相手の紙をのぞかなかった。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "声をかけていいのは、話したいって言われた日だけ？　何かあったか聞いてほしい日もある？",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "どっちもある。一毅は何も聞かないで待ってくれるけど、急いで帰るときに一言だけ聞いてくれたら助かることもある。今のうちに、入り口をどっちにするか決めとこう",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "廊下から椅子を引く音がした。桜は紙を半分に折って筆箱に入れた。一毅は鉛筆を置き、自分ができる声のかけ方を考えた。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "気になった日に一言聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "それなら私も声をかける。今は話せないって答えてもいいことにしよう",
+              "background_id": "BG_CLASSROOM",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "話せると声をかけてくれる日を待つ",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "分かった。私から時間を聞く。忘れて帰りそうなら次の日に声かけるよ",
+              "background_id": "BG_CLASSROOM",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C05_BUDDY_02",
+      "owner_id": "C05",
+      "title": "年始の持ち寄り",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一月三日、桜の家の居間に、記録帳と方眼紙が広がっていた。台所では家の人がお茶を用意していた。桜の弟は宿題を広げたまま、二人の紙に何を書くのかと聞いた。",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "今年やりたいこと。弟の宿題を代わりにやる計画じゃないよ。一毅、ここ座って。昨日考えたこと、忘れそうだから先に書く",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺も一つ。初めて部に見学に来た人が、話の途中でも何をしているか分かるようにしたい。去年の体験コーナーで、待つ場所を何度も聞かれたんだ",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "私も覚えてる。私が書いた案内、入口から見えると思ってたけど、並ぶと人の背中で隠れた。もう一度やるなら、目に入る高さを先に試したい",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "C05_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は方眼紙の隅に入口と受付を描いた。一毅が入口からの順路を書き足すと、弟が自分ならどこで止まるか指で示した。その指が机の端で止まり、二人は顔を上げた。",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "今のを残して、次の機会に使える見取り図にするか。説明する人が替わっても分かるように、案内の言い方を先に集めてもいい",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "どっちも仕事にはなるね。今日は一つにしよう。二人の目標を決めるんだから、他の部員の係まで決めて帰るのはなし",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "台所から湯飲みが運ばれてきた。桜は弟の宿題が濡れないよう、方眼紙を自分の側へ寄せた。一毅は余った紙を一枚取り、まずどちらの案から試すかを書く場所を空けた。",
+          "background_id": "BG_HOME_LIVING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "見取り図を先に作る",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "いいよ。今度は入口から本当に見えるか、二人で立ってみよう",
+              "background_id": "BG_HOME_LIVING",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "案内の言い方を先に集める",
+          "response_lines": [
+            {
+              "speaker_id": "C05",
+              "text": "じゃあ今日は弟に聞いた言い方から書こう",
+              "background_id": "BG_HOME_LIVING",
+              "expression_id": "C05_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C05_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C05_BUDDY_03",
+      "owner_id": "C05",
+      "title": "来年の勝負",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C05"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C05"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二月二十日、地区センターでは卓球室から子どもの声が聞こえた。桜と一毅はラウンジの窓際に座った。桜が鞄を探り、折り目のついた紙袋を取り出して一毅の前に置いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "友チョコ。渡す日を決めてなかったら今日まで鞄に入れっぱなしになった。溶けてないと思うけど、開けて確かめて",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C05_JOY"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "大丈夫。ありがとう。俺も何か持ってくればよかった",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "返すなら、来年の目標を先に言って。今日はそのつもりで呼んだ。私は来年、自分の試合を見た人にどう見えたか聞く。自分が何を考えて打ったかも、その場で一つ説明する",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C05_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "卓球室の扉が開いて、ボールが廊下に転がった。桜が足元で止めると、追いかけてきた子が拾って頭を下げた。一毅は子どもが部屋に戻るのを待って、自分の目標を話し始めた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C01",
+          "text": "俺は、一人ずつに教えたことをあとで聞き直す。次の練習で分かったことがあったか聞いて、聞くまで答えを決めない。それがどれくらい続いたか、来年またここで話したい",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "じゃあ、先に一回やって報告したほうが勝ち。私が聞く相手は一毅じゃなくてもいいし、一毅も私に聞かなくていい。話を持ってきたときの聞き役は引き受ける",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "桜は袋を一毅の側に押した。一毅がチョコを一つ出して食べ始めると、桜も自分の分を出した。卓球室が空くまでに二人は食べ終え、来年の勝負のことだけを互いの記録帳に書いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }

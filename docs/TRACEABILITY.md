@@ -93,3 +93,15 @@
 | AC37 95%応答200ms・日次1秒・通常30fps等の目標に対する実測と未達理由を報告する。 | BLOCKED | [game/project.godot](../game/project.godot)<br>[game/src/ui/main.gd](../game/src/ui/main.gd)<br>[tools/export_web.py](../tools/export_web.py) | `art_validation`<br>[reports/environment_run9.json](../reports/environment_run9.json)<br>[reports/web_export.json](../reports/web_export.json)<br>[reports/run9_visual_handoff.md](../reports/run9_visual_handoff.md) | Godot/テンプレート/OS/ブラウザversion-onlyと配布容量を記録。フレーム描画と処理ロジックを分離。 | 基準スマートフォン・ブラウザで100操作/30日/10試合の応答、30fps、初回/キャッシュ取得量は未測定。Web無圧縮生成物は50MB目標超。 NFR02/NFR03の測定を要件として維持。基準端末を決めて実測し、容量圧縮/分割の必要性を判断。数値目標達成とは報告しない。 |
 | AC38 進行と保存が継続。未取得素材では再試行または明示した代替を表示する。 | BLOCKED | [game/src/ui/art_resources.gd](../game/src/ui/art_resources.gd)<br>[game/src/infrastructure/save_repository.gd](../game/src/infrastructure/save_repository.gd)<br>[game/export_presets.cfg](../game/export_presets.cfg) | `art_tests`, `m1_tests`<br>[reports/art_tests.json](../reports/art_tests.json)<br>[reports/native_export.json](../reports/native_export.json)<br>[reports/web_export.json](../reports/web_export.json)<br>[reports/environment_run9.json](../reports/environment_run9.json) | ネイティブ版は必要データ/31画像をPCK内に同梱。画像の欠落/不正型/読込不可で代替を選ぶ処理を検査。 | ブラウザの通信切断・未取得素材・IndexedDB永続保存・容量不足/再起動は未検証。 NFR04とWeb保存保証は対象外に変更しない。実ブラウザで通信断と保存復帰を確認する。 |
 | AC39 個人情報・外部アカウント・LLM APIが不要で、初期仕様の範囲外の外部送信がない。 | PASS | [game/src/application/game_session.gd](../game/src/application/game_session.gd)<br>[game/src/infrastructure/master_data.gd](../game/src/infrastructure/master_data.gd)<br>[game/src/infrastructure/save_repository.gd](../game/src/infrastructure/save_repository.gd)<br>[game/export_presets.cfg](../game/export_presets.cfg) | `m1_tests`, `m2_tests`, `m3_tests`, `m4_tests`<br>[reports/run9_network_audit.json](../reports/run9_network_audit.json)<br>[reports/m2_playthroughs.json](../reports/m2_playthroughs.json)<br>[reports/m3_playthroughs.json](../reports/m3_playthroughs.json)<br>[reports/m4_all_playthroughs.json](../reports/m4_all_playthroughs.json) | ゲームにアカウント/個人情報登録/LLM API設定なし。外部通信APIのソース監査とローカル年度/保存試験。 | ブラウザの実通信監視は未実施。起動資産の取得以外の通信コードがないことは静的確認。 実装・記載範囲の検証を完了。要件を維持する。 |
+
+## Run 11 RC2 試作の証拠
+
+| 対象 | 証拠 |
+|---|---|
+| §h.2-1〜2、§i.6 青春・競技境界 | `tools/validate_youth.py`、`game/tests/youth_runner.gd` |
+| §h.2-3〜4 表情・背景 | `tools/validate_expressions.py`、`reports/rc2/run11_art_qa.md` |
+| §h.2-5〜8 C05・文化祭・UI | `reports/rc2/youth_runner.json`、`reports/rc2/captures/preparation.json` |
+| §h.2-9、§d.3 保存 | `game/tests/migration_runner.gd`、`reports/rc2/migration_replay.json` |
+| §h.4 利用者の見た目承認 | 実描画と承認の記録待ち |
+
+復旧時の検査表・実セーブ42件の照合・現行ビルドの証拠は [Run 11 納品報告](../reports/rc2/run11_delivery.md)。実描画は撮影フィクスチャ19状態を [司令塔へ引継ぎ](../reports/rc2/run11_visual_handoff.md)。

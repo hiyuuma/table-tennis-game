@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "caps": {
+        "affection": 36,
+        "bond": 30,
+        "trust": 30
+      },
+      "full": {
+        "affection": 5,
+        "bond": 3,
+        "fatigue": 4,
+        "trust": 3
+      },
+      "half": {
+        "affection": 3,
+        "bond": 2,
+        "fatigue": 2,
+        "trust": 2
+      },
+      "id": "YOUTH",
+      "limits": {
+        "cooldown": 28,
+        "day": 1,
+        "destination": 3,
+        "month": 3,
+        "week": 1,
+        "year": 12
+      },
+      "period_delay": 3,
+      "period_gain": {
+        "affection": 4,
+        "bond": 4,
+        "trust": 4
+      },
+      "preference": {
+        "first": 1,
+        "match": 1,
+        "minimum": 1,
+        "mismatch": -1
+      },
+      "restricted_destinations": [
+        "D01",
+        "D04",
+        "D07"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_document": "docs/DESIGN_V2.md",
+  "status": "run11_prototype"
+}

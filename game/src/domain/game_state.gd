@@ -1,4 +1,5 @@
 extends RefCounted
+const Youth = preload("res://src/domain/youth_service.gd")
 const Progression = preload("res://src/domain/progression_service.gd")
 const Tournament = preload("res://src/domain/tournament_service.gd")
 const Rng = preload("res://src/domain/seeded_rng.gd")
@@ -23,8 +24,8 @@ static func create(master, seed_value: int = 20261111) -> Dictionary:
 		"rival_log": [], "training_days": {}, "analysis_stage": 0, "analysis_reports": [], "explanations": [],
 		"support_prepared": false, "support_attending": true, "personal_entry": true, "regional_results":[], "seasonal_school_results":[], "registrations":Tournament.default_registration(master), "registration_log":[], "practice_lineup":{}}
 	year.merge(Progression.create(master, seed_value))
-	return {"save_schema_version": 3, "content_version": master.manifest.content_version,
-		"game_version": "0.3.0", "game_year": "Y1", "day": 0, "phase": "planning", "revision": 0,
+	return {"save_schema_version": 4, "content_version": master.manifest.content_version,
+		"youth": Youth.create(master.annual.owners), "game_version": "0.4.0", "game_year": "Y1", "day": 0, "phase": "planning", "revision": 0,
 		"coach": {"fatigue": 0.0, "coaching": 0.0, "observation": 0.0, "communication": 0.0, "organization": 0.0, "reflection": 0.0},
 		"players": players, "relationships": relations, "skills": skills,
 		"focus_character_id": "", "route_mode": "unselected", "prepared_support": false,

@@ -1,18 +1,30 @@
 extends RefCounted
 const UI = preload("res://src/ui/ui_theme.gd")
+const Sheet = preload("res://src/ui/outing_sheet.gd")
+const Youth = preload("res://src/domain/youth_service.gd")
 const Training = preload("res://src/domain/training_resolver.gd")
 
 static func actions(app, body: VBoxContainer) -> void:
 	UI.label(body, "主人公の行動", 28)
 	UI.label(body, "チームの練習は、別の計画で進みます。")
 	var day: Dictionary = app.master.tables.calendar[int(app.session.state.day)]
-	for index in range(int(day.major_slots)):
+	var slots := Youth.slots(day, app.master)
+	if slots < day.major_slots: UI.label(body, "固定行事で主要枠を%d枠使います。" % int(day.major_slots - slots))
+	for index in range(slots):
 		UI.label(body, "放課後" if day.major_slots == 1 else ["午前", "午後"][index], 20)
-		var option := UI.select(body, "Action%d" % index, app.master.rules.actions, app.action_draft[index])
-		var detail := UI.label(body, app.master.option("actions", app.action_draft[index]).description, 16, UI.MUTED)
+		var options: Array = app.master.rules.actions.duplicate()
+		if str(app.action_draft[index]).begins_with("outing_"):
+			options.append({"id": app.action_draft[index], "name": Sheet.label_for(app.action_draft[index], app.master)})
+		var option := UI.select(body, "Action%d" % index, options, app.action_draft[index])
+		var detail := UI.label(body, app.master.option("actions", app.action_draft[index]).get("description", "行き先を選択済み"), 16, UI.MUTED)
 		option.item_selected.connect(func(item):
 			app.action_draft[index] = option.get_item_metadata(item)
-			detail.text = app.master.option("actions", app.action_draft[index]).description)
+			detail.text = app.master.option("actions", app.action_draft[index]).get("description", "行き先を選択済み"))
+		if day.major_slots == 2 and app.session.state.focus_character_id == "C05":
+			UI.button(body, "デートの行き先" if app.session.state.route_mode == "romance" else "おでかけの行き先", "OpenOuting%d" % index, func():
+				app.outing_index = index if app.outing_index != index else -1
+				app.render())
+			if app.outing_index == index: Sheet.build(app, body, index)
 	UI.label(body, "夜の短時間行動", 20)
 	var night := UI.select(body, "NightAction", app.master.rules.night_actions, app.night_draft)
 	var night_detail := UI.label(body, app.master.option("night_actions", app.night_draft).description, 16, UI.MUTED)

@@ -81,13 +81,14 @@ func _apply(kind: String, payload: Dictionary) -> String:
 		"defer_event":
 			if state.phase != "event" or state.story.active.stage != "lines" or state.story.active.index != 0: return "会話の開始時に保留できます。"
 			var id: String = state.story.active.event_id
-			if master.events[id].type == "ending": return "年度の結末を読んでから進んでください。"
+			if master.events[id].type in ["ending", "date", "outing_scene", "seasonal", "lover", "buddy"]: return "年度の結末を読んでから進んでください。"
 			state.pending_events.append(id)
 			state.story.deferrals.append({"event_id": id, "day": state.day, "reason": "本人との会話を翌日へ保留"})
 			state.story.active = {}
 			state.phase = state.story.resume_phase
 		"request_friendship":
 			if state.phase != "planning" or state.route_mode != "romance" or Story.date(state, master) > master.annual.reconsider_deadline: return "友情の見直しは恋愛ルートの12月31日までです。"
+			if state.relationships[state.focus_character_id].romance_status == "accepted": return "交際が成立した後は、友情への見直しは選べません。"
 			if state.relationships[state.focus_character_id].trust < 50: return "見直しには信頼50と本人の同意が必要です。"
 			state.story.flags[state.focus_character_id + "_reconsider_requested"] = true
 		"personal_entry":
@@ -104,9 +105,16 @@ func _apply(kind: String, payload: Dictionary) -> String:
 		"plan_actions":
 			if not payload.get("actions") is Array or not payload.get("night") is String:
 				return "行動の形式が不正です。"
-			var error := Daily.validate_actions(payload.actions, payload.night, master.tables.calendar[int(state.day)], master)
+			var actions: Array = payload.actions.duplicate()
+			for index in actions.size():
+				var action = actions[index]
+				if action is String and action.begins_with("outing_") and not action.contains(":"):
+					var destination = payload.get("outing_destination_id")
+					if not destination is String: return "おでかけの行き先を選んでください。"
+					actions[index] = action + ":" + destination
+			var error := Daily.validate_actions(actions, payload.night, master.tables.calendar[int(state.day)], master, state)
 			if error != "": return error
-			state.plan.actions = payload.actions.duplicate()
+			state.plan.actions = actions
 			state.plan.night = payload.night
 		"plan_training":
 			var error := Daily.validate_training(payload, master)

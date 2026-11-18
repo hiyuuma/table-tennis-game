@@ -32,6 +32,36 @@
       "text": "交流試合の出場者が不正です。"
     },
     {
+      "source": "game/src/application/game_session.gd",
+      "line": 91,
+      "text": "交際が成立した後は、友情への見直しは選べません。"
+    },
+    {
+      "source": "game/src/application/game_session.gd",
+      "line": 113,
+      "text": "おでかけの行き先を選んでください。"
+    },
+    {
+      "source": "game/src/domain/daily_resolver.gd",
+      "line": 13,
+      "text": "おでかけの相手が不正です。"
+    },
+    {
+      "source": "game/src/domain/daily_resolver.gd",
+      "line": 15,
+      "text": "行き先が不正です。"
+    },
+    {
+      "source": "game/src/domain/daily_resolver.gd",
+      "line": 17,
+      "text": "おでかけは1日%d回までです。"
+    },
+    {
+      "source": "game/src/domain/daily_resolver.gd",
+      "line": 27,
+      "text": "この日の主要行動は%d枠です。"
+    },
+    {
       "source": "game/src/domain/profile_service.gd",
       "line": 27,
       "text": "周回プロフィールの版が異なります。元のファイルは保持されます。"
@@ -143,8 +173,18 @@
     },
     {
       "source": "game/src/domain/story_resolver.gd",
-      "line": 82,
+      "line": 89,
       "text": "この人物の個別本文は未制作です。"
+    },
+    {
+      "source": "game/src/domain/story_resolver.gd",
+      "line": 193,
+      "text": "期限終了"
+    },
+    {
+      "source": "game/src/domain/story_resolver.gd",
+      "line": 194,
+      "text": "期限終了"
     },
     {
       "source": "game/src/domain/tournament_service.gd",
@@ -235,6 +275,96 @@
       "source": "game/src/domain/tournament_service.gd",
       "line": 190,
       "text": "進行中の団体大会がありません。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 71,
+      "text": "主対象の個別ルートで選べます。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 73,
+      "text": "主対象との最初の個別交流を読んでください。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 74,
+      "text": "この行き先は準備中です。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 75,
+      "text": "この相手とは選べない行き先です。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 77,
+      "text": "おでかけは土日に選べます。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 78,
+      "text": "今日は固定行事があります。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 79,
+      "text": "今日は大会・交流試合があります。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 81,
+      "text": "再会日専用の行き先です。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 81,
+      "text": "今日は再会日です。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 82,
+      "text": "この季節は選べません。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 85,
+      "text": "恋人または相棒になってから選べます。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 88,
+      "text": "活動制限中は静かに過ごせる行き先を選べます。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 92,
+      "text": "年間の回数上限に達しました。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 93,
+      "text": "同じ行き先の年間上限に達しました。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 95,
+      "text": "前回の訪問から%d日あけてください。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 97,
+      "text": "今日はおでかけ済みです。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 98,
+      "text": "今週はおでかけ済みです。"
+    },
+    {
+      "source": "game/src/domain/youth_service.gd",
+      "line": 99,
+      "text": "今月の回数上限に達しました。"
     },
     {
       "source": "game/src/infrastructure/m2_state_validator.gd",
@@ -425,6 +555,41 @@
       "source": "game/src/infrastructure/profile_repository.gd",
       "line": 43,
       "text": "周回プロフィールを切り替えられません。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 45,
+      "text": "保存形式が古いか破損しています。前世代を選んでください。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 46,
+      "text": "新しい版で保存されたデータです。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 49,
+      "text": "移行対象外のコンテンツ版です。元データは保持されます。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 52,
+      "text": "保存形式が古いか破損しています。前世代を選んでください。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 111,
+      "text": "旧形式の保存を退避できませんでした。"
+    },
+    {
+      "source": "game/src/infrastructure/save_repository.gd",
+      "line": 117,
+      "text": "旧形式のセーブを新形式に変換しました。元のデータは %s に残してあります。"
+    },
+    {
+      "source": "game/src/infrastructure/state_validator.gd",
+      "line": 157,
+      "text": "青春記録が不整合です。"
     },
     {
       "source": "game/src/ui/annual_screen.gd",
@@ -753,287 +918,442 @@
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 31,
+      "line": 32,
       "text": "との保留した会話"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 33,
+      "line": 34,
       "text": "開催期間を過ぎたため、この会話は再開できません。今日の計画や、ほかの交流は続けられます。"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 33,
+      "line": 34,
       "text": "期限までに今日の計画を進め、保留した会話を再開してください。"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 40,
+      "line": 41,
       "text": "期限を過ぎた予定があります"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 40,
+      "line": 41,
       "text": "期限が近づいています"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 41,
+      "line": 42,
       "text": "期限のお知らせを確認"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 44,
+      "line": 45,
       "text": "期限のお知らせ"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 46,
+      "line": 47,
       "text": "期限が近い予定や、期限を過ぎた保留会話はありません。"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 49,
+      "line": 50,
       "text": "期限終了 · "
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 49,
+      "line": 50,
       "text": "期限 · "
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 51,
+      "line": 52,
       "text": "今日の計画へ"
     },
     {
       "source": "game/src/ui/deadline_screen.gd",
-      "line": 52,
+      "line": 53,
       "text": "交流の条件を確認"
     },
     {
       "source": "game/src/ui/home_screen.gd",
-      "line": 12,
+      "line": 16,
       "text": "別の人物や友達ルートを選ぶと、新しい一年を過ごせます。読んだ会話は回想から振り返れます。"
     },
     {
       "source": "game/src/ui/home_screen.gd",
-      "line": 18,
+      "line": 22,
       "text": "回想と周回プロフィール"
     },
     {
       "source": "game/src/ui/home_screen.gd",
-      "line": 19,
+      "line": 23,
       "text": "学校と進路"
     },
     {
       "source": "game/src/ui/home_screen.gd",
-      "line": 61,
-      "text": "大会の登録とオーダー"
+      "line": 42,
+      "text": "明日から文化祭。条件が揃うと告白・友情の約束の機会が開きます。"
     },
     {
       "source": "game/src/ui/home_screen.gd",
-      "line": 62,
-      "text": "学校と進路"
+      "line": 60,
+      "text": "恋愛"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 60,
+      "text": "友情"
     },
     {
       "source": "game/src/ui/home_screen.gd",
       "line": 63,
+      "text": "絆"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 64,
+      "text": "信頼"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 65,
+      "text": "好意"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 68,
+      "text": "おでかけ　今年あと%d回"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 99,
+      "text": "大会の登録とオーダー"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 100,
+      "text": "学校と進路"
+    },
+    {
+      "source": "game/src/ui/home_screen.gd",
+      "line": 101,
       "text": "回想と周回プロフィール"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 278,
+      "line": 239,
+      "text": "旧形式の保存を変換して復元します。"
+    },
+    {
+      "source": "game/src/ui/main.gd",
+      "line": 248,
+      "text": "移行対象外の保存です。"
+    },
+    {
+      "source": "game/src/ui/main.gd",
+      "line": 315,
       "text": "交流と育成"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 336,
+      "line": 376,
       "text": "周回プロフィールを書き出せません。"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 340,
+      "line": 380,
       "text": "周回プロフィールを書き出しました。"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 349,
+      "line": 389,
       "text": "現在の周回プロフィールへ、読み込んだ閲覧記録を追加します。"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 354,
+      "line": 394,
       "text": "閲覧記録を追加しました。"
     },
     {
       "source": "game/src/ui/main.gd",
-      "line": 360,
+      "line": 400,
       "text": "プロフィールの前世代がありません。"
     },
     {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 10,
+      "text": "デート"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 10,
+      "text": "おでかけ"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 15,
+      "text": "の行き先"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 17,
+      "text": "残り　今週 %d回、今月 %d回、今年 %d回"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 20,
+      "text": "年間加算の残り　絆 %d　信頼 %d　好意 %d"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 26,
+      "text": "%s　絆 +%d　信頼 +%d　好意 +%d　疲労 +%d"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 26,
+      "text": "半日"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 26,
+      "text": "終日"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 27,
+      "text": "　上限に到達"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 28,
+      "text": "　好みはまだ分からない"
+    },
+    {
+      "source": "game/src/ui/outing_sheet.gd",
+      "line": 55,
+      "text": "おでかけ"
+    },
+    {
+      "source": "game/src/ui/planning_screen.gd",
+      "line": 12,
+      "text": "固定行事で主要枠を%d枠使います。"
+    },
+    {
+      "source": "game/src/ui/planning_screen.gd",
+      "line": 19,
+      "text": "行き先を選択済み"
+    },
+    {
+      "source": "game/src/ui/planning_screen.gd",
+      "line": 22,
+      "text": "行き先を選択済み"
+    },
+    {
+      "source": "game/src/ui/planning_screen.gd",
+      "line": 24,
+      "text": "デートの行き先"
+    },
+    {
+      "source": "game/src/ui/planning_screen.gd",
+      "line": 24,
+      "text": "おでかけの行き先"
+    },
+    {
       "source": "game/src/ui/records_screen.gd",
-      "line": 65,
+      "line": 35,
+      "text": "絆 +%d　信頼 +%d　好意 +%d　今年の残り %d回"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "line": 70,
       "text": "この人物の個別本文は未制作です。"
     },
     {
       "source": "game/src/ui/records_screen.gd",
-      "line": 69,
+      "line": 74,
       "text": "手動20枠、オート3枠、クイック1枠。正常な前世代を別に保持します。"
     },
     {
       "source": "game/src/ui/records_screen.gd",
-      "line": 71,
+      "line": 76,
       "text": "クイック"
     },
     {
       "source": "game/src/ui/records_screen.gd",
-      "line": 125,
-      "text": "試合の動きを戻す"
+      "line": 88,
+      "text": "旧形式 · 復元時に変換"
     },
     {
       "source": "game/src/ui/records_screen.gd",
-      "line": 125,
-      "text": "試合の動きを止める"
+      "line": 88,
+      "text": "旧形式の保存"
     },
     {
       "source": "game/src/ui/records_screen.gd",
-      "line": 128,
-      "text": "操作：クリック・タップで選択。Tab・矢印で移動、Enter・Spaceで決定、Escで戻ります。会話はEnter・Spaceでも送れます。"
+      "line": 130,
+      "text": "演出を通常に戻す"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "line": 130,
+      "text": "演出を簡略にする"
     },
     {
       "source": "game/src/ui/records_screen.gd",
       "line": 133,
+      "text": "操作：クリック・タップで選択。Tab・矢印で移動、Enter・Spaceで決定、Escで戻ります。会話はEnter・Spaceでも送れます。"
+    },
+    {
+      "source": "game/src/ui/records_screen.gd",
+      "line": 138,
       "text": "団体大会の回戦前"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 51,
-      "text": "この人物の個別本文は未制作です。交流と奥義課題には取り組めます。"
-    },
-    {
-      "source": "game/src/ui/route_screen.gd",
-      "line": 53,
-      "text": "を%d日"
-    },
-    {
-      "source": "game/src/ui/route_screen.gd",
-      "line": 54,
-      "text": "分析報告2件の事後検証"
+      "line": 48,
+      "text": "交際が成立した後は、友情への見直しは選べません。"
     },
     {
       "source": "game/src/ui/route_screen.gd",
       "line": 55,
-      "text": "準備3項目と分担・引継ぎの記録"
-    },
-    {
-      "source": "game/src/ui/route_screen.gd",
-      "line": 56,
-      "text": "所属校で5日以上の練習"
+      "text": "この人物の個別本文は未制作です。交流と奥義課題には取り組めます。"
     },
     {
       "source": "game/src/ui/route_screen.gd",
       "line": 57,
-      "text": "発動条件："
+      "text": "を%d日"
+    },
+    {
+      "source": "game/src/ui/route_screen.gd",
+      "line": 58,
+      "text": "分析報告2件の事後検証"
     },
     {
       "source": "game/src/ui/route_screen.gd",
       "line": 59,
-      "text": "奥義課題に取り組む"
+      "text": "準備3項目と分担・引継ぎの記録"
+    },
+    {
+      "source": "game/src/ui/route_screen.gd",
+      "line": 60,
+      "text": "所属校で5日以上の練習"
     },
     {
       "source": "game/src/ui/route_screen.gd",
       "line": 61,
+      "text": "発動条件："
+    },
+    {
+      "source": "game/src/ui/route_screen.gd",
+      "line": 63,
+      "text": "奥義課題に取り組む"
+    },
+    {
+      "source": "game/src/ui/route_screen.gd",
+      "line": 65,
       "text": "奥義の習得を確認"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 80,
+      "line": 84,
       "text": "ほのかの準備と運営"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 81,
+      "line": 85,
       "text": "準備・分担・引継ぎ・企画の記録 %d件"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 83,
+      "line": 87,
       "text": "年度末の本人評価"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 101,
+      "line": 105,
       "text": "1対戦1回"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 101,
+      "line": 105,
       "text": "ダブルス"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 101,
+      "line": 105,
       "text": "支援"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 101,
+      "line": 105,
       "text": "シングルス"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 104,
+      "line": 108,
       "text": "%d得点を観測"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 105,
+      "line": 109,
       "text": "自分のサーブ"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 106,
+      "line": 110,
       "text": "相手のサーブ"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 107,
+      "line": 111,
       "text": "疲労%d以下"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 108,
+      "line": 112,
       "text": "失点後"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 109,
+      "line": 113,
       "text": "相手のドライブ%d以上"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 110,
+      "line": 114,
       "text": "連携%d以上"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 111,
+      "line": 115,
       "text": "相棒と事前合意"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 112,
+      "line": 116,
       "text": "準備と同行"
     },
     {
       "source": "game/src/ui/route_screen.gd",
-      "line": 113,
+      "line": 117,
       "text": "ゲーム間の休息"
     },
     {
       "source": "game/src/ui/story_screen.gd",
-      "line": 42,
+      "line": 52,
+      "text": "　好意 +%d"
+    },
+    {
+      "source": "game/src/ui/story_screen.gd",
+      "line": 53,
+      "text": "読了で 絆 +%d　信頼 +%d"
+    },
+    {
+      "source": "game/src/ui/story_screen.gd",
+      "line": 69,
       "text": "既読の本文をスキップ"
     },
     {

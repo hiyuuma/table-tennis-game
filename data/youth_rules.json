@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_document": "docs/DESIGN_V2.md",
+  "status": "run11_prototype",
+  "items": [
+    {
+      "id": "YOUTH",
+      "limits": {
+        "day": 1,
+        "week": 1,
+        "month": 3,
+        "year": 12,
+        "destination": 3,
+        "cooldown": 28
+      },
+      "caps": {
+        "bond": 30,
+        "trust": 30,
+        "affection": 36
+      },
+      "half": {
+        "bond": 2,
+        "trust": 2,
+        "affection": 3,
+        "fatigue": 2
+      },
+      "full": {
+        "bond": 3,
+        "trust": 3,
+        "affection": 5,
+        "fatigue": 4
+      },
+      "preference": {
+        "first": 1,
+        "match": 1,
+        "mismatch": -1,
+        "minimum": 1
+      },
+      "period_gain": {
+        "bond": 4,
+        "trust": 4,
+        "affection": 4
+      },
+      "period_delay": 3,
+      "restricted_destinations": [
+        "D01",
+        "D04",
+        "D07"
+      ]
+    }
+  ]
+}

@@ -37,10 +37,10 @@ func step() -> bool:
 		"planning":
 			if not skip_route and s.focus_character_id == "" and Story.route_error(s, owner, mode, master) == "":
 				return send("select_route", {"owner_id":owner, "mode":mode})
-			if s.plan.actions.is_empty():
+			if s.plan.night.is_empty():
 				var actions: Array = []
 				var can_visit: bool = not Story.candidates(s, owner, master).is_empty()
-				for slot in range(int(master.tables.calendar[int(s.day)].major_slots)):
+				for slot in range(preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(s.day)], master)):
 					if slot == 0 and can_visit: actions.append("visit_" + owner)
 					elif s.year.analysis_stage < 6: actions.append("analysis_work")
 					else: actions.append("coach" if slot == 0 else "rest")

@@ -26,7 +26,16 @@ var session
 var saves
 var page := "home"
 var notice := ""
+const Youth = preload("res://src/domain/youth_service.gd")
+const Art = preload("res://src/ui/art_resources.gd")
 var action_draft: Array = []
+var outing_index := -1
+var story_hidden := false
+var story_event_id := ""
+var story_expression := ""
+var story_texture: Texture2D
+var story_background: TextureRect
+var background_tween: Tween
 var night_draft := "journal"
 var training_draft: Dictionary = {}
 var show_individuals := false
@@ -38,6 +47,7 @@ var speed := 1.0
 var choosing_cheer := false
 var large_text := false
 var reduced_motion := false
+
 var timer := Timer.new()
 var scroll: ScrollContainer
 var content: VBoxContainer
@@ -74,9 +84,10 @@ func reset_drafts() -> void:
 	team_draft = {}
 	doubles_draft = []
 	practice_draft = {}
+	outing_index = -1
 	action_draft = session.state.plan.actions.duplicate()
 	if action_draft.is_empty():
-		for i in range(int(master.tables.calendar[mini(int(session.state.day), 364)].major_slots)):
+		for i in range(Youth.slots(master.tables.calendar[mini(int(session.state.day), 364)], master)):
 			action_draft.append("analyze" if i == 0 else "rest")
 	night_draft = session.state.plan.night if session.state.plan.night != "" else "journal"
 	training_draft = session.state.plan.training.duplicate(true) if not session.state.plan.training.is_empty() else State.training_plan()
@@ -110,6 +121,11 @@ func _input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() == null: return
 	var focused := get_viewport().gui_get_focus_owner()
 	if not is_instance_valid(content) or not content.is_ancestor_of(focused): return
+	if event.keycode == KEY_H and page == "event" and event.pressed and not event.echo:
+		story_hidden = not story_hidden
+		get_viewport().set_input_as_handled()
+		render()
+		return
 	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and focused is Button and not focused is OptionButton:
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo and not focused.disabled:
@@ -119,6 +135,11 @@ func _input(event: InputEvent) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey: return
 	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
+	if event.keycode == KEY_H and page == "event" and event.pressed and not event.echo:
+		story_hidden = not story_hidden
+		get_viewport().set_input_as_handled()
+		render()
+		return
 	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and page == "event":
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo:
@@ -213,14 +234,23 @@ func confirm(text: String, callback: Callable) -> void:
 	dialog.popup_centered()
 
 func load_slot(backup: bool = false) -> void:
-	var result: Dictionary = saves.read(save_slot, backup)
+	var result: Dictionary = saves.read(save_slot, backup, false)
+	if result.get("legacy", false):
+		confirm("旧形式の保存を変換して復元します。", func():
+			var migrated: Dictionary = saves.read(save_slot, backup)
+			if migrated.ok:
+				restore(migrated.state, migrated.message)
+			else:
+				notice = migrated.error
+				render())
+		return
 	if not result.ok:
-		notice = result.error
+		notice = result.get("error", "移行対象外の保存です。")
 		render()
 		return
 	confirm("現在の進行を、選んだ保存から復元します。", func(): restore(result.state))
 
-func restore(restored: Dictionary) -> void:
+func restore(restored: Dictionary, message: String = "保存した状態を復元しました。") -> void:
 	back_stack.clear()
 	session.state = restored
 	session.Profile.collect(session.profile, restored, master)
@@ -230,7 +260,7 @@ func restore(restored: Dictionary) -> void:
 	if session.state.phase in ["daily_result", "match_result"]: page = "result"
 	if session.state.phase == "event": page = "event"
 	if session.state.phase == "tournament_ready": page = "tournament"
-	notice = "保存した状態を復元しました。"
+	notice = message
 	auto_play = false
 	render()
 
@@ -246,6 +276,13 @@ func render() -> void:
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
 	rendered_page = page
+	if page != "event":
+		story_hidden = false
+		story_texture = null
+		story_event_id = ""
+		if is_instance_valid(story_background):
+			story_background.queue_free()
+			story_background = null
 	timer.stop()
 	wide = size.x >= 700
 	theme.default_font_size = 18 if large_text else 16
@@ -277,6 +314,9 @@ func render() -> void:
 	save_button.custom_minimum_size.x = 64
 	UI.label(content, "交流と育成", 16, UI.MUTED)
 	if notice != "": UI.label(content, notice, 16, UI.WARM)
+	if page == "event" and story_hidden:
+		header.hide()
+		for child in content.get_children(): child.hide()
 	if page in ["home", "result"]: Deadlines.banner(self, content)
 	match page:
 		"home": Home.build(self, content)
@@ -361,3 +401,25 @@ func restore_profile() -> void:
 		render()
 		return
 	import_profile(JSON.stringify(checked.profile,"",true,true))
+
+func show_story_background(id: String, cg: Texture2D = null) -> void:
+	var texture := Art.background(id) if cg == null else cg
+	if is_instance_valid(story_background) and story_background.texture == texture: return
+	if background_tween and background_tween.is_valid(): background_tween.custom_step(1.0)
+	var previous := story_background
+	story_background = TextureRect.new()
+	story_background.texture = texture
+	story_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	story_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	story_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	story_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(story_background)
+	move_child(story_background, 1 if is_instance_valid(previous) else 0)
+	if not is_instance_valid(previous): return
+	if reduced_motion:
+		previous.queue_free()
+		return
+	story_background.modulate.a = 0.0
+	background_tween = create_tween()
+	background_tween.tween_property(story_background, "modulate:a", 1.0, 0.32)
+	background_tween.tween_callback(previous.queue_free)

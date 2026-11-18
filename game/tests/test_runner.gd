@@ -39,7 +39,7 @@ func canonical(s: Dictionary) -> String:
 
 func prepare_day(session, action: String = "analyze", plan: Dictionary = {}) -> void:
 	var actions: Array = []
-	for index in range(int(master.tables.calendar[int(session.state.day)].major_slots)): actions.append(action)
+	for index in range(preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(session.state.day)], master)): actions.append(action)
 	send(session, "plan_actions", {"actions":actions, "night":"journal"})
 	send(session, "plan_training", State.training_plan() if plan.is_empty() else plan)
 

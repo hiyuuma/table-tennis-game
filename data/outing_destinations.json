@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "source_document": "docs/DESIGN_V2.md",
+  "status": "run11_prototype",
+  "items": [
+    {
+      "id": "D01",
+      "label": "海沿いの遊歩道",
+      "background_id": "BG_SCHOOLROAD",
+      "tags": [
+        "sea",
+        "quiet"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D02",
+      "label": "駅前の地区センター",
+      "background_id": "BG_COMMUNITY_HALL",
+      "tags": [
+        "sweets",
+        "quiet"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D03",
+      "label": "地区センターの卓球室",
+      "background_id": "BG_COMMUNITY_HALL",
+      "tags": [
+        "active"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D04",
+      "label": "教室での勉強会",
+      "background_id": "BG_CLASSROOM",
+      "tags": [
+        "study"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D05",
+      "label": "居残りの体育館",
+      "background_id": "BG_SHIOKAZE_GYM_EVENING",
+      "tags": [
+        "active",
+        "quiet"
+      ],
+      "slots": 1,
+      "groups": [
+        "home"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D06",
+      "label": "桜並木の校門",
+      "background_id": "BG_SCHOOLGATE_SPRING",
+      "tags": [
+        "quiet",
+        "sea"
+      ],
+      "slots": 1,
+      "groups": [
+        "home"
+      ],
+      "asset_ready": true,
+      "start": "Y2-03-01",
+      "end": "Y2-03-31"
+    },
+    {
+      "id": "D07",
+      "label": "お家で過ごす時間",
+      "background_id": "BG_HOME_LIVING",
+      "tags": [
+        "home",
+        "sweets"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": true,
+      "requires_commitment": true
+    },
+    {
+      "id": "D08",
+      "label": "再会日の自由時間",
+      "background_id": "BG_INN_LOUNGE",
+      "tags": [
+        "quiet",
+        "active"
+      ],
+      "slots": 2,
+      "groups": [
+        "nearby",
+        "distant"
+      ],
+      "asset_ready": true,
+      "requires_meetup": true
+    },
+    {
+      "id": "D09",
+      "label": "オンライン通話",
+      "background_id": "BG_CODE_GYM",
+      "tags": [
+        "study",
+        "quiet"
+      ],
+      "slots": 1,
+      "groups": [
+        "distant"
+      ],
+      "asset_ready": true
+    },
+    {
+      "id": "D10",
+      "label": "水族館",
+      "background_id": "BG_AQUARIUM",
+      "tags": [
+        "sea",
+        "quiet"
+      ],
+      "slots": 2,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": false
+    },
+    {
+      "id": "D11",
+      "label": "港の観覧車",
+      "background_id": "BG_FERRIS",
+      "tags": [
+        "quiet"
+      ],
+      "slots": 2,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": false
+    },
+    {
+      "id": "D12",
+      "label": "イルミネーション",
+      "background_id": "BG_ILLUMINATION",
+      "tags": [
+        "quiet",
+        "sweets"
+      ],
+      "slots": 1,
+      "groups": [
+        "home",
+        "nearby"
+      ],
+      "asset_ready": false,
+      "start": "Y1-12-01",
+      "end": "Y1-12-27"
+    }
+  ]
+}

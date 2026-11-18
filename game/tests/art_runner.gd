@@ -30,6 +30,17 @@ func run() -> void:
 		var expected := Vector2(1120, 2240) if i <= 30 else Vector2(1920, 1280)
 		check(texture.get_size() == expected, path + " native dimensions")
 		loaded.append({"path":path,"width":texture.get_width(),"height":texture.get_height(),"decoded":pixels != null and not pixels.is_empty(),"pixel_sha256":pixel_sha,"format":pixels.get_format()})
+	var selected: String = Art.asset_manifest().preferred_expression_method
+	for method in ["head_full_replacement", "face_patch"]:
+		Art.manifest.preferred_expression_method = method
+		for expression in ["JOY", "FRUSTRATED", "UNCERTAIN", "SHY", "FOCUSED"]:
+			var texture := Art.expression("C05", "C05_" + expression)
+			check(texture != null and texture != Art.portrait("C05") and texture.get_size() == Vector2(1120, 2240), method + " / " + expression)
+	Art.manifest.preferred_expression_method = selected
+	check(Art.expression("C05", "C05_MISSING") == Art.portrait("C05"), "missing expression selects neutral")
+	for id in ["BG_SHIOKAZE_GYM_EVENING", "BG_SCHOOLROAD", "BG_COMMUNITY_HALL", "BG_HOME_LIVING", "BG_CLASSROOM"]:
+		check(Art.background(id) != Art.background("BG_CODE_GYM"), id + " resolves through the manifest")
+	check(Art.background("BG_MISSING") == Art.background("BG_CODE_GYM"), "missing background selects gym")
 	check(Art.textures.size() <= 4, "bounded texture cache")
 	for invalid in ["", "NARRATOR", "C00", "C31", "C5", "../C05", "青木 桜"]:
 		check(Art.portrait(invalid) == null, "invalid/non-character ID safely falls back: " + invalid)

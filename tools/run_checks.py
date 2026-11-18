@@ -104,6 +104,8 @@ def main():
         ('data_sync_check',[sys.executable,'tools/sync_data.py','--check']),
         ('content_ledger',[sys.executable,'tools/build_content_ledger.py']),
         ('story_validation',[sys.executable,'tools/validate_story.py']),
+        ('youth_validation',[sys.executable,'tools/validate_youth.py']),
+        ('expression_validation',[sys.executable,'tools/validate_expressions.py']),
         ('m3_data_validation',[sys.executable,'tools/validate_m3.py']),
         ('m3_text_binding',[sys.executable,'tools/extract_m3_text.py','--check']),
         ('godot_import',[ENGINE,'--headless','--path','game','--editor','--import']),
@@ -114,6 +116,10 @@ def main():
         ('pc_tests',[ENGINE,'--headless','--path','game','--script','res://tests/pc_runner.gd']),
         ('m2_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m2_runner.gd']),
         ('m3_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m3_runner.gd']),
+        ('youth_tests',[ENGINE,'--headless','--path','game','--script','res://tests/youth_runner.gd']),
+        ('migration_tests',[ENGINE,'--headless','--path','game','--script','res://tests/migration_runner.gd']),
+        ('youth_annual_swap',[ENGINE,'--headless','--path','game','--script','res://tests/youth_runner.gd','--','--swap-only']),
+        ('rc2_capture_preparation',[sys.executable,'tools/capture_rc2_proto.py','--prepare-only']),
         ('m4_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m4_runner.gd']),
         ('m4_evidence',[sys.executable,'tools/validate_m4.py']),
         ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
@@ -194,7 +200,16 @@ def main():
             results.append(previous[name])
             print(name,'PASS (preserved completed evidence)',flush=True)
         else:
-            results.append(run(name,args,timeout=10800 if name=='m4_tests' else (7200 if name in ('m2_tests','m3_tests') else (1000 if name in ('m3_capture_preparation','m4_capture_preparation','m4_2_capture_preparation','m4_3_capture_preparation','m4_4_capture_preparation') else 600))))
+            timeout = 600
+            if name == 'm4_tests':
+                timeout = 10800
+            elif name in ('m2_tests', 'm3_tests', 'youth_tests', 'youth_annual_swap', 'migration_tests'):
+                timeout = 7200
+            elif name in ('ui_tests', 'pc_tests'):
+                timeout = 2400
+            elif name in ('m3_capture_preparation', 'm4_capture_preparation', 'm4_2_capture_preparation', 'm4_3_capture_preparation', 'm4_4_capture_preparation'):
+                timeout = 1000
+            results.append(run(name,args,timeout=timeout))
         persist(results)
     result=persist(results)
     (ROOT/'reports/checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

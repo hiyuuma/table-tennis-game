@@ -79,8 +79,9 @@ func deadline_checks() -> void:
 	var count := 0
 	for filename in DirAccess.get_files_at(ProjectSettings.globalize_path("res://../reports/run9_start/reports")):
 		if filename.begins_with("m4_capture_RT") and filename.ends_with(".json"):
-			var decoded: Dictionary = app.saves.decode(FileAccess.get_file_as_string("res://../reports/run9_start/reports/" + filename))
-			check(decoded.ok, "existing Run 7/8 save decodes " + filename)
+			var original := "res://../reports/run9_start/reports/" + filename
+			var decoded: Dictionary = app.saves.decode(FileAccess.get_file_as_string(original), FileAccess.get_sha256(original))
+			check(decoded.ok, "existing Run 7/8 save migrates " + filename)
 			if decoded.ok:
 				check(app.Save.encode(app.saves.decode(app.Save.encode(decoded.state)).state) == app.Save.encode(decoded.state), "existing save exact roundtrip " + filename)
 			count += 1

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "source_document": "docs/DESIGN_V2.md",
+  "status": "draft",
+  "owner_id": "",
+  "events": [
+    {
+      "event_id": "EV_SEASON_08",
+      "owner_id": "",
+      "title": "文化祭1日目",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-10-17",
+        "end": "Y1-10-17",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "受付に置いた箱には、打ってみたい子の名前が次々と増えていった。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 2,
+      "cameos": {
+        "C05": {
+          "romance": [
+            {
+              "speaker_id": "C05",
+              "text": "一毅、店番が終わったら中庭に寄ろう。二人で回れる時間、少しはありそう。",
+              "background_id": "BG_CLASSROOM",
+              "expression_id": "C05_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C05",
+              "text": "一毅、隣のクラスの展示も見に行こう。受付の交代、頼んでおいたよ。",
+              "background_id": "BG_CLASSROOM",
+              "expression_id": "C05_JOY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "EV_SEASON_09",
+      "owner_id": "",
+      "title": "文化祭2日目・後夜祭",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-10-18",
+        "end": "Y1-10-18",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "後夜祭が終わると、校庭の照明が一つずつ消えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 2,
+      "cameos": {
+        "C05": {
+          "romance": [
+            {
+              "speaker_id": "C05",
+              "text": "一毅、片付けがすんだら話せる？　自分で伝えたいことがある。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C05",
+              "text": "一毅、まだ帰らないなら、今度のことを話していかない？",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_JOY"
+            }
+          ]
+        }
+      },
+      "focus_chain": [
+        "R_03",
+        "F_03"
+      ]
+    },
+    {
+      "event_id": "EV_SEASON_11",
+      "owner_id": "",
+      "title": "クリスマス会",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-12-24",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [
+        "r03"
+      ],
+      "locale": "ja",
+      "content_status": "draft",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部員が紙コップを片付け、窓際に残った紙飾りを外した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1,
+      "cameos": {
+        "C05": {
+          "romance": [
+            {
+              "speaker_id": "C05",
+              "text": "明日、夕方なら空いてる。来られそうだったら体育館の前で待ってるよ。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C05",
+              "text": "今年はいろいろ聞いてもらったね。年が明けたら、一毅の目標の話も聞かせて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_JOY"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

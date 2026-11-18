@@ -8,6 +8,17 @@ TEST QA03_DEUCE_GAME_WIN_AND_SERVICE
 TEST QA05_CHEER_CP_INTERVAL_TARGET_TIMEOUT
 TEST QA06_DETERMINISM_BATCH_SPEED_AND_SAVE_RESUME
 TEST QA17_SAVE_FULL_ROUNDTRIP_BACKUP_AND_REJECT_INVALID
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read (res://src/infrastructure/save_repository.gd:106)
+       [1] run (res://tests/test_runner.gd:239)
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] read (res://src/infrastructure/save_repository.gd:106)
+       [1] save (res://src/infrastructure/save_repository.gd:84)
+       [2] run (res://tests/test_runner.gd:265)
 TEST QA09_QA11_TP_INDEPENDENT_STORAGE_AND_PARTICIPATION
 TEST M1_SEVEN_DAY_LEGAL_COMMAND_PLAYTHROUGH
-RESULT PASS | cases=10 assertions=1887 failures=0
+RESULT PASS | cases=10 assertions=1888 failures=0

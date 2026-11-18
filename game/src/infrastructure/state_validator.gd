@@ -1,4 +1,6 @@
 extends RefCounted
+const Codec = preload("res://src/domain/deterministic_json.gd")
+const Youth = preload("res://src/domain/youth_service.gd")
 const State = preload("res://src/domain/game_state.gd")
 const Daily = preload("res://src/domain/daily_resolver.gd")
 const Ledger = preload("res://src/domain/result_ledger.gd")
@@ -19,7 +21,7 @@ static func validate(data, master) -> String:
 	var s: Dictionary = data
 	var template: Dictionary = State.create(master)
 	if not same_keys(s, template): return "保存データの必須項目が不足、または未知の項目があります。"
-	if s.save_schema_version != 3 or s.content_version != master.manifest.content_version or s.game_version != "0.3.0":
+	if s.save_schema_version != 4 or s.content_version != master.manifest.content_version or s.game_version != "0.4.0":
 		return "保存版・コンテンツ版が異なります。元データは保持されます。"
 	for key in template:
 		if template[key] is Dictionary and not s[key] is Dictionary: return "辞書形式が不正です: " + key
@@ -117,6 +119,8 @@ static func validate(data, master) -> String:
 		if error != "": return error
 	elif s.phase in ["match", "match_result"]: return "試合状態がありません。"
 	var error := M2.validate(s, master)
+	if error != "": return error
+	error = validate_youth(s, template.youth, master)
 	return error if error != "" else M3.validate(s, master)
 
 static func validate_match(m: Dictionary, master) -> String:
@@ -147,3 +151,76 @@ static func validate_match(m: Dictionary, master) -> String:
 		if not cheer is Dictionary or not cheer.get("id") is String or master.option("cheers", cheer.id).is_empty() or cheer.get("target") != m.home_id or not integer(cheer.get("point"), 0, 10000): return "声援履歴が不正です。"
 	return M2.validate_match(m, master)
 
+
+static func validate_youth(s: Dictionary, template: Dictionary, master) -> String:
+	var youth: Dictionary = s.youth
+	var error := "青春記録が不整合です。"
+	if not same_keys(youth, template): return error
+	for key in template:
+		if not youth[key] is Dictionary or not same_keys(youth[key], template[key]): return error
+	for period in ["lover", "buddy"]:
+		var romance: bool = period == "lover"
+		var entry: Dictionary = youth[period]
+		var owner = entry.owner_id
+		var date_key := "accepted_day" if romance else "promised_day"
+		if not owner is String or not entry.events_read is Array or not integer(entry[date_key], -1, int(s.day)): return error
+		if owner != "":
+			if owner != s.focus_character_id or not s.relationships.has(owner): return error
+			if s.relationships[owner]["romance_status" if romance else "friendship_status"] != ("accepted" if romance else "promised"): return error
+		elif entry[date_key] != -1 or not entry.events_read.is_empty(): return error
+	if not youth.seasonal.read is Dictionary or not youth.seasonal.skipped_by_migration is Array: return error
+	var migration: Dictionary = youth.migration
+	if not migration.migrated is bool or not migration.original_sha256 is String: return error
+	if migration.migrated:
+		if migration.from_schema != 3 or migration.original_sha256.length() != 64 or not migration.original_sha256.is_valid_hex_number(false): return error
+	elif migration.from_schema != 0 or migration.original_sha256 != "": return error
+	var actual: Dictionary = youth.outing
+	var rebuilt: Dictionary = template.outing
+	if not actual.log is Array: return error
+	var prior := -1
+	var daily_outings := {}
+	for record in s.daily_history:
+		for action in record.actions:
+			if action.begins_with("outing_"): daily_outings[int(record.day)] = action
+	var rules: Dictionary = master.tables.youth_rules[0]
+	var counts := {}
+	for entry in actual.log:
+		if not entry is Dictionary or not integer(entry.get("day"), 0, mini(int(s.day), 364)) or entry.day <= prior: return error
+		var owner = entry.get("owner_id")
+		var destination = entry.get("destination_id")
+		if not owner is String or not destination is String or not rebuilt.count_by_owner.has(owner): return error
+		var place: Dictionary = master.find("outing_destinations", destination)
+		var day: Dictionary = master.tables.calendar[int(entry.day)]
+		if not place.get("asset_ready", false) or entry.get("slots") != place.slots or day.major_slots != 2: return error
+		if entry.get("mode") not in ["romance", "friendship"] or entry.get("pref") not in ["unknown", "match", "mismatch"]: return error
+		if not entry.get("gain") is Dictionary or not entry.get("event_id") is String: return error
+		for stat in Youth.STATS:
+			if not number(entry.gain.get(stat), 0, rules.caps[stat]): return error
+		if entry.mode == "friendship" and entry.gain.affection != 0: return error
+		if daily_outings.get(int(entry.day)) != "outing_%s:%s" % [owner, destination]: return error
+		if entry.event_id != "":
+			var event: Dictionary = master.events.get(entry.event_id, {})
+			if event.get("owner_id") != owner or event.get("mode_scope") != entry.mode or event.get("type") not in ["date", "outing_scene"]: return error
+		var key: String = owner + "|" + destination
+		var previous: int = rebuilt.last_day_by_destination[key]
+		if previous >= 0 and entry.day - previous < rules.limits.cooldown: return error
+		for bucket in ["month:%s:%s" % [owner, day.month], "week:%s:%s" % [owner, entry.day - day.weekday]]:
+			counts[bucket] = counts.get(bucket, 0) + 1
+			if counts[bucket] > rules.limits[bucket.get_slice(":", 0)]: return error
+		Youth.record(rebuilt, entry)
+		prior = int(entry.day)
+		if rebuilt.count_by_owner[owner] > rules.limits.year or rebuilt.count_by_destination[key] > rules.limits.destination: return error
+		for stat in Youth.STATS:
+			if rebuilt.gain_by_owner[owner][stat] > rules.caps[stat]: return error
+	if daily_outings.size() != actual.log.size() or Codec.encode(actual) != Codec.encode(rebuilt): return error
+	for id in youth.seasonal.read:
+		if master.events.get(id, {}).get("type") != "seasonal" or s.story.completed.get(id, {}).get("day") != youth.seasonal.read[id]: return error
+	for id in youth.seasonal.skipped_by_migration:
+		if not migration.migrated or master.events.get(id, {}).get("type") != "seasonal" or s.story.completed.has(id): return error
+	for period in ["lover", "buddy"]:
+		var seen := {}
+		for id in youth[period].events_read:
+			var event: Dictionary = master.events.get(id, {})
+			if seen.has(id) or event.get("type") != period or event.get("owner_id") != youth[period].owner_id or not s.story.completed.has(id): return error
+			seen[id] = true
+	return ""

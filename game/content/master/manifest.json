@@ -1,11 +1,14 @@
 {
-  "content_version": "9e74526013d080230ec523673fe95e8c8c2f9e572052bcc27886f67d688ab8d5",
+  "content_version": "8f6b857f9d495944ed20c5b18465af2213c5c7a2350228528ff93731c6914587",
   "counts": {
     "annual_rules": 1,
     "balance_defaults": 1,
     "characters": 30,
     "feature_traceability": 74,
     "objective_runtime": 24,
+    "outing_destinations": 12,
+    "outing_dialogue": 10,
+    "outing_profiles": 1,
     "relationships": 53,
     "result_profiles": 24,
     "routes": 48,
@@ -13,7 +16,9 @@
     "schools": 6,
     "skill_runtime": 24,
     "skills": 24,
-    "support_players": 979
+    "support_players": 979,
+    "youth_calendar": 10,
+    "youth_rules": 1
   },
   "generator": "tools/sync_data.py",
   "output_hashes": {
@@ -23,6 +28,9 @@
     "characters.json": "ee3222c220b4a31c6deb863a1d2f6426dcf8dcf2ee6e0723fc48b5ccff72289a",
     "feature_traceability.json": "22878e3a9d01af1f08306a6a7d6b39fbd3a6e4e06ff166c08265dbf0265647f1",
     "objective_runtime.json": "433aea9c04cf6ceb7c94f71fd9d77a07aaa3ce74cb5efc32f63b5dca0a114596",
+    "outing_destinations.json": "3943a5a2c2c01bb16160238ce3751a1e64fefcd305249e450d07d714004150db",
+    "outing_dialogue.json": "543320b53a69707f815ee7178e216f6bcb37c0cba378658388cc6881aae605e6",
+    "outing_profiles.json": "fff2e028dec44bccbbed61e5f5cd65f6c0243da5215d892ca58c38030116a4be",
     "relationships.json": "aecf34f0f4a34f01c475f0ed3a99374ceda16ff138ec9bc99a214063a0ee024a",
     "result_profiles.json": "3ef7bfb424a406e20c9ceb7a009906a28a59b3e89759702d32b29c6dddb6afaa",
     "route_foundations.json": "c9b364f04449e0750c2e5a6f5af4b56c8bdfecb1c10bde96c1c72f305991d3f6",
@@ -31,7 +39,9 @@
     "schools.json": "3af2cbb62502b3e206ff8efb64da7a9c159319f2301b5690655d3e4d9c362b53",
     "skill_runtime.json": "83a69da79e726b27782520101ab7339f9c6457d999d65813e67e0bb9fd442f4f",
     "skills.json": "02a6d729e2141838b89feac883d0bbe4c8159b0423e53096d26dde6373391f15",
-    "support_players.json": "7d67a2b5be492cd864f29c26b3f5df0d28e1637913924ecd560e199832462e12"
+    "support_players.json": "7d67a2b5be492cd864f29c26b3f5df0d28e1637913924ecd560e199832462e12",
+    "youth_calendar.json": "5881a057917276c2a09e6765eb21a4d2caf5f425cc436b7f414d77b5515670ba",
+    "youth_rules.json": "edd93e950e71870217be3663d5a4bdc573345b787f9e65ed7ad0436c10b80bda"
   },
   "source_hashes": {
     "data/annual_rules.json": "432dfbf28bf2f2c88ee8725240fa87598bc12a0df168478df249fd756d64185b",
@@ -39,6 +49,9 @@
     "data/characters.json": "a4044b0a9e3f2bbbb2d792f5713f8f54a5f952255413df1166cddcf70b8a5734",
     "data/feature_traceability.json": "1706f2fa397dfd801fb2bbc4ec74481aa2a6f760161b0a471f9f36c27a910c9e",
     "data/objective_runtime.json": "5bd4e491a0924d064d7ebf34231eee70ebb5c27410e78aa4d7ef98fff1bf7005",
+    "data/outing_destinations.json": "b884cb236229d085b649616f02d6547c96ba4c96361a19ff9a2af7a4ee81a166",
+    "data/outing_dialogue.json": "53795476716bbb41c9bbf79c16db78b12bb71bf22308fde87f9f6e8bba4e31ee",
+    "data/outing_profiles.json": "5b05fdebc9329e3425bdb782244cc61333a8aaf24d22647b7644ee1072b0e29c",
     "data/relationships.json": "684b48e83d0cea37fc963c47b77f2a4340053789b3e9516a17c2925cc67c7ec8",
     "data/result_profiles.json": "e175c8bfd7f735102aefd6d130a97b758ba154bba53245dcafff0051285661ef",
     "data/routes.json": "25a9ed053615386fa16e8e8274a79d690b8a3aa04642514c9a7c44dd2e3e3ac9",
@@ -46,13 +59,15 @@
     "data/schools.json": "f46311b906f78b9732582a9a7b58e9955acae057e86d4d42afd0d62c07a9ce32",
     "data/skill_runtime.json": "e87a5c0088b5d2cba19ae847526e0010c3339f818314b690390ff5da67d5fbfd",
     "data/skills.json": "4e320d976b1bef3346718206e4cab90dd5a0a08db9ccfeeea906ab7cbe46f34f",
-    "data/support_players.json": "dc2f1b4d0e5ec5c745cb3ad1afe0244ee777bee4fd3ee8c76513aa145fd53f98"
+    "data/support_players.json": "dc2f1b4d0e5ec5c745cb3ad1afe0244ee777bee4fd3ee8c76513aa145fd53f98",
+    "data/youth_calendar.json": "cdd223451650871f61d6110baaa1eadb375f23cff35655e73681a098b9077d48",
+    "data/youth_rules.json": "a3a2b47b2ac261de80b6f5b517051dc618f28b2db1e8abad38e990098a4f2f58"
   },
   "story_hashes": {
     "content/story/C02.json": "53cae3b3a085385ec0e4854b3697dde0e95b726a0e6d4bee81c0c33cca2ce537",
     "content/story/C03.json": "78c4fd33b12d51cc8d7107b3893599ceb514224fee59ebd37855f5ca69169ac7",
     "content/story/C04.json": "a8c3cf7666e7ec81d79136ae86ceb4b6d0511fdc927f91e8def7024add87acf0",
-    "content/story/C05.json": "0d87c8b7f6b9d045db8ae60f162de7c2b704c69ee0074d559b1db9357de11e18",
+    "content/story/C05.json": "7ed5d7410d136ac7ed3771ca78b7585b917c3cc58ed87b43cf6a9b7a522f7baa",
     "content/story/C06.json": "a4d2bd23e08bbb9330d92e9bdef7f3dc66dcafdfc97943e059c2528ad1fb39db",
     "content/story/C07.json": "4abe0f649f4417c6e54b75cfec36f10eff9aa8a4b41363fec9c715ec54450fbe",
     "content/story/C08.json": "b0f498191778be9958686d9bad937bc6d29a3066f71a8c57bd8652539dd091c8",
@@ -73,6 +88,7 @@
     "content/story/C23.json": "b4af9eee9fa24e9f0de609e8672f2e03d500633fb174196eb92ab69c991dd4c3",
     "content/story/C24.json": "681185cc7e55bb9ea89b913dc7b3c420732541bb3c59414dfe8266c60c0e4f89",
     "content/story/C25.json": "cdce89871ff8d57f8d8dda9e0d175c71ef7e7b15b7e950026b03afe6b5a5850f",
+    "content/story/season.json": "6afb245061a80ab6350947b787374a78d704260d90ad2a43afd4a51a4195e95a",
     "content/story/team.json": "6dc4fbc6c15ebc977ffbac9c2dd0c783483ac1f35beec1ee0cbccd53b71aff06"
   }
 }

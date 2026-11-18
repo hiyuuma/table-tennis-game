@@ -29,9 +29,10 @@ static func build(app, body: VBoxContainer) -> void:
 			if event.owner_id == owner and event.slot == "major" and not s.story.completed.has(event.event_id) and event.window.start > Story.date(s, app.master):
 				UI.label(body, "次の時期：" + event.window.start.trim_prefix("Y1-").trim_prefix("Y2-"), 16, UI.MUTED)
 				break
-	UI.button(body, "主人公行動で交流を選ぶ", "PlanContact", func():
+	var contact := UI.button(body, "主人公行動で交流を選ぶ", "PlanContact", func():
 		app.action_draft[0] = "visit_" + owner
 		app.navigate("actions"))
+	contact.disabled = app.action_draft.is_empty() or s.phase != "planning"
 	for mode in ["romance", "friendship"]:
 		var label := "恋愛" if mode == "romance" else "友達"
 		var error := Story.route_error(s, owner, mode, app.master)
@@ -43,7 +44,10 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.label(body, "選択中：" + app.master.display_name(s.focus_character_id) + (" · 友達" if s.route_mode == "friendship" else " · 恋愛"), 20)
 		UI.label(body, "交際：" + {"not_confessed":"未告白","accepted":"成立","declined":"不成立","reconsidering":"見直し中"}[s.relationships[s.focus_character_id].romance_status], 16)
 		if s.route_mode == "romance" and s.phase == "planning" and Story.date(s, app.master) <= app.master.annual.reconsider_deadline:
-			UI.button(body, "次の交流で友情への見直しを相談する", "RequestFriendship", func(): app.send(app.session.command("request_friendship")))
+			if s.relationships[s.focus_character_id].romance_status == "accepted":
+				UI.label(body, "交際が成立した後は、友情への見直しは選べません。", 16, UI.MUTED)
+			else:
+				UI.button(body, "次の交流で友情への見直しを相談する", "RequestFriendship", func(): app.send(app.session.command("request_friendship")))
 	var skill: Dictionary = s.skills[owner]
 	var spec: Dictionary = app.master.find("skill_runtime", skill.skill_id)
 	UI.label(body, app.master.find("skills", skill.skill_id).name_proposal + (" · 習得済み" if skill.learned else " · 習得前"), 20)

@@ -5,8 +5,14 @@ var character_id := "C05":
 	set(value):
 		character_id = value
 		if is_node_ready():
-			portrait_texture = Art.portrait(character_id)
+			portrait_texture = Art.expression(character_id, expression_id)
 			queue_redraw()
+var expression_id := ""
+var previous_texture: Texture2D
+var fade := 1.0:
+	set(value):
+		fade = value
+		queue_redraw()
 var portrait_texture: Texture2D
 
 func _ready() -> void:
@@ -15,16 +21,23 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	portrait_texture = Art.portrait(character_id)
+	portrait_texture = Art.expression(character_id, expression_id)
 	resized.connect(queue_redraw)
+	if previous_texture != null and previous_texture != portrait_texture:
+		fade = 0.0
+		create_tween().tween_property(self, "fade", 1.0, 0.12)
 
 func _draw() -> void:
+	if character_id == "": return
 	if portrait_texture != null:
-		var source := Art.upper_body(portrait_texture.get_size())
-		draw_rect(Rect2(Vector2.ZERO, size), Art.PAPER)
-		draw_texture_rect_region(portrait_texture, Art.contain(source.size, Rect2(Vector2.ZERO, size)), source)
+		if fade < 1.0: draw_portrait(previous_texture, 1.0 - fade)
+		draw_portrait(portrait_texture, fade)
 		return
 	draw_fallback()
+
+func draw_portrait(texture: Texture2D, alpha: float) -> void:
+	var source := Art.upper_body(texture.get_size())
+	draw_texture_rect_region(texture, Art.contain(source.size, Rect2(Vector2.ZERO, size)), source, Color(1, 1, 1, alpha))
 
 func draw_fallback() -> void:
 	var cx := size.x / 2.0

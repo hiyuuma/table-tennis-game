@@ -16,15 +16,18 @@ def main():
     people = json.loads((ROOT/'data/characters.json').read_text())['items']
     expected = {f'game/assets/portraits/{p["id"]}.png': p['id'] for p in people}
     expected['game/assets/backgrounds/gym.png'] = None
-    production = [x for x in manifest['items'] if x['status'] == 'production']
+    production = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') in expected]
+    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected]
+    if len(prototype) != 15 or any(x.get('kind') not in ('expression', 'background') for x in prototype):
+        errors.append('Expected 15 RC2 prototype assets.')
     if len(production) != 31 or {x.get('path') for x in production} != set(expected):
         errors.append('Production ledger must match exactly 30 portraits and one gym.')
     if len({x['id'] for x in manifest['items']}) != len(manifest['items']):
         errors.append('Duplicate asset ID.')
     actual = {str(p.relative_to(ROOT)) for folder in ('portraits', 'backgrounds')
-              for p in (ROOT/'game/assets'/folder).glob('*.png')}
-    if actual != set(expected): errors.append('PNG set differs from the ledger.')
-    for item in production:
+              for p in (ROOT/'game/assets'/folder).rglob('*.png')}
+    if actual != set(expected) | {x["path"] for x in prototype}: errors.append('PNG set differs from the ledger.')
+    for item in production + prototype:
         name = item.get('path', '')
         path = ROOT/name
         if not path.is_file():
@@ -40,7 +43,7 @@ def main():
             errors.append('Image hash/dimensions mismatch '+name)
         if name in expected and item.get('character_id') != expected[name]:
             errors.append('Character ID mismatch '+name)
-        if item.get('created') != '2026-11-13' or 'Muse' not in item.get('method', '') or 'ART_DIRECTION.md' not in item.get('method', ''):
+        if item in production and (item.get('created') != '2026-11-13' or 'Muse' not in item.get('method', '') or 'ART_DIRECTION.md' not in item.get('method', '')):
             errors.append('Missing production provenance '+name)
         config = path.with_suffix('.png.import')
         settings = config.read_text() if config.is_file() else ''

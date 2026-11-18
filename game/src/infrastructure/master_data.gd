@@ -39,6 +39,14 @@ func load_all() -> String:
 		for event in doc.events:
 			if events.has(event.event_id): return "イベントIDが重複しています。"
 			events[event.event_id] = event
+	for scene in tables.outing_dialogue:
+		var place := find("outing_destinations", scene.destination_id)
+		var lines: Array = scene.lines.duplicate(true)
+		for line in lines: line.background_id = place.background_id
+		events[scene.id] = {"event_id": scene.id, "type": "outing_scene", "owner_id": "C05", "title": place.label,
+			"window": {"start": "Y1-04-01", "end": "Y2-03-31", "on_expire": "defer_with_reason"},
+			"requires": {"all": []}, "slot": "outing", "mode_scope": scene.mode, "priority": 40,
+			"lines": lines, "choices": [], "effects": []}
 	return ""
 
 func find(table: String, id: String) -> Dictionary:

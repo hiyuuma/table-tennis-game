@@ -28,9 +28,9 @@ func step() -> bool:
 		if s.day == 200:
 			for senior in master.annual.seniors:
 				if s.year.students[senior].career == "undecided": return send("career",{"owner_id":senior,"choice":"competition" if senior == "C03" else "study"})
-		if s.plan.actions.is_empty() and (target_skill != "" or policy in ["manager","both_absent"]):
+		if s.plan.night.is_empty() and (target_skill != "" or policy in ["manager","both_absent"]):
 			var actions: Array = []
-			for slot in range(int(master.tables.calendar[int(s.day)].major_slots)):
+			for slot in range(preload("res://src/domain/youth_service.gd").slots(master.tables.calendar[int(s.day)], master)):
 				if s.day >= 160 and s.day < 164: actions.append("visit_" + master.annual.seniors[s.day-160])
 				elif s.day >= 340 and s.day < 344: actions.append("visit_" + master.annual.seniors[s.day-340])
 				elif target_skill != "" and slot == 0 and s.relationships[target_skill].bond < 60: actions.append("visit_" + target_skill)

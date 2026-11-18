@@ -137,3 +137,9 @@ Windows/Linux/Webを同版templatesから出力し、各PCKの31画像・件数�
 `python3 tools/run_checks.py --resume` が終了し23段階PASS。14段階は同一ソース上で完了済みの本ラン証拠を保持、9段階は再開後に実行した。実行前後のソースダイジェスト `cb3952a94c2a15835dadb7878b42511fa01d7f51c5ed28810f21bc0720c6416b` は一致。元ログ・再起動・実行時刻は `reports/run9_checks_execution.json` と `reports/run9_restart_2/restart.json` を参照。
 
 RC80状態の構造準備PASS。Xvfb待受ソケット制限とLinux撮影用ImageMagick不足による実描画/目視未実施は変わらない。Windows実機・ブラウザ・実タッチ・実端末性能は未検証。Linuxは配布ZIPから展開したexe＋PCKのheadless単体起動までPASS。全配布ファイルの版とハッシュは `reports/run9_release_manifest.json` / `release/SHA256SUMS-run9-rc1.txt`、撮影の引継ぎは `reports/run9_visual_handoff.md`。
+
+## Run 11 RC2試作
+
+Godot 4.7.2.stable.official.ed1daf0bf、Web単一スレッド・Linux・Windowsの4.7.2.stableテンプレートの実体、Muse Browser 157.0.8103.81の版を確認した。実行ファイルとテンプレートのパス・サイズ・SHA-256は `reports/rc2/run11_environment.json`。Xvfbは待受ソケット作成不可。GodotはX11およびWaylandの表示に接続できず、ブラウザ用のローカル待受もEPERM。xcrun未配置。撮影の構造準備と実描画の結果は `reports/rc2/run11_visual_handoff.md` に記録した。
+
+復旧時にテンプレート配置済みのローカルユーザーデータを指定し、現行ゲームソースをWeb／Linuxへ再書き出しした。両出力のネイティブヘッドレス起動結果と成果物ハッシュは `reports/rc2/run11_builds.json`。Xvfb再試行の描画終了コードは1で、PNGは0枚。引継ぎ手順と現行構造準備19状態のパスを `reports/rc2/run11_visual_handoff.md` に記載した。

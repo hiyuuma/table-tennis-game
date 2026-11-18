@@ -102,7 +102,8 @@ func run() -> void:
 		if not bot.step(): break
 	if found.size() != 2: failures.append("missing match/choices: " + bot.error)
 	var source := "reports/run9_start/reports/m4_capture_RT22_R.json"
-	var decoded: Dictionary = app.saves.decode(FileAccess.get_file_as_string("res://../"+source))
+	var original := "res://../" + source
+	var decoded: Dictionary = app.saves.decode(FileAccess.get_file_as_string(original), FileAccess.get_sha256(original))
 	if not decoded.ok: failures.append("prior save incompatible: " + decoded.error)
 	else:
 		var route := RouteBot.new(app.master,"C22","romance")

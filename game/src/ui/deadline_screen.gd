@@ -24,12 +24,13 @@ static func items(state: Dictionary, master) -> Array:
 		var id: String = entry.event_id
 		if seen.has(id) or state.story.completed.has(id): continue
 		var event: Dictionary = master.events[id]
-		var last_day: int = master.tables.calendar.find_custom(func(d): return d.id == event.window.end)
+		var deadline: String = event.get("guarantee_day", event.window.end)
+		var last_day: int = master.tables.calendar.find_custom(func(d): return d.id == deadline)
 		if event.window.on_expire == "reschedule_equivalent" or state.day < last_day - 3: continue
 		seen[id] = true
-		var expired: bool = today > event.window.end
-		result.append({"key":id, "expired":expired, "title":master.display_name(event.owner_id) + "との保留した会話",
-			"deadline":event.window.end.trim_prefix("Y1-").trim_prefix("Y2-"),
+		var expired: bool = today > deadline
+		result.append({"key":id, "expired":expired, "title":event.title if event.window.on_expire == "notify_and_skip" else master.display_name(event.owner_id) + "との保留した会話",
+			"deadline":deadline.trim_prefix("Y1-").trim_prefix("Y2-"),
 			"next":"開催期間を過ぎたため、この会話は再開できません。今日の計画や、ほかの交流は続けられます。" if expired else "期限までに今日の計画を進め、保留した会話を再開してください。"})
 	return result
 
