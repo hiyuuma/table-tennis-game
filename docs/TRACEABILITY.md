@@ -276,3 +276,8 @@ C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png`
 ### RC2 イベントCG試作（2026-11-19）
 
 試作CGの画像確認先は [CG_SAMPLE_GYM_SUNSET.png](../game/assets/v2/cg/CG_SAMPLE_GYM_SUNSET.png)、[CG_SAMPLE_FESTIVAL.png](../game/assets/v2/cg/CG_SAMPLE_FESTIVAL.png)、[CG_SAMPLE_NATIONAL_FINAL.png](../game/assets/v2/cg/CG_SAMPLE_NATIONAL_FINAL.png)。ゲーム内表示・解放条件は未検証。
+
+
+### RC2 C03 全身表情差分（2026-11-19）
+
+確認対象は `game/assets/v2/portraits/expr_full/C03_{JOY,FRUSTRATED,UNCERTAIN,SHY,FOCUSED}.png`。全5点の復号と生成元ファイルとのバイト一致を確認した。ゲーム内表示は未検証。
