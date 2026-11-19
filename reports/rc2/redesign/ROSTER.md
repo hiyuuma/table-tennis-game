@@ -95,3 +95,4 @@ BG_SHIOKAZE_GYM（昼・作り直し）、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM�
 - 2026-11-19 背景バッチ1（Codexレーン）完了: BG_SHIOKAZE_GYM（昼）、BG_SHIOKAZE_GYM_EVENING（同一構図の夕景）、BG_CLUBROOM（ホワイトボードは抽象色ブロックで文字なし）、BG_CLASSROOM を制作し目視QA合格。背景 4/12。メディアレーン製の旧背景3枚は Codex 版で置き換え済み。
 - 2026-11-19 背景バッチ2（Codexレーン）完了: BG_SCHOOLROAD（桜の通学路）、BG_COMMUNITY_HALL（無地バナー）、BG_HOME_LIVING、BG_CAMP_GYM（木造合宿体育館）を制作し目視QA合格。背景 8/12。なお初回起動は VM 再起動でセッションが死んだため、プロンプトを repo 内 prompts/ に保存して再発注した（/tmp は揮発する教訓）。
 - 2026-11-19 背景バッチ3（Codexレーン）完了: BG_INN_LOUNGE、BG_PREF_ARENA（無地バナー）、BG_NATIONAL_ARENA（スポットライトの決勝台）、BG_SCHOOLGATE_SPRING（校名なしの門柱）を制作し目視QA合格。**背景12場面コンプリート**。残る素材制作は表情差分（24名×5）、CG（共通6＋個別判断）、C05_SPORT／C06_SPORT のロゴ修正。
+- 2026-11-19 ロゴ修正（Codexレーン）完了: C05_SPORT と C06_SPORT を参照再生成し、蝶型ロゴを完全除去（本人性・ポーズ・左手ラケット維持）。目視QA合格。これで既知の素材欠陥は解消。

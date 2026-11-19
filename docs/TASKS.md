@@ -148,3 +148,7 @@ C22・C23の `_UNIFORM.png` と `_SPORT.png` は制作・配置済み。ゲー�
 ## 2026-11-19 遠征宿・県大会・全国大会・春の校門
 
 制作・保存・画像確認済み。対象は BG_INN_LOUNGE、BG_PREF_ARENA、BG_NATIONAL_ARENA、BG_SCHOOLGATE_SPRING。ゲーム内表示は未検証。
+
+## 2026-11-19 C05・C06の競技立ち絵
+
+C05・C06の競技立ち絵のロゴ除去、指定先への保存、画像確認を完了した。Godotでの表示は未検証。
