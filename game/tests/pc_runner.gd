@@ -206,14 +206,18 @@ func run() -> void:
 				app.navigate("event")
 				await settle()
 				measure("event_" + owner)
-				var portrait: Control = app.content.find_child("StoryPortrait",true,false)
 				var reading: Control = app.content.find_child("StoryReading",true,false)
-				check((portrait.get_global_rect().end.x <= reading.get_global_rect().position.x) == app.wide, "story columns follow width")
-				check(portrait.size.x <= 358, "portrait panel does not stretch across desktop")
+				var stage: Control = app.content.find_child("StoryStage",true,false)
+				check(stage != null and stage.size.is_equal_approx(Vector2(dimensions)), "ADV stage covers viewport")
+				check(reading != null and absf(reading.get_global_rect().end.y - dimensions.y) <= 24, "message window anchored to bottom")
+				check(app.story_background != null and app.story_background.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED, "ADV background uses cover")
 				app.session.state.story.active.stage = "choices"
 				app.render()
 				await settle()
 				measure("choices_" + owner)
+				var choices: Control = app.content.find_child("StoryChoices",true,false)
+				check(choices != null and choices.get_global_rect().get_center().distance_to(Vector2(dimensions) / 2) <= 2, "choices centered")
+
 	var report := {"status":"PASS" if failures.is_empty() else "FAIL", "assertions":checks,"failures":failures,"layouts":layouts,"keyboard_path":keyboard_path,"pointer_path":click_path,
 		"scope":"headless Godot geometry and synthetic keyboard/mouse; condition-only deadline fixtures; 42 real prior saves; no OS input or rendered pixels"}
 	var file := FileAccess.open("res://../reports/pc_tests.json",FileAccess.WRITE)

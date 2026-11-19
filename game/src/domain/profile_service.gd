@@ -50,13 +50,18 @@ static func validate(profile, master) -> String:
 
 static func valid_lines(lines: Array, event: Dictionary) -> bool:
 	if lines.slice(0,event.lines.size()) != event.lines: return false
-	var position: int = event.lines.size()
-	for group in event.get("result_variants",[]):
-		var found := false
-		for variant in group.variants:
-			if lines.slice(position,position+variant.lines.size()) == variant.lines:
-				position += variant.lines.size()
-				found = true
-				break
-		if not found: return false
-	return position == lines.size()
+	var start: int = event.lines.size()
+	var positions := [start]
+	for routes in event.get("cameos", {}).values():
+		for cameo in routes.values():
+			if lines.slice(start, start + cameo.size()) == cameo:
+				positions.append(start + cameo.size())
+	for group in event.get("result_variants", []):
+		var ends: Array = []
+		for position in positions:
+			for variant in group.variants:
+				var end: int = position + variant.lines.size()
+				if lines.slice(position, end) == variant.lines and end not in ends:
+					ends.append(end)
+		positions = ends
+	return lines.size() in positions
