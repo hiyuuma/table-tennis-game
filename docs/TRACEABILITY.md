@@ -266,3 +266,13 @@ C02 の衣装差分の証拠は `game/assets/v2/portraits/C02_{CASUAL,YUKATA,JER
 ### C02 秋・冬の私服差分（2026-11-19）
 
 `game/assets/v2/portraits/C02_CASUAL_{AUT2,AUT3,WIN1}.png` の全身構図と指定衣装を目視し、各画像が1024×1536のPNGとして読み込めることを確認した。
+
+
+### C02 冬私服差分（2026-11-19）
+
+C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png` と `game/assets/v2/portraits/C02_CASUAL_WIN3.png`。確認範囲は画像の外観とファイル形式。
+
+
+### RC2 イベントCG試作（2026-11-19）
+
+試作CGの画像確認先は [CG_SAMPLE_GYM_SUNSET.png](../game/assets/v2/cg/CG_SAMPLE_GYM_SUNSET.png)、[CG_SAMPLE_FESTIVAL.png](../game/assets/v2/cg/CG_SAMPLE_FESTIVAL.png)、[CG_SAMPLE_NATIONAL_FINAL.png](../game/assets/v2/cg/CG_SAMPLE_NATIONAL_FINAL.png)。ゲーム内表示・解放条件は未検証。
