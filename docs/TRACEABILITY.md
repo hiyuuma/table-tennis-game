@@ -245,3 +245,8 @@ C02 の衣装差分の証拠は `game/assets/v2/portraits/C02_{CASUAL,YUKATA,JER
 ## 2026-11-19 立ち絵のポーズ差分
 
 立ち絵5点は `game/assets/v2/portraits/` に保存。1024×1536のRGB PNGで、画像データの展開と全身構図を確認した。ゲーム内表示の検証結果は含まない。
+
+
+## 2026-11-19 C02 春・夏の私服差分
+
+素材確認の証拠は `game/assets/v2/portraits/C02_CASUAL_SPR2.png`、`C02_CASUAL_SPR3.png`、`C02_CASUAL_SUM1.png`。3点ともRGB PNG、1024×1536。ゲーム内表示は未検証。

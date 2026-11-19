@@ -372,3 +372,18 @@ C02 の衣装差分は `C02_UNIFORM.png` を3点共通の参照に使用し、�
 ## 2026-11-19 立ち絵のポーズ差分
 
 指定された正面立ち絵をそれぞれ参照し、組み込み画像生成でポーズ差分を個別に制作した。追加1点と差し替え4点を指定ファイル名で保存した。
+
+
+## 2026-11-19 C02 春・夏の私服差分
+
+3点とも `C02_UNIFORM.png` を人物・画風の参照に使用し、依頼どおり淡いブルーグレーの背景で出力した。春私服3は肩掛けバッグから卓球用具を取り除く調整を行った。
+
+生成プロンプト（春2、春3、夏1、春3の調整の順）
+
+> Create one full-body portrait for a premium commercial Japanese visual novel. Use the attached C02 uniform portrait as the identity and art reference. Keep the same face, eye shape and color, very long straight dark hair and bangs, and body proportions of C02, a third-year high school student and table tennis club captain. Plain solid pale blue-gray background. Show her entire figure from the top of her hair to her shoes with a little margin. Use a natural relaxed standing pose with a slight turn and subtle weight shift. Single character, no text, logos, brand marks, or watermarks. Spring pattern 2. A soft floral-print one-piece dress in pale colors, a light cream cardigan over it, ballet flats, and a small tote bag. Fresh and feminine.
+
+> Create one full-body portrait for a premium commercial Japanese visual novel. Use the attached C02 uniform portrait as the identity and art reference. Keep the same face, eye shape and color, very long straight dark hair and bangs, and body proportions of C02, a third-year high school student and table tennis club captain. Plain solid pale blue-gray background. Show her entire figure from the top of her hair to her shoes with a little margin. Use a natural relaxed standing pose with a slight turn and subtle weight shift. Single character, no text, logos, brand marks, or watermarks. Spring pattern 3. A light-wash denim jacket over a white-and-navy striped T-shirt, a white knee-length skirt, white sneakers, and a canvas shoulder bag. Casual and active.
+
+> Create one full-body portrait for a premium commercial Japanese visual novel. Use the attached C02 uniform portrait as the identity and art reference. Keep the same face, eye shape and color, very long straight dark hair and bangs, and body proportions of C02, a third-year high school student and table tennis club captain. Plain solid pale blue-gray background. Show her entire figure from the top of her hair to her shoes with a little margin. Use a natural relaxed standing pose with a slight turn and subtle weight shift. Single character, no text, logos, brand marks, or watermarks. Summer pattern 1. A pale sky-blue sleeveless summer dress with a white short-sleeved bolero cardigan, strappy sandals, and a straw hat held in one hand. Cool and elegant.
+
+> Edit the attached spring pattern 3 C02 portrait. Remove the visible red table tennis paddle and both white balls from the canvas shoulder bag. Show only the natural opening of the plain canvas bag with no visible contents. Keep the same face, hair, body proportions, pose, clothing, shoes, full-body framing, and plain pale blue-gray background. No text, logos or brand marks.
