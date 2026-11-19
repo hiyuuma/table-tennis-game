@@ -73,7 +73,7 @@ static func build(app, body: VBoxContainer) -> void:
 	skip.disabled = selecting or (not replay and not app.skip_unread and not app.session.Profile.can_skip(app.session.profile, active))
 	UI.button(controls, "非表示", "HideStoryUI", func(): app.story_hidden = true; app.render())
 	UI.button(controls, "設定", "StorySettings", func(): app.navigate("settings"))
-	UI.button(controls, "保存・読込" if not replay else "回想一覧", "OpenSave",
+	UI.button(controls, ("保存・読込" if app.wide else "保存") if not replay else "回想一覧", "OpenSave",
 		func(): app.go_back() if replay else app.navigate("save"))
 	if app.story_log:
 		build_log(app, stage, history, active, replay)
@@ -189,10 +189,10 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 			fallback.character_id = owner
 			stage.add_child(fallback)
 			fallback.name = "Cast_" + owner
-			place(stage, fallback, x, false)
+			place(stage, fallback, x, false, cast.size())
 			continue
 		var bright := 1.0 if owner == speaker or speaker == "NARRATOR" else 0.65
-		var record := {"texture": texture, "x": x, "bright": bright, "cutout": cutout}
+		var record := {"texture": texture, "x": x, "bright": bright, "cutout": cutout, "count": cast.size()}
 		current[owner] = record
 		var previous: Dictionary = old.get(owner, {})
 		var changed: bool = not previous.is_empty() and previous.texture != texture
@@ -218,6 +218,8 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 			fade.tween_property(leaving, "modulate:a", 0.0, 0.22)
 			fade.tween_property(leaving, "position:x", leaving.position.x + 24.0, 0.22)
 			fade.tween_callback(leaving.queue_free).set_delay(0.22)
+	var speaking := stage.get_node_or_null("Cast_" + speaker)
+	if speaking != null: stage.move_child(speaking, -1)
 	app.story_cast = current
 	app.story_event_id = event_id
 
@@ -229,13 +231,14 @@ static func sprite(stage: Control, record: Dictionary, x: float) -> TextureRect:
 	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	node.modulate = Color(record.bright, record.bright, record.bright)
 	stage.add_child(node)
-	place(stage, node, x, record.cutout)
+	place(stage, node, x, record.cutout, record.count)
 	return node
 
-static func place(stage: Control, node: Control, x: float, cutout: bool) -> void:
+static func place(stage: Control, node: Control, x: float, cutout: bool, count: int) -> void:
 	var viewport_width: float = stage.get_parent().size.x
 	var viewport_height: float = stage.get_parent().size.y
-	var width := minf(viewport_width * (0.72 if x == 0.5 else minf(x, 1.0 - x) * 2.0) - 2.0, viewport_height * 0.89)
+	var width_ratio: float = [0.72, 0.50, 0.38][count - 1]
+	var width := minf(viewport_width * minf(width_ratio, minf(x, 1.0 - x) * 2.0) - 2.0, viewport_height * 0.89)
 	node.anchor_left = x
 	node.anchor_right = x
 	node.anchor_top = 0.13 if viewport_width >= 700 else 0.23

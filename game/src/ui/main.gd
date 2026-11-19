@@ -203,6 +203,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			elif story_hidden:
 				story_hidden = false
 				render()
+	elif event.keycode == KEY_SPACE and page == "match" and session.state.phase == "match":
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo: toggle_auto()
 	elif event.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo: go_back()
