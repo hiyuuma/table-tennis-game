@@ -277,3 +277,8 @@ Codexが制服・卓球ウェアの全身立ち絵を各2枚制作し、`game/as
 ## 2026-11-19 C22・C23 立ち絵
 
 星鳳のC22・C23の制服・競技服の全身立ち絵4点を内蔵imagegenで制作し、`game/assets/v2/portraits/` に配置した。
+
+
+### RC2立ち絵4点
+
+C24_UNIFORM・C25_UNIFORM・C27_UNIFORM・C26_DEFAULTの4点を作成し、指定先へ配置した。
