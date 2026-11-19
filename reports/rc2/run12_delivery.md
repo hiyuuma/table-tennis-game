@@ -1,6 +1,6 @@
 # Run 12 納品報告
 
-対象は [RC2台帳のRun 12](../../docs/RC2_LEDGER.md) と [発注書](codex-run12-prompt.md)。実装ソースは `b345c83`。全段階の結果は検証終了後にこの報告へ反映する。
+対象は [RC2台帳のRun 12](../../docs/RC2_LEDGER.md) と [発注書](codex-run12-prompt.md)。実装ソースは `b345c83`。
 
 ## 実装
 
@@ -27,7 +27,43 @@
 - **ADV操作と設定の個別検査PASS 14件**。通常起動、文字送り、オート、未読のスキップ制限、バックログ、UI非表示、保存画面からの復帰、回想の状態不変、設定と音声バスをヘッドレスで確認。 [操作ログ](run12_verification/ui_probe.log)
 - **移行個別PASS 48ケース**。うちRC1の実保存42件、残り6件は冒頭・会話・試合・保留等の条件。変換前のSHA-256、`.v3.bak`、変換後の保存再読込を照合した。 [移行ログ](run12_verification/migration.log) [ケース詳細](run12_verification/migration.json)
 - **youth個別PASS**。通常コマンドで桜の恋愛（1,900コマンド）、友情（1,896）、ルート未選択（1,799）が年度末に到達。恋人・相棒期間を各3本、恋愛・友情のおでかけ固有イベントを各2本読了。未達条件の対照ケースは11月1日の告白イベントまで到達。 [youthログ](run12_verification/youth.log) [到達記録](run12_verification/youth.json)
-- 最終スイートは進行中。
+
+## 通し検査
+
+`python3 tools/run_checks.py`。**14 PASS / 0 FAIL / 15 未確定**。
+実行中の段階は `m2_tests`。
+
+| 段階 | 結果 |
+|---|---|
+| `input_validation_run` | PASS（終了コード 0） |
+| `data_sync_check` | PASS（終了コード 0） |
+| `content_ledger` | PASS（終了コード 0） |
+| `story_validation` | PASS（終了コード 0） |
+| `youth_validation` | PASS（終了コード 0） |
+| `expression_validation` | PASS（終了コード 0） |
+| `m3_data_validation` | PASS（終了コード 0） |
+| `m3_text_binding` | PASS（終了コード 0） |
+| `godot_import` | PASS（終了コード 0） |
+| `art_validation` | PASS（終了コード 0） |
+| `art_tests` | PASS（終了コード 0） |
+| `m1_tests` | PASS（終了コード 0） |
+| `ui_tests` | PASS（終了コード 0） |
+| `pc_tests` | PASS（終了コード 0） |
+| `m2_tests` | 実行中 |
+| `m3_tests` | 未実施 |
+| `youth_tests` | 未実施 |
+| `migration_tests` | 未実施 |
+| `youth_annual_swap` | 未実施 |
+| `rc2_capture_preparation` | 未実施 |
+| `m4_tests` | 未実施 |
+| `m4_evidence` | 未実施 |
+| `m4_capture_preparation` | 未実施 |
+| `m4_2_capture_preparation` | 未実施 |
+| `m4_3_capture_preparation` | 未実施 |
+| `m4_4_capture_preparation` | 未実施 |
+| `m3_capture_preparation` | 未実施 |
+| `art_capture_preparation` | 未実施 |
+| `rc_capture_preparation` | 未実施 |
 
 ## 残工程
 
