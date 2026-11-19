@@ -149,3 +149,8 @@ Godot 4.7.2.stable.official.ed1daf0bf、Web単一スレッド・Linux・Windows�
 - Godot `/home/hatch/.local/bin/godot`、`4.7.2.stable.official.ed1daf0bf`。エクスポートテンプレート `~/.local/share/godot/export_templates/4.7.2.stable/` に Web 単一スレッド、Linux x86_64、Windows x86_64 の release テンプレートを確認。
 - 描画検証は Xvfb / X11、Compatibility、Mesa llvmpipe、Dummy オーディオ。1920×1080、1280×720、390×844 の Godot ビューポートを使用。
 - ブラウザ実行ファイルは Playwright 付属 Chrome for Testing `158.0.8127.18` を確認。Run 12 の PNG はネイティブ描画。
+
+### Run 12 第2回再開（2026-11-19）
+
+- ヘッドレス試験に使用した実体は /home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64。版は 4.7.2.stable.official.ed1daf0bf。Web単一スレッド、Linux x86_64、Windows x86_64 の release テンプレートの実在を再確認。
+- Muse Browser 157.0.8103.81 と Playwright 付属 Chrome for Testing 158.0.8127.18 の版を確認。ブラウザのゲーム操作は未検証。 [最終結果](../reports/checks.json)

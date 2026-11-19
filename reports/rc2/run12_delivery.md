@@ -1,6 +1,6 @@
 # Run 12 納品報告
 
-対象は [RC2台帳のRun 12](../../docs/RC2_LEDGER.md) と [発注書](codex-run12-prompt.md)。実装ソースは `b345c83`。
+対象は [RC2台帳のRun 12](../../docs/RC2_LEDGER.md) と [発注書](codex-run12-prompt.md)。実装の主コミットは `b345c83`、固定実行ボタンの最終修正は `7a5b3f5`。
 
 ## 実装
 
@@ -36,40 +36,45 @@
 
 ## 通し検査
 
-`python3 tools/run_checks.py`。**16 PASS / 0 FAIL / 13 未確定**。
-実行中の段階は `youth_tests`。
+2026-11-19 17:20 JST に全29段階が完走。**25 PASS / 4 FAIL**。続行コマンドは python3 tools/run_checks.py --resume。再開時に game、data、tools の各ファイルのSHA-256がチェックポイントと一致した。完了済み20段階の結果を引き継ぎ、残り9段階を実行した。 [最終結果](../checks.json) [継続発注書](codex-run12-resume-prompt.md) [第2回再開ログ](run12_checks_resume2.log)
 
-| 段階 | 結果 |
-|---|---|
-| `input_validation_run` | PASS（終了コード 0） |
-| `data_sync_check` | PASS（終了コード 0） |
-| `content_ledger` | PASS（終了コード 0） |
-| `story_validation` | PASS（終了コード 0） |
-| `youth_validation` | PASS（終了コード 0） |
-| `expression_validation` | PASS（終了コード 0） |
-| `m3_data_validation` | PASS（終了コード 0） |
-| `m3_text_binding` | PASS（終了コード 0） |
-| `godot_import` | PASS（終了コード 0） |
-| `art_validation` | PASS（終了コード 0） |
-| `art_tests` | PASS（終了コード 0） |
-| `m1_tests` | PASS（終了コード 0） |
-| `ui_tests` | PASS（終了コード 0） |
-| `pc_tests` | PASS（終了コード 0） |
-| `m2_tests` | PASS（終了コード 0） |
-| `m3_tests` | PASS（終了コード 0） |
-| `youth_tests` | 実行中 |
-| `migration_tests` | 未実施 |
-| `youth_annual_swap` | 未実施 |
-| `rc2_capture_preparation` | 未実施 |
-| `m4_tests` | 未実施 |
-| `m4_evidence` | 未実施 |
-| `m4_capture_preparation` | 未実施 |
-| `m4_2_capture_preparation` | 未実施 |
-| `m4_3_capture_preparation` | 未実施 |
-| `m4_4_capture_preparation` | 未実施 |
-| `m3_capture_preparation` | 未実施 |
-| `art_capture_preparation` | 未実施 |
-| `rc_capture_preparation` | 未実施 |
+m4_tests は **40,250件PASS**。通常年度42経路中30件は保存済みの最終章から年度末まで再照合し、12件は現行ソースと実行時ハッシュが異なる旧証跡しかなかったため、年度を通して実行した。両校全国不出場の18経路と条件検査も実行した。m4_evidence は M2 と M4 の記録を現行本文と照合し、48系統の年度末読了を確認した。 [M4ログ](../m4_tests.log) [全48系統の照合](../m4_4_all_48_routes.json)
+
+撮影準備7段階のうちM4の4段階は、各バッチ先頭の恋愛最終章で390×844の立ち絵が画面幅を越えたためFAIL。影響したケースはRT02_R・RT09_R・RT16_R・RT21_R。同じ保存を使ったヘッドレス診断で、登場アニメーション完了後に左端が -139.4 px へ移動する挙動を確認した。レイアウト確定前の position.x を移動先の計算に使っており、演出簡略時は画面内に収まる。今回は検証結果を確定し、この表示不具合は未修正として記録した。 [M4準備ログ](../capture_m4_preparation.log) [M4-2準備ログ](../capture_m4_2_preparation.log) [M4-3準備ログ](../capture_m4_3_preparation.log) [M4-4準備ログ](../capture_m4_4_preparation.log) [座標の診断ログ](run12_verification/cast_bounds_probe.log)
+
+撮影準備はヘッドレスの構造検査。実描画の証跡は上の検証状況に記載した30枚。M4完走時に afb61a5 を作成し、証跡照合と撮影準備を終えて d572a70 に最終出力を収録した。
+
+| 段階 | 結果 | 出所 |
+|---|---|---|
+| input_validation_run | PASS（終了コード 0） | 既存チェックポイント |
+| data_sync_check | PASS（終了コード 0） | 既存チェックポイント |
+| content_ledger | PASS（終了コード 0） | 既存チェックポイント |
+| story_validation | PASS（終了コード 0） | 既存チェックポイント |
+| youth_validation | PASS（終了コード 0） | 既存チェックポイント |
+| expression_validation | PASS（終了コード 0） | 既存チェックポイント |
+| m3_data_validation | PASS（終了コード 0） | 既存チェックポイント |
+| m3_text_binding | PASS（終了コード 0） | 既存チェックポイント |
+| godot_import | PASS（終了コード 0） | 既存チェックポイント |
+| art_validation | PASS（終了コード 0） | 既存チェックポイント |
+| art_tests | PASS（終了コード 0） | 既存チェックポイント |
+| m1_tests | PASS（終了コード 0） | 既存チェックポイント |
+| ui_tests | PASS（終了コード 0） | 既存チェックポイント |
+| pc_tests | PASS（終了コード 0） | 既存チェックポイント |
+| m2_tests | PASS（終了コード 0） | 既存チェックポイント |
+| m3_tests | PASS（終了コード 0） | 既存チェックポイント |
+| youth_tests | PASS（終了コード 0） | 既存チェックポイント |
+| migration_tests | PASS（終了コード 0） | 既存チェックポイント |
+| youth_annual_swap | PASS（終了コード 0） | 既存チェックポイント |
+| rc2_capture_preparation | PASS（終了コード 0） | 既存チェックポイント |
+| m4_tests | PASS（終了コード 0） | 第2回再開で実行 |
+| m4_evidence | PASS（終了コード 0） | 第2回再開で実行 |
+| m4_capture_preparation | FAIL（終了コード 1） | 第2回再開で実行 |
+| m4_2_capture_preparation | FAIL（終了コード 1） | 第2回再開で実行 |
+| m4_3_capture_preparation | FAIL（終了コード 1） | 第2回再開で実行 |
+| m4_4_capture_preparation | FAIL（終了コード 1） | 第2回再開で実行 |
+| m3_capture_preparation | PASS（終了コード 0） | 第2回再開で実行 |
+| art_capture_preparation | PASS（終了コード 0） | 第2回再開で実行 |
+| rc_capture_preparation | PASS（終了コード 0） | 第2回再開で実行 |
 
 ## 残工程
 

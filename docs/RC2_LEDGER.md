@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 10 | 需要偵察＋設計 | Grok Build（スポット1回）→ Claude Code | reports/rc2/grok-recon.md、docs/DESIGN_V2.md、design/ui-mock.html | 完了・司令塔検収PASS（2026-11-18、コミット 879cb80） |
 | 11 | 縦切り試作（青木桜C05） | Codex（主実装） | 表情・新背景・デート・恋人イベント・新ADV/ホームUIの試作一式＋実描画証拠。ユーザーの見た目承認がゲート | 完了・司令塔検収済み（条件付き。下記の判断1・2参照）。ゲートは2026-11-19にユーザーが「全画面型で進行する恋愛ADV（ギャルゲー式）」を指示して確定 |
-| 12 | UI基盤の全画面リッチ化 | Codex | 全画面刷新、遷移、音基盤、ギャラリー、セーブ移行（schema 4）。ADV画面はギャルゲー式（全画面背景＋切り抜き立ち絵＋下部メッセージウィンドウ）に確定 | 21/29段階確定（21 PASS、0 FAIL）。m4_tests PASS。残り8段階と納品報告の確定待ち。 |
+| 12 | UI基盤の全画面リッチ化 | Codex | 全画面刷新、遷移、音基盤、ギャラリー、セーブ移行（schema 4）。ADV画面はギャルゲー式（全画面背景＋切り抜き立ち絵＋下部メッセージウィンドウ）に確定 | 実装完了。最終スイート25 PASS / 4 FAIL。納品報告確定。司令塔検収待ち。 |
 | 13〜16 | シナリオ量産 6名×4バッチ | Codex（yomiyasu推敲込み）。素材はMuse生成 | バッチごとの本文・到達証拠・推敲記録 | 未着手 |
 | 17 | 素材統合 | Codex | 表情ID・背景・CG・BGM/SEの全接続、素材台帳更新 | 未着手 |
 | 18 | 最終検収・RC2梱包 | Codex実装＋Muse検収 | 全48系統到達、3解像度実描画、FR/AC v2、Windows主成果物のハッシュつきzip | 未着手 |
@@ -58,3 +58,4 @@
 - 2026-11-19 Run 12 チェックバック4回目（cron `rc2-run12-checkback-4`、16:45 JST）: 進行中と判定（停滞ではない）。Codex再々開プロセス（PID 2143、ログ `reports/rc2/run12_codex_resume2.log` は16:44 JSTまで更新継続）、`run_checks.py --resume`（PID 2552）、Godot `m4_runner`（PID 2615、CPU約81%、CPU時間01:04:55まで増加継続）の生存を確認。`reports/checks_in_progress.json` は引き継ぎ20段階すべてPASS保持・`current_stage: m4_tests` のまま。再々開後の m4 年度経路は RT25 まで到達して route 証跡の書き直しを終え、その後の両校全国不出場の独立経路検査が C15〜C21 まで進み `reports/m4_independent_paths.json` は PASS 13件（最新 `m4_C21_both_absent_R.json` は16:41 JST）。`reports/checks.json` はまだ旧結果（Run 11最終形）、`reports/rc2/run12_delivery.md` の通し検査節はまだ16 PASS時点の途中結果で未確定。最後のコミットは `f149dd1`（13:07 JST）のまま。司令塔検収はスイート完走後に行う。次回チェックバックは `rc2-run12-checkback-5`（2026-11-19 17:45 JST、約60分後）を1回だけ再設定済み。
 
 - 2026-11-19 17:12 JST Run 12 再々開後のM4完走。21/29段階確定（21 PASS、0 FAIL）。検査項目40,250件PASS。通常年度42経路のうち30件は保存済みの最終章から再照合し、12件を現行ソースで通年実行。両校全国不出場の18経路も実行した。次の段階を開始する前に証跡をコミット。 [M4ログ](../reports/m4_tests.log)
+- 2026-11-19 17:20 JST Run 12 最終スイート完走。25 PASS / 4 FAIL。既存20段階を引き継いで残り9段階を実行。M4完走時に afb61a5、スイート完走時に d572a70 を作成。 [最終結果](../reports/checks.json) [納品報告](../reports/rc2/run12_delivery.md)
