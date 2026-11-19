@@ -255,3 +255,8 @@ C10_SPORT、C11_UNIFORM、C11_SPORT、C12_UNIFORMを `game/assets/v2/portraits/`
 ## RC2 立ち絵追加
 
 Codexが `game/assets/v2/portraits/` の C12_SPORT、C13_UNIFORM、C13_SPORT、C01_UNIFORM のPNGを生成・配置した。4枚の外観とPNGの整合性を確認した。ゲーム内表示と配布条件は未確認。
+
+
+## 2026-11-19 夕凪高校の立ち絵
+
+夕凪高校のC14・C15の制服・卓球ウェア立ち絵4点を指定先に配置した。全点のPNGデコードと目視確認を完了。ゲーム内表示は未検証。

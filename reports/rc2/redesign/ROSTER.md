@@ -85,3 +85,4 @@ BG_SHIOKAZE_GYM（昼・作り直し）、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM�
 - 2026-11-19 制作バッチ4（Codexレーン）完了: C08_SPORT、C09_UNIFORM、C09_SPORT、C10_UNIFORM を制作し目視QA合格。ロゴなし、ポーズの多様化も定着。
 - 2026-11-19 制作バッチ5（Codexレーン）完了: C10_SPORT、C11_UNIFORM、C11_SPORT、C12_UNIFORM を制作し目視QA合格。こはるの両手ラケット等、性格表現も良好。立ち絵 20/60。
 - 2026-11-19 制作バッチ6（Codexレーン）完了: C12_SPORT（左手ラケット正しく再現）、C13_UNIFORM、C13_SPORT、C01_UNIFORM（主人公、右手首サポーター＋左手ポケット再現）を制作し目視QA合格。立ち絵 24/60。
+- 2026-11-19 制作バッチ7（Codexレーン）完了: 夕凪の C14_UNIFORM、C14_SPORT、C15_UNIFORM、C15_SPORT（結衣の左手ラケット再現）を制作し目視QA合格。立ち絵 28/60。
