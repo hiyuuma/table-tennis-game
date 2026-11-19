@@ -52,6 +52,7 @@ var show_numbers := true
 var stop_ball := false
 var planning_training := false
 var planning_footer: PanelContainer
+var skill_cutin: PanelContainer
 var audio := preload("res://src/ui/audio_director.gd").new()
 var audio_unlocked := false
 var gallery_tab := "memories"
@@ -241,7 +242,9 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 			if not viewed.ok: notice = viewed.error
 		match cmd.kind:
 			"point": audio.effect("SE_POINT")
-			"skill": audio.effect("SE_SKILL_CUE")
+			"skill":
+				audio.effect("SE_SKILL_CUE")
+				show_skill_cutin.call_deferred(str(cmd.payload.get("owner_id", "")))
 			"learn_skill": audio.effect("SE_LEARN")
 			"next_day":
 				audio.effect("SE_DAY_ADVANCE")
@@ -339,6 +342,7 @@ func render() -> void:
 	render_serial += 1
 	var focused := get_viewport().gui_get_focus_owner()
 	var page_changed := rendered_page != page
+	if page != "match" and is_instance_valid(skill_cutin): skill_cutin.queue_free()
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
 	rendered_page = page
@@ -645,3 +649,41 @@ func commit_plan() -> void:
 			render()
 			return
 	send(session.command("resolve_day"))
+
+func show_skill_cutin(owner: String) -> void:
+	if page != "match" or not session.state.skills.has(owner): return
+	if is_instance_valid(skill_cutin): skill_cutin.queue_free()
+	skill_cutin = PanelContainer.new()
+	var cutin := skill_cutin
+	cutin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cutin.add_theme_stylebox_override("panel", UI.box(UI.NAVY_950, 8, true))
+	add_child(cutin)
+	cutin.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	cutin.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	cutin.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	cutin.offset_bottom = -76
+	var strip := UI.row(cutin)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var figure := TextureRect.new()
+	figure.texture = Art.cutout(owner, owner + "_FOCUSED")
+	if figure.texture == null: figure.texture = Art.expression(owner, owner + "_FOCUSED")
+	figure.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	figure.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	figure.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	figure.custom_minimum_size = Vector2(64, 92)
+	strip.add_child(figure)
+	var captions := UI.column(strip)
+	captions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	captions.custom_minimum_size.x = minf(size.x - 132, 324)
+	var name := UI.label(captions, master.display_name(owner), 18, UI.MINT_400)
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var technique := UI.label(captions, master.find("skills", session.state.skills[owner].skill_id).name_proposal, 24, Color.WHITE)
+	technique.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tween := cutin.create_tween()
+	if not reduced_motion:
+		cutin.modulate.a = 0.0
+		tween.tween_property(cutin, "modulate:a", 1.0, 0.2)
+		tween.tween_interval(0.8)
+		tween.tween_property(cutin, "modulate:a", 0.0, 0.2)
+	else: tween.tween_interval(0.8)
+	tween.tween_callback(cutin.queue_free)

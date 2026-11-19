@@ -4,7 +4,6 @@ const UI = preload("res://src/ui/ui_theme.gd")
 const Youth = preload("res://src/domain/youth_service.gd")
 const Sheet = preload("res://src/ui/outing_sheet.gd")
 const Portrait = preload("res://src/ui/story_portrait.gd")
-const Art = preload("res://src/ui/art_resources.gd")
 const Court = preload("res://src/ui/court_view.gd")
 
 static func build(app, body: VBoxContainer) -> void:
@@ -41,20 +40,31 @@ static func build(app, body: VBoxContainer) -> void:
 	if app.wide: scene.size_flags_stretch_ratio = 1.2
 	var court := Court.new()
 	court.custom_minimum_size.y = 260 if app.wide else 210
-	if s.focus_character_id == "":
+	var subject: String = s.focus_character_id
+	if subject == "":
+		var completed: Array = s.story.completed.keys()
+		completed.reverse()
+		for event_id in completed:
+			var latest: String = app.master.events[event_id].owner_id
+			if latest in app.master.annual.owners:
+				subject = latest
+				break
+	if subject == "":
 		scene.add_child(court)
 	else:
 		court.free()
 		var portrait := Portrait.new()
-		portrait.character_id = s.focus_character_id
+		portrait.character_id = subject
 		scene.add_child(portrait)
-		var relation: Dictionary = s.relationships[s.focus_character_id]
+		var relation: Dictionary = s.relationships[subject]
 		var identity := UI.row(scene)
 		var mark := Icon.new()
 		mark.kind = s.route_mode
 		identity.add_child(mark)
-		UI.label(identity, "%s　%s" % [app.master.display_name(s.focus_character_id), "恋愛" if s.route_mode == "romance" else "友情"], 18)
-		var school: Dictionary = app.master.find("schools", app.master.person(s.focus_character_id).school_id)
+		var title: String = app.master.display_name(subject)
+		if s.route_mode != "": title += "　恋愛" if s.route_mode == "romance" else "　友情"
+		UI.label(identity, title, 18)
+		var school: Dictionary = app.master.find("schools", app.master.person(subject).school_id)
 		UI.label(scene, school.get("name", ""), 16, UI.MUTED)
 		relationship_bar(scene, "絆", relation.bond, app.show_numbers)
 		relationship_bar(scene, "信頼", relation.trust, app.show_numbers)
@@ -62,6 +72,9 @@ static func build(app, body: VBoxContainer) -> void:
 		if not app.master.find("outing_profiles", s.focus_character_id).is_empty():
 			var remaining := Youth.remaining_counts(s, s.focus_character_id, app.master)
 			UI.label(scene, "おでかけ　今年あと%d回" % remaining.year, 16, UI.MUTED)
+		UI.button(scene, "人物の詳細", "HomePerson", func():
+			app.selected_member = subject
+			app.navigate("members"))
 	var schedule := UI.column(area) if app.size.x >= 1600 else scene
 	if not app.wide:
 		UI.button(schedule, "週の予定を表示" if app.calendar_month else "カレンダー", "ToggleCalendar", func():

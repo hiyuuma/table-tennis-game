@@ -8,6 +8,7 @@ static func title(app, body: VBoxContainer, entering: bool) -> void:
 	if entering and not app.reduced_motion:
 		app.story_background.modulate.a = 0.0
 		app.story_background.create_tween().tween_property(app.story_background, "modulate:a", 1.0, 1.2)
+		petals(app.story_background)
 	var spacer := Control.new()
 	spacer.custom_minimum_size.y = maxf(80, app.size.y * 0.29)
 	body.add_child(spacer)
@@ -53,6 +54,25 @@ static func title(app, body: VBoxContainer, entering: bool) -> void:
 				description += "　" + app.master.display_name(saved.state.focus_character_id)
 				description += "　恋愛" if saved.state.route_mode == "romance" else "　友情"
 		UI.label(summary, description, 18, Color.WHITE)
+
+	if entering and not app.reduced_motion:
+		var index := 0
+		for button in menu.get_children():
+			if not button is Button: continue
+			button.modulate.a = 0.0
+			button.create_tween().tween_property(button, "modulate:a", 1.0, 0.24).set_delay(index * 0.04)
+			index += 1
+
+static func petals(background: TextureRect) -> void:
+	for i in range(12):
+		var petal := Polygon2D.new()
+		petal.polygon = PackedVector2Array([Vector2(-5, 0), Vector2(-1, -4), Vector2(5, -3), Vector2(6, 0), Vector2(2, 4)])
+		petal.color = Color(1.0, 0.79, 0.84, 0.72)
+		petal.position = Vector2(background.size.x * (i + 0.3) / 12.0, -12.0)
+		background.add_child(petal)
+		var motion := petal.create_tween().set_loops().set_parallel()
+		motion.tween_property(petal, "position", petal.position + Vector2(72, background.size.y + 24.0), 10.0 + i * 0.4).set_delay(i * 0.34)
+		motion.tween_property(petal, "rotation", TAU * 2.0, 10.0 + i * 0.4).set_delay(i * 0.34)
 
 static func slots() -> Array[String]:
 	var result: Array[String] = ["quick", "auto0", "auto1", "auto2"]
