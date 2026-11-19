@@ -67,5 +67,22 @@ func go() -> void:
 	app.read_settings()
 	expect(is_equal_approx(app.bgm_volume, 0.35) and is_equal_approx(app.se_volume, 0.55) and app.muted and app.skip_unread, "settings survive reloading")
 	expect(AudioServer.is_bus_mute(AudioServer.get_bus_index("BGM")) and AudioServer.is_bus_mute(AudioServer.get_bus_index("SE")), "both audio channels receive mute")
+	app.session = app.Session.new(app.master)
+	app.reset_drafts()
+	app.navigate("home")
+	app.content.find_child("OpenPlanning", true, false).pressed.emit()
+	expect(app.page == "planning", "calendar opens combined plan")
+	var resolve: Button = app.find_child("ResolveCombined", true, false)
+	expect(resolve != null and not resolve.disabled, "fixed plan action is available")
+	app.action_draft[0] = "visit_C05"
+	resolve.pressed.emit()
+	expect(app.session.state.plan.actions == ["visit_C05"] and not app.session.state.plan.training.is_empty(), "combined plan submits independent inputs")
+	expect(app.page == "event" and app.session.state.day == 0, "combined action reaches the day scene")
+	var before_skip: int = app.session.state.revision
+	app.skip_story()
+	for i in 32:
+		if app.page != "event" or app.session.state.story.active.stage == "choices": break
+		app.tick_story()
+	expect(app.session.state.revision > before_skip and (app.page != "event" or app.session.state.story.active.stage == "choices"), "explicit all-skip runs up to the next choice or end")
 	print("RUN12 UI RESULT ", "PASS" if failures.is_empty() else "FAIL")
 	quit(0 if failures.is_empty() else 1)
