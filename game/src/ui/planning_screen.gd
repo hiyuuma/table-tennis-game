@@ -4,7 +4,7 @@ const Sheet = preload("res://src/ui/outing_sheet.gd")
 const Youth = preload("res://src/domain/youth_service.gd")
 const Training = preload("res://src/domain/training_resolver.gd")
 
-static func actions(app, body: VBoxContainer) -> void:
+static func actions(app, body: VBoxContainer, combined := false) -> void:
 	UI.label(body, "主人公の行動", 28)
 	UI.label(body, "チームの練習は、別の計画で進みます。")
 	var day: Dictionary = app.master.tables.calendar[int(app.session.state.day)]
@@ -31,9 +31,9 @@ static func actions(app, body: VBoxContainer) -> void:
 	night.item_selected.connect(func(item):
 		app.night_draft = night.get_item_metadata(item)
 		night_detail.text = app.master.option("night_actions", app.night_draft).description)
-	UI.button(body, "行動を確定", "ConfirmActions", func(): app.send(app.session.command("plan_actions", {"actions": app.action_draft, "night": app.night_draft}), "home"), true)
+	if not combined: UI.button(body, "行動を確定", "ConfirmActions", func(): app.send(app.session.command("plan_actions", {"actions": app.action_draft, "night": app.night_draft}), "home"), true)
 
-static func training(app, body: VBoxContainer) -> void:
+static func training(app, body: VBoxContainer, combined := false) -> void:
 	UI.label(body, "チームの練習", 28)
 	UI.label(body, "12人の主・補助メニューと負荷を決めます。疲労90以上の部員は自動で休養します。")
 	var choices: Array = []
@@ -94,7 +94,7 @@ static func training(app, body: VBoxContainer) -> void:
 				if selected == "": app.training_draft.focus.erase(id)
 				else: app.training_draft.focus[id] = selected)
 		UI.label(body, "重点は、そのメニューで伸びる能力の配分を変えます。", 16, UI.MUTED)
-	UI.button(body, "練習を確定", "ConfirmTraining", func(): app.send(app.session.command("plan_training", app.training_draft), "home"), true)
+	if not combined: UI.button(body, "練習を確定", "ConfirmTraining", func(): app.send(app.session.command("plan_training", app.training_draft), "home"), true)
 	UI.button(body, "この練習を7日分予約", "ReserveWeek", func(): app.send(app.session.command("reserve_week", app.training_draft), "home"))
 	var copy := UI.button(body, "前日の練習を複製", "CopyTraining", func():
 		app.send(app.session.command("copy_plan"), "training")
@@ -106,15 +106,20 @@ static func training(app, body: VBoxContainer) -> void:
 static func combined(app, body: VBoxContainer) -> void:
 	UI.label(body, "今日を計画する", 30)
 	var timeline: Container = UI.row(body) if app.wide else UI.column(body)
-	var action_column := UI.column(timeline)
-	actions(app, action_column)
-	var practice := UI.column(timeline)
+	var action_column := section(timeline)
+	actions(app, action_column, true)
+	var practice := section(timeline)
 	if app.wide or app.planning_training:
-		training(app, practice)
+		training(app, practice, true)
 	else:
 		UI.button(practice, "チームの練習を開く", "ExpandTraining", func():
 			app.planning_training = true
 			app.render())
-	var execute := UI.button(body, "今日の計画を実行", "ResolveCombined", func():
-		app.commit_plan(), true)
-	execute.disabled = app.session.state.phase != "planning"
+
+static func section(parent: Container) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	panel.add_theme_stylebox_override("panel", UI.box(UI.WHITE, 10, true))
+	parent.add_child(panel)
+	return UI.column(panel)

@@ -93,7 +93,8 @@ static func save_screen(app, body: VBoxContainer) -> void:
 	var save_button := UI.button(body, "この枠へ保存", "SaveSlotNow", func():
 		if existing.ok or existing.get("legacy", false): app.confirm("選んだ枠を上書きします。前の正常データは前世代として保持します。", store)
 		else: store.call(), true)
-	save_button.disabled = not (app.save_slot.begins_with("manual") or app.save_slot == "quick")
+	var from_title: bool = app.back_stack.back() == "title" if not app.back_stack.is_empty() else false
+	save_button.disabled = from_title or not (app.save_slot.begins_with("manual") or app.save_slot == "quick")
 	UI.button(body, "選んだ保存から復元", "LoadSlot", func(): app.load_slot())
 	UI.button(body, "この枠の前世代から復元", "LoadBackup", func(): app.load_slot(true))
 	UI.button(body, "保存JSONを書き出す", "ExportSave", func():

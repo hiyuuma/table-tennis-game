@@ -41,6 +41,7 @@ var dialogue: Label
 var dialogue_tween: Tween
 var revealed_line := ""
 var current_line := ""
+var dismissed_cg := ""
 var text_delay := 0.03
 var skip_unread := false
 var skipping := false
@@ -50,6 +51,7 @@ var muted := false
 var show_numbers := true
 var stop_ball := false
 var planning_training := false
+var planning_footer: PanelContainer
 var audio := preload("res://src/ui/audio_director.gd").new()
 var audio_unlocked := false
 var gallery_tab := "memories"
@@ -336,6 +338,7 @@ func render() -> void:
 	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
 	render_serial += 1
 	var focused := get_viewport().gui_get_focus_owner()
+	var page_changed := rendered_page != page
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
 	rendered_page = page
@@ -355,6 +358,9 @@ func render() -> void:
 	timer.stop()
 	wide = size.x >= 700
 	theme.default_font_size = 18 if large_text else 16
+	if is_instance_valid(planning_footer):
+		remove_child(planning_footer)
+		planning_footer.queue_free()
 	if is_instance_valid(scroll):
 		remove_child(scroll)
 		scroll.queue_free()
@@ -388,7 +394,7 @@ func render() -> void:
 	content = UI.column(margin)
 	content.add_theme_constant_override("separation", 16)
 	if page in ["title", "cg_view"]:
-		if page == "title": Front.title(self, content)
+		if page == "title": Front.title(self, content, page_changed)
 		else: Front.cg_view(self, content)
 		rendering = false
 		update_music()
@@ -419,7 +425,10 @@ func render() -> void:
 		"schools": AnnualScreen.schools(self, content)
 		"recollections", "gallery": Front.gallery(self, content)
 		"settings": Front.settings(self, content)
-		"planning": Planning.combined(self, content)
+		"planning":
+			Planning.combined(self, content)
+			scroll.offset_bottom = -76
+			build_planning_footer()
 		"deadlines": Deadlines.build(self, content)
 	rendering = false
 	update_music()
@@ -531,7 +540,7 @@ func present_story_line(label: Label, next: Button, key: String) -> void:
 
 func finish_story_line(next: Button) -> void:
 	dialogue.visible_characters = -1
-	next.text = "次へ  ▾"
+	next.text = "次へ  ▼"
 	revealed_line = current_line
 	if skipping or story_auto: story_timer.start(0.08 if skipping else 1.25)
 
@@ -542,6 +551,7 @@ func advance_story() -> void:
 		finish_story_line(content.find_child("AdvanceEvent", true, false))
 		return
 	revealed_line = ""
+	dismissed_cg = ""
 	audio.effect("SE_OK")
 	if page == "replay":
 		var memory: Dictionary = session.profile.memories[memory_key]
@@ -615,8 +625,18 @@ func save_settings() -> void:
 	var file := FileAccess.open("user://settings.json", FileAccess.WRITE)
 	if file: file.store_string(JSON.stringify(output))
 
+func build_planning_footer() -> void:
+	planning_footer = PanelContainer.new()
+	planning_footer.add_theme_stylebox_override("panel", UI.box(UI.NAVY_950, 0))
+	add_child(planning_footer)
+	planning_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	planning_footer.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var execute := UI.button(planning_footer, "今日の計画を実行", "ResolveCombined", commit_plan)
+	execute.disabled = session.state.phase != "planning"
+
 func commit_plan() -> void:
-	var previous := session.state.duplicate(true) as Dictionary
+	if session.state.phase != "planning": return
+	var previous: Dictionary = session.state
 	for item in [["plan_actions", {"actions": action_draft, "night": night_draft}], ["plan_training", training_draft]]:
 		var response: Dictionary = session.dispatch(session.command(item[0], item[1]))
 		if not response.ok:

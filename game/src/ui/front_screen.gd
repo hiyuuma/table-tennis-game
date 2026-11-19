@@ -3,8 +3,11 @@ const UI = preload("res://src/ui/ui_theme.gd")
 const Art = preload("res://src/ui/art_resources.gd")
 const Annual = preload("res://src/ui/annual_screen.gd")
 
-static func title(app, body: VBoxContainer) -> void:
+static func title(app, body: VBoxContainer, entering: bool) -> void:
 	app.show_story_background("BG_SHIOKAZE_GYM")
+	if entering and not app.reduced_motion:
+		app.story_background.modulate.a = 0.0
+		app.story_background.create_tween().tween_property(app.story_background, "modulate:a", 1.0, 1.2)
 	var spacer := Control.new()
 	spacer.custom_minimum_size.y = maxf(80, app.size.y * 0.29)
 	body.add_child(spacer)

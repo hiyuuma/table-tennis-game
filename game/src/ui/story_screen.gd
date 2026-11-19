@@ -26,18 +26,23 @@ static func build(app, body: VBoxContainer) -> void:
 		background = seen.get("background_id", background)
 	var cg_id: String = line.get("cg_id", "")
 	var was_shown := history.slice(0, -1).any(func(earlier): return earlier.get("cg_id", "") == cg_id)
-	var cg := Art.cg("" if was_shown or selecting else cg_id, event.event_id)
+	var cg_key := "%s:%s:%d" % [event.event_id, active.stage, index]
+	var cg := Art.cg("" if was_shown or selecting or app.dismissed_cg == cg_key else cg_id, event.event_id)
 	app.show_story_background(background, cg)
 
 	var stage := Control.new()
 	stage.name = "StoryStage"
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(stage)
+	var dismiss := func():
+		app.dismissed_cg = cg_key
+		app.render()
 	stage.gui_input.connect(func(input: InputEvent):
 		if input is InputEventMouseButton and input.button_index == MOUSE_BUTTON_LEFT and input.pressed:
 			if app.story_hidden:
 				app.story_hidden = false
 				app.render()
+			elif cg != null: dismiss.call()
 			elif not selecting:
 				app.advance_story())
 	var cast := {}
@@ -50,6 +55,10 @@ static func build(app, body: VBoxContainer) -> void:
 		cast[owner] = seen.get("expression_id", cast.get(owner, ""))
 	build_cast(app, stage, cast if cg == null else {}, line.speaker_id, event.event_id)
 
+	if cg != null and not app.story_hidden and not app.story_log:
+		var artwork := panel_at(stage, "StoryArtwork", Vector2(0, 1), Vector2(1, 1))
+		UI.button(artwork, "会話に戻る", "AdvanceEvent", dismiss)
+		return
 	if app.story_hidden:
 		var reveal := panel_at(stage, "StoryReveal", Vector2(1, 0), Vector2(1, 0))
 		UI.button(reveal, "表示", "ShowStoryUI", func(): app.story_hidden = false; app.render())
@@ -92,7 +101,7 @@ static func build(app, body: VBoxContainer) -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	if active.index == 0 and active.stage == "lines" and event.type not in ["ending", "date", "outing_scene", "lover", "buddy", "seasonal"]:
 		UI.button(footer, "明日に保留", "DeferEvent", func(): app.send(app.session.command("defer_event")))
-	var next := UI.button(footer, "次へ  ▾", "AdvanceEvent", func(): app.advance_story(), true)
+	var next := UI.button(footer, "次へ  ▼", "AdvanceEvent", func(): app.advance_story(), true)
 	next.size_flags_horizontal = Control.SIZE_SHRINK_END
 	next.custom_minimum_size.x = 100
 	if app.notice != "": UI.label(message, app.notice, 16, Color.WHITE)

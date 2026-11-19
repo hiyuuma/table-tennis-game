@@ -143,3 +143,9 @@ RC80状態の構造準備PASS。Xvfb待受ソケット制限とLinux撮影用Ima
 Godot 4.7.2.stable.official.ed1daf0bf、Web単一スレッド・Linux・Windowsの4.7.2.stableテンプレートの実体、Muse Browser 157.0.8103.81の版を確認した。実行ファイルとテンプレートのパス・サイズ・SHA-256は `reports/rc2/run11_environment.json`。Xvfbは待受ソケット作成不可。GodotはX11およびWaylandの表示に接続できず、ブラウザ用のローカル待受もEPERM。xcrun未配置。撮影の構造準備と実描画の結果は `reports/rc2/run11_visual_handoff.md` に記録した。
 
 復旧時にテンプレート配置済みのローカルユーザーデータを指定し、現行ゲームソースをWeb／Linuxへ再書き出しした。両出力のネイティブヘッドレス起動結果と成果物ハッシュは `reports/rc2/run11_builds.json`。Xvfb再試行の描画終了コードは1で、PNGは0枚。引継ぎ手順と現行構造準備19状態のパスを `reports/rc2/run11_visual_handoff.md` に記載した。
+
+### Run 12（2026-11-19）
+
+- Godot `/home/hatch/.local/bin/godot`、`4.7.2.stable.official.ed1daf0bf`。エクスポートテンプレート `~/.local/share/godot/export_templates/4.7.2.stable/` に Web 単一スレッド、Linux x86_64、Windows x86_64 の release テンプレートを確認。
+- 描画検証は Xvfb / X11、Compatibility、Mesa llvmpipe、Dummy オーディオ。1920×1080、1280×720、390×844 の Godot ビューポートを使用。
+- ブラウザ実行ファイルは Playwright 付属 Chrome for Testing `158.0.8127.18` を確認。Run 12 の PNG はネイティブ描画。

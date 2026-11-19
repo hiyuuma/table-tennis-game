@@ -119,7 +119,7 @@ def main():
         ('youth_tests',[ENGINE,'--headless','--path','game','--script','res://tests/youth_runner.gd']),
         ('migration_tests',[ENGINE,'--headless','--path','game','--script','res://tests/migration_runner.gd']),
         ('youth_annual_swap',[ENGINE,'--headless','--path','game','--script','res://tests/youth_runner.gd','--','--swap-only']),
-        ('rc2_capture_preparation',[sys.executable,'tools/capture_rc2_proto.py','--prepare-only']),
+        ('rc2_capture_preparation',[sys.executable,'tools/capture_rc2_proto.py','--prepare-only','--run12']),
         ('m4_tests',[ENGINE,'--headless','--path','game','--script','res://tests/m4_runner.gd']),
         ('m4_evidence',[sys.executable,'tools/validate_m4.py']),
         ('m4_capture_preparation',[sys.executable,'tools/capture_m4.py','--prepare-only']),
