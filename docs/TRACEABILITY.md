@@ -258,3 +258,7 @@ C02 の衣装差分の証拠は `game/assets/v2/portraits/C02_{CASUAL,YUKATA,JER
 ### C02 制服の全身表情差分（2026-11-19）
 
 立ち絵素材の追加分は `game/assets/v2/portraits/expr_full/C02_{SMILE,SAD,TEARS,ANGRY,SURPRISED}.png` の5点。全身構図と表情を目視し、PNG形式と寸法を確認した。ゲーム内の受入判定を裏付ける証拠は未取得。
+
+### C02 夏・秋の私服差分（2026-11-19）
+
+確認対象は `game/assets/v2/portraits/C02_CASUAL_{SUM2,SUM3,AUT1}.png`。3点とも全身構図と指定衣装を目視し、PNGの寸法とデコードを確認した。ゲーム内の受入確認は未実施。
