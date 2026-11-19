@@ -1,0 +1,57 @@
+*** 'tools/run_checks.py' not found from sys.path
+input_validation_run PASS (preserved completed evidence)
+data_sync_check PASS (preserved completed evidence)
+content_ledger PASS (preserved completed evidence)
+story_validation PASS (preserved completed evidence)
+youth_validation PASS (preserved completed evidence)
+expression_validation PASS (preserved completed evidence)
+m3_data_validation PASS (preserved completed evidence)
+m3_text_binding PASS (preserved completed evidence)
+godot_import PASS (preserved completed evidence)
+art_validation PASS (preserved completed evidence)
+art_tests PASS (preserved completed evidence)
+m1_tests PASS (preserved completed evidence)
+ui_tests PASS (preserved completed evidence)
+pc_tests PASS (preserved completed evidence)
+m2_tests PASS (preserved completed evidence)
+m3_tests PASS (preserved completed evidence)
+youth_tests PASS (preserved completed evidence)
+migration_tests PASS (preserved completed evidence)
+youth_annual_swap PASS (preserved completed evidence)
+rc2_capture_preparation PASS (preserved completed evidence)
+Breakpoint 1 at /home/hatch/workspace/table-tennis-game/tools/run_checks.py:198
+input_validation_run PASS (preserved completed evidence)
+data_sync_check PASS (preserved completed evidence)
+content_ledger PASS (preserved completed evidence)
+story_validation PASS (preserved completed evidence)
+youth_validation PASS (preserved completed evidence)
+expression_validation PASS (preserved completed evidence)
+m3_data_validation PASS (preserved completed evidence)
+m3_text_binding PASS (preserved completed evidence)
+godot_import PASS (preserved completed evidence)
+art_validation PASS (preserved completed evidence)
+art_tests PASS (preserved completed evidence)
+m1_tests PASS (preserved completed evidence)
+ui_tests PASS (preserved completed evidence)
+pc_tests PASS (preserved completed evidence)
+m2_tests PASS (preserved completed evidence)
+m3_tests PASS (preserved completed evidence)
+youth_tests PASS (preserved completed evidence)
+migration_tests PASS (preserved completed evidence)
+youth_annual_swap PASS (preserved completed evidence)
+rc2_capture_preparation PASS (preserved completed evidence)
+m4_tests PASS exit=0
+> /home/hatch/workspace/table-tennis-game/tools/run_checks.py(198)main()
+-> persist(results,name)
+(Pdb) m4_evidence PASS exit=0
+m4_capture_preparation FAIL exit=1
+m4_2_capture_preparation FAIL exit=1
+m4_3_capture_preparation FAIL exit=1
+m4_4_capture_preparation FAIL exit=1
+m3_capture_preparation PASS exit=0
+art_capture_preparation PASS exit=0
+rc_capture_preparation PASS exit=0
+The program exited via sys.exit(). Exit status: 1
+> /home/hatch/workspace/table-tennis-game/tools/run_checks.py(2)<module>()
+-> """Run reproducible M0 through M4 checks, preserving output and exact return codes."""
+(Pdb) 
