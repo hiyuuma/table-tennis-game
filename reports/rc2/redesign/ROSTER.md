@@ -84,3 +84,4 @@ BG_SHIOKAZE_GYM（昼・作り直し）、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM�
 - 2026-11-19 制作バッチ3（Codexレーン）完了: C03_SPORT、C04_SPORT、C07_SPORT、C08_UNIFORM を制作し目視QA合格。ロゴ混入なし。C08は初回が参照元の桜の三つ編みを引き継いだため Codex 自身の検知で再生成され解消。C07のシュシュが桜と同色なのは本人の両衣装で一貫しており許容。
 - 2026-11-19 制作バッチ4（Codexレーン）完了: C08_SPORT、C09_UNIFORM、C09_SPORT、C10_UNIFORM を制作し目視QA合格。ロゴなし、ポーズの多様化も定着。
 - 2026-11-19 制作バッチ5（Codexレーン）完了: C10_SPORT、C11_UNIFORM、C11_SPORT、C12_UNIFORM を制作し目視QA合格。こはるの両手ラケット等、性格表現も良好。立ち絵 20/60。
+- 2026-11-19 制作バッチ6（Codexレーン）完了: C12_SPORT（左手ラケット正しく再現）、C13_UNIFORM、C13_SPORT、C01_UNIFORM（主人公、右手首サポーター＋左手ポケット再現）を制作し目視QA合格。立ち絵 24/60。

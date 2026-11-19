@@ -251,3 +251,7 @@ C03・C04・C07の競技服とC08の制服の立ち絵を指定先に配置し�
 ## RC2 C10競技服・C11制服と競技服・C12制服（2026-11-19）
 
 C10_SPORT、C11_UNIFORM、C11_SPORT、C12_UNIFORMを `game/assets/v2/portraits/` に配置した。ゲーム内表示は未検証。
+
+## RC2 立ち絵追加
+
+Codexが `game/assets/v2/portraits/` の C12_SPORT、C13_UNIFORM、C13_SPORT、C01_UNIFORM のPNGを生成・配置した。4枚の外観とPNGの整合性を確認した。ゲーム内表示と配布条件は未確認。
