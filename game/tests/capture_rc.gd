@@ -28,10 +28,10 @@ func capture(label: String, page: String, session, origin: String) -> void:
 			app.navigate(page)
 			await settle()
 			var scrolls := [0]
-			var bottom := int(app.scroll.get_v_scroll_bar().max_value - app.scroll.get_v_scroll_bar().page)
+			var bottom := int(app.scroll.get_v_scroll_bar().max_value - app.scroll.get_v_scroll_bar().page) if is_instance_valid(app.scroll) else 0
 			if bottom > 4: scrolls.append(bottom)
 			for position in scrolls:
-				app.scroll.scroll_vertical = position
+				if is_instance_valid(app.scroll): app.scroll.scroll_vertical = position
 				await settle()
 				var overflow: Array = []
 				var small: Array = []

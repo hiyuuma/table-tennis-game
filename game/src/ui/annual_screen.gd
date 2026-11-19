@@ -137,32 +137,19 @@ static func recollections(app, body: VBoxContainer) -> void:
 	if profile.memories.is_empty():
 		UI.label(body,"会話を読み終えると回想に登録されます。")
 	else:
-		var area: Container = UI.row(body) if app.wide else UI.column(body)
-		var list := UI.column(area)
-		var reading := UI.column(area)
+		var list := GridContainer.new()
+		list.columns = 3 if app.wide else 2
+		body.add_child(list)
 		for key in profile.memories:
 			var memory: Dictionary = profile.memories[key]
 			var title: String = app.master.events[memory.event_id].title
-			if memory.get("context",{}).get("T") != null: title += " · " + str(memory.context.T) + " / " + str(memory.context.P)
+			if memory.context.get("T") != null: title += " · " + str(memory.context.T) + " / " + str(memory.context.P)
 			for choice in app.master.events[memory.event_id].choices:
 				if choice.choice_id == memory.choice_id: title += " · " + choice.label
-			UI.button(list,title,"Memory_" + key.substr(0,12),func():
+			UI.button(list, title, "Memory_" + key.substr(0,12), func():
 				app.memory_key = key
 				app.memory_index = 0
-				app.render())
-		if profile.memories.has(app.memory_key):
-			var memory: Dictionary = profile.memories[app.memory_key]
-			var lines: Array = memory.lines + memory.response_lines
-			var line: Dictionary = lines[app.memory_index]
-			UI.label(reading,app.master.events[memory.event_id].title,22)
-			if line.speaker_id != "NARRATOR": UI.label(reading,app.master.display_name(line.speaker_id),20)
-			UI.label(reading,line.text,18)
-			if app.memory_index > 0: UI.button(reading,"前へ","MemoryPrevious",func():
-				app.memory_index -= 1
-				app.render())
-			if app.memory_index + 1 < lines.size(): UI.button(reading,"次へ","MemoryNext",func():
-				app.memory_index += 1
-				app.render())
+				app.navigate("replay"))
 	UI.label(body,"奥義の閲覧記録",22)
 	for owner in profile.skills: UI.label(body,app.master.display_name(owner) + " · " + app.master.find("skills",profile.skills[owner]).name_proposal,16)
 	UI.button(body,"周回プロフィールを書き出す","ExportProfile",func(): app.export_profile())

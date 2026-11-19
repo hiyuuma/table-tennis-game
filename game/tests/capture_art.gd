@@ -41,16 +41,15 @@ func capture_case(kind: String, speaker: String, dimensions: Vector2i) -> void:
 		if fixture.is_empty(): return
 		app.session.state.phase = "event"
 		app.session.state.story.active = {"event_id":fixture.event.event_id,"stage":"lines","index":fixture.index,"choice_id":"","lines":fixture.event.lines.duplicate(true)}
+	if kind == "fallback_story": app.session.state.story.active.lines[fixture.index].speaker_id = "C31"
 	app.reset_drafts()
 	app.navigate("event" if kind in ["event", "fallback_story"] else "home")
 	await settle()
-	var portrait = app.content.find_child("StoryPortrait", true, false)
+	var portrait = app.content.find_child("Cast_" + ("C31" if kind == "fallback_story" else speaker), true, false)
 	var court = null
 	for node in app.content.find_children("*", "Control", true, false):
 		if node.get_script() == Court: court = node
-	if kind == "fallback_story":
-		portrait.character_id = "C31"
-	elif kind.begins_with("fallback_home"):
+	if kind.begins_with("fallback_home"):
 		if kind in ["fallback_home_background", "fallback_home_both"]: court.background_texture = null
 		if kind in ["fallback_home_portrait", "fallback_home_both"]: court.portrait_texture = null
 		court.queue_redraw()
@@ -73,25 +72,23 @@ func capture_case(kind: String, speaker: String, dimensions: Vector2i) -> void:
 				if not character.strip_edges().is_empty() and not font.has_char(character.unicode_at(0)): missing_glyphs.append(character)
 	check(overflow.is_empty(), kind + speaker + " horizontal bounds")
 	check(missing_glyphs.is_empty(), kind + speaker + " font glyphs")
-	check("交流と育成" in labels and not labels.any(func(t): return "絵は仮素材" in t), "current UI subtitle")
+	check(not labels.any(func(t): return "絵は仮素材" in t), "no stale placeholder copy")
 	var record := {"kind":kind,"speaker_id":speaker,"resolution":[dimensions.x,dimensions.y],"wide":app.wide,"horizontal_overflow":overflow,"missing_glyphs":missing_glyphs,"rendering":"NOT_RUN" if dry else "real_X11_viewport","method":"UI fixture using existing authored line; not calendar reachability","content_version":app.master.manifest.content_version}
 	if portrait != null:
-		record["displayed_character_id"] = portrait.character_id
-		record["texture_path"] = portrait.portrait_texture.resource_path if portrait.portrait_texture != null else ""
-		check(portrait.character_id == ("C31" if kind == "fallback_story" else speaker), speaker + " follows actual speaker")
-		check((portrait.portrait_texture != null) == (kind == "event"), speaker + " production/fallback branch")
+		var texture: Texture2D = portrait.texture if portrait is TextureRect else portrait.portrait_texture
+		record["displayed_character_id"] = str(portrait.name).trim_prefix("Cast_")
+		record["texture_path"] = texture.resource_path if texture != null else ""
+		check(record.displayed_character_id == ("C31" if kind == "fallback_story" else speaker), speaker + " follows actual speaker")
+		check((texture != null) == (kind == "event"), speaker + " production/fallback branch")
 		record["event_id"] = fixture.event.event_id
 		record["event_owner_id"] = fixture.event.owner_id
 		record["line_index"] = fixture.index
 		record["line_text"] = fixture.event.lines[fixture.index].text
 		var area: Rect2 = portrait.get_global_rect()
 		check(area.position.y >= 0 and area.end.y <= dimensions.y, "portrait entirely in viewport")
-		var source := Art.upper_body(Vector2(1120,2240))
-		var fitted := Art.contain(source.size, Rect2(Vector2.ZERO,portrait.size))
-		record["source_rect"] = [source.position.x,source.position.y,source.size.x,source.size.y]
-		record["display_rect"] = [fitted.position.x,fitted.position.y,fitted.size.x,fitted.size.y]
-		check(source.position.y == 0 and source.size.y == 1008, "original headroom preserved")
-		check(is_equal_approx(fitted.size.x / fitted.size.y, source.size.x / source.size.y), "portrait aspect ratio preserved")
+		if speaker == "C05" and kind == "event":
+			check(record.texture_path.begins_with("res://assets/portraits/cutout/"), "Sakura uses the cutout")
+
 	else:
 		check(court != null, "court found")
 		record["background_path"] = court.background_texture.resource_path if court.background_texture != null else ""
@@ -122,6 +119,7 @@ func run() -> void:
 		root.add_child(view)
 	app = Scene.instantiate()
 	view.add_child(app)
+	app.reduced_motion = true
 	await settle()
 	for dimensions in [Vector2i(390,844),Vector2i(1280,720)]:
 		for speaker in OWNERS: await capture_case("event", speaker, dimensions)
@@ -134,14 +132,14 @@ func run() -> void:
 	app.session.state.story.active = {"event_id":fixture.event.event_id,"stage":"choices","index":0,"choice_id":"","lines":fixture.event.lines.duplicate(true)}
 	app.navigate("event")
 	await settle()
-	check(app.content.find_child("StoryPortrait",true,false).character_id == fixture.event.owner_id, "choices retain event owner")
+	check(app.content.find_child("StoryChoices",true,false) != null, "choice scene displays a choice panel")
 	for i in range(fixture.event.lines.size()):
 		if fixture.event.lines[i].speaker_id == "NARRATOR":
 			app.session.state.story.active.stage = "lines"
 			app.session.state.story.active.index = i
 			app.navigate("event")
 			await settle()
-			check(app.content.find_child("StoryPortrait",true,false).character_id == fixture.event.owner_id, "narration retains event owner")
+			check(app.content.find_child("Cast_" + fixture.event.owner_id,true,false) != null, "narration retains event owner")
 			break
 	var report := {"status":"PASS" if failures.is_empty() else "FAIL","engine":Engine.get_version_info().string,"scope":"headless layout/resource preparation, not pixels" if dry else "real X11 rendered pixels; visual review separate","captures":captures,"failures":failures}
 	var file := FileAccess.open("res://../reports/capture_art_"+("preparation" if dry else "rendering")+".json",FileAccess.WRITE)

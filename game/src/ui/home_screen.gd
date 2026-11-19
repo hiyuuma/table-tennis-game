@@ -4,6 +4,7 @@ const UI = preload("res://src/ui/ui_theme.gd")
 const Youth = preload("res://src/domain/youth_service.gd")
 const Sheet = preload("res://src/ui/outing_sheet.gd")
 const Portrait = preload("res://src/ui/story_portrait.gd")
+const Art = preload("res://src/ui/art_resources.gd")
 const Court = preload("res://src/ui/court_view.gd")
 
 static func build(app, body: VBoxContainer) -> void:
@@ -25,11 +26,6 @@ static func build(app, body: VBoxContainer) -> void:
 	var day: Dictionary = app.master.tables.calendar[int(s.day)]
 	var weekdays := ["月", "火", "水", "木", "金", "土", "日"]
 	UI.label(body, "%d月%d日（%s）" % [day.month, day.day, weekdays[int(day.weekday)]], 28)
-	var dates: Array[String] = []
-	for index in range(int(s.day) - int(day.weekday), int(s.day) - int(day.weekday) + 7):
-		if index not in range(365): continue
-		var cell: Dictionary = app.master.tables.calendar[index]
-		dates.append("[%d]" % int(cell.day) if index == int(s.day) else str(int(cell.day)))
 	for entry in app.master.tables.youth_calendar:
 		if entry.start <= day.id and day.id <= entry.end:
 			if entry.kind != "seasonal" or entry.start == day.id:
@@ -60,13 +56,18 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.label(identity, "%s　%s" % [app.master.display_name(s.focus_character_id), "恋愛" if s.route_mode == "romance" else "友情"], 18)
 		var school: Dictionary = app.master.find("schools", app.master.person(s.focus_character_id).school_id)
 		UI.label(scene, school.get("name", ""), 16, UI.MUTED)
-		relationship_bar(scene, "絆", relation.bond)
-		relationship_bar(scene, "信頼", relation.trust)
-		if s.route_mode == "romance": relationship_bar(scene, "好意", relation.affection)
+		relationship_bar(scene, "絆", relation.bond, app.show_numbers)
+		relationship_bar(scene, "信頼", relation.trust, app.show_numbers)
+		if s.route_mode == "romance": relationship_bar(scene, "好意", relation.affection, app.show_numbers)
 		if not app.master.find("outing_profiles", s.focus_character_id).is_empty():
 			var remaining := Youth.remaining_counts(s, s.focus_character_id, app.master)
 			UI.label(scene, "おでかけ　今年あと%d回" % remaining.year, 16, UI.MUTED)
-	UI.label(scene, "　".join(dates), 16, UI.MUTED)
+	var schedule := UI.column(area) if app.size.x >= 1600 else scene
+	if not app.wide:
+		UI.button(schedule, "週の予定を表示" if app.calendar_month else "カレンダー", "ToggleCalendar", func():
+			app.calendar_month = not app.calendar_month
+			app.render())
+	calendar(app, schedule, day, app.wide or app.calendar_month)
 	if s.day == 0:
 		UI.label(scene, "高瀬一毅、高校2年。今日から学生コーチとして、顧問の篠宮先生と12人の練習を支える。")
 	else:
@@ -78,6 +79,7 @@ static func build(app, body: VBoxContainer) -> void:
 		UI.label(plan, "今日の行動と練習は実行済みです。")
 		UI.button(plan, "会話へ戻る" if destination == "event" else ("試合へ戻る" if destination == "match" else "今日の記録へ"), "ContinueDay", func(): app.navigate(destination), true)
 	else:
+		UI.button(plan, "今日を計画する", "OpenPlanning", func(): app.navigate("planning"), true)
 		UI.button(plan, "主人公の行動", "OpenActions", func(): app.navigate("actions"))
 		var action_names: Array = []
 		for id in s.plan.actions: action_names.append(Sheet.label_for(id, app.master))
@@ -98,11 +100,13 @@ static func build(app, body: VBoxContainer) -> void:
 
 	UI.button(links, "大会の登録とオーダー", "OpenTournament", func(): app.navigate("tournament"))
 	UI.button(links, "学校と進路", "OpenSchools", func(): app.navigate("schools"))
-	UI.button(links, "回想と周回プロフィール", "OpenRecollections", func(): app.navigate("recollections"))
+	UI.button(links, "ギャラリー", "OpenRecollections", func(): app.navigate("gallery"))
+	UI.button(links, "設定", "OpenSettings", func(): app.navigate("settings"))
+	UI.button(links, "タイトル", "OpenTitle", func(): app.navigate("title"))
 
-static func relationship_bar(parent: VBoxContainer, title: String, value: float) -> void:
+static func relationship_bar(parent: VBoxContainer, title: String, value: float, numbers: bool) -> void:
 	var row := UI.row(parent)
-	var label := UI.label(row, "%s %d" % [title, value], 16, UI.MUTED)
+	var label := UI.label(row, "%s %d" % [title, value] if numbers else title, 16, UI.MUTED)
 	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	label.custom_minimum_size.x = 80
 	var bar := ProgressBar.new()
@@ -114,3 +118,41 @@ static func relationship_bar(parent: VBoxContainer, title: String, value: float)
 	bar.add_theme_stylebox_override("background", UI.box(UI.SOFT, 4))
 	bar.add_theme_stylebox_override("fill", UI.box(UI.MINT_400, 4))
 	row.add_child(bar)
+
+static func calendar(app, target: VBoxContainer, day: Dictionary, month: bool) -> void:
+	var dates: Array = app.master.tables.calendar
+	var grid := GridContainer.new()
+	grid.columns = 7
+	grid.add_theme_constant_override("h_separation", 2)
+	grid.add_theme_constant_override("v_separation", 2)
+	target.add_child(grid)
+	for weekday in ["月", "火", "水", "木", "金", "土", "日"]:
+		var heading := UI.label(grid, weekday, 16, UI.MUTED)
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var today: int = app.session.state.day
+	var start: int = today - int(day.day) + 1 if month else today - int(day.weekday)
+	var stop: int = start + 7
+	if month:
+		stop = start
+		while stop < dates.size() and dates[stop].month == day.month: stop += 1
+		start -= int(dates[start].weekday)
+	for index in range(start, stop):
+		if index < 0 or index >= dates.size() or (month and dates[index].month != day.month):
+			grid.add_child(Control.new())
+			continue
+		var date: Dictionary = dates[index]
+		var events: Array = app.master.tables.youth_calendar.filter(func(entry): return entry.start == date.id)
+		var text := "%d" % date.day
+		if not events.is_empty(): text += "*"
+		var cell := UI.button(grid, text, "Day_%d" % index, func():
+			var details: Array[String] = []
+			for entry in events: details.append(entry.label)
+			if details.is_empty(): details.append("登録された行事はありません。")
+			app.confirm("%d月%d日\n%s" % [date.month, date.day, "\n".join(details)], func(): pass), index == today)
+		for style in ["normal", "hover", "pressed", "disabled"]:
+			var color: Color = UI.TEAL if index == today else (UI.SOFT if date.weekday >= 5 else UI.WHITE)
+			var box := UI.box(color, 5, true)
+			box.content_margin_left = 3
+			box.content_margin_right = 3
+			cell.add_theme_stylebox_override(style, box)
+		cell.custom_minimum_size = Vector2(44, 44)

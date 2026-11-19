@@ -8,6 +8,7 @@ const Home = preload("res://src/ui/home_screen.gd")
 const Planning = preload("res://src/ui/planning_screen.gd")
 const MatchScreen = preload("res://src/ui/match_screen.gd")
 const Records = preload("res://src/ui/records_screen.gd")
+const Front = preload("res://src/ui/front_screen.gd")
 const StoryScreen = preload("res://src/ui/story_screen.gd")
 const RouteScreen = preload("res://src/ui/route_screen.gd")
 const AnnualScreen = preload("res://src/ui/annual_screen.gd")
@@ -24,7 +25,7 @@ var memory_index := 0
 var master = Master.new()
 var session
 var saves
-var page := "home"
+var page := "title"
 var notice := ""
 const Youth = preload("res://src/domain/youth_service.gd")
 const Art = preload("res://src/ui/art_resources.gd")
@@ -32,8 +33,30 @@ var action_draft: Array = []
 var outing_index := -1
 var story_hidden := false
 var story_event_id := ""
-var story_expression := ""
-var story_texture: Texture2D
+var story_cast := {}
+var story_auto := false
+var story_log := false
+var story_timer := Timer.new()
+var dialogue: Label
+var dialogue_tween: Tween
+var revealed_line := ""
+var current_line := ""
+var text_delay := 0.03
+var skip_unread := false
+var skipping := false
+var bgm_volume := 0.8
+var se_volume := 0.8
+var muted := false
+var show_numbers := true
+var stop_ball := false
+var planning_training := false
+var audio := preload("res://src/ui/audio_director.gd").new()
+var audio_unlocked := false
+var gallery_tab := "memories"
+var gallery_image := ""
+var gallery_cgs := {}
+var gallery_hidden := false
+var calendar_month := false
 var story_background: TextureRect
 var background_tween: Tween
 var night_draft := "journal"
@@ -77,6 +100,13 @@ func _ready() -> void:
 	qa_enabled = "--ui-test" in OS.get_cmdline_user_args()
 	if OS.has_feature("web"):
 		qa_enabled = JavaScriptBridge.eval("new URLSearchParams(location.search).has('qa')") == true
+	add_child(story_timer)
+	story_timer.one_shot = true
+	story_timer.timeout.connect(tick_story)
+	add_child(audio)
+	read_settings()
+	audio_unlocked = not OS.has_feature("web")
+	if qa_enabled: page = "home"
 	reset_drafts()
 	render()
 
@@ -93,6 +123,9 @@ func reset_drafts() -> void:
 	training_draft = session.state.plan.training.duplicate(true) if not session.state.plan.training.is_empty() else State.training_plan()
 
 func navigate(destination: String) -> void:
+	story_auto = false
+	skipping = false
+	story_log = false
 	auto_play = false
 	timer.stop()
 	if destination != page: back_stack.append(page)
@@ -101,6 +134,15 @@ func navigate(destination: String) -> void:
 	render()
 
 func go_back() -> void:
+	if is_story() and (story_log or story_hidden):
+		story_log = false
+		story_hidden = false
+		render()
+		return
+	if page == "title": return
+	if page == "cg_view": gallery_hidden = false
+	story_auto = false
+	skipping = false
 	if choosing_cheer:
 		choosing_cheer = false
 		render()
@@ -112,6 +154,17 @@ func go_back() -> void:
 	render()
 
 func _input(event: InputEvent) -> void:
+	if event.is_pressed() and not audio_unlocked:
+		audio_unlocked = true
+		update_music()
+	if event is InputEventKey and event.pressed and not event.echo and is_story():
+		if event.keycode == KEY_H or event.keycode == KEY_L:
+			get_viewport().set_input_as_handled()
+			if event.keycode == KEY_L: toggle_story_log()
+			else:
+				story_hidden = not story_hidden
+				render()
+			return
 	if event is InputEventMouseButton or event is InputEventScreenTouch:
 		keyboard_mode = false
 	if not event is InputEventKey: return
@@ -121,11 +174,6 @@ func _input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() == null: return
 	var focused := get_viewport().gui_get_focus_owner()
 	if not is_instance_valid(content) or not content.is_ancestor_of(focused): return
-	if event.keycode == KEY_H and page == "event" and event.pressed and not event.echo:
-		story_hidden = not story_hidden
-		get_viewport().set_input_as_handled()
-		render()
-		return
 	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and focused is Button and not focused is OptionButton:
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo and not focused.disabled:
@@ -135,16 +183,23 @@ func _input(event: InputEvent) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey: return
 	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
-	if event.keycode == KEY_H and page == "event" and event.pressed and not event.echo:
-		story_hidden = not story_hidden
+	if page == "cg_view" and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_H:
+				gallery_hidden = not gallery_hidden
+				render()
+			KEY_LEFT, KEY_RIGHT: Front.move_cg(self, -1 if event.keycode == KEY_LEFT else 1)
+			KEY_ESCAPE: go_back()
 		get_viewport().set_input_as_handled()
-		render()
 		return
-	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and page == "event":
+	if event.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and is_story():
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo:
 			var next := content.find_child("AdvanceEvent", true, false)
 			if next != null: next.pressed.emit()
+			elif story_hidden:
+				story_hidden = false
+				render()
 	elif event.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		if event.pressed and not event.echo: go_back()
@@ -156,11 +211,12 @@ func restore_focus(id: String, vertical: int, serial: int) -> void:
 	if id != "":
 		var target := content.find_child(id, true, false)
 		if target is BaseButton and not target.disabled: target.grab_focus()
-		elif keyboard_mode and page == "event":
+		elif keyboard_mode and is_story():
 			for button in content.find_children("Choice_*", "Button", true, false):
 				if not button.disabled:
 					button.grab_focus()
 					break
+	if not is_instance_valid(scroll): return
 	scroll.scroll_vertical = vertical
 	if keyboard_mode and get_viewport().gui_get_focus_owner() != null and scroll.is_ancestor_of(get_viewport().gui_get_focus_owner()):
 		scroll.ensure_control_visible(get_viewport().gui_get_focus_owner())
@@ -181,7 +237,13 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 		if cmd.kind in ["advance_event", "choose_event", "skip_read", "resolve_day", "learn_skill"]:
 			var viewed: Dictionary = profile_repo.save(session.profile)
 			if not viewed.ok: notice = viewed.error
-		if cmd.kind == "next_day": reset_drafts()
+		match cmd.kind:
+			"point": audio.effect("SE_POINT")
+			"skill": audio.effect("SE_SKILL_CUE")
+			"learn_skill": audio.effect("SE_LEARN")
+			"next_day":
+				audio.effect("SE_DAY_ADVANCE")
+				reset_drafts()
 		if destination != "": page = destination
 		if session.state.phase in ["daily_result", "match_result"]: page = "result"
 		if session.state.phase in ["match_ready", "match"]: page = "match"
@@ -271,16 +333,23 @@ func _on_resize() -> void:
 func render() -> void:
 	if rendering or session == null: return
 	rendering = true
+	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
 	render_serial += 1
 	var focused := get_viewport().gui_get_focus_owner()
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
 	rendered_page = page
-	if page != "event":
+	if not is_story():
+		story_auto = false
+		skipping = false
 		story_hidden = false
-		story_texture = null
+		story_cast = {}
+		story_log = false
+		current_line = ""
+		revealed_line = ""
+		story_timer.stop()
 		story_event_id = ""
-		if is_instance_valid(story_background):
+		if page not in ["title", "cg_view"] and is_instance_valid(story_background):
 			story_background.queue_free()
 			story_background = null
 	timer.stop()
@@ -289,6 +358,21 @@ func render() -> void:
 	if is_instance_valid(scroll):
 		remove_child(scroll)
 		scroll.queue_free()
+	if is_instance_valid(content) and content.get_parent() == self:
+		remove_child(content)
+		content.queue_free()
+	scroll = null
+	if is_story():
+		story_timer.stop()
+		content = VBoxContainer.new()
+		add_child(content)
+		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		StoryScreen.build(self, content)
+		rendering = false
+		restore_focus.call_deferred(focus_id, 0, render_serial)
+		update_music()
+		if qa_enabled: publish_qa.call_deferred()
+		return
 	scroll = ScrollContainer.new()
 	scroll.name = "PageScroll"
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -303,6 +387,12 @@ func render() -> void:
 	scroll.add_child(margin)
 	content = UI.column(margin)
 	content.add_theme_constant_override("separation", 16)
+	if page in ["title", "cg_view"]:
+		if page == "title": Front.title(self, content)
+		else: Front.cg_view(self, content)
+		rendering = false
+		update_music()
+		return
 	var header := UI.row(content)
 	UI.label(header, "卓球部育成ゲーム", 18 if wide else 16)
 	if page != "home":
@@ -314,9 +404,6 @@ func render() -> void:
 	save_button.custom_minimum_size.x = 64
 	UI.label(content, "交流と育成", 16, UI.MUTED)
 	if notice != "": UI.label(content, notice, 16, UI.WARM)
-	if page == "event" and story_hidden:
-		header.hide()
-		for child in content.get_children(): child.hide()
 	if page in ["home", "result"]: Deadlines.banner(self, content)
 	match page:
 		"home": Home.build(self, content)
@@ -326,14 +413,16 @@ func render() -> void:
 		"result": Records.result(self, content)
 		"members": Records.members(self, content)
 		"save": Records.save_screen(self, content)
-		"event": StoryScreen.build(self, content)
 		"routes": RouteScreen.build(self, content)
 		"records": RouteScreen.records(self, content)
 		"tournament": AnnualScreen.tournament(self, content)
 		"schools": AnnualScreen.schools(self, content)
-		"recollections": AnnualScreen.recollections(self, content)
+		"recollections", "gallery": Front.gallery(self, content)
+		"settings": Front.settings(self, content)
+		"planning": Planning.combined(self, content)
 		"deadlines": Deadlines.build(self, content)
 	rendering = false
+	update_music()
 	restore_focus.call_deferred(focus_id, vertical, render_serial)
 	if auto_play and page == "match" and session.state.phase == "match":
 		timer.start(1.2 / speed)
@@ -423,3 +512,116 @@ func show_story_background(id: String, cg: Texture2D = null) -> void:
 	background_tween = create_tween()
 	background_tween.tween_property(story_background, "modulate:a", 1.0, 0.32)
 	background_tween.tween_callback(previous.queue_free)
+
+func is_story() -> bool:
+	return page in ["event", "replay"]
+
+func present_story_line(label: Label, next: Button, key: String) -> void:
+	dialogue = label
+	current_line = key
+	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
+	if reduced_motion or text_delay == 0 or revealed_line == key or skipping:
+		finish_story_line(next)
+		return
+	label.visible_characters = 0
+	next.text = "次へ"
+	dialogue_tween = create_tween()
+	dialogue_tween.tween_property(label, "visible_characters", label.text.length(), text_delay * label.text.length())
+	dialogue_tween.tween_callback(finish_story_line.bind(next))
+
+func finish_story_line(next: Button) -> void:
+	dialogue.visible_characters = -1
+	next.text = "次へ  ▾"
+	revealed_line = current_line
+	if skipping or story_auto: story_timer.start(0.08 if skipping else 1.25)
+
+func advance_story() -> void:
+	if story_log or story_hidden or not is_instance_valid(dialogue) or not content.is_ancestor_of(dialogue): return
+	if dialogue.visible_characters != -1:
+		if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
+		finish_story_line(content.find_child("AdvanceEvent", true, false))
+		return
+	revealed_line = ""
+	audio.effect("SE_OK")
+	if page == "replay":
+		var memory: Dictionary = session.profile.memories[memory_key]
+		memory_index += 1
+		if memory_index >= memory.lines.size() + memory.response_lines.size(): go_back()
+		else: render()
+	else:
+		send(session.command("advance_event"))
+		if page != "event" or session.state.story.active.stage == "choices":
+			skipping = false
+
+func toggle_story_log() -> void:
+	story_log = not story_log
+	story_hidden = false
+	skipping = false
+	render()
+
+func toggle_story_auto() -> void:
+	story_auto = not story_auto
+	skipping = false
+	render()
+
+func skip_story() -> void:
+	story_auto = false
+	if page == "replay":
+		go_back()
+		return
+	skipping = not skipping
+	render()
+
+func tick_story() -> void:
+	if not is_story() or story_hidden or story_log: return
+	if not skipping and not story_auto: return
+	if skipping and not skip_unread and page == "event":
+		if session.Profile.can_skip(session.profile, session.state.story.active):
+			send(session.command("skip_read"))
+		else:
+			skipping = false
+			render()
+		return
+	var next := content.find_child("AdvanceEvent", true, false)
+	if next != null: advance_story()
+
+func update_music() -> void:
+	if not audio_unlocked: return
+	var cues := {"title":"BGM_TITLE", "match":"BGM_MATCH", "event":"BGM_TALK", "replay":"BGM_TALK", "gallery":"BGM_TITLE", "result":"BGM_REFLECT", "training":"BGM_TRAINING"}
+	var cue: String = cues.get(page, "BGM_DAILY")
+	if page == "match" and session.state.phase == "match":
+		var match_state: Dictionary = session.state.match
+		if mini(match_state.points[0], match_state.points[1]) >= 10 or (match_state.games == [2, 2] and mini(match_state.points[0], match_state.points[1]) >= 8):
+			cue = "BGM_MATCH_CLOSE"
+	elif session.state.phase == "year_complete" and page == "home":
+		cue = "BGM_YEAR_END"
+	audio.cue(cue, reduced_motion)
+
+func read_settings() -> void:
+	var raw = JSON.parse_string(FileAccess.get_file_as_string("user://settings.json")) if FileAccess.file_exists("user://settings.json") else null
+	if raw is Dictionary:
+		for key in ["reduced_motion", "large_text", "muted", "skip_unread", "show_numbers", "stop_ball"]:
+			if raw.get(key) is bool: set(key, raw[key])
+		for entry in [["bgm_volume", 0.0, 1.0], ["se_volume", 0.0, 1.0], ["text_delay", 0.0, 0.08], ["speed", 0.5, 4.0]]:
+			var value = raw.get(entry[0])
+			if (value is float or value is int) and is_finite(value): set(entry[0], clampf(value, entry[1], entry[2]))
+	audio.levels(bgm_volume, se_volume, muted)
+
+func save_settings() -> void:
+	audio.levels(bgm_volume, se_volume, muted)
+	var output := {}
+	for key in ["reduced_motion", "large_text", "muted", "skip_unread", "show_numbers", "stop_ball", "bgm_volume", "se_volume", "text_delay", "speed"]:
+		output[key] = get(key)
+	var file := FileAccess.open("user://settings.json", FileAccess.WRITE)
+	if file: file.store_string(JSON.stringify(output))
+
+func commit_plan() -> void:
+	var previous := session.state.duplicate(true) as Dictionary
+	for item in [["plan_actions", {"actions": action_draft, "night": night_draft}], ["plan_training", training_draft]]:
+		var response: Dictionary = session.dispatch(session.command(item[0], item[1]))
+		if not response.ok:
+			session.state = previous
+			notice = response.error
+			render()
+			return
+	send(session.command("resolve_day"))

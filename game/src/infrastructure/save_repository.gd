@@ -45,6 +45,8 @@ func decode(raw: String, migration_sha: String = "") -> Dictionary:
 		if not Validator.integer(schema, 0, 1000000000): return {"ok": false, "error": "保存形式が古いか破損しています。前世代を選んでください。"}
 		if Validator.integer(schema, 5, 1000000): return {"ok": false, "error": "新しい版で保存されたデータです。"}
 		if schema == 3 and migration_sha != "":
+			if raw.sha256_text() != migration_sha:
+				return {"ok": false, "error": "旧形式の保存のSHA-256が一致しません。"}
 			if decoded.get("content_version") != Migration.RC1 or decoded.get("game_version") != "0.3.0":
 				return {"ok": false, "error": "移行対象外のコンテンツ版です。元データは保持されます。"}
 			decoded = Migration.convert(decoded, migration_sha, master)
@@ -107,10 +109,14 @@ func read(slot: String, backup: bool = false, migrate: bool = true) -> Dictionar
 	if not metadata is Dictionary or not Validator.integer(metadata.get("save_schema_version"), 3, 3): return decode(payload)
 	if metadata.get("content_version") != Migration.RC1 or metadata.get("game_version") != "0.3.0": return decode(payload, "legacy")
 	if not migrate: return {"ok": false, "legacy": true}
-	var copy := Migration.backup(path, raw)
-	if copy == "": return {"ok": false, "error": "旧形式の保存を退避できませんでした。"}
-	var checked := decode(payload, FileAccess.get_sha256(copy))
+	var source_sha := payload.sha256_text()
+	if raw != payload.to_utf8_buffer():
+		return {"ok": false, "error": "旧形式の保存の文字コードが不正です。"}
+	var checked := decode(payload, source_sha)
 	if not checked.ok: return checked
+	var copy := Migration.backup(path, raw)
+	if copy == "" or FileAccess.get_sha256(copy) != source_sha or FileAccess.get_sha256(path) != source_sha:
+		return {"ok": false, "error": "旧形式の保存の退避時にSHA-256が一致しませんでした。"}
 	if not backup:
 		var saved := save(slot, checked.state, true)
 		if not saved.ok: return saved

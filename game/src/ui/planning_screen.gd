@@ -102,3 +102,19 @@ static func training(app, body: VBoxContainer) -> void:
 		app.render())
 	copy.disabled = app.session.state.last_plan.is_empty()
 
+
+static func combined(app, body: VBoxContainer) -> void:
+	UI.label(body, "今日を計画する", 30)
+	var timeline: Container = UI.row(body) if app.wide else UI.column(body)
+	var action_column := UI.column(timeline)
+	actions(app, action_column)
+	var practice := UI.column(timeline)
+	if app.wide or app.planning_training:
+		training(app, practice)
+	else:
+		UI.button(practice, "チームの練習を開く", "ExpandTraining", func():
+			app.planning_training = true
+			app.render())
+	var execute := UI.button(body, "今日の計画を実行", "ResolveCombined", func():
+		app.commit_plan(), true)
+	execute.disabled = app.session.state.phase != "planning"

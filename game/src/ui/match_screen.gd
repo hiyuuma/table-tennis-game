@@ -29,57 +29,64 @@ static func build(app, body: VBoxContainer) -> void:
 		return
 	var m: Dictionary = s.match
 	var names := ["・".join(m.home_pair.map(func(id): return app.master.display_name(id))), "・".join(m.away_pair.map(func(id): return app.master.display_name(id)))]
-	var score_row := UI.row(body)
+	var score_panel := PanelContainer.new()
+	score_panel.add_theme_stylebox_override("panel", UI.box(UI.NAVY_950, 10))
+	body.add_child(score_panel)
+	var score_row := UI.row(score_panel)
 	for side in range(2):
 		var side_column := UI.column(score_row)
-		UI.label(side_column, names[side], 18)
-		UI.label(side_column, str(int(m.points[side])), 42)
-		UI.label(side_column, "ゲーム %d" % int(m.games[side]), 16, UI.MUTED)
+		UI.label(side_column, names[side], 18, Color.WHITE)
+		UI.label(side_column, str(int(m.points[side])), 42, UI.MINT_400)
+		UI.label(side_column, "ゲーム %d" % int(m.games[side]), 16, Color.WHITE)
 	var server := Rules.server(m, app.master.rules.match_rules)
 	UI.label(body, "サーブ：%s　CP %d / 5" % [names[server], int(m.cp)], 16)
+	var layout: Container = UI.row(body) if app.wide else UI.column(body)
 	var court := Court.new()
 	court.match_mode = true
-	court.moving = app.auto_play and not app.reduced_motion
+	court.moving = app.auto_play and not app.reduced_motion and not app.stop_ball
 	court.expression = "focused"
-	court.custom_minimum_size.y = 180
-	body.add_child(court)
+	court.custom_minimum_size.y = 220
+	layout.add_child(court)
+	court.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var desk := UI.column(layout)
 	if not m.log.is_empty():
 		var last: Dictionary = m.log.back()
-		UI.label(body, "%sの得点 · %s" % [names[int(last.winner)], last.reason], 16, UI.MUTED)
-	var controls := UI.row(body)
+		UI.label(desk, "%sの得点 · %s" % [names[int(last.winner)], last.reason], 16, UI.MUTED)
+	var controls := UI.row(desk)
 	UI.button(controls, "一時停止" if app.auto_play else "自動で進める", "ToggleAuto", app.toggle_auto, true)
 	var speed := UI.select(controls, "MatchSpeed", [{"id":"1", "name":"通常"},{"id":"2", "name":"2倍"},{"id":"4", "name":"4倍"}], str(int(app.speed)))
 	speed.item_selected.connect(func(item):
 		app.speed = float(speed.get_item_metadata(item))
+		app.save_settings()
 		app.render())
-	UI.button(body, "声援を選ぶ（1CP）", "ChooseCheer", func():
+	UI.button(desk, "声援を選ぶ（1CP）", "ChooseCheer", func():
 		app.auto_play = false
 		app.choosing_cheer = not app.choosing_cheer
 		app.render())
 	if app.choosing_cheer:
-		UI.label(body, "停止中 · 声援の対象は汐風の選手です", 16, UI.MUTED)
+		UI.label(desk, "停止中 · 声援の対象は汐風の選手です", 16, UI.MUTED)
 		for effect in app.master.rules.cheers:
 			var error := Cheer.unavailable(m, effect.id, m.home_id, app.master)
 			var cmd: Dictionary = app.session.command("cheer", {"cheer_id":effect.id, "target":m.home_id})
-			var button := UI.button(body, effect.name, "Cheer_" + str(effect.id), func():
+			var button := UI.button(desk, effect.name, "Cheer_" + str(effect.id), func():
 				app.choosing_cheer = false
 				app.send(cmd))
 			button.disabled = error != ""
-			UI.label(body, error if error != "" else effect.description, 16, UI.MUTED)
+			UI.label(desk, error if error != "" else effect.description, 16, UI.MUTED)
 	if not m.active_cheer.is_empty():
-		UI.label(body, "%s · あと%d得点" % [m.active_cheer.name, int(m.active_cheer.remaining)], 16)
+		UI.label(desk, "%s · あと%d得点" % [m.active_cheer.name, int(m.active_cheer.remaining)], 16)
 	for owner in (s.match.home_pair + [s.year.support_owner]):
 		if not s.skills[owner].learned: continue
 		var reason := Skill.unavailable(s, owner, app.master)
 		var cmd: Dictionary = app.session.command("skill", {"owner_id":owner})
-		var button := UI.button(body, app.master.find("skills", "SK" + owner.substr(1)).name_proposal + "（2CP）", "Skill_" + owner, func():
+		var button := UI.button(desk, app.master.find("skills", "SK" + owner.substr(1)).name_proposal + "（2CP）", "Skill_" + owner, func():
 			app.auto_play = false
 			app.send(cmd))
 		button.disabled = reason != ""
-		if reason != "": UI.label(body, reason, 16, UI.MUTED)
+		if reason != "": UI.label(desk, reason, 16, UI.MUTED)
 	if not m.skill_history.is_empty():
 		var used: Dictionary = m.skill_history.back()
-		UI.label(body, app.master.display_name(used.owner_id) + "が奥義を発動。" + used.observation, 16)
+		UI.label(desk, app.master.display_name(used.owner_id) + "が奥義を発動。" + used.observation, 16)
 	var point_cmd: Dictionary = app.session.command("point")
 	UI.button(body, "次の1得点", "NextPoint", func():
 		app.auto_play = false

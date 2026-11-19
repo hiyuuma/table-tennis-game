@@ -99,3 +99,11 @@ static func patch(owner: String, overlay: Texture2D, item: Dictionary) -> Textur
 	if composite.size() >= 4: composite.erase(composite.keys()[0])
 	composite[item.id] = ImageTexture.create_from_image(image)
 	return composite[item.id]
+
+static func cutout(owner: String, expression_id: String) -> Texture2D:
+	if portrait_path(owner) == "": return null
+	var folder := PORTRAITS + "cutout/"
+	if expression_id.begins_with(owner + "_") and expression_id.is_valid_identifier():
+		var face := texture(folder + expression_id + ".png")
+		if face != null: return face
+	return texture(folder + owner + ".png")

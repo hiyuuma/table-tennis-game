@@ -94,6 +94,9 @@ func run() -> void:
 	root.add_child(viewport)
 	app = Scene.instantiate()
 	viewport.add_child(app)
+	app.text_delay = 0.0
+	app.reduced_motion = false
+	app.navigate("home")
 	await settle()
 	app.saves = app.Save.new(app.master,"user://run9_pc_saves")
 	app.profile_repo = app.ProfileRepo.new(app.master,"user://run9_pc_profile.json")

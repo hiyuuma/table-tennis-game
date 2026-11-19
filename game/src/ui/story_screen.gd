@@ -2,71 +2,234 @@ extends RefCounted
 const UI = preload("res://src/ui/ui_theme.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 const Art = preload("res://src/ui/art_resources.gd")
-const Portrait = preload("res://src/ui/story_portrait.gd")
 
 static func build(app, body: VBoxContainer) -> void:
-	var s: Dictionary = app.session.state
-	if s.phase != "event":
-		UI.label(body, "会話を読み終えました。")
+	var replay: bool = app.page == "replay"
+	var state: Dictionary = app.session.state
+	var active: Dictionary = state.story.active
+	if replay:
+		var memory: Dictionary = app.session.profile.memories[app.memory_key]
+		active = {"event_id": memory.event_id, "index": app.memory_index, "stage": "replay",
+			"lines": memory.lines + memory.response_lines, "choice_id": memory.choice_id}
+	if active.is_empty():
 		UI.button(body, "今日の記録へ", "StoryResult", func(): app.navigate("result"), true)
 		return
-	var active: Dictionary = s.story.active
 	var event: Dictionary = app.master.events[active.event_id]
-	if not app.story_hidden: UI.label(body, event.title, 24)
-	# The speaker and the current line are the focus of this screen.
-	var scene: Container = UI.row(body) if app.wide else UI.column(body)
-	var portrait := Portrait.new()
-	portrait.character_id = event.owner_id
-	var visual_index: int = active.lines.size() - 1 if active.stage == "choices" else int(active.index)
-	var cg_id := ""
-	for index in range(visual_index + 1):
-		cg_id = active.lines[index].get("cg_id", cg_id)
-	var cg_texture := Art.cg(cg_id, event.event_id)
-	var current: Dictionary = active.lines[visual_index]
-	app.show_story_background(current.get("background_id", "BG_CODE_GYM"), cg_texture)
-	if active.stage != "choices":
-		var speaker: String = current.speaker_id
-		portrait.expression_id = current.get("expression_id", "")
-		if speaker != "NARRATOR": portrait.character_id = speaker
-	if cg_texture != null: portrait.character_id = ""
-	if app.story_event_id == event.event_id and not app.reduced_motion:
-		portrait.previous_texture = app.story_texture
-	app.story_event_id = event.event_id
-	if active.stage == "choices" and app.story_texture != null:
-		portrait.expression_id = app.story_expression
-	else:
-		app.story_expression = portrait.expression_id
-	scene.add_child(portrait)
-	app.story_texture = Art.expression(portrait.character_id, portrait.expression_id)
-	if app.story_hidden: return
+	var selecting: bool = active.stage == "choices"
+	var index: int = active.lines.size() - 1 if selecting else int(active.index)
+	var history: Array = active.lines.slice(0, index + 1)
+	if active.stage == "response":
+		history = Story.rendered_lines(state, event) + history
+	var line: Dictionary = active.lines[index]
+	var background := "BG_CODE_GYM"
+	for seen in history:
+		background = seen.get("background_id", background)
+	var cg_id: String = line.get("cg_id", "")
+	var was_shown := history.slice(0, -1).any(func(earlier): return earlier.get("cg_id", "") == cg_id)
+	var cg := Art.cg("" if was_shown or selecting else cg_id, event.event_id)
+	app.show_story_background(background, cg)
+
+	var stage := Control.new()
+	stage.name = "StoryStage"
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_child(stage)
+	stage.gui_input.connect(func(input: InputEvent):
+		if input is InputEventMouseButton and input.button_index == MOUSE_BUTTON_LEFT and input.pressed:
+			if app.story_hidden:
+				app.story_hidden = false
+				app.render()
+			elif not selecting:
+				app.advance_story())
+	var cast := {}
+	if event.owner_id != "" and event.owner_id != "C01":
+		cast[event.owner_id] = ""
+	for seen in history:
+		var owner: String = seen.speaker_id
+		if owner == "NARRATOR" : continue
+		if not cast.has(owner) and cast.size() >= 3: cast.erase(cast.keys()[0])
+		cast[owner] = seen.get("expression_id", cast.get(owner, ""))
+	build_cast(app, stage, cast if cg == null else {}, line.speaker_id, event.event_id)
+
+	if app.story_hidden:
+		var reveal := panel_at(stage, "StoryReveal", Vector2(1, 0), Vector2(1, 0))
+		UI.button(reveal, "表示", "ShowStoryUI", func(): app.story_hidden = false; app.render())
+		return
+	var toolbar := panel_at(stage, "StoryTools", Vector2(0, 0), Vector2(1, 0))
+	var controls := GridContainer.new()
+	controls.columns = 6 if app.wide else 3
+	toolbar.add_child(controls)
+	UI.button(controls, "履歴", "StoryLog", app.toggle_story_log)
+	UI.button(controls, "オート停止" if app.story_auto else "オート", "StoryAuto", app.toggle_story_auto)
+	var skip := UI.button(controls, "停止" if app.skipping else "スキップ", "SkipRead", app.skip_story)
+	skip.disabled = selecting or (not replay and not app.skip_unread and not app.session.Profile.can_skip(app.session.profile, active))
+	UI.button(controls, "非表示", "HideStoryUI", func(): app.story_hidden = true; app.render())
+	UI.button(controls, "設定", "StorySettings", func(): app.navigate("settings"))
+	UI.button(controls, "保存・読込" if not replay else "回想一覧", "OpenSave",
+		func(): app.go_back() if replay else app.navigate("save"))
+	if app.story_log:
+		build_log(app, stage, history, active, replay)
+		return
+	if selecting:
+		build_choices(app, stage, state, event)
+		return
+
+	var message := panel_at(stage, "StoryReading", Vector2(0, 1), Vector2(1, 1))
+	var speaker: String = event.title if line.speaker_id == "NARRATOR" else app.master.display_name(line.speaker_id)
+	var head := UI.row(message)
+	UI.label(head, speaker, 20, UI.MINT_400)
 	if app.wide:
-		portrait.custom_minimum_size = Vector2(420, 390) if app.size.x >= 1600 else Vector2(320, 320)
-		portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UI.box(UI.PAPER, 8, true))
-	scene.add_child(panel)
-	var reading := UI.column(panel)
-	if event.type in ["lover", "buddy"]:
+		var date := UI.label(head, Story.date(state, app.master).substr(3), 16, Color.WHITE)
+		date.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if not replay and event.type in ["lover", "buddy"]:
 		var gain: Dictionary = app.master.tables.youth_rules[0].period_gain
-		var suffix := "　好意 +%d" % int(gain.affection) if event.type == "lover" else ""
-		UI.label(reading, "読了で 絆 +%d　信頼 +%d" % [gain.bond, gain.trust] + suffix, 16, UI.MUTED)
-	reading.name = "StoryReading"
-	if active.stage == "choices":
-		UI.label(reading, "返答を選ぶ", 20)
-		for choice in event.choices:
-			var cmd: Dictionary = app.session.command("choose_event", {"choice_id": choice.choice_id})
-			var button := UI.button(reading, choice.label, "Choice_" + choice.choice_id, func(): app.send(cmd), true)
-			button.disabled = not Story.matches(s, choice.requires)
-			if button.disabled: UI.label(reading, choice.unavailable, 16, UI.MUTED)
-	else:
-		var line: Dictionary = active.lines[int(active.index)]
-		if line.speaker_id != "NARRATOR": UI.label(reading, app.master.display_name(line.speaker_id), 20)
-		UI.label(reading, line.text, 18)
-		var cmd: Dictionary = app.session.command("advance_event")
-		UI.button(reading, "次へ", "AdvanceEvent", func(): app.send(cmd), true)
-		if app.session.Profile.can_skip(app.session.profile, active):
-			UI.button(reading, "既読の本文をスキップ", "SkipRead", func(): app.send(app.session.command("skip_read")))
-		if active.index == 0 and active.stage == "lines" and event.type not in ["ending", "date", "outing_scene", "lover", "buddy", "seasonal"]:
-			UI.button(reading, "明日に保留", "DeferEvent", func(): app.send(app.session.command("defer_event")))
-	UI.label(reading, "%s · %s" % [Story.date(s, app.master).trim_prefix("Y1-").trim_prefix("Y2-"), "友達ルート" if s.route_mode == "friendship" else ("恋愛ルート" if s.route_mode == "romance" else "共通交流")], 16, UI.MUTED)
+		var benefit := "読了で 絆 +%d　信頼 +%d" % [gain.bond, gain.trust]
+		if event.type == "lover": benefit += "　好意 +%d" % int(gain.affection)
+		UI.label(message, benefit, 16, UI.MINT_400)
+	var dialogue := UI.label(message, line.text, 18, Color.WHITE)
+	dialogue.name = "DialogueText"
+	dialogue.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	var footer := UI.row(message)
+	footer.alignment = BoxContainer.ALIGNMENT_END
+	if active.index == 0 and active.stage == "lines" and event.type not in ["ending", "date", "outing_scene", "lover", "buddy", "seasonal"]:
+		UI.button(footer, "明日に保留", "DeferEvent", func(): app.send(app.session.command("defer_event")))
+	var next := UI.button(footer, "次へ  ▾", "AdvanceEvent", func(): app.advance_story(), true)
+	next.size_flags_horizontal = Control.SIZE_SHRINK_END
+	next.custom_minimum_size.x = 100
+	if app.notice != "": UI.label(message, app.notice, 16, Color.WHITE)
+	app.present_story_line(dialogue, next, "%s:%s:%s:%d" % [event.event_id, active.stage, active.choice_id, index])
+
+static func panel_at(stage: Control, id: String, from: Vector2, to: Vector2) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.name = id
+	panel.add_theme_stylebox_override("panel", UI.box(Color(0.043, 0.125, 0.22, 0.93), 10, true))
+	stage.add_child(panel)
+	panel.anchor_left = from.x
+	panel.anchor_top = from.y
+	panel.anchor_right = to.x
+	panel.anchor_bottom = to.y
+	var margin := maxf(12.0, (stage.get_parent().size.x - 1232.0) / 2.0)
+	panel.offset_left = margin if from.x == 0 else -112
+	panel.offset_right = -margin
+	panel.offset_top = 12
+	panel.offset_bottom = -12 if to.y == 1 else 12
+	if from.y == 1: panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var column := UI.column(panel)
+	column.add_theme_constant_override("separation", 6)
+	return column
+
+static func build_choices(app, stage: Control, state: Dictionary, event: Dictionary) -> void:
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.name = "StoryChoices"
+	panel.custom_minimum_size.x = minf(app.size.x - 28, 580)
+	panel.add_theme_stylebox_override("panel", UI.box(UI.NAVY_950, 10, true))
+	center.add_child(panel)
+	var options := UI.column(panel)
+	UI.label(options, "返答を選ぶ", 20, Color.WHITE)
+	for choice in event.choices:
+		var cmd: Dictionary = app.session.command("choose_event", {"choice_id": choice.choice_id})
+		var button := UI.button(options, choice.label, "Choice_" + choice.choice_id, func(): app.send(cmd))
+		button.disabled = not Story.matches(state, choice.requires)
+		if button.disabled: UI.label(options, choice.unavailable, 16, Color.WHITE)
+
+static func build_log(app, stage: Control, history: Array, active: Dictionary, replay: bool) -> void:
+	var overlay := PanelContainer.new()
+	overlay.name = "StoryBacklog"
+	overlay.add_theme_stylebox_override("panel", UI.box(UI.NAVY_950, 10, true))
+	stage.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.offset_left = 12
+	overlay.offset_right = -12
+	overlay.offset_top = 12
+	overlay.offset_bottom = -12
+	var body := UI.column(overlay)
+	var title := UI.row(body)
+	UI.label(title, "バックログ", 24, Color.WHITE)
+	var close := UI.button(title, "閉じる", "CloseStoryLog", app.toggle_story_log)
+	close.custom_minimum_size.x = 80
+	close.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+	var entries := UI.column(scroll)
+	var read: bool = replay or app.session.Profile.can_skip(app.session.profile, active)
+	for i in history.size():
+		var item: Dictionary = history[i]
+		var who: String = "地の文" if item.speaker_id == "NARRATOR" else app.master.display_name(item.speaker_id)
+		UI.label(entries, "%s　%s" % [who, "既読" if read or i < history.size() - 1 else "表示中"], 16, UI.MINT_400)
+		UI.label(entries, item.text, 18, Color.WHITE)
+	scroll.set_deferred("scroll_vertical", 2147483647)
+
+static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, event_id: String) -> void:
+	var old: Dictionary = app.story_cast if event_id == app.story_event_id else {}
+	var current := {}
+	var positions: Array = [[0.5], [0.29, 0.71], [0.19, 0.5, 0.81]]
+	var index := 0
+	for owner in cast:
+		var x: float = positions[cast.size() - 1][index]
+		index += 1
+		var texture := Art.cutout(owner, cast[owner])
+		var cutout := texture != null
+		if not cutout: texture = Art.expression(owner, cast[owner])
+		if texture == null:
+			var fallback := preload("res://src/ui/story_portrait.gd").new()
+			fallback.character_id = owner
+			stage.add_child(fallback)
+			fallback.name = "Cast_" + owner
+			place(stage, fallback, x, false)
+			continue
+		var bright := 1.0 if owner == speaker or speaker == "NARRATOR" else 0.65
+		var record := {"texture": texture, "x": x, "bright": bright, "cutout": cutout}
+		current[owner] = record
+		var previous: Dictionary = old.get(owner, {})
+		var changed: bool = not previous.is_empty() and previous.texture != texture
+		if not app.reduced_motion and changed:
+			sprite(stage, previous, x)
+		var figure := sprite(stage, record, x)
+		figure.name = "Cast_" + owner
+		if not app.reduced_motion and (previous.is_empty() or changed):
+			figure.modulate.a = 0.0
+			var tween := stage.create_tween().set_parallel()
+			tween.tween_property(figure, "modulate:a", 1.0, 0.12 if changed else 0.24)
+			if changed:
+				var underneath := stage.get_child(figure.get_index() - 1) as TextureRect
+				tween.tween_callback(underneath.queue_free).set_delay(0.12)
+			else:
+				figure.position.x += 18.0 if x >= 0.5 else -18.0
+				tween.tween_property(figure, "position:x", figure.position.x + (-18.0 if x >= 0.5 else 18.0), 0.24)
+	if not app.reduced_motion:
+		for owner in old:
+			if current.has(owner): continue
+			var leaving := sprite(stage, old[owner], old[owner].x)
+			var fade := stage.create_tween().set_parallel()
+			fade.tween_property(leaving, "modulate:a", 0.0, 0.22)
+			fade.tween_property(leaving, "position:x", leaving.position.x + 24.0, 0.22)
+			fade.tween_callback(leaving.queue_free).set_delay(0.22)
+	app.story_cast = current
+	app.story_event_id = event_id
+
+static func sprite(stage: Control, record: Dictionary, x: float) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = record.texture
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.modulate = Color(record.bright, record.bright, record.bright)
+	stage.add_child(node)
+	place(stage, node, x, record.cutout)
+	return node
+
+static func place(stage: Control, node: Control, x: float, cutout: bool) -> void:
+	var viewport_width: float = stage.get_parent().size.x
+	var viewport_height: float = stage.get_parent().size.y
+	var width := minf(viewport_width * (0.72 if x == 0.5 else minf(x, 1.0 - x) * 2.0) - 2.0, viewport_height * 0.89)
+	node.anchor_left = x
+	node.anchor_right = x
+	node.anchor_top = 0.13 if viewport_width >= 700 else 0.23
+	node.anchor_bottom = 1.0 if cutout else 0.73
+	node.offset_left = -width / 2.0
+	node.offset_right = width / 2.0

@@ -27,7 +27,7 @@ func click(id: String) -> void:
 	if target == null: return
 	check(not target.disabled, "control enabled: " + id)
 	if target.disabled: return
-	app.scroll.scroll_vertical = maxi(0, int(target.get_global_rect().position.y) + app.scroll.scroll_vertical - 180)
+	if is_instance_valid(app.scroll): app.scroll.scroll_vertical = maxi(0, int(target.get_global_rect().position.y) + app.scroll.scroll_vertical - 180)
 	await settle()
 	var position := target.get_global_rect().get_center()
 	check(position.y >= 0 and position.y < viewport.size.y, "scroll reaches control: " + id)
@@ -74,6 +74,9 @@ func run() -> void:
 	root.add_child(viewport)
 	app = Scene.instantiate()
 	viewport.add_child(app)
+	app.text_delay = 0.0
+	app.reduced_motion = false
+	app.navigate("home")
 	await settle()
 	app.saves = app.Save.new(app.master,"user://ui_test_m1_saves")
 	measure("initial_home")

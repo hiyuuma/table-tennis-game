@@ -17,7 +17,7 @@ def main():
     expected = {f'game/assets/portraits/{p["id"]}.png': p['id'] for p in people}
     expected['game/assets/backgrounds/gym.png'] = None
     production = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') in expected]
-    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected]
+    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected and x.get('kind') != 'cutout']
     if len(prototype) != 15 or any(x.get('kind') not in ('expression', 'background') for x in prototype):
         errors.append('Expected 15 RC2 prototype assets.')
     if len(production) != 31 or {x.get('path') for x in production} != set(expected):
@@ -26,8 +26,11 @@ def main():
         errors.append('Duplicate asset ID.')
     actual = {str(p.relative_to(ROOT)) for folder in ('portraits', 'backgrounds')
               for p in (ROOT/'game/assets'/folder).rglob('*.png')}
-    if actual != set(expected) | {x["path"] for x in prototype}: errors.append('PNG set differs from the ledger.')
-    for item in production + prototype:
+    cutouts = [x for x in manifest['items'] if x.get('kind') == 'cutout' and x['status'] == 'production']
+    if len(cutouts) != 6 or any(x.get('character_id') != 'C05' for x in cutouts):
+        errors.append('Expected six Sakura cutout states.')
+    if actual != set(expected) | {x["path"] for x in prototype + cutouts}: errors.append('PNG set differs from the ledger.')
+    for item in production + prototype + cutouts:
         name = item.get('path', '')
         path = ROOT/name
         if not path.is_file():
@@ -37,6 +40,7 @@ def main():
         if raw[:8] != b'\x89PNG\r\n\x1a\n' or raw[12:16] != b'IHDR':
             errors.append('Invalid PNG header '+name)
             continue
+        if item in cutouts and raw[25] not in (4, 6): errors.append('Cutout lacks alpha channel '+name)
         dimensions = list(struct.unpack('>II', raw[16:24]))
         digest = hashlib.sha256(raw).hexdigest()
         if item.get('sha256') != digest or item.get('dimensions') != dimensions:
