@@ -281,3 +281,16 @@ C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png`
 ### RC2 C03 全身表情差分（2026-11-19）
 
 確認対象は `game/assets/v2/portraits/expr_full/C03_{JOY,FRUSTRATED,UNCERTAIN,SHY,FOCUSED}.png`。全5点の復号と生成元ファイルとのバイト一致を確認した。ゲーム内表示は未検証。
+
+### RC2 C03 制服の全身表情差分追加（2026-11-19）
+
+対象は `game/assets/v2/portraits/expr_full/C03_{SMILE,SAD,TEARS,ANGRY,SURPRISED}.png`。全点でPNGの復号、1024×1536の寸法、生成物とのバイト一致を確認した。元画像との画素比較では表情領域外にも差があった。
+
+### RC2 C03 春私服3点（2026-11-19）
+
+`game/assets/v2/portraits/C03_CASUAL_SPR{1,2,3}.png` の全3点で、全身構図と衣装を目視確認し、1024×1536のPNGの復号と生成元とのバイト一致を確認した。ゲーム内表示は未検証。
+
+
+## C03 夏私服 SUM2・SUM3（2026-11-19）
+
+`game/assets/v2/portraits/C03_CASUAL_SUM2.png`（1,530,215バイト）と `game/assets/v2/portraits/C03_CASUAL_SUM3.png`（1,575,786バイト）の衣装・全身構図を目視し、PNGのデコードを確認した。ゲーム内の受入確認は未実施。
