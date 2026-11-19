@@ -163,3 +163,7 @@ C05制服立ち絵候補の画像確認記録。検証範囲は画像の目視�
 ## RC2立ち絵4点（2026-11-19）
 
 立ち絵素材の確認範囲はC05_SPORT、C06_UNIFORM、C06_SPORT、C07_UNIFORMのファイル形式、寸法、全身構図、ポーズ。ゲームの受入試験結果は更新していない。
+
+## RC2 C03・C04・C07競技服とC08制服
+
+`game/assets/v2/portraits/` の C03_SPORT.png、C04_SPORT.png、C07_SPORT.png、C08_UNIFORM.png の全身構図と衣装を目視で確認した。
