@@ -60,3 +60,8 @@ m4_testsはPASS。証跡を先にコミットし、その後に m4_evidence と�
 ### Run 12 — 最終スイートと納品報告の確定
 
 Run 12の証跡照合と撮影準備を含む最終スイートは25 PASS / 4 FAIL。納品報告を確定した。M4の撮影準備4段階で検出した390×844の立ち絵座標の修正・対象検査は未完。次の計画はRun 13〜16のシナリオ量産、Run 17の素材統合、Run 18の検収・梱包。 [RC2台帳](RC2_LEDGER.md)
+
+
+## RC2 C05 制服立ち絵
+
+Codex担当のC05制服立ち絵の生成・指定先へのコピー・ファイル照合が完了。 [C05_uniform_codex.png](../reports/rc2/redesign/C05_uniform_codex.png)

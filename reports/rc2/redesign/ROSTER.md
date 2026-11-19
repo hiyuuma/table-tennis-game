@@ -66,3 +66,4 @@ BG_SHIOKAZE_GYM（昼・作り直し）、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM�
 - 2026-11-19: 台帳作成。スタイル試作として桜（旧デザイン踏襲版）2枚と夕体育館の合成確認済み（ユーザー提示済み）。本台帳の新デザインでの制作はここから開始。
 - 2026-11-19 制作バッチ0（方向確定）: `game/assets/v2/backgrounds/BG_SHIOKAZE_GYM_EVENING.png`（新テイスト背景、1920×1200）、`game/assets/v2/portraits/C02_UNIFORM.png`（御影澪・新デザイン）、`game/assets/v2/portraits/C05_UNIFORM.png`（青木桜・新デザイン）を制作し目視QA済み。新背景＋新桜の合成確認（reports/rc2/redesign/composite_v2.png）で作風の統一を確認。C02の襟元に小さな赤いピン（卓球ボール風）が生成混入しているのを記録（軽微、必要なら統合時に修正）。
 - 2026-11-19 制作バッチ1: C02_SPORT、C05_SPORT（左手ラケット確認）、C03_UNIFORM（芦屋めぐみ）、C04_UNIFORM（香枦園琴子）を制作し目視QA済み。衣装違いでも同一人物の一貫性は参照生成で維持できている。C04の襟元に絵の具パレット風の小さなピンが生成混入（美術好きという性格に合うため許容と記録）。
+- 2026-11-19 品質テスト: ユーザー指摘「キャラがサンプルの品質に届いていない」を受け、桜で2レーンを比較。メディア生成の品質強化版は改善するも未達。Codex画像生成（gpt-image-2）版（reports/rc2/redesign/C05_uniform_codex.png）が最もサンプルに近く、キャラ制作レーンの切替をユーザーに提案中（枠消費が重いため承認待ち）。背景は現レーンで BG_CLASSROOM、BG_SCHOOLROAD を追加制作しQA済み（背景 3/12）。
