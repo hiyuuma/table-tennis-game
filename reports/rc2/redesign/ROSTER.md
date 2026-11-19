@@ -91,3 +91,4 @@ BG_SHIOKAZE_GYM（昼・作り直し）、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM�
 - 2026-11-19 制作バッチ10（Codexレーン）完了: 筑海の C20_UNIFORM、C20_SPORT、C21_UNIFORM、C21_SPORT（奈穂の左手ラケット再現）を制作し目視QA合格。立ち絵 40/60。
 - 2026-11-19 制作バッチ11（Codexレーン）完了: 星鳳の C22_UNIFORM、C22_SPORT、C23_UNIFORM、C23_SPORT を制作し目視QA合格。立ち絵 44/60。残りは汐風マネ2名・顧問・男子部員・星鳳監督・理学療法士・母の7名（大人組は _DEFAULT 命名）。
 - 2026-11-19 制作バッチ12（Codexレーン）完了: C24_UNIFORM（眼鏡を直す分析マネ）、C25_UNIFORM、C27_UNIFORM、C26_DEFAULT（顧問、ポロ＋ホイッスル）を制作し目視QA合格。C27の髪の跳ねが上端に近いが許容範囲。
+- 2026-11-19 制作バッチ13（Codexレーン）完了: C28_DEFAULT（星鳳監督）、C29_DEFAULT（白衣の理学療法士）、C30_DEFAULT（母）、C27_SPORT を制作し目視QA合格。**これで全30名の新デザイン立ち絵が完成**（portraits 53枚）。次工程は背景12場面（Codexレーン）。
