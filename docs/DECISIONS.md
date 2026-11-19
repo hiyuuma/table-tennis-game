@@ -387,3 +387,7 @@ C02 の衣装差分は `C02_UNIFORM.png` を3点共通の参照に使用し、�
 > Create one full-body portrait for a premium commercial Japanese visual novel. Use the attached C02 uniform portrait as the identity and art reference. Keep the same face, eye shape and color, very long straight dark hair and bangs, and body proportions of C02, a third-year high school student and table tennis club captain. Plain solid pale blue-gray background. Show her entire figure from the top of her hair to her shoes with a little margin. Use a natural relaxed standing pose with a slight turn and subtle weight shift. Single character, no text, logos, brand marks, or watermarks. Summer pattern 1. A pale sky-blue sleeveless summer dress with a white short-sleeved bolero cardigan, strappy sandals, and a straw hat held in one hand. Cool and elegant.
 
 > Edit the attached spring pattern 3 C02 portrait. Remove the visible red table tennis paddle and both white balls from the canvas shoulder bag. Show only the natural opening of the plain canvas bag with no visible contents. Keep the same face, hair, body proportions, pose, clothing, shoes, full-body framing, and plain pale blue-gray background. No text, logos or brand marks.
+
+## 2026-11-19 C02 制服の全身表情差分
+
+指定の `C02_UNIFORM.png` を各回の編集元とし、制服、ポーズ、全身構図、淡い青灰色の背景を維持するよう組み込み画像生成に指示した。表情指示は順に明るい笑顔、敗戦の悔しさ、迷い、照れ、試合への集中。生成PNGを直接配置したため、元画像と表情以外の画素にも小さな差がある。
