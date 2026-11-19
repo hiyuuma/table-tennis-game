@@ -19,6 +19,8 @@
 
 `Story.rendered_lines()` が追加する原稿定義済みの差し込みを `Profile.valid_lines()` が照合できなかった。回想の本文検証に差し込みの候補を追加し、成績差分まで一致する場合に受け入れるよう修正した。同じ再現コマンドで **PASS 21件**。 [修正後ログ](run12_verification/m3_normal_after.log)
 
+通し検査の `m3_tests` も **1,835件PASS**。 [M3全件ログ](run12_verification/m3_tests.log)
+
 ## 検証状況
 
 - 先行スイートは全段階完了前に実装へ進んだため、先行フェーズの29段階完走条件は未達。途中結果は [先行ログ](run12_preflight_checks.json)。この時点の FAIL は本文台帳のソース結合と、提供された切り抜き6枚が素材台帳未登録だったことによるファイル一覧の不一致。統合後に台帳を更新し再試験。
@@ -30,12 +32,12 @@
 
 追加操作検査で、同一フレームの再描画時に固定実行ボタンの親を再度取り外すエラーを再現した。参照を解放予約と同時に消去する修正を統合した。固定ボタンから会話へ進む操作と全スキップを含む19件が、修正版の独立環境でエラーなしでPASSした。 [操作ログ](run12_verification/ui_footer_probe.log)
 
+起動時のソースは `e25e9f2`。M3の実行中に、検証済みの固定ボタン修正1行を統合した。M3までの工程は修正前、以降は修正後。ドメインとデータに差分はない。変更直前の段階・ソースハッシュと独立検査結果を保存した。 [変更直前のチェックポイント](run12_verification/checks_before_footer.json)
+
 ## 通し検査
 
-`python3 tools/run_checks.py`。**15 PASS / 0 FAIL / 14 未確定**。
-実行中の段階は `m3_tests`。
-
-起動時のソースは `e25e9f2`。M3の実行中に、検証済みの固定ボタン修正1行を統合した。M3までの工程は修正前、以降は修正後。ドメインとデータに差分はない。変更直前の段階・ソースハッシュと独立検査結果を保存した。 [変更直前のチェックポイント](run12_verification/checks_before_footer.json)
+`python3 tools/run_checks.py`。**16 PASS / 0 FAIL / 13 未確定**。
+実行中の段階は `youth_tests`。
 
 | 段階 | 結果 |
 |---|---|
@@ -54,8 +56,8 @@
 | `ui_tests` | PASS（終了コード 0） |
 | `pc_tests` | PASS（終了コード 0） |
 | `m2_tests` | PASS（終了コード 0） |
-| `m3_tests` | 実行中 |
-| `youth_tests` | 未実施 |
+| `m3_tests` | PASS（終了コード 0） |
+| `youth_tests` | 実行中 |
 | `migration_tests` | 未実施 |
 | `youth_annual_swap` | 未実施 |
 | `rc2_capture_preparation` | 未実施 |
