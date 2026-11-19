@@ -140,3 +140,7 @@ C22・C23の `_UNIFORM.png` と `_SPORT.png` は制作・配置済み。ゲー�
 
 - 制作・保存・画像確認済み。BG_SHIOKAZE_GYM、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM、BG_CLASSROOM。
 - ゲーム実行時の表示と配布条件は未確認。
+
+## 2026-11-19 通学路・市民体育館・自宅居間・合宿体育館
+
+制作・保存・画像確認済み。対象は BG_SCHOOLROAD、BG_COMMUNITY_HALL、BG_HOME_LIVING、BG_CAMP_GYM。ゲーム内表示は未検証。
