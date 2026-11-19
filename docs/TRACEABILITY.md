@@ -167,3 +167,8 @@ C05制服立ち絵候補の画像確認記録。検証範囲は画像の目視�
 ## RC2 C03・C04・C07競技服とC08制服
 
 `game/assets/v2/portraits/` の C03_SPORT.png、C04_SPORT.png、C07_SPORT.png、C08_UNIFORM.png の全身構図と衣装を目視で確認した。
+
+
+## RC2 立ち絵4点（2026-11-19）
+
+素材制作の証拠として、game/assets/v2/portraits/ の C08_SPORT、C09_UNIFORM、C09_SPORT、C10_UNIFORM を確認した。各画像は1024×1536のPNG。ゲーム内表示に関する判定は据え置く。
