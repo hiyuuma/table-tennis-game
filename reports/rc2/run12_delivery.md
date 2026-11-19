@@ -28,10 +28,12 @@
 - **移行個別PASS 48ケース**。うちRC1の実保存42件、残り6件は冒頭・会話・試合・保留等の条件。変換前のSHA-256、`.v3.bak`、変換後の保存再読込を照合した。 [移行ログ](run12_verification/migration.log) [ケース詳細](run12_verification/migration.json)
 - **youth個別PASS**。通常コマンドで桜の恋愛（1,900コマンド）、友情（1,896）、ルート未選択（1,799）が年度末に到達。恋人・相棒期間を各3本、恋愛・友情のおでかけ固有イベントを各2本読了。未達条件の対照ケースは11月1日の告白イベントまで到達。 [youthログ](run12_verification/youth.log) [到達記録](run12_verification/youth.json)
 
+追加操作検査で、同一フレームの再描画時に固定実行ボタンの親を再度取り外すエラーを再現した。参照を解放予約と同時に消去する修正を `673d48c` に保持。固定ボタンから会話へ進む操作と全スキップを含む19件が、修正版の独立環境でエラーなしでPASSした。 [操作ログ](run12_verification/ui_footer_probe.log)
+
 ## 通し検査
 
-`python3 tools/run_checks.py`。**14 PASS / 0 FAIL / 15 未確定**。
-実行中の段階は `m2_tests`。
+`python3 tools/run_checks.py`。**15 PASS / 0 FAIL / 14 未確定**。
+実行中の段階は `m3_tests`。
 
 | 段階 | 結果 |
 |---|---|
@@ -49,8 +51,8 @@
 | `m1_tests` | PASS（終了コード 0） |
 | `ui_tests` | PASS（終了コード 0） |
 | `pc_tests` | PASS（終了コード 0） |
-| `m2_tests` | 実行中 |
-| `m3_tests` | 未実施 |
+| `m2_tests` | PASS（終了コード 0） |
+| `m3_tests` | 実行中 |
 | `youth_tests` | 未実施 |
 | `migration_tests` | 未実施 |
 | `youth_annual_swap` | 未実施 |
