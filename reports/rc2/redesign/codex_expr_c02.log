@@ -434,3 +434,109 @@ C02_UNCERTAIN.png 1649801
 C02_SHY.png 1639463
 C02_FOCUSED.png 1643407
 
+apply patch
+patch: completed
+/home/hatch/workspace/table-tennis-game/docs/DECISIONS.md
+/home/hatch/workspace/table-tennis-game/docs/STATE.md
+/home/hatch/workspace/table-tennis-game/docs/TASKS.md
+/home/hatch/workspace/table-tennis-game/docs/TRACEABILITY.md
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index c15a1e973a32ec952b903e62065312c18afc9538..c4805d4a994843c3ed46fe7f78ea2e7484edc637
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -355,3 +355,7 @@
+ ## 2026-11-19 C05・C06の競技立ち絵
+ 
+ 参照PNGを組み込みImageGenでC05、C06の順に個別編集し、既存パスに上書きした。C06では画面右側の短パン裾の白い縁取りにも差分が生じた。
++## 2026-11-19 C02の制服表情差分
++
++利用者指定の `C02_UNIFORM.png` を毎回参照し、組み込みImageGenで JOY、FRUSTRATED、UNCERTAIN、SHY、FOCUSED の順に1点ずつ編集した。全身の構図・制服・淡い青灰色の背景を維持し、顔の表情だけを変えるよう指定した。生成PNGを指定先にそのままコピーした。
++
+diff --git a/docs/STATE.md b/docs/STATE.md
+index 5c85d0322fbe753342e495b9e8e86555ff79316c..7b968c48f869185178a442e3998c201dd70c66ad
+--- a/docs/STATE.md
++++ b/docs/STATE.md
+@@ -302,3 +302,7 @@
+ ## 2026-11-19 C05・C06の競技立ち絵
+ 
+ Codexが `C05_SPORT.png` と `C06_SPORT.png` を差し替えた。両点とも1024×1536。画像を目視し、ロゴが見えないことを確認した。ゲーム内表示は未検証。
++## 2026-11-19 C02の制服表情差分
++
++Codexが制服の全身表情差分5点を `game/assets/v2/portraits/expr_full/` に制作・配置した。画像を目視し、全画素をデコードした。ゲーム内表示は未検証。
++
+diff --git a/docs/TASKS.md b/docs/TASKS.md
+index 3aaccc6d2c1ba008f05a614583e7929f9075697c..044bd7dbea03606efc9ec1d0140ee03ebfd01964
+--- a/docs/TASKS.md
++++ b/docs/TASKS.md
+@@ -152,3 +152,7 @@
+ ## 2026-11-19 C05・C06の競技立ち絵
+ 
+ C05・C06の競技立ち絵のロゴ除去、指定先への保存、画像確認を完了した。Godotでの表示は未検証。
++## 2026-11-19 C02の制服表情差分
++
++C02の JOY、FRUSTRATED、UNCERTAIN、SHY、FOCUSED の制作・配置・画像確認が完了した。ゲーム内表示は未検証。
++
+diff --git a/docs/TRACEABILITY.md b/docs/TRACEABILITY.md
+index 9dd07df9aa47edd417176feff9421b7ca485e544..53c56a7b77146f5435d12501f01ab194f44cf4f0
+--- a/docs/TRACEABILITY.md
++++ b/docs/TRACEABILITY.md
+@@ -228,3 +228,7 @@
+ ## 2026-11-19 C05・C06の競技立ち絵
+ 
+ AC34の素材確認として、C05・C06の競技立ち絵を全画素デコードし、生成元と配置先のバイト一致、寸法、ロゴ除去を確認した。
++## 2026-11-19 C02の制服表情差分
++
++AC34の素材確認として、C02の制服表情差分5点のPNG形式、1024×1536 RGB、生成元と配置先のバイト一致を確認した。目視では全身の構図と衣装が揃い、一部に前髪の軽微な差分が見られた。
++
+
+exec
+/bin/bash -lc 'git diff --check && git status --short' in /home/hatch/workspace/table-tennis-game
+ exited 2 in 0ms:
+docs/DECISIONS.md:361: new blank line at EOF.
+docs/STATE.md:308: new blank line at EOF.
+docs/TASKS.md:158: new blank line at EOF.
+docs/TRACEABILITY.md:234: new blank line at EOF.
+reports/rc2/redesign/codex_expr_c02.log:449: trailing whitespace.
++ 
+reports/rc2/redesign/codex_expr_c02.log:461: trailing whitespace.
++ 
+reports/rc2/redesign/codex_expr_c02.log:473: trailing whitespace.
++ 
+reports/rc2/redesign/codex_expr_c02.log:485: trailing whitespace.
++ 
+
+exec
+/bin/bash -lc "sed -i '"'${/''^$/d;}'"' docs/{STATE,TASKS,TRACEABILITY,DECISIONS}.md
+git diff --check -- docs/{STATE,TASKS,TRACEABILITY,DECISIONS}.md
+git status --short -- docs game/assets/v2/portraits/expr_full" in /home/hatch/workspace/table-tennis-game
+ succeeded in 0ms:
+ M docs/DECISIONS.md
+ M docs/STATE.md
+ M docs/TASKS.md
+ M docs/TRACEABILITY.md
+
+codex
+Generated all five C02 expressions one at a time with built-in ImageGen and copied them to `game/assets/v2/portraits/expr_full/`. Each file was verified as a 1024 × 1536 RGB PNG.
+
+| File | Size |
+|---|---:|
+| [C02_JOY.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_JOY.png) | 1,637,627 bytes |
+| [C02_FRUSTRATED.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_FRUSTRATED.png) | 1,636,345 bytes |
+| [C02_UNCERTAIN.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_UNCERTAIN.png) | 1,649,801 bytes |
+| [C02_SHY.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_SHY.png) | 1,639,463 bytes |
+| [C02_FOCUSED.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_FOCUSED.png) | 1,643,407 bytes |
+
+Each prompt used the original portrait and specified the requested expression while preserving the outfit, pose, head-to-shoes framing, and pale blue-gray background. Some outputs have slight changes to the bangs. In-game display remains unverified.
+tokens used
+46,910
+Generated all five C02 expressions one at a time with built-in ImageGen and copied them to `game/assets/v2/portraits/expr_full/`. Each file was verified as a 1024 × 1536 RGB PNG.
+
+| File | Size |
+|---|---:|
+| [C02_JOY.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_JOY.png) | 1,637,627 bytes |
+| [C02_FRUSTRATED.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_FRUSTRATED.png) | 1,636,345 bytes |
+| [C02_UNCERTAIN.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_UNCERTAIN.png) | 1,649,801 bytes |
+| [C02_SHY.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_SHY.png) | 1,639,463 bytes |
+| [C02_FOCUSED.png](/home/hatch/workspace/table-tennis-game/game/assets/v2/portraits/expr_full/C02_FOCUSED.png) | 1,643,407 bytes |
+
+Each prompt used the original portrait and specified the requested expression while preserving the outfit, pose, head-to-shoes framing, and pale blue-gray background. Some outputs have slight changes to the bangs. In-game display remains unverified.
