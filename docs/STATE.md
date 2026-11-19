@@ -264,3 +264,7 @@ Codexが `game/assets/v2/portraits/` の C12_SPORT、C13_UNIFORM、C13_SPORT、C
 ## RC2 花篝の立ち絵 C16・C17
 
 Codexが制服・卓球ウェアの全身立ち絵を各2枚制作し、`game/assets/v2/portraits/` に保存した。4枚とも1024×1536のRGB PNGと確認した。ゲーム内表示は未検証。
+
+## 2026-11-19 C18・C19 立ち絵
+
+内蔵 imagegen で C18・C19 の制服・競技服の立ち絵4点を生成し、指定先に配置。
