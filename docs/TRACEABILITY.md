@@ -154,3 +154,7 @@ C05制服立ち絵1点の制作証跡。画像を目視し、PNG形式と寸法�
 ## RC2 C05 制服立ち絵候補
 
 C05制服立ち絵候補の画像確認記録。検証範囲は画像の目視とPNGのコピー照合。ゲーム内表示の受入判定は未実施。 [確認用 PNG](../reports/rc2/redesign/C05_uniform_images26.png)
+
+## RC2 C02〜C04 立ち絵更新
+
+`game/assets/v2/portraits/` の `C02_UNIFORM.png`、`C02_SPORT.png`、`C03_UNIFORM.png`、`C04_UNIFORM.png` を目視確認し、生成元とバイト照合した。全点1024×1536のRGB PNG。C03のポニーテールの先端は画面上端に接している。ゲーム内表示は未検証。
