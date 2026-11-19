@@ -368,6 +368,7 @@ func render() -> void:
 	if is_instance_valid(planning_footer):
 		remove_child(planning_footer)
 		planning_footer.queue_free()
+		planning_footer = null
 	if is_instance_valid(scroll):
 		remove_child(scroll)
 		scroll.queue_free()
