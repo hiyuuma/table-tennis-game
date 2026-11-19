@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-18T13:33:51.991791+00:00",
+  "timestamp_utc": "2026-11-18T20:18:40.076135+00:00",
   "checks": [
     {
       "name": "input_validation_run",
@@ -172,7 +172,7 @@
         "--script",
         "res://tests/pc_runner.gd"
       ],
-      "started_utc": "2026-11-18T12:57:26.754459+00:00",
+      "started_utc": "2026-11-18T18:22:27.081393+00:00",
       "exit_code": 1,
       "status": "FAIL",
       "log": "reports/pc_tests.log"
@@ -187,13 +187,205 @@
         "--script",
         "res://tests/m2_runner.gd"
       ],
-      "started_utc": "2026-11-18T13:02:27.437166+00:00",
+      "started_utc": "2026-11-18T17:41:09.992674+00:00",
       "exit_code": 0,
       "status": "PASS",
       "log": "reports/m2_tests.log"
+    },
+    {
+      "name": "m3_tests",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/m3_runner.gd"
+      ],
+      "started_utc": "2026-11-18T18:24:24.270218+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "log": "reports/m3_tests.log"
+    },
+    {
+      "name": "youth_tests",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/youth_runner.gd"
+      ],
+      "started_utc": "2026-11-18T18:04:54.590380+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/youth_tests.log"
+    },
+    {
+      "name": "migration_tests",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/migration_runner.gd"
+      ],
+      "started_utc": "2026-11-18T18:11:53.650639+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/migration_tests.log"
+    },
+    {
+      "name": "youth_annual_swap",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/youth_runner.gd",
+        "--",
+        "--swap-only"
+      ],
+      "started_utc": "2026-11-18T18:35:49.682512+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/youth_annual_swap.log"
+    },
+    {
+      "name": "rc2_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_rc2_proto.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-18T18:41:53.973736+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/rc2_capture_preparation.log"
+    },
+    {
+      "name": "m4_tests",
+      "command": [
+        "/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--script",
+        "res://tests/m4_runner.gd",
+        "--",
+        "--resume"
+      ],
+      "started_utc": "2026-11-18T18:42:08.676326+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_tests.log"
+    },
+    {
+      "name": "m4_evidence",
+      "command": [
+        "/usr/bin/python3",
+        "tools/validate_m4.py"
+      ],
+      "started_utc": "2026-11-18T20:12:41.842250+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_evidence.log"
+    },
+    {
+      "name": "m4_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-18T20:12:52.813656+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_capture_preparation.log"
+    },
+    {
+      "name": "m4_2_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-2"
+      ],
+      "started_utc": "2026-11-18T20:13:25.319234+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_2_capture_preparation.log"
+    },
+    {
+      "name": "m4_3_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-3"
+      ],
+      "started_utc": "2026-11-18T20:13:58.990480+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_3_capture_preparation.log"
+    },
+    {
+      "name": "m4_4_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-4"
+      ],
+      "started_utc": "2026-11-18T20:14:25.836832+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_4_capture_preparation.log"
+    },
+    {
+      "name": "m3_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m3.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-18T20:14:48.168349+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m3_capture_preparation.log"
+    },
+    {
+      "name": "art_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_art.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-18T20:16:41.794829+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/art_capture_preparation.log"
+    },
+    {
+      "name": "rc_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_rc.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-18T20:16:58.694477+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/rc_capture_preparation.log"
     }
   ],
-  "current_stage": "m3_tests",
+  "current_stage": null,
   "source_files": {
     "game/README.md": "3b5617aec844dfaf88f95f1be41cb2bb7876cc526a60ea03d8e37cac5cabdff3",
     "game/assets/ASSET_MANIFEST.json": "0579f1c6efc078e987723551b24f33325102cbff037d4f0c3b8e11d39354cac6",
