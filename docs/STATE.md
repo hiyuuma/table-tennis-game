@@ -218,3 +218,8 @@ Codex担当。PCの肖像幅検査を全画面・背景・下端メッセージ�
 ## RC2 C05 制服立ち絵
 
 C05の制服全身立ち絵1点を制作。PNG（1024×1536）を目視し、生成元とのバイト一致を確認した。ゲーム内表示は未検証。 [C05_uniform_codex.png](../reports/rc2/redesign/C05_uniform_codex.png)
+
+
+## RC2 海沿いの通学路背景
+
+海沿いの通学路の背景1点を制作。PNG（1586×992）を目視し、生成元とのバイト一致を確認した。ゲーム内表示は未検証。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)

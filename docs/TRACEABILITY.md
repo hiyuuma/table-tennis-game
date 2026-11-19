@@ -144,3 +144,8 @@ FR31・FR35 / AC31・AC36に関連するヘッドレス撮影準備では、390�
 ## RC2 C05 制服立ち絵
 
 C05制服立ち絵1点の制作証跡。画像を目視し、PNG形式と寸法を確認した。ゲームへの登録および表示の受入判定は未実施。 [C05_uniform_codex.png](../reports/rc2/redesign/C05_uniform_codex.png)
+
+
+## RC2 海沿いの通学路背景
+
+通学路背景1点の制作証跡。画像を目視し、PNG形式と寸法を確認した。ゲームへの登録および表示の受入判定は未実施。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)

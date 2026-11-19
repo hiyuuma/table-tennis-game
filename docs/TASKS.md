@@ -65,3 +65,8 @@ Run 12の証跡照合と撮影準備を含む最終スイートは25 PASS / 4 FA
 ## RC2 C05 制服立ち絵
 
 Codex担当のC05制服立ち絵の生成・指定先へのコピー・ファイル照合が完了。 [C05_uniform_codex.png](../reports/rc2/redesign/C05_uniform_codex.png)
+
+
+## RC2 海沿いの通学路背景
+
+Codex担当の通学路背景の生成・指定先へのコピー・ファイル照合が完了。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)
