@@ -144,3 +144,7 @@ C22・C23の `_UNIFORM.png` と `_SPORT.png` は制作・配置済み。ゲー�
 ## 2026-11-19 通学路・市民体育館・自宅居間・合宿体育館
 
 制作・保存・画像確認済み。対象は BG_SCHOOLROAD、BG_COMMUNITY_HALL、BG_HOME_LIVING、BG_CAMP_GYM。ゲーム内表示は未検証。
+
+## 2026-11-19 遠征宿・県大会・全国大会・春の校門
+
+制作・保存・画像確認済み。対象は BG_INN_LOUNGE、BG_PREF_ARENA、BG_NATIONAL_ARENA、BG_SCHOOLGATE_SPRING。ゲーム内表示は未検証。
