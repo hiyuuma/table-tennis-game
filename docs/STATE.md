@@ -223,3 +223,8 @@ C05の制服全身立ち絵1点を制作。PNG（1024×1536）を目視し、生
 ## RC2 海沿いの通学路背景
 
 海沿いの通学路の背景1点を制作。PNG（1586×992）を目視し、生成元とのバイト一致を確認した。ゲーム内表示は未検証。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)
+
+
+## RC2 C05 制服立ち絵候補
+
+C05の制服立ち絵候補を1点制作し、全身の構図と指定衣装を目視確認した。ゲームへの組み込みと実機表示は未検証。 [確認用 PNG](../reports/rc2/redesign/C05_uniform_images26.png)

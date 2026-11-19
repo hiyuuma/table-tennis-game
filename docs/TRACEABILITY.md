@@ -149,3 +149,8 @@ C05制服立ち絵1点の制作証跡。画像を目視し、PNG形式と寸法�
 ## RC2 海沿いの通学路背景
 
 通学路背景1点の制作証跡。画像を目視し、PNG形式と寸法を確認した。ゲームへの登録および表示の受入判定は未実施。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)
+
+
+## RC2 C05 制服立ち絵候補
+
+C05制服立ち絵候補の画像確認記録。検証範囲は画像の目視とPNGのコピー照合。ゲーム内表示の受入判定は未実施。 [確認用 PNG](../reports/rc2/redesign/C05_uniform_images26.png)

@@ -270,3 +270,8 @@ Codex担当。PCの肖像幅検査を全画面・背景・下端メッセージ�
 ## RC2 海沿いの通学路背景
 
 組み込みimagegenで夕方の海沿いの通学路背景を1点生成し、RC2再デザインのレポート領域へ原寸でコピーした。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)
+
+
+## RC2 C05 制服立ち絵候補
+
+利用者指定のプロンプトをもとに組み込み画像生成機能で1点作成し、RC2再設計のレビュー用候補として指定先にコピーした。 [確認用 PNG](../reports/rc2/redesign/C05_uniform_images26.png)

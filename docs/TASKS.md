@@ -70,3 +70,8 @@ Codex担当のC05制服立ち絵の生成・指定先へのコピー・ファイ
 ## RC2 海沿いの通学路背景
 
 Codex担当の通学路背景の生成・指定先へのコピー・ファイル照合が完了。 [BG_SCHOOLROAD_codex.png](../reports/rc2/redesign/BG_SCHOOLROAD_codex.png)
+
+
+## RC2 C05 制服立ち絵候補
+
+Codex担当のC05制服立ち絵候補1点の生成と指定先へのコピーは完了。元PNGとのバイト一致を確認した。 [確認用 PNG](../reports/rc2/redesign/C05_uniform_images26.png)
