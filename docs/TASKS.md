@@ -135,3 +135,8 @@ C22・C23の `_UNIFORM.png` と `_SPORT.png` は制作・配置済み。ゲー�
 
 - 配置・画像確認済み。対象は `C28_DEFAULT.png`、`C29_DEFAULT.png`、`C30_DEFAULT.png`、`C27_SPORT.png`。
 - 未検証。Godotでのゲーム内表示。
+
+## 2026-11-19 背景4点
+
+- 制作・保存・画像確認済み。BG_SHIOKAZE_GYM、BG_SHIOKAZE_GYM_EVENING、BG_CLUBROOM、BG_CLASSROOM。
+- ゲーム実行時の表示と配布条件は未確認。
