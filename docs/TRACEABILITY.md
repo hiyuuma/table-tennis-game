@@ -262,3 +262,7 @@ C02 の衣装差分の証拠は `game/assets/v2/portraits/C02_{CASUAL,YUKATA,JER
 ### C02 夏・秋の私服差分（2026-11-19）
 
 確認対象は `game/assets/v2/portraits/C02_CASUAL_{SUM2,SUM3,AUT1}.png`。3点とも全身構図と指定衣装を目視し、PNGの寸法とデコードを確認した。ゲーム内の受入確認は未実施。
+
+### C02 秋・冬の私服差分（2026-11-19）
+
+`game/assets/v2/portraits/C02_CASUAL_{AUT2,AUT3,WIN1}.png` の全身構図と指定衣装を目視し、各画像が1024×1536のPNGとして読み込めることを確認した。
