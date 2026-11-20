@@ -3,3 +3,10 @@ Run 14 初回の起動診断（ツール出力から転記）
 原稿の版が一致しません: content/story/season.json
 
 症状は master.load_all() のハッシュ検査で、パス進行前の終了。共有原稿編集後に sync_data.py を実行して、同じフォアグラウンドコマンドで起動し直した。再実行で C09・C10 の4パス、25/25 到達、終了コード0。比較ロジックとおでかけ短編の所有者判定に本体修正は不要だった。
+
+素材登録前の静的検査
+
+CG reference EV_YOUTH_CALENDAR_INTRO
+CG reference NEWTEAM_START
+
+初回の静的検査は、指定のCG01・CG05が素材台帳に未登録のため2件のエラーを返した。画像の制作・確認後に該当イベントだけを許可して登録し、台詞にCGを指定。最終原稿の同じ検査は656 events、0 errors。
