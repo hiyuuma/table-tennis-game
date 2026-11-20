@@ -1,0 +1,61 @@
+{
+  "original_source_digest": "80fa78bffef1cc9d75dacefffbfa15166167c1b748c41765833f4051753d6c7f",
+  "source_digest": "81bc10736fb110e1bb1a2cd5047c0bdeb663fc3702cd6cac9dc5cb6916959fff",
+  "source_unchanged_during_retry": true,
+  "checks": [
+    {
+      "name": "m4_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only"
+      ],
+      "started_utc": "2026-11-20T13:37:04.879598+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_capture_preparation.log"
+    },
+    {
+      "name": "m4_2_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-2"
+      ],
+      "started_utc": "2026-11-20T13:37:38.237245+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_2_capture_preparation.log"
+    },
+    {
+      "name": "m4_3_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-3"
+      ],
+      "started_utc": "2026-11-20T13:38:13.271773+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_3_capture_preparation.log"
+    },
+    {
+      "name": "m4_4_capture_preparation",
+      "command": [
+        "/usr/bin/python3",
+        "tools/capture_m4.py",
+        "--prepare-only",
+        "--batch",
+        "m4-4"
+      ],
+      "started_utc": "2026-11-20T13:39:04.140806+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "reports/m4_4_capture_preparation.log"
+    }
+  ]
+}

@@ -294,3 +294,8 @@ C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png`
 ## C03 夏私服 SUM2・SUM3（2026-11-19）
 
 `game/assets/v2/portraits/C03_CASUAL_SUM2.png`（1,530,215バイト）と `game/assets/v2/portraits/C03_CASUAL_SUM3.png`（1,575,786バイト）の衣装・全身構図を目視し、PNGのデコードを確認した。ゲーム内の受入確認は未実施。
+
+
+## Run 13 表示修正（検証）
+
+FR34／AC31・AC35の狭幅表示で、4ルートの立ち絵は演出完了後 x=55.6 px。4段階の結果は reports/rc2/run13_verification/m4_retry.json。

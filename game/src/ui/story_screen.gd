@@ -202,26 +202,39 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 		figure.name = "Cast_" + owner
 		if not app.reduced_motion and (previous.is_empty() or changed):
 			figure.modulate.a = 0.0
-			var tween := stage.create_tween().set_parallel()
-			tween.tween_property(figure, "modulate:a", 1.0, 0.12 if changed else 0.24)
 			if changed:
 				var underneath := stage.get_child(figure.get_index() - 1) as TextureRect
+				var tween := figure.create_tween().set_parallel()
+				tween.tween_property(figure, "modulate:a", 1.0, 0.12)
 				tween.tween_callback(underneath.queue_free).set_delay(0.12)
 			else:
-				figure.position.x += 18.0 if x >= 0.5 else -18.0
-				tween.tween_property(figure, "position:x", figure.position.x + (-18.0 if x >= 0.5 else 18.0), 0.24)
+				animate_slide.call_deferred(figure, 18.0 if x >= 0.5 else -18.0, true)
 	if not app.reduced_motion:
 		for owner in old:
 			if current.has(owner): continue
 			var leaving := sprite(stage, old[owner], old[owner].x)
-			var fade := stage.create_tween().set_parallel()
-			fade.tween_property(leaving, "modulate:a", 0.0, 0.22)
-			fade.tween_property(leaving, "position:x", leaving.position.x + 24.0, 0.22)
-			fade.tween_callback(leaving.queue_free).set_delay(0.22)
+			animate_slide.call_deferred(leaving, 24.0, false)
 	var speaking := stage.get_node_or_null("Cast_" + speaker)
 	if speaking != null: stage.move_child(speaking, -1)
 	app.story_cast = current
 	app.story_event_id = event_id
+
+static func animate_slide(figure: Control, distance: float, entering: bool) -> void:
+	if not is_instance_valid(figure) or not figure.is_inside_tree() or figure.is_queued_for_deletion():
+		return
+	# Offsets are relative to the anchors and stay valid when the stage is laid out or resized.
+	var left := figure.offset_left
+	var right := figure.offset_right
+	var duration := 0.24 if entering else 0.22
+	if entering:
+		figure.offset_left = left + distance
+		figure.offset_right = right + distance
+	var tween := figure.create_tween().set_parallel()
+	tween.tween_property(figure, "offset_left", left if entering else left + distance, duration)
+	tween.tween_property(figure, "offset_right", right if entering else right + distance, duration)
+	tween.tween_property(figure, "modulate:a", 1.0 if entering else 0.0, duration)
+	if not entering:
+		tween.tween_callback(figure.queue_free).set_delay(duration)
 
 static func sprite(stage: Control, record: Dictionary, x: float) -> TextureRect:
 	var node := TextureRect.new()

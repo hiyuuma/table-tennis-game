@@ -95,7 +95,12 @@ def main():
     parser.add_argument('--resume-after-timeout-change',action='store_true',help='Retain completed stages only with the recorded M4 timeout-capacity proof; gameplay and test sources must be unchanged.')
     parser.add_argument('--resume-completed-m4',action='store_true',help='Continue the recorded third Run 7 interruption: retain verified route and independent-year checkpoints, execute the missing year and all conditions.')
     parser.add_argument('--reuse-unchanged-gameplay',action='store_true',help='Run 8 only: retain completed M2/M3/M4 evidence after verifying source dependency and saved evidence hashes; rerun UI and art checks.')
+    parser.add_argument('--retry-failed-report', type=Path, help='With --resume, rerun only failed stages into this report after a fix. The original checkpoint stays intact.')
     options=parser.parse_args()
+    if options.retry_failed_report and not options.resume:
+        parser.error('--retry-failed-report requires --resume')
+    if options.retry_failed_report and options.retry_failed_report.resolve() in {CHECKPOINT, ROOT/'reports/checks.json'}:
+        parser.error('--retry-failed-report must use a separate output file')
     if options.reuse_unchanged_gameplay and any((options.resume, options.resume_recorded_m4, options.resume_after_encounter_fix, options.resume_after_type_guard, options.resume_after_timeout_change, options.resume_completed_m4)):
         parser.error('--reuse-unchanged-gameplay cannot be combined with a checkpoint recovery option')
     (ROOT/'reports').mkdir(exist_ok=True)
@@ -134,6 +139,24 @@ def main():
         commands=[(name,args+['--','--resume'] if name=='m4_tests' else args) for name,args in commands]
     if options.resume_completed_m4:
         commands=[(name,[ENGINE,'--headless','--path','game','--script',str(ROOT/'tools/m4_checkpoint_resume.gd')] if name=='m4_tests' else args) for name,args in commands]
+    if options.retry_failed_report:
+        checkpoint = json.loads(CHECKPOINT.read_text())
+        failed = {item['name'] for item in checkpoint['checks'] if item['status'] == 'FAIL'}
+        if not failed or failed - {name for name, _ in commands}:
+            parser.error('Checkpoint must contain known failed stages')
+        files = source_files()
+        results = []
+        for name, args in commands:
+            if name in failed:
+                results.append(run(name, args, timeout=1000))
+        payload = {
+            'original_source_digest': checkpoint['source_digest'],
+            'source_digest': hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(),
+            'source_unchanged_during_retry': files == source_files(),
+            'checks': results,
+        }
+        options.retry_failed_report.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
+        return 0 if payload['source_unchanged_during_retry'] and all(item['status'] == 'PASS' for item in results) else 1
     previous={}
     if options.reuse_unchanged_gameplay:
         from reuse_gameplay_checks import recover
