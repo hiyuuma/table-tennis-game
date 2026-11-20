@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+RUN13_OWNERS = ("C02", "C03", "C04", "C06", "C07", "C08")
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -22,18 +25,35 @@ def main():
     assert [row["id"] for row in destinations] == [f"D{i:02}" for i in range(1, 13)]
     assert all(row["asset_ready"] == (i < 9) for i, row in enumerate(destinations))
     season = read("game/content/story/season.json")["events"]
-    assert {row["event_id"] for row in season} == {"EV_SEASON_08", "EV_SEASON_09", "EV_SEASON_11"}
+    assert {row["event_id"] for row in season} == {f"EV_SEASON_{n:02}" for n in (1, 2, 3, 4, 5, 8, 9, 11)}
     occupied = {row["id"]: row for row in read("data/youth_calendar.json")["items"] if row["kind"] == "seasonal"}
     for event in season:
         row = occupied[event["event_id"]]
         assert row["start"] == event["window"]["start"]
         assert row["end"] == event["window"]["end"]
         assert row["slots"] == event["slot_cost"]
-    additions = [event for event in read("game/content/story/C05.json")["events"] if event["content_status"] == "draft"]
-    assert len(additions) == 10
+    types = {"date", "lover", "buddy"}
+    additions = [event for event in read("game/content/story/C05.json")["events"] if event["type"] in types]
+    prototype = {event["event_id"][7:]: event for event in additions}
+    assert len(prototype) == 10 and all(event["content_status"] == "draft" for event in additions)
+    profiles = {row["id"]: row for row in read("data/outing_profiles.json")["items"]}
+    for owner in RUN13_OWNERS:
+        document = read(f"game/content/story/{owner}.json")
+        events = {event["event_id"][7:]: event for event in document["events"] if event["type"] in types}
+        assert events.keys() == prototype.keys(), owner
+        for key, event in events.items():
+            sample = json.loads(json.dumps(prototype[key]).replace("C05", owner))
+            for field in ("type", "window", "slot", "priority", "requires", "mode_scope", "anchor", "guarantee_day", "effects"):
+                assert event.get(field) == sample.get(field), (owner, key, field)
+            assert event["content_status"] == "integrated", (owner, key)
+            assert [choice["effects"] for choice in event["choices"]] == [choice["effects"] for choice in sample["choices"]]
+            if key in ("DATE_R_01", "DATE_F_01"):
+                assert event["destination_id"] == profiles[owner]["first_destination"]
+                assert event["destination_id"] in {"D01", "D02", "D03", "D04", "D05"}
+        additions.extend(events.values())
     for event in additions:
         if event["type"] in {"lover", "buddy"}:
-            assert 500 <= sum(len(line["text"]) for line in event["lines"]) <= 1200
+            assert 500 <= sum(len(line["text"]) for line in event["lines"]) <= 1200, event["event_id"]
         if "anchor" in event:
             anchor = event["anchor"]
             assert anchor["date"] == event["window"]["start"]
@@ -42,7 +62,7 @@ def main():
                  "objective_service", "result_ledger", "progression_service", "match_rules"):
         source = (ROOT / f"game/src/domain/{file}.gd").read_text()
         assert not re.search(r"\b(?:youth|affection|romance_status|friendship_status|lover|buddy)\b", source), file
-    print("PASS: youth masters, draft anchors and competition references")
+    print("PASS: youth masters, authored anchors and competition references")
 
 
 if __name__ == "__main__":

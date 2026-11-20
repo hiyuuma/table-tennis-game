@@ -24,19 +24,24 @@ func step() -> bool:
 					if swap_policy != "visit": actions[0] = "outing_C05:D01"
 			return send("plan_actions", {"actions": actions, "night": "prepare"})
 		return super.step()
-	if use_outings and s.phase == "planning" and s.plan.night.is_empty() and s.focus_character_id == "C05":
-		var count: int = s.youth.outing.count_by_owner.C05
+	if use_outings and s.phase == "planning" and s.plan.night.is_empty() and s.focus_character_id == owner:
+		var count: int = s.youth.outing.count_by_owner[owner]
 		var today := Story.date(s, master)
-		if count == 0 and today >= "Y1-05-16" or (count >= 1 and today >= "Y1-09-19" and today <= "Y1-10-16"):
-			if count < visits.size():
-				var destination: String = visits[count]
-				var result := Youth.preview(s, "C05", destination, master)
-				if result.error == "":
-					return send("plan_actions", {"actions": ["outing_C05", "visit_C05"], "outing_destination_id": destination, "night": "prepare"})
+		var action := "outing_" + owner
+		if count == 0 and today >= "Y1-05-16":
+			var route := "R" if mode == "romance" else "F"
+			var event: Dictionary = master.events.get("EV_%s_DATE_%s_01" % [owner, route], {})
+			var destination: String = event.get("destination_id", "")
+			if Youth.preview(s, owner, destination, master).error == "":
+				return send("plan_actions", {"actions": [action, "visit_" + owner], "outing_destination_id": destination, "night": "prepare"})
+		elif count >= 1 and count < visits.size() and today >= "Y1-09-19" and today <= "Y1-10-16":
+			for destination in [visits[count]] if owner == "C05" else ["D01", "D04"]:
+				if Youth.preview(s, owner, destination, master).error == "":
+					return send("plan_actions", {"actions": [action, "visit_" + owner], "outing_destination_id": destination, "night": "prepare"})
 	if s.phase == "planning" and s.plan.training.size() > 0 and not s.plan.night.is_empty():
 		for action in s.plan.actions:
 			if not action.begins_with("outing_"): continue
-			var result := Youth.preview(s, "C05", action.get_slice(":", 1), master)
+			var result := Youth.preview(s, owner, action.get_slice(":", 1), master)
 			var sent := super.step()
 			var log: Array = session.state.youth.outing.log
 			if log.is_empty() or log.back().gain != result.get("gain", {}): preview_mismatch = true

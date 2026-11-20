@@ -9,6 +9,8 @@ const Codec = preload("res://src/domain/deterministic_json.gd")
 const Daily = preload("res://src/domain/daily_resolver.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 
+const RUN13_OWNERS := ["C02", "C03", "C04", "C06", "C07", "C08"]
+
 var failures: Array = []
 
 func _initialize() -> void:
@@ -28,6 +30,10 @@ func run() -> void:
 		return
 	if "--swap-only" in OS.get_cmdline_user_args():
 		annual_swap(master)
+		return
+	var args := OS.get_cmdline_user_args()
+	if "--run13" in args:
+		run13(master, args.slice(args.find("--run13") + 1))
 		return
 	swap_test(master)
 	confession_gate(master)
@@ -64,6 +70,54 @@ func run() -> void:
 	var file := FileAccess.open("res://../reports/rc2/youth_runner.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify({"outcomes": outcomes, "failures": failures}, "  ") + "\n")
 	print("YOUTH RESULT ", "PASS" if failures.is_empty() else "FAIL")
+	quit(0 if failures.is_empty() else 1)
+
+func run13(master, requested: Array) -> void:
+	var owners: Array = RUN13_OWNERS if requested.is_empty() else requested
+	var results := {}
+	var reached := {}
+	var expected := {}
+	for owner in owners:
+		check(owner in RUN13_OWNERS, "Run 13 owner " + owner)
+		if owner not in RUN13_OWNERS: continue
+		for mode in ["romance", "friendship"]:
+			var bot := Bot.new(master, owner, mode)
+			var label: String = owner + "_" + mode
+			check(bot.until(func(state): return state.phase == "year_complete"), label + " " + bot.error)
+			var state: Dictionary = bot.session.state
+			var completed: Dictionary = state.story.completed
+			var letter := "R" if mode == "romance" else "F"
+			var period := "LOVER" if mode == "romance" else "BUDDY"
+			var ids: Array = []
+			for suffix in ["DATE_" + letter + "_01", "DATE_" + letter + "_02", period + "_01", period + "_02", period + "_03"]:
+				ids.append("EV_" + owner + "_" + suffix)
+			for number in range(1, 6):
+				ids.append("EV_SEASON_%02d" % number)
+			var event_dates := {}
+			for id in ids:
+				expected[id] = true
+				check(completed.has(id), label + " reaches " + id)
+				if not completed.has(id): continue
+				reached[id] = true
+				var date: String = completed[id].date
+				var event: Dictionary = master.events[id]
+				check(date >= event.window.start and (date <= event.window.end or date == event.get("guarantee_day", "")), label + " date " + id)
+				event_dates[id] = date
+			var outings: Array = state.youth.outing.log.filter(func(entry): return entry.event_id in ids.slice(0, 2))
+			check(outings.size() == 2 and not bot.preview_mismatch, label + " date outing count and preview")
+			for entry in outings:
+				check(entry.gain == {"bond": 3, "trust": 3, "affection": 5 if mode == "romance" else 0}, label + " date gain")
+			var decoded := Save.new(master).decode(Save.encode(state))
+			check(decoded.ok and state.story.ending_read, label + " ending read and save decodes")
+			results[label] = {"event_dates": event_dates, "command_count": bot.commands.size(),
+				"commands_sha256": Codec.encode(bot.commands).sha256_text(), "seed": bot.input_seed,
+				"outing": outings, "ending": state.story.ending, "save": decoded.ok, "error": bot.error}
+			print("RUN13 PATH ", label, " events=", event_dates.size(), " errors=", failures.size())
+	var suffix := "_".join(requested) if not requested.is_empty() else "all"
+	var file := FileAccess.open("res://../reports/rc2/run13_verification/youth_%s.json" % suffix, FileAccess.WRITE)
+	file.store_string(JSON.stringify({"paths": results, "reached": reached.keys(), "expected_count": expected.size(),
+		"content_version": master.manifest.content_version, "failures": failures}, "  ") + "\n")
+	print("YOUTH RUN13 ", "PASS" if failures.is_empty() else "FAIL", " reached=", reached.size(), "/", expected.size())
 	quit(0 if failures.is_empty() else 1)
 
 func swap_test(master) -> void:

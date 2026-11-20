@@ -17,7 +17,10 @@ def main():
     expected = {f'game/assets/portraits/{p["id"]}.png': p['id'] for p in people}
     expected['game/assets/backgrounds/gym.png'] = None
     production = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') in expected]
-    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected and x.get('kind') != 'cutout']
+    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected and x.get('kind') != 'cutout' and x.get('scope') != 'run13']
+    run13 = [x for x in manifest['items'] if x.get('scope') == 'run13']
+    if {x['id'] for x in run13} != {'BG_SCHOOLGATE_SPRING', 'CG02'}:
+        errors.append('Expected Run 13 spring background and joint practice CG.')
     if len(prototype) != 15 or any(x.get('kind') not in ('expression', 'background') for x in prototype):
         errors.append('Expected 15 RC2 prototype assets.')
     if len(production) != 31 or {x.get('path') for x in production} != set(expected):
@@ -30,7 +33,7 @@ def main():
     if len(cutouts) != 6 or any(x.get('character_id') != 'C05' for x in cutouts):
         errors.append('Expected six Sakura cutout states.')
     if actual != set(expected) | {x["path"] for x in prototype + cutouts}: errors.append('PNG set differs from the ledger.')
-    for item in production + prototype + cutouts:
+    for item in production + prototype + cutouts + run13:
         name = item.get('path', '')
         path = ROOT/name
         if not path.is_file():

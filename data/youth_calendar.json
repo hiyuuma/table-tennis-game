@@ -1,8 +1,62 @@
 {
   "schema_version": 1,
   "source_document": "docs/DESIGN_V2.md",
-  "status": "run11_prototype",
+  "status": "rc2_batch_1",
   "items": [
+    {
+      "id": "EV_SEASON_01",
+      "start": "Y1-04-11",
+      "end": "Y1-04-13",
+      "slots": 1,
+      "label": "新入部員の歓迎お花見",
+      "kind": "seasonal"
+    },
+    {
+      "id": "EV_SEASON_02",
+      "start": "Y1-05-02",
+      "end": "Y1-05-04",
+      "slots": 1,
+      "label": "連休の合同練習と差し入れ",
+      "kind": "seasonal"
+    },
+    {
+      "id": "EV_SEASON_03",
+      "start": "Y1-06-06",
+      "end": "Y1-06-06",
+      "slots": 1,
+      "label": "球技大会",
+      "kind": "seasonal"
+    },
+    {
+      "id": "EXAM_1",
+      "start": "Y1-06-29",
+      "end": "Y1-07-03",
+      "label": "試験週間",
+      "kind": "banner"
+    },
+    {
+      "id": "EV_SEASON_04",
+      "start": "Y1-07-04",
+      "end": "Y1-07-04",
+      "slots": 1,
+      "label": "七夕の短冊",
+      "kind": "seasonal"
+    },
+    {
+      "id": "EV_SEASON_05",
+      "start": "Y1-07-18",
+      "end": "Y1-07-18",
+      "slots": 1,
+      "label": "夏休み前の打ち上げ",
+      "kind": "seasonal"
+    },
+    {
+      "id": "MEET_1",
+      "start": "Y1-07-25",
+      "end": "Y1-07-25",
+      "label": "夏合宿の自由時間",
+      "kind": "meetup"
+    },
     {
       "id": "EV_SEASON_08",
       "start": "Y1-10-17",
@@ -20,19 +74,11 @@
       "kind": "seasonal"
     },
     {
-      "id": "EV_SEASON_11",
-      "start": "Y1-12-24",
-      "end": "Y1-12-27",
-      "slots": 1,
-      "label": "クリスマス会",
-      "kind": "seasonal"
-    },
-    {
-      "id": "MEET_1",
-      "start": "Y1-07-25",
-      "end": "Y1-07-25",
-      "label": "夏合宿の自由時間",
-      "kind": "meetup"
+      "id": "EXAM_2",
+      "start": "Y1-10-26",
+      "end": "Y1-10-30",
+      "label": "試験週間",
+      "kind": "banner"
     },
     {
       "id": "MEET_2",
@@ -42,27 +88,6 @@
       "kind": "meetup"
     },
     {
-      "id": "MEET_3",
-      "start": "Y2-03-13",
-      "end": "Y2-03-13",
-      "label": "春の再会",
-      "kind": "meetup"
-    },
-    {
-      "id": "EXAM_1",
-      "start": "Y1-06-29",
-      "end": "Y1-07-03",
-      "label": "試験週間",
-      "kind": "banner"
-    },
-    {
-      "id": "EXAM_2",
-      "start": "Y1-10-26",
-      "end": "Y1-10-30",
-      "label": "試験週間",
-      "kind": "banner"
-    },
-    {
       "id": "EXAM_3",
       "start": "Y1-12-14",
       "end": "Y1-12-18",
@@ -70,11 +95,26 @@
       "kind": "banner"
     },
     {
+      "id": "EV_SEASON_11",
+      "start": "Y1-12-24",
+      "end": "Y1-12-27",
+      "slots": 1,
+      "label": "クリスマス会",
+      "kind": "seasonal"
+    },
+    {
       "id": "EXAM_4",
       "start": "Y2-02-22",
       "end": "Y2-02-26",
       "label": "試験週間",
       "kind": "banner"
+    },
+    {
+      "id": "MEET_3",
+      "start": "Y2-03-13",
+      "end": "Y2-03-13",
+      "label": "春の再会",
+      "kind": "meetup"
     }
   ]
 }

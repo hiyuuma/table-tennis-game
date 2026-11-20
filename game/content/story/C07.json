@@ -2835,6 +2835,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C07_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "ひよりの都合を先に聞いたみたいに、二人の話も話す日を選ぼう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C07_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "聞かれるまでは急がなくていいって、来年度も二人で決められるね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C07_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "クリップをつけて歩いたみたいに、着けてみた日の話も聞かせて。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C07_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "片手で外せる留め方を試した日、私はけっこう好きだったよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3482,6 +3552,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C07_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "途中で聞いてほしい日は、冗談にする前に合図を返すね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C07_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "帰りに話を聞く日、私からも一毅に声をかける。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C07_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "本人が選んだ一枚を使う決まり、次の紹介にも残そう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C07_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C07",
+                  "text": "言葉を先に書いたから撮れた一枚があったら、それも見せたい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C07_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3780,6 +3920,1086 @@
       },
       "ending_id": "EN_C07_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C07_DATE_R_01",
+      "owner_id": "C07",
+      "title": "鏡の外で",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C07_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C07.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターのロビーで莉緒を見つけた。窓に映るリボンを直していた莉緒は、一毅に気づくと片方の端を短いまま手から離した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今日、どう見えるか聞こうと思ってたけど。まず、待ち合わせに来てくれて嬉しいって言っていい？",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "うなずくと、莉緒はようやくリボンを結び直した。見せたい色を選んだ理由まで聞いたのは、そのあとだった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C07_DATE_R_02",
+      "owner_id": "C07",
+      "title": "冗談を一つ置いて",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C07_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C07.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "帰り支度をしていると、莉緒が「今日の一毅、余裕あったでしょ」と言った。いつもの調子だったが、すぐに自分で笑うことはなかった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "誘うの、けっこう緊張した。今のも冗談にしたら楽だったけど、せっかく来たんだし言っとく。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も返事に迷っていたと話すと、莉緒はうまい返しを思いつくまでは待たない、と言って肩を並べた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C07_DATE_F_01",
+      "owner_id": "C07",
+      "title": "撮る前の練習",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C07_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C07.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの掲示板に活動紹介の写真が並ぶ。莉緒は足を止め、ピントがぶれている一枚を指した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "この子、何をしようとしてたか分かる。きれいに構えてる写真も好きだけど、動くとこんな顔になるんだよね。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "広報用にどんな場面を残したいか、二人で一つずつ挙げた。莉緒は撮る前に、本人に何を見せたいか聞いてみたいと言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C07_DATE_F_02",
+      "owner_id": "C07",
+      "title": "格好のつかないところ",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C07_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C07.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は練習の失敗を話しかけ、いったん笑ってやめた。少しして、同じ話を短くやり直した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "まだ悔しい。うまく立て直した話なら楽に言えるけど、途中の話を聞いてもらってもいい？",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "うなずいて続きを待った。終わってから、一毅にも途中で止まった計画があると言うと、莉緒はどこで止まったのか聞いてくれた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C07_LOVER_01",
+      "owner_id": "C07",
+      "title": "笑う前に一度",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "下校する人が減った廊下で、莉緒は靴箱に背を向けて立っていた。リボンは結び直したばかりらしく、右と左の長さがそろっていた。二人で帰ると決めた日なのに、見つけると偶然会ったみたいに手を振った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "姫島って部で呼ばれるのは好きだよ。ちゃんと選手として呼ばれたって分かるし。でも帰るところまで同じだと、声をかけられても立ち止まる理由を考えちゃう。二人なら莉緒って呼んで。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "外へ出る前に呼んでみると、莉緒はすぐにこちらを見た。満足したように見えたのは一瞬で、次に何か面白いことを言おうとしている顔になった。そのまま待つと、莉緒は笑わずに小さく返事をした。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ひよりには私から話したい。出場のことを相談するときみたいに、察してもらうつもりはないよ。でもいつ話すかまで私だけで決めたら、一毅が困るかもしれない。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "普段どおり部に出ることは二人の間で前から決めていた。次の練習前に何かを急いで話さなくてもよかった。莉緒は扉を押さえたまま、みんながいなくなった向こう側を見た。一毅は莉緒が扉から手を離すまで、返事を考えていた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "先に話す日を作るか、聞かれたら話すか。私はどっちもやれる。返事、笑ってごまかさないで聞くから。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_SHY"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "帰りの時間は変えないよ。先に話す日だけ、今度教えて。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_SHY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "放課後にひよりと話せる日を決める",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "分かった。私から声をかける。ひよりの都合も聞いて、待てる日にしよう。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "聞かれるまでは二人の話にする",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "うん。聞かれたときは誤魔化さない。自分の言葉で話すね。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C07_LOVER_02",
+      "owner_id": "C07",
+      "title": "箱の色は選べる",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "クリスマス会の飾りが外された体育館の入口で、莉緒が赤い箱を持っていた。鞄から二つ目の箱を出すと、そちらは薄い灰色だった。どっちも同じ大きさなのに、並べると、赤い箱が先に目に入った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "箱の中身は同じ。手袋を留めておくクリップ。どっちかに入れて贈りたかったけど、昨日から自分の好みばっかり考えちゃって。箱も選んでくれる？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "赤を開けると、中のクリップには色がついていなかった。小さなものなのに、持ち手が指にかかりやすい。荷物を開けたまま手袋を片方探したときの話をすると、莉緒はその日から覚えていたらしい。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "必要になったら使って。見えるところにつけておいて、とまでは言わないから。私も撮った写真を全部部の掲示板に貼る気はないし。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "残った箱を莉緒が鞄に戻した。箱の色を選んだだけなのに、気に入ったものを気に入ったと言えると、渡した方も安心するのだそうだ。一毅は今のうちにクリップの使い方を聞き、片手で外せるか試した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "外、少し歩く？　まだ余裕があるなら、ここで手袋の留め方を練習するのも見たい。私が見たいだけだから、早く帰る日なら言って。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今の使い方、動画に撮ろうかと思ったけど、家で試したくなったらそのときに撮って送るね。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_JOY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "クリップをつけて駅まで歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "いいね。途中で落ちないか、私もときどき見ておく。気になって何度も触るのはなしね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "入口で片手で外すところを試す",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "見てていい？　使いにくかったら教えて。そこを直す案を考えたい。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C07_LOVER_03",
+      "owner_id": "C07",
+      "title": "撮らない日にも",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "返礼の小さな袋を渡したあと、莉緒は携帯を出しかけて手を止めた。今日の服は写真に残したい色だったが、渡した瞬間まで写すと袋を開けづらいかな、と思ったそうだ。一毅は袋を持った莉緒が笑うまで待った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "ホワイトデーの写真は、一枚もなくても覚えていられそう。来年度は、会えた日に毎回ちゃんと楽しそうにしなきゃって思わないことにする。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "来年も同じクラスかどうかは分からない。部に行けば顔は合わせる。けれど練習で悔しかった日は、無理に帰りを合わせない方が話しやすいかもしれない。一毅は余裕がないときも、次の予定を二人で決められると嬉しいと答えた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "次の大会に出たいって言うのは、先生と部員の前で言うよ。一毅にだけ言って、伝わった気になったら違うもんね。二人のときは、悔しかったことも聞いてほしい。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒は返礼の袋を開け、最後の一つは帰るまで残すと決めた。一毅にも新年度にしたいことを聞き、自分の競技の話に戻る前に最後まで聞いた。練習で意見を出すときも、その調子で聞いてもらえたらと思った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "じゃあ会うときは先に教えて。準備したい服がある日もあるし、準備なしで顔を見たい日もある。どっちでも誘うね。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "同じ色の服を着ても、同じ顔で写るとは限らないしね。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C07_JOY"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C07_BUDDY_01",
+      "owner_id": "C07",
+      "title": "笑いにしない合図",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒が練習後のメモを持ってきた。吹き出しの形に囲った一行に「笑うな」と書いてある。誰に言うつもりだったのか聞くと、自分と、聞いている人の両方だと答えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "失敗したとき、自分で先に笑う癖があるから。相棒ならそこを面白くしてほしい日と、悔しいって言い終わるまで待ってほしい日がある。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅にはその区別をいつも当てられる自信はない、と話した。莉緒は同じ紙の下に、どちらか迷うなら聞く、と書き足した。一毅が相談を聞く方に回ったとき、練習の答えまで代わりに決める必要はないという。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私も一毅の説明が詰まったら、勝手に説明を代わらない。必要なら、選手の方からどう見えたかだけ伝える。それなら二人でやる意味があると思う。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "笑うな、と書いた吹き出しを莉緒が消しゴムで消した。メモには合図をどうするかだけ残った。人がいるところでは言いづらければ、解散を待って聞くこともできる。一毅が壁の時計を見ると、莉緒が自分から今日の残り時間を言った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今度から、途中で「聞こうか」って言うか、帰ってから二人で答え合わせするか。最初の一回はどっちで試してみる？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私が同じことを一毅に聞いたときも、答えづらければ止めてね。その日に答えるって約束にしたくないから。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_FOCUSED"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "途中で一言だけ声をかける",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "うん。話せるときは返す。すぐ答えられない顔だったら、帰りにもう一回聞いて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "解散してから本人の話を聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "じゃあ帰る前に聞いてね。うまく言えないまま帰ったら、また冗談にして忘れそうだから。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C07_BUDDY_02",
+      "owner_id": "C07",
+      "title": "掲示板に貼る一枚",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年始の地区センターで莉緒は、携帯の画面を伏せてから自分の目標を言った。次に部の紹介を作る機会には、うまくできた一瞬だけを集めたくない。途中でつまずいた選手が、やり直せる雰囲気まで伝えたいのだそうだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "でも、人の失敗をこっちで選んで載せるのはいや。本人がこれなら見せていいって思ったところを、自分で決められる形にしたい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は新入部員が分からないことを聞きやすい練習を一回計画したかった。莉緒はそれなら同じ企画にできる、と紙を折り、片方に写真の枠、もう片方に説明の欄を作った。撮らずに言葉だけで参加する人の欄もある。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "写真から決める人と、まず言いたいことを書く人がいると思う。モデルは私がやるから、先にどっちのやり方を試すか選んでよ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は出したものをその場で貼らないと決めた。次の日に読み直して、出したくなくなったら取り消せる。莉緒が紙の右上にその決まりを書くと、写真より先にそこが目に入った。見本を作るのは今日の予定に入れられそうだった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "できたら、最初に気づいたことを言って。私が伝えたいことと違ってても、直すところが分かった方がいいから。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "貼る場所が見える人と見えない人もいるから、見本は入口に持っていって読んでみたい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "本人が選んだ写真から見本を作る",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "じゃあ私が選ぶ。練習の途中で撮るなら、使う前にもう一回見せてね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "写真を見ずに短い説明を先に書く",
+          "response_lines": [
+            {
+              "speaker_id": "C07",
+              "text": "いいね。何を見せたいか自分の言葉で言えたら、それに合う一枚をあとで探す。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C07_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C07_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C07_BUDDY_03",
+      "owner_id": "C07",
+      "title": "先に名乗る",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C07"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C07"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C07"
+      ],
+      "relationship_ids": [
+        "r32"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "莉緒が小さな友チョコを一枚ずつ机に並べた。包みには同じ文字で「先」と書いてある。先に食べていいのかと手を伸ばすと、食べてもいいけど勝負は来年度、と返された。莉緒は自分の分を先に開けた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "やりたい役を聞かれて、隣の人の返事を待つ前に言えた方が先。私は出たい試合があるなら言う。だめだったときは、理由を聞いて次にどうするか考える。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は部の外のことでもいいか聞いた。自分の練習をどうしたいか、次に相談できるときに、人から言われる前に話してみたい。莉緒は、一毅が口にするまで先回りして話を決めない、と約束した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "勝ちたいって言うところまでね。出られたら私の勝ち、とかにすると、相棒の一毅が点をつけるみたいで嫌だから。部で決めることは部で決める。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "机のチョコを一枚取った。片方がつまずいたら、うまく言い直すところまでは応援できる。自分も誰かが先に言ってくれたら言いやすいと答えると、莉緒は勝負の当日にそれを待てないのが難しいんだ、と言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "それでも張り合える相手がいる方が面白い。私が先に言ったら、ちゃんと自慢するね。一毅も先に言えたら、遠慮せず自慢して。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "今は宣言だけで満足しないよう、今日言ったことを覚えておく。忘れたらチョコの文字を思い出すね。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C07_FOCUSED"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }

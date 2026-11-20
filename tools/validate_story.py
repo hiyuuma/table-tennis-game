@@ -17,7 +17,7 @@ def main():
     people = set(profiles)
     relations = {x['id'] for x in read('data/relationships.json')['items']}
     days = {x['id'] for x in read('game/content/master/calendar.json')['items']}
-    assets = {x['id'] for x in read('game/assets/ASSET_MANIFEST.json')['items']}
+    assets = {x['id']: x for x in read('game/assets/ASSET_MANIFEST.json')['items']}
     events, files, errors = {}, {}, []
     def require(ok, message):
         if not ok: errors.append(message)
@@ -44,6 +44,9 @@ def main():
             require(line['speaker_id'] in people | {'NARRATOR'}, 'speaker ' + eid)
             require(bool(line['text'].strip()), 'empty line ' + eid)
             require(line['background_id'] in assets, 'missing background ' + eid)
+            if cg_id := line.get('cg_id'):
+                cg = assets.get(cg_id, {})
+                require(cg.get('kind') == 'cg' and eid in cg.get('allowed_events', []), 'CG reference ' + eid)
             expression = line.get('expression_id', '')
             speaker = line['speaker_id']
             require(expression == 'placeholder' or (speaker in allowed_owners and

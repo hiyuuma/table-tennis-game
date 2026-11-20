@@ -1,9 +1,483 @@
 {
   "schema_version": 1,
   "source_document": "docs/DESIGN_V2.md",
-  "status": "draft",
+  "status": "rc2_batch_1",
   "owner_id": "",
   "events": [
+    {
+      "event_id": "EV_SEASON_01",
+      "owner_id": "",
+      "title": "新入部員の歓迎お花見",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-04-11",
+        "end": "Y1-04-13",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "校門のそばの桜の下に、卓球部の部員が集まった。部の全員で一枚の敷物を広げる予定だったが、先に来た上級生が敷いた向きでは端が通路に出た。新入部員が靴を揃えるあいだに、澪が端を持って詰めた。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "一年生から座ろうか。席が決まってるわけじゃないよ。荷物がある人は広い方にどうぞ。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "C02_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "すずが空いた席の方を見たが、すぐには腰を下ろさなかった。ひなたが紙コップの袋を両手で掲げ、どこへ持っていけばいいか尋ねた。すずは自分の鞄を端に置いて、袋を開けるのを手伝った。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C10",
+          "text": "コップ、数えます。名前を書くなら、ペンも持ってきました。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "C10_JOY"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "じゃあ私が配る。好きな色を言って。なければ、ないって言うから。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "C12_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が鍵を預かったまま座ろうとすると、澪がコップの束を半分受け取った。練習のことは今日の集まりが終わってからでいい、と言って、空いた場所を指す。隣でひよりが靴をそろえた一年生に、次に体育館へ来る道順を紙に描いていた。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "分かりにくかったら、次の練習の日に入口で待ってるね。今日は先にお茶をどうぞ。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "C08_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "最後に残ったコップにも名前を書いた。敷物を片付けるころ、一年生が一枚持つと言い、上級生二人が畳む場所を空けた。",
+          "background_id": "BG_SCHOOLGATE_SPRING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_SEASON_02",
+      "owner_id": "",
+      "title": "連休の合同練習と差し入れ",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-05-02",
+        "end": "Y1-05-04",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "連休、汐風の体育館に夕凪の有志が来た。受付には両校の名前を書いた紙が一枚ずつある。遠慮して入口から動かない一団に、澪が荷物を置く場所を案内した。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "夕凪の荷物、壁際に並べます。台はどこから使えばいいですか。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C14_JOY"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "奥からどうぞ。最初は長く続けなくていいです。返しづらかった球があったら、そこで一度止めましょう。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C03_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "両校の部員が一台を囲み、ネットを張り直した。球を出した方が首をかしげて止める。受けた方が、球を見る前に手を出していたと話す。台の反対側にいた二人が、交代する前に足の位置を見比べた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder",
+          "cg_id": "CG02"
+        },
+        {
+          "speaker_id": "C15",
+          "text": "同じ台でも、向こうから見たら近いんですね。次は受ける方をやってもいいですか。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C15_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "休憩になると、夕凪の一人が持参した差し入れの箱を開いた。箱を奥に置いたせいで手前の列しか取れず、莉緒が空いた台から盆を持ってきた。名前を聞いた一毅が袋を渡すと、受け取った選手もこちらの名前を聞いた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "片付けの前にも、あと一回だけ一緒に打てる？　さっきの球、別のコースも見たい。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "誰がよかったかを決める会ではなかった。終わってから受付の紙を片付けると、端に両校の選手が次に聞きたいことを一つずつ書き残していた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_SEASON_03",
+      "owner_id": "",
+      "title": "球技大会",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-06-06",
+        "end": "Y1-06-06",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "球技大会では学年混合の班に分かれ、卓球部の何人かがドッジボールの同じコートに入った。普段は台越しに声をかける相手が横に並ぶ。手にした球が大きく、琴子は支える方の手を一度入れ替えた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "これは回転を見てから返すには、大きすぎるね。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C04_JOY"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "最初の一投だけ、合図を決める？　……もう始まってる。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "先に動いた莉緒が飛んできた球をよけ、ひよりが床で弾んだ球を拾った。投げる相手を決めかねていると、琴子が両手を広げる。ひよりが渡した球は狙ったところまで飛ばず、跳ねた先で一年生が大声で笑った。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "こっちの端、空いてるよ。投げたい人がいたら声かけて。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C08_JOY"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "私、次は受けたい。投げる人の後ろに隠れてたら、取れないもんね。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "終了の笛のあと、誰もラケットを出さなかった。一毅が得点板を片付けて戻ると、つむぎは最初の合図を書いた紙を裏返していた。裏には別の班の子から教えてもらった、球を受けるときの手の形が描いてあった。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "次もこれをやるなら、最初の合図は聞こえた人が決めた方が早そう。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部に持ち帰ったのは勝敗の数字ではなく、つむぎが描いた手の絵だった。当日の片付けに残った人が、そこに似た形の手をもう一つ描き足した。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_SEASON_04",
+      "owner_id": "",
+      "title": "七夕の短冊",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-07-04",
+        "end": "Y1-07-04",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "七夕に合わせて、体育館の掲示板に紙の笹を貼った。部員が色紙を切って作ったものだ。張り出した時点では短冊が一枚もなく、澪は机に鉛筆を置いて、書きたい人からどうぞと言った。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "目標なら今年のことを書いて。集めて発表するつもりはないから、裏を向けて貼ってもいいよ。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C02_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "めぐみは一度書いた短冊を手元に戻した。「勝つ」の下に、自分が試したい打ち方を一つ書き足す。隣でひよりが鉛筆を借りたいと言い、自分の番が終わるまで名前を書かなかった。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C03",
+          "text": "夏にどこまで行けるかは、まだ分からない。だから、次に打つ一球で自分が何をするか書いた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C03_JOY"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "私は、出たいときに希望を言うって書く。書くだけでできたことにはならないから、見える方に貼ろうかな。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C08_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も短冊を一枚受け取った。先に誰かの目標を書きかけて、自分の名前の上で鉛筆を止めた。練習の説明をしたら、一人の返事だけで分かったことにしない。短い一文に絞って、部員の短冊から少し離れた枝に置いた。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "そこなら、消すとき手が届くね。消したくなっても、別の紙に書き直せばいいし。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "C04_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "帰り際に見上げると、裏返した短冊もあった。風で紙がめくれかけ、一毅は書いた面を伏せたまま端を留め直した。",
+          "background_id": "BG_SHIOKAZE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_SEASON_05",
+      "owner_id": "",
+      "title": "夏休み前の打ち上げ",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-07-18",
+        "end": "Y1-07-18",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夏休みに入る前に、部員が体育館の入口に集まった。用具を片付けたあとの短い打ち上げだった。机には冷えた飲み物が並んでいたが、誰が多く練習したかで配る順を決めるわけではない。近くに座った人から取った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C07",
+          "text": "乾杯する？　代表で何か言う人がまだ飲み物を開けてないけど。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C07_JOY"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "全員が開けてからでいいよ。今日話したいことがあったら聞くし、休みたいだけでも大丈夫。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C02_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎは持ち帰るつもりだったノートを鞄にしまった。琴子が蓋の開かないボトルを隣の部員に渡し、戻ってきたら自分がコップを配った。壁の予定表には先の日程が並んでいた。先の大会の話を続ける代わりに、部でなくてもできる休み方を一つずつ挙げた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "私は一度、明日の予定を書かずに寝てみる。起きたときに考える分、紙を空けておく。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "C08",
+          "text": "家から海まで歩いてみたい。誰かの都合を待たなくても、行きたい時間に出ていいし。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C08_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が椅子を片付けようとすると、澪がもう少し座っていていいと言った。練習を続けるには休みもいる、という話は選手だけに向けたものではなかった。帰る時刻を決め、空いた机から順番に畳んだ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C04",
+          "text": "次に開けるときはまた練習だね。飲み物の箱は、今日は私が持つ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C04_JOY"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
     {
       "event_id": "EV_SEASON_08",
       "owner_id": "",
