@@ -2843,6 +2843,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C09_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "こはるに自分から話したときみたいに、大事なことは先に自分の口で言うよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C09_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "聞かれたら答えるって決めたから、二人で帰るときも前より気が楽だった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C09_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "水筒を持って駅まで歩いた道、信号のたびに少し話せて好きだった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C09_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "あの窓際みたいに、話が途中でも座り直せる時間をまた作りたい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3491,6 +3561,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C09_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "「待って」があったから、拾う前に私も床を見るようになったよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C09_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "あとで見比べるなら、今度は私も何回跳ねたか覚えとく。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C09_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "あのカード、余白に書いた一行も次の相談に持っていくよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C09_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C09",
+                  "text": "言い返して確かめる時、次は私がゆっくり話す係をやりたい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C09_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3789,6 +3929,1008 @@
       },
       "ending_id": "EN_C09_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C09_DATE_R_01",
+      "owner_id": "C09",
+      "title": "二人で一往復",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C09_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C09.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの卓球室では、小学生が帰ったあとの台を一つ借りられた。千歌音はラケットを二本持ち、柄の短い方を自分に取った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "十回続いたら休憩。休憩の方が長くてもいいよ。今日は話したくて誘ったし。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "九回目が床に落ちた。拾いに出た二人は台の端で鉢合わせし、先に引いた千歌音が吹き出した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D03"
+    },
+    {
+      "event_id": "EV_C09_DATE_R_02",
+      "owner_id": "C09",
+      "title": "改札の手前",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C09_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C09.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "別れ際に買った切符を、千歌音はもう一度ポケットへしまった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "次もって言うと、また卓球の誘いに聞こえるかな。今日は、改札まで来るのがやけに早かった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はホームへ上がる時刻を確かめた。次の電車でも帰れると伝えると、千歌音は改札脇の柱まで戻ってきた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C09_DATE_F_01",
+      "owner_id": "C09",
+      "title": "拾い役を交代",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C09_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C09.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターで球が仕切りの外へ転がるたび、千歌音が飛び出した。三度目に一毅が球の行方を指すと、どうして全部任せていたのかと笑い合った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "拾う係と、どこまで行ったか見る係。二回ずつ交代しよう。走るのが好きでも、一人で走って終わりだともったいない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D03"
+    },
+    {
+      "event_id": "EV_C09_DATE_F_02",
+      "owner_id": "C09",
+      "title": "見えた線",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C09_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C09.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "歩道の工事囲いに、地元の小学生が描いた絵が貼ってあった。千歌音は遠くから一枚当ててみせたが、一毅は近くで見ないと分からなかった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "そっちから見えた色も教えて。私、早く答えを言いたくて、見えてるところを全部だと思ってたかも。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "帰り道、二人は互いの見つけた絵を一枚ずつ探した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C09_LOVER_01",
+      "owner_id": "C09",
+      "title": "声をかける方",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの窓際で千歌音は二人分の椅子を引いた。片方の脚がぐらついていると気づき、座る前に別の椅子と取り替えた。練習が終わると後輩の動きまで気になる千歌音が、今日は時計を見ながら自分から先に帰ってきたという。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "昇降口で「高瀬、ちょっといい？」って呼ぶ練習をした。結局いつもの呼び方だし。部の外に出たら、一毅って呼んでもいい？　誰かに聞かせたいわけじゃなくて、私が一回、自分の声で聞いてみたい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が先に名前を呼ぶと、千歌音は椅子の背に両手を置いたまま、すぐに呼び返した。声がよく通るので受付の人が顔を上げた。千歌音は頭を下げると、座り直して今度は隣に届くくらいの声でもう一度呼んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "こはるに最近よく一緒に帰るねって言われた。部で広めてほしい話でもないから、言うなら私から話す。聞かれるまで今のままでもいいし、一毅が気になる相手がいるなら先に聞いておきたい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "窓の外では、下校の自転車が列になって通っていく。千歌音はどの後輩が混ざっているかと腰を浮かせたが、すぐ座り直した。今日は目の前の返事を聞くつもりで椅子を引いたのだと言う。一毅は鞄を足元に降ろし、練習の報告は部の連絡で済ませようと答えた。千歌音も椅子から立たずにうなずいた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "こはるに話す時間を相談する",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "部活が終わって、私たちだけで話せるときにするね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "尋ねられたときに話す",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "うん。聞かれたら私も答える。二人で決めたことだって言えるし。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C09_LOVER_02",
+      "owner_id": "C09",
+      "title": "止まって飲む",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部のクリスマス会で配った紙コップは、持ち手がなくて冷たかった。千歌音が地区センターへ持ってきた包みには、小さな水筒が一つ入っていた。蓋を回して見せようとするうち、自分の指にリボンを巻き込んでしまい、一毅が端を引いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "すぐ飲めるやつにしようか迷ったんだけど、止まって開ける時間があってもいいかなって。練習のときとか、私が水飲もうって言うより先に、一毅が記録表に目を落としたままなの、たまに見るから。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "千歌音も自分の水筒を出した。ふたの形は違っていて、こちらは歩きながら片手で開く。試しに交換して開けてみると、慣れたものより閉めるのに時間がかかった。千歌音は自分のを受け取ると、水滴が付いた底をハンカチで拭いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "持ってく場所も、何を入れるかも任せる。もし荷物が重くなるなら置いてって。会う口実は別に考えるし、今日だって立って帰るだけで十分うれしいよ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ラウンジの飾りの電源が切れると、窓に映っていた小さな星が消え、外の信号がはっきり見えた。一毅はもう一口飲もうと水筒を開けた。飲み終えるまで千歌音が自分のふたを閉めずに待っていた。それでどちらからともなく笑った。外へ出るならそろそろ、座るならあと少し時間がある。千歌音は帰る時刻を一毅に確かめた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "駅まで一緒に歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "信号で止まったら、そこでもう一口飲もうか。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "窓際で一息つく",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "じゃあ、飲み終わるまでここ。何の話からする？",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C09_LOVER_03",
+      "owner_id": "C09",
+      "title": "二駅分の予定",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がホワイトデーの返礼に持ってきた焼き菓子は、鞄の中で一枚だけ割れていた。千歌音は割れた方から開けて小さいかけらをつまみ、一毅にも袋を傾けた。立ったまま食べると粉が落ちるので、駅へ向かう途中のベンチに座った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "来年度は、学校の外でも体を動かす時間を作りたい。早く始めたくて、どこなら通えそうか路線図を見てた。一毅と帰る方向が違う日も出そうだよね。私が予定を決めたからって、付き合わせたくはないんだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "路線図には二つ隣の駅に印があった。一毅は、そこから乗ると自宅へ着くまでに乗り換えが増えると話した。千歌音は図を畳みかけ、また開いた。駅を変えても家へ戻る方向は変わらない。二人が使える時間を考えるなら、まず別々の用事を書いた方が分かりやすかった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "私、先に「何曜なら会える？」って聞きたい。無理なら次を探す。会いたいって言えたら、会えなかった日も一人で決めたことをちゃんと続けられそう。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C09_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は割れた菓子を食べきってから、手に残った粉を紙でぬぐった。自分も部の予定が出るまで返事を待ってほしい日があると伝えた。千歌音は路線図の裏に、まだ曜日の入っていない丸を二つ描いた。どちらを先に埋めてもいい。一毅に紙を見せてから菓子の袋をしまい、二人は駅に着くまで歩幅をそろえた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C09_BUDDY_01",
+      "owner_id": "C09",
+      "title": "一回止めて",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの隅で千歌音は小さなピン球を床に落とした。二度目の跳ね方を見ようと一毅が腰をかがめるより早く、千歌音の手の中に球は戻っていた。千歌音は得意そうに手を上げたあと、何を見たかったのかと聞いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "一緒に考えようって言ったのに、また先に拾った。拾うのは好き。でも、毎回そうしてたら一毅が見たものを聞きそびれるね。考えが途中なら、そのときだけ「待って」って言ってくれる？",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は同じ位置で球を落とした。よく見ると床板の継ぎ目がわずかに浮いていて、一度目と二度目は違う方へはねた。一毅が見方を説明するあいだ、千歌音は拾う姿勢で止まっていた。球が遠くへ行きすぎて、二人で取りに歩いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "逆に私が走りたいときは先に言う。考えがまとまったかどうかを顔で当てるのは、たぶん苦手。練習中はそれぞれの役目があるけど、こうして相談するときは私が聞く側にも回るよ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は声を出すのに夢中になると見落としそうだと話した。千歌音は床に球を置き、片手を上げたり下げたりして試してみた。黙って待っている間にも、自分で気づくことがあるという。二人で休憩するつもりがずいぶん話していたので、千歌音は最後の一球を床に転がした。今度は一毅が足元で止め、球籠へ返しに行った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "その場で「待って」と一声かける",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "聞こえたら手を引く。見終わったら呼んでね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "あとで見たものを照らし合わせる",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "分かった。走った方も、見てた方も、一つずつ覚えとこう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C09_BUDDY_02",
+      "owner_id": "C09",
+      "title": "一つだけ数える",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "初詣のあと、千歌音は願い事より先に自分でできる目標を決めようと誘った。地区センターの長机に紙を敷き、一毅が数え方を決める前に、思いついた項目を上から書いた。途中で筆が止まったので数えると、すでに六つあった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "全部毎回やるのは私でも無理。私の目標は、走り出す前に相手を一回見ること。一毅の目標は、一毅が書いて。それで、うまくいったときに二人とも覚えていられる方法を一つ決めたい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は観察したことを短い言葉にする、と横に書いた。文章が長くなると相手が次に何をすればいいか分からなくなる、と話すと、千歌音は一度で聞き取れる長さを口に出して試した。最初は早口で全部言えてしまい、二人で首を傾げた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "書いてみるのもいいよね。読み返せるし。声でやるなら、お互いが聞こえた言葉を言い返してみよう。聞こえなかった分はそのまま分かる。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、年始の休みで試せる分だけ印を付けようと紙を折った。六つのうち四つが折り目の向こうへ入った。千歌音は折った先が勝手に開いてしまうのを見て、机の端に置いてあった消しゴムで押さえた。残った二つの目標を順番に読み上げ、どちらから始めても二人で結果を持ち寄れると言った。正式な練習にするかは、試してから部へ相談する。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "短い記録カードを試す",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "余白は残してね。違った動きが出たときも書きたい。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "一声ずつ言い返して試す",
+          "response_lines": [
+            {
+              "speaker_id": "C09",
+              "text": "聞こえたつもりだったら今のうちに分かるね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C09_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C09_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C09_BUDDY_03",
+      "owner_id": "C09",
+      "title": "球籠の線",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C09"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C09"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C09"
+      ],
+      "relationship_ids": [
+        "r41"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "千歌音は地区センターで会うと、小さな友チョコと紙の包みを出した。包みにはよく使う練習球と同じ大きさの球が一つ入っていた。底に描かれていた線がゆがんでいたのでどうしたのかと聞くと、自分で引いたと得意そうに答えた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "来年度の勝負の目印。私は、途中で見えたことを一つ人に伝えられたら丸を付ける。打つ回数だったらたくさんできるけど、気づいて止まる方はまだ練習が要る。月に一度くらいで、続いた方が勝ち。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は手帳を開き、自分は聞いたことを一つ書き留めて、次に会うまでに読み返すと答えた。互いに相手の記録を付けることにすると、その月に会えないときに困る。日付は自分で書いて、会ったときに見せ合うことにした。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "私が走って拾っただけの日は、見たことの丸には入れない。丸が付かなかったら、何で止まれなかったかだけ教えるね。負けた月の話も一緒に聞けるなら、その方が面白い。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C09_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はチョコの包みから銀紙を一枚慎重にはがし、手帳のしおりにはさんだ。球は千歌音の手に戻した。どちらが預かるか考える前に、球籠用の印なら千歌音が日々見えるところへ持って帰るのがいいと思った。千歌音は大事にしまい込む代わりに、次に球籠を運ぶとき一番上に載せると言い、鞄の取り出しやすい方へ戻した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
