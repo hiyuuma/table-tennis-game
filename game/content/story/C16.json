@@ -2937,6 +2937,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C16_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "まひるに私の話をした日、あの子は帰りの支度を止めて聞いてくれました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C16_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "便箋には書かなかった呼び名が、いまはいちばん自然に出てきます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C16_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "時計の鐘を二人で聞いたあと、数が違っていて二度笑いましたね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C16_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "花篝の帰り道で録った鐘を一緒に聞いてもらえたのがうれしかったです。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3651,6 +3733,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C16_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "鍵の話が途中で止まったおかげで、当番に聞きたいことが一つに絞れました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C16_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "手帳に付箋を貼った日から、私の知らない当番の工夫も聞けるようになりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C16_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "年始に描いた入口の図、逆からたどったら返す場所の印が要りましたね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C16_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C16",
+                  "text": "あの短い案内を声に出して読んだら、学院の中だけで通じる言葉が見つかりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C16_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -4252,6 +4416,1014 @@
         "repeatable": false,
         "on_unavailable": "defer_with_reason",
         "next_candidates": []
+      }
+    },
+    {
+      "event_id": "EV_C16_DATE_R_01",
+      "owner_id": "C16",
+      "title": "自販機の前",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C16_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C16.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "花篝の制服で地区センターに来た九葉は、菓子の自販機を前にしてしばらく動かなかった。一毅が何か探しているのか聞くと、主将として差し入れの数を考える癖が出たという。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "今日は私の分だけ考えればよかったですね。一毅くんはどれを選びますか。私のと同じなら、味の感想は半分飲むまで言わないでおきましょう",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "先に封を開けたのは九葉だった。紙のふちについた小さな焼き目を、二人で見比べてから食べた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C16_DATE_R_02",
+      "owner_id": "C16",
+      "title": "一駅ぶんの話",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C16_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C16.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "九葉は帰りの電車を一本遅らせた。駅の外で学校へ連絡する用件はもう済ませ、制服の襟に触れていた手も鞄の持ち手に戻した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "部のことなら、思ったことは後輩にも言えます。いま一緒にいられてうれしいって、自分の話をする方が難しいですね",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は無理に続きを聞かず、ホームへ下りる時刻だけ尋ねた。九葉は、そのときまでの予定を改めて決めたいと言い、まだ開いている売店の方を指した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C16_LOVER_01",
+      "owner_id": "C16",
+      "title": "畳まない便箋",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターで九葉は、花篝への提出物を鞄から一度出してすぐにしまった。三年生になってからは放課後に人と会うと、誰に何を引き継ぐかを相談することが多かった。引退しても急にその癖が抜けるものではないと言って、一毅と話すための便箋を一枚だけ机に残した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "部に伝えることなら見出しから考えますけど、私が誰と付き合うかは連絡事項でもないですしね。二人でいるときは、一毅くんって呼びたいんです。私の方も九葉で結構です",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が試しに名前を呼ぶと、九葉は膝の上で握っていた指をほどいた。人前では今まで通りの方がお互いに話しやすい日もある。花篝の後輩から何か聞かれたら、交際を発表するような形にせず、相手にも確認してから必要なことだけ自分で話したいと言う。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "まひるには話してもいいと思っています。稽古の相談を後回しにした説明だと受け取られると困るので、自分の用事として話せるときに。汐風の皆さんの前でどうするかは、一毅くんの気持ちを聞かせてください",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は便箋に何も書かれていないのを見て、最初から伝える相手の名前を書くつもりだったかと尋ねた。九葉は声に出してみて決めようと思ったと答えた。二人は今ここで誰かに送る文面を作る代わりに、次に会ったときの挨拶を交わした。九葉は結局、便箋を畳まず鞄の薄い仕切りへ戻した。帰ってもう一度考えるためだと言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "まひるに話す時期は九葉に任せる",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "ええ。私の用事として、人の少ないところで話します。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "まず二人でいるときだけ名前で呼ぶ",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "それなら帰る前にも聞いておきたいです。一毅くん、もう一度お願いできますか。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C16_LOVER_02",
+      "owner_id": "C16",
+      "title": "鐘の録音",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "クリスマスの日、九葉は地区センターの窓際で、小さな紙箱を両手で回していた。花篝を出る前にまひると菓子を分けたと話し、汐風のクリスマス会も同じくらい人が集まったのか尋ねた。箱から出てきたのは一片の洋菓子と、商店街の時計を描いた小さなカードだった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "あの時計は時刻になると鐘が鳴るそうです。花篝の帰り道にも似た時計があるので、今度は一毅くんと聞いて帰りたいと思っていました。ここで菓子を食べてからでも、たぶん一回は間に合います",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が入口の時計を見たとき、九葉の電話に帰りの便を知らせる通知が来た。歩けば待ち時間まで含めて間に合うが、駅へ直行するより会話の時間は短くなる。九葉は急いで菓子を食べて出るつもりはないと言い、カードの裏の時刻を先に見せてくれた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "外に出るなら、聞いた音をあとで教え合いませんか。ここにいるなら、私の町の時計を録った音も持ってきています。録音は人の咳が入っていますけど、それも面白いんです",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はカードを裏返し、時計の下に雪の形の飾りが描いてあることに気づいた。九葉はそれを見つけてほしかったらしく、書いた場所を指した。鐘を聞くか、録った方の音を聞くか、どちらを選んでも自分はこの菓子を半分ずつ分けたいと言う。一毅が紙箱を持ち直すと、九葉は二人で選べるように包みを開いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "鐘を聞きに歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "帰りは駅に寄りやすい横道を通りましょう。あとで音の数を聞きますね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "席で録音を聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "小さい音で再生しますね。聞き終わったら、咳が何回だったか教えてください。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C16_LOVER_03",
+      "owner_id": "C16",
+      "title": "乗り換えを一つ",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はホワイトデーの菓子を駅前で渡した。九葉は花篝の制服でこの駅に来るのはこれが最後かもしれないと言い、鞄に巻いていた学院の目印を指でなぞった。卒業後に利用する駅には乗り換えが一つ増える。行き方を覚えるために地図を開くと、次の便までの時間が表示された。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "花篝で任されたことは、もう私が手を出さなくても動きます。卒業したら自分の練習のことから考えてみたいです。進路に慣れるまでは、会う日を先に約束しすぎるとどちらにも無理が出そうですね",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は汐風で新入部員を迎える時期には、放課後にすぐ帰れないかもしれないと答えた。九葉が指で追っていた路線には、遠回りでも座って話せる駅があった。二人とも時間が合う日にそこを候補にする。そこまで話してから、九葉は先に自分から近況を知らせる日も作りたいと言った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "部から頼まれたことがあれば、学校を通してお返事します。今こうやって話している予定は、それとは別に私から連絡します。その最初の連絡で、会える日がまだ分からないなら、分からないと書きますね",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C16_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が電車の乗り換えを一度間違えた話をすると、九葉はそれなら駅まで来たのにホームを違えた自分の話も聞いてくれと笑った。菓子は持ち帰る分だけ包み直し、一つはベンチで開けた。九葉は次の便の表示を確かめるまで地図を閉じ、どちらの話を先に続けようか一毅に尋ねた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C16_DATE_F_01",
+      "owner_id": "C16",
+      "title": "包装紙の数",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C16_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C16.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの売店で最後の菓子を買った九葉は、包み紙を崩さずに開いた。一毅に配り方を聞かれ、現役の主将として差し入れを買うときは人数を先に確かめると答えた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "端が割れた分まで数に入れるんです。誰か一人が黙って取ってくれると思っていると、次もその人に回してしまうでしょう",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が菓子を割ってみると、片方がひどく小さかった。九葉は自分で小さい方を取った一毅に、それなら交換は一回だけにしましょうと提案した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C16_DATE_F_02",
+      "owner_id": "C16",
+      "title": "渡した鍵",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C16_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C16.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "九葉は地区センターの入口で、自分の鞄にもう体育館の鍵が入っていないことを思い出した。花篝で引き継いだばかりの頃、部員が新しい鍵当番を呼ぶと、自分が先に返事をしてしまったそうだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "今度は私が待つ番です。待っている間にどんなことなら聞きに行っていいのか、一度、一毅くんと話したかったんです",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、当番を初めて任された人が困ったら、誰の所へ行くか本人に決めてもらうのはどうかと答えた。九葉は、同じ問いを一毅にも返した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C16_BUDDY_01",
+      "owner_id": "C16",
+      "title": "開ける役",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "花篝の制服を着て地区センターへ来た九葉は、長く使っていた小さな手帳を出した。部の鍵を開ける時刻や当番の交代が書いてあった。今は当番が別にいるのに、放課後になると時計を見てしまう。気になったことを何でも後輩に知らせる前に、一毅に一度話を聞いてほしいと頼んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "相棒に手帳を渡して代わりに決めてもらったら、任せる相手が替わるだけですね。私が何を心配しているか、それを当番にも聞いたか、順に尋ねてもらっていいですか",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は心配を一つだけ挙げてもらった。九葉は、当番が用具をそろえるまで一年生を入口で待たせていないかと答えた。ところが、今の当番が先に一年生へ頼む係を決めていたことも思い出した。九葉の手帳には少し前までのやり方しか載っていない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "一毅くんの汐風での話でも、私が知らないことは聞きます。返事を用意するのは、相談されたときからにしますね。先に言ってほしいことがあるなら、紙に書いておいてくれてもいいです",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は誰が困っているのか分からない場合は、ひとまず話を止めて聞くやり方もあると言った。九葉は自分の話が途切れるのが気になるか試したいらしく、同じ話を続ける準備をした。手帳の隅に挟んでいた鍵の写真を開き、そこに写らなかった当番の顔を思い出してから、もう一度話し始めた。二人はどこで聞き返すかを先に選んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "分からなくなった箇所ですぐ尋ねる",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "その方が、話しながら古い決まりを見つけられそうです。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "話を聞き終えてから問いを渡す",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "最後に一つだけ紙に書いてください。持ち帰って当番にも尋ねます。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C16_BUDDY_02",
+      "owner_id": "C16",
+      "title": "巻き紙の引き継ぎ",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年始、九葉は初詣で鈴を鳴らす順を間違えそうになったと話しながら、地区センターの机で巻き紙を広げた。自分が花篝で引き継ぎを受けたときのことも思い出したという。動きを見るだけで分かったつもりになり、次に一人でやるとどこから始めるか迷った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "今年は、教わる立場になったときに先に質問してみます。卒業したら行ったことのない場所も増えますし。今日は二人で、体育館を初めて借りる人に渡せる紙を作りたいです",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、体育館の入口と用具を出す場所だけなら案内図にできそうだと話した。九葉は、入口で迷わない人も、鍵を借りる言葉が分からないときがあると答えた。それぞれ自分の学校で通じる名前を避けて、初めて聞く人にも通じる案を考えてみた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "ここで二人が作るのは、誰かに試し読みしてもらう一枚です。学校の決まりにするかは、使う人たちの意見を聞いたあとで決めてもらいましょう",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、入口から鍵を返すところまで見通せる方が安心だと言い、九葉は帰りに自分で説明できるくらいの短さにしたいと答えた。巻いた紙は手を離すたびに丸く戻るので、端を自分の筆箱で押さえた。そこでお互いに書き出す内容を決め、説明を聞いたことがない人の役も交代する。九葉は片方の手で紙を伸ばしたまま、一毅の鉛筆が動き始めるのを待った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "入口から返却まで図に描く",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "図を見ながら反対側から歩いても使えるか、私が試します。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "受付で使う短い言葉を書く",
+          "response_lines": [
+            {
+              "speaker_id": "C16",
+              "text": "私が借りに来た人の役をします。うまく言えなかったら聞き直してください。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C16_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C16_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C16_BUDDY_03",
+      "owner_id": "C16",
+      "title": "一球ぶん先",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C16"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C16"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C16"
+      ],
+      "relationship_ids": [
+        "r34"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "九葉は友チョコの箱から、割れずに残った最後の二枚を出した。三年生が集まって菓子を分けたとき、来年度も卓球を続けたい人はいるが全員の予定が決まったわけではないと分かった。九葉は自分の目標も、誰と組むかまで先回りして書くのはやめたそうだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "来年度は、新しい練習相手に、どんな球が取りづらいか自分から聞きます。花篝では私の球を知っている子が多かったけれど、次に会う人は私のことを知りませんから",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は汐風の選手に助言をする前に、本人がどの球を見直したいか一つ尋ねることにしたと答えた。九葉は守る球の話ならいつでも聞けるが、本人の意見を聞かないまま答えを渡したくないと言う。そこで二人は次に会うとき、どちらが先に相手から意外な質問を引き出せるか試してみることにした。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C16",
+          "text": "勝負の判定は、答えられなかったかどうかで決めましょう。せっかくなら、一度帰ってから考えないと答えられない問いがいいですね。私もその場で即答する癖を直せるかもしれません",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C16_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は一枚目のチョコを割って置いた。これなら一度に答えを出さなくても二口目があると言うと、九葉は二口目までに答えが出るならまだ早いと笑った。持ち帰る分を鞄へ戻しながら、九葉は試す日まで問いを紙に書いて自分で保管することにした。二人が次に紙を開くとき、互いにどんな場所で練習しているかも近況として知らせる。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
       }
     }
   ]
