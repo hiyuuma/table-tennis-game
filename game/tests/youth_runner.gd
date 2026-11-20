@@ -83,6 +83,7 @@ func run13(master, requested: Array) -> void:
 		for mode in ["romance", "friendship"]:
 			var bot := Bot.new(master, owner, mode)
 			var label: String = owner + "_" + mode
+			var initial_failures := failures.size()
 			check(bot.until(func(state): return state.phase == "year_complete"), label + " " + bot.error)
 			var state: Dictionary = bot.session.state
 			var completed: Dictionary = state.story.completed
@@ -105,14 +106,25 @@ func run13(master, requested: Array) -> void:
 				event_dates[id] = date
 			var outings: Array = state.youth.outing.log.filter(func(entry): return entry.event_id in ids.slice(0, 2))
 			check(outings.size() == 2 and not bot.preview_mismatch, label + " date outing count and preview")
+			var rules: Dictionary = master.tables.youth_rules[0]
 			for entry in outings:
-				check(entry.gain == {"bond": 3, "trust": 3, "affection": 5 if mode == "romance" else 0}, label + " date gain")
+				var before: Dictionary = bot.date_previews.get(entry.event_id, {})
+				check(not before.is_empty(), label + " captured preview " + entry.event_id)
+				if before.is_empty(): continue
+				for stat in Youth.STATS:
+					var base: float = 0.0 if stat == "affection" and mode == "friendship" else rules.full[stat]
+					var expected_gain := minf(base, minf(rules.caps[stat] - before.outing_total[stat], 100.0 - before.before[stat]))
+					check(entry.gain[stat] == expected_gain, "%s %s %s gain %s != %s" % [label, entry.event_id, stat, entry.gain[stat], expected_gain])
 			var decoded := Save.new(master).decode(Save.encode(state))
-			check(decoded.ok and state.story.ending_read, label + " ending read and save decodes")
+			check(state.story.ending_read, label + " ending read")
+			check(decoded.ok, label + " save decodes: " + decoded.get("error", ""))
 			results[label] = {"event_dates": event_dates, "command_count": bot.commands.size(),
 				"commands_sha256": Codec.encode(bot.commands).sha256_text(), "seed": bot.input_seed,
-				"outing": outings, "ending": state.story.ending, "save": decoded.ok, "error": bot.error}
-			print("RUN13 PATH ", label, " events=", event_dates.size(), " errors=", failures.size())
+				"outing": outings, "outing_log": state.youth.outing.log,
+				"date_previews": bot.date_previews, "preview_mismatch": bot.preview_mismatch,
+				"ending": state.story.ending, "ending_read": state.story.ending_read,
+				"save": decoded.ok, "save_error": decoded.get("error", ""), "error": bot.error}
+			print("RUN13 PATH ", label, " events=", event_dates.size(), " errors=", failures.size() - initial_failures)
 	var suffix := "_".join(requested) if not requested.is_empty() else "all"
 	var file := FileAccess.open("res://../reports/rc2/run13_verification/youth_%s.json" % suffix, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"paths": results, "reached": reached.keys(), "expected_count": expected.size(),

@@ -4,6 +4,7 @@ const Youth = preload("res://src/domain/youth_service.gd")
 var use_outings := true
 var visits := ["D01", "D03", "D05", "D02", "D04"]
 var preview_mismatch := false
+var date_previews := {}
 var swap_policy := ""
 var swapped := false
 
@@ -42,6 +43,12 @@ func step() -> bool:
 		for action in s.plan.actions:
 			if not action.begins_with("outing_"): continue
 			var result := Youth.preview(s, owner, action.get_slice(":", 1), master)
+			var event_id: String = result.get("event_id", "")
+			if event_id != "":
+				var relation: Dictionary = s.relationships[owner]
+				date_previews[event_id] = {"preview": result.gain.duplicate(),
+					"before": {"bond": relation.bond, "trust": relation.trust, "affection": relation.affection},
+					"outing_total": s.youth.outing.gain_by_owner[owner].duplicate()}
 			var sent := super.step()
 			var log: Array = session.state.youth.outing.log
 			if log.is_empty() or log.back().gain != result.get("gain", {}): preview_mismatch = true

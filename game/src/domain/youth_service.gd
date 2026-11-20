@@ -127,7 +127,8 @@ static func resolve(state: Dictionary, owner: String, destination: String, maste
 		"mode": state.route_mode, "pref": result.pref, "gain": result.gain, "event_id": result.event_id}
 	for stat in STATS: state.relationships[owner][stat] += result.gain[stat]
 	var short_id := "OUT_%s_%s" % [destination, state.route_mode]
-	if entry.event_id == "" and master.events.has(short_id): entry.event_id = short_id
+	if entry.event_id == "" and master.events.get(short_id, {}).get("owner_id") == owner:
+		entry.event_id = short_id
 	record(state.youth.outing, entry)
 	if entry.event_id != "": state.pending_events.append(entry.event_id)
 	return result
