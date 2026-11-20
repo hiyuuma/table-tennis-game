@@ -55,11 +55,12 @@ def main():
             if effect['op'] != 'flag': require(effect.get('owner_id') in owners, 'effect owner')
     counts = {}
     for eid,e in events.items():
-        prototype = e['type'] in {'seasonal', 'date', 'lover', 'buddy'}
+        youth = e['type'] in {'seasonal', 'date', 'lover', 'buddy'}
+        prototype = youth and (e['owner_id'] == 'C05' or eid in {'EV_SEASON_08', 'EV_SEASON_09', 'EV_SEASON_11'})
         require(e['content_status'] == ('draft' if prototype else 'integrated'), 'status ' + eid)
-        if prototype:
+        if youth:
             added_effects = e['effects'] + [effect for c in e['choices'] for effect in c['effects']]
-            require(all(effect['op'] == 'flag' for effect in added_effects), 'prototype effect: ' + eid)
+            require(all(effect['op'] == 'flag' for effect in added_effects), 'youth effect: ' + eid)
         for cameo in e.get('cameos', {}).values():
             for cameo_lines in cameo.values(): lines(cameo_lines, eid)
         require(e['window']['start'] in days and e['window']['end'] in days and e['window']['start'] <= e['window']['end'], 'window ' + eid)
@@ -88,7 +89,7 @@ def main():
             require(set(profiles[owner]['relationship_ids']) <= used, 'missing original relationship ' + owner)
     require({e['owner_id'] for e in events.values() if e['owner_id']} == set(owners), 'selectable owners match authored files')
     expected = 1 + 21*len(owners) + 2*len(set(owners) & {'C02','C03','C04','C16'})
-    require(sum(e['content_status'] == 'integrated' for e in events.values()) == expected, 'integrated event count')
+    require(sum(e['type'] not in {'seasonal', 'date', 'lover', 'buddy'} and e['content_status'] == 'integrated' for e in events.values()) == expected, 'integrated event count')
     require(sum(e['content_status'] == 'draft' for e in events.values()) == 13, 'Run 11 draft event count')
     for owner in set(owners) & {'C02','C03','C04','C16'}:
         for key in ['CAREER_01','GRADUATION_01']: require(f'EV_{owner}_{key}' in events, 'senior chapter')

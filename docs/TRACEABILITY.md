@@ -299,3 +299,8 @@ C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png`
 ## Run 13 表示修正（検証）
 
 FR34／AC31・AC35の狭幅表示で、4ルートの立ち絵は演出完了後 x=55.6 px。4段階の結果は reports/rc2/run13_verification/m4_retry.json。
+
+
+## Run 13 C02・C03（検証）
+
+C02・C03を追加した時点で validate_story.py は546件PASS。新規イベントの到達確認は保留。
