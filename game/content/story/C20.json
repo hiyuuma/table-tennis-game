@@ -3757,6 +3757,1034 @@
       },
       "ending_id": "EN_C20_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C20_DATE_R_01",
+      "owner_id": "C20",
+      "title": "音を戻して",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C20_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C20.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "筑海の制服からのぞく白い襟を直し、柚羽は高く束ねた髪を肩の後ろへ払った。部の映像を確認する時とは違い、二人で見るのは彼女が窓辺から撮った短い動画だった。音声を切った動画には、紐の先で揺れる洗濯ばさみが映っている。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "風の音だと思う？　家の中でちょっと別の音がしてるんだ。高瀬くんに先に聞かせたくて残した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "音を戻すと、焼けたパンが飛び出した。一毅が笑うと、柚羽も動画の途中で笑い始めた。その笑い声は録画のほうにも入っている。彼女はどちらも消さずに、同じ場面をもう一度再生した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C20_DATE_R_02",
+      "owner_id": "C20",
+      "title": "再生のあと",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C20_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C20.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "短い映画をそれぞれの家から同時に再生した。柚羽が先に押し、一毅が遅れたので、最後の音楽だけ少しずれた。見終わった柚羽は感想を言わず、画面の下を見ていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "最初に誘った時、何を見るか決めてなかったんだ。話す理由が浮かんでから誘おうと思ったけど、先に送っちゃった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も、映画の題名を聞く前に都合のいい時間を調べていた。そのことを言うと、柚羽は映画を止めた後の静かな画面を共有したまま笑った。一毅は次の作品名を挙げなかった。今度も話したいと言うと、向こうで共有が切れ、柚羽の顔が大きく映った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C20_LOVER_01",
+      "owner_id": "C20",
+      "title": "紹介文を消して",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "チャット欄に柚羽から短い自己紹介が届いた。「筑海卓球部の鳴瀬です」。合同練習の初日に送られてきたものと同じだった。通話をつなぐと、柚羽は今の文なら二人きりの時にも使うか、と尋ねた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "高瀬くんって呼ぶのは今までどおりでいい？　私のことは、二人で話す時に柚羽って呼んでほしい。慣れるまでちょっと照れそうだけど。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が名前を呼ぶと、柚羽は前髪を押さえて、もう一回と頼んだ。練習で顔を合わせた時は名字に戻そうと彼女から言った。近くに誰がいても声の調子まで変えずに呼べるようになるには、もう少し掛かりそうだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "筑海で仲のいい子に聞かれたら、私は自分の言葉で話す。高瀬くんの部の人にまで届くかもしれない話なら、先に相談するよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は選手の話を聞くために柚羽に連絡した日も思い出した。どちらの話で電話をするのか、お互い最初に言っておくことにした。チャット欄の短い自己紹介はまだ消えていない。その後へ書き足すとしたら、誰が読めるところに書くのか、二人で相談しておきたかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "聞かれた時には自分から話す",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "うん。お互い、部で話した人が増えたら知らせ合おう。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "部ではまだ話さずにいたい",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "じゃあ、私も今はここでだけ聞く。名前で呼んでもらう練習はしていい？",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C20_LOVER_02",
+      "owner_id": "C20",
+      "title": "二つの再生ボタン",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "クリスマスに合わせて柚羽が送ってきた動画には、再生するまで何が映るか分からない表紙がついていた。一毅は撮った時の話を聞いて、柚羽が撮影中に笑って画面を揺らした場面を思い出した。それが中に入っているかは分からない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "家で撮った景色をつないだの。練習映像ほどきれいに切ってないよ。見てる高瀬くんの顔も見たいけど、急がなくていいからね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も短いボイスメッセージを用意した。言い直したところを消すか迷い、押し間違えて一度全文を撮り直した。送信ボタンを押すと、すぐ相手の画面のほうから通知音がした。柚羽が画面の横を見て、それから一毅を見た。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "片方ずつ見てもいいし、続きは別々の時間にしてもいい。私も一人で聞いたら、また違う顔になるかもしれないな。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は再生ボタンに手を置いたまま、相手がどんなふうに受け取りたいか考えた。一毅は言い直しまで覚えている。その箇所を柚羽と一緒に聞くのは恥ずかしかったが、彼女が笑うところを見てみたい気もした。どちらにしても、聞いたあとの話は直接したかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "同じ通話で順番に再生する",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "じゃあ私のから。音が聞き取りにくい所で止めていいよ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "それぞれの時間に再生する",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "了解。見終わったら、何が聞こえたか一言ずつ送り合おう。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C20_LOVER_03",
+      "owner_id": "C20",
+      "title": "次の予定表",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ホワイトデーの返礼に、一毅は柚羽が送ってくれた景色の中から一枚を選んでカードにした。筑海の制服姿の柚羽が、通話でそのカードを掲げた。同じ窓を撮りに行っても、雲が違えばもうこの影は出ない、と柚羽は言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "来年度は練習のあと残る日が増えると思う。でも、連絡が減ったら寂しいと思うのは私も同じだから。黙って予定を合わせるのはやめよう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は新年度の予定表を閉じた。遠征の話を聞いてから会える日を探すつもりだったが、遠征のついでに時間が取れるかは、その日まで分からない。部の用事で出かける日と、二人で会うために空ける日を別々に考えようと答えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "うん。会える日が見つからなくても、今日みたいに話せる日は探せるね。次の時間は、私の帰り道が決まってから送るよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "柚羽がカードを裏返すと、白い面が画面を埋めた。来年度やりたいことを一つずつそこに書こうという。柚羽は別の窓から見える景色を見せたいと書き、一毅はその景色の音も聞きたいと答えた。通話を切る時には、予定表にまだ何も書いていなくても、次にどう連絡するかは分かっていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C20_DATE_F_01",
+      "owner_id": "C20",
+      "title": "四秒の勝負",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C20_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C20.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "筑海の制服姿の柚羽が、机の上に紙の輪を置いた。互いに四秒だけ動画を撮り、片方が編集したら、もう片方が何を切ったか当てる遊びだ。普段は仲間の映像を扱うので、二人で撮った別の材料を使う。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "私が切った後で、どこから先が気になったか言って。正解より面白かったら、そっちを残そう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "柚羽の動画は紙の輪が画面から転げ落ちるところで終わった。一毅は床に当たる音を待ったが聞こえない。柚羽は元の動画を見せた。床に落ちる前に自分で受け止めていた。次は一毅の番だ。柚羽は、音だけ残してもいいと言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C20_DATE_F_02",
+      "owner_id": "C20",
+      "title": "途中で止める",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C20_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C20.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人で同じ映像を見て、柚羽はまだ球が飛んでいるところで再生を止めた。一毅が理由を尋ねると、選手の目線が端へ動いた、という答えが返った。一毅は画面の中央の球だけを見ていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "ここから先をもう見た人どうしでも、どこで止めるかは違うね。先に一人ずつ止める場所を決めてみようか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は受け取った映像を先に切り詰めていた。柚羽はもっと前に見たいところがあったという。二人は次に持ち寄る映像を、相手が止めるまで切らずに渡すことにした。誰の映像を使えるかは撮った側が確認する。約束を交わす前から決めておけることだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C20_BUDDY_01",
+      "owner_id": "C20",
+      "title": "誰の映像か",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "相棒の約束を交わしてから、柚羽が初めて、渡した映像を送り返してほしいと言った。一毅は切り分けた箇所を保存する前に手を止めた。画面の端にいた別の部員が、映っているところを渡すのは待ってほしいと言ったらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "私が映ってるから私一人で決めていいと思ってた。でも、後ろの子にも聞いてからにする。高瀬くんも汐風で同じことがあったら、止めてね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は未完成の編集を閉じた。直したい箇所はあったが、返す前に本人に断る必要があるとは考えていなかった。その場で見て意見を言える動画と、後で何度も見ていい動画も、人によって感覚が違うだろう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "一緒に考えてほしいのは、何が見えたか。誰に渡していいかは映った人が決める。その話は、私が先に筑海で引き受けるよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅にも、自分が撮った動画について部で聞かれたら先に説明する役目がある。誰が見ていいか迷った時に、柚羽が早く答えをくれなくても大丈夫だと伝えた。二人は次に映像を送る前に、何を確かめておけば止めやすいかを考えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "渡す前に見ていい範囲を聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "聞けていない分は私の手元で止めるね。聞けた分だけ、どこまで使えるか添える。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "通話で見るだけか記録するかを先に決める",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "じゃあ通話だけのものは送らない。後で見たい時は、また映った子に聞いてからにするね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C20_BUDDY_02",
+      "owner_id": "C20",
+      "title": "見てから答えを書く",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新年の通話で、柚羽は今年試したい企画を出した。同じラリーを見て、気になった瞬間を先に別々に控える。一人が見落としたところをもう一人が選んだら、どうしてそこが気になったか聞く。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "筑海の映像でも、私が撮った球ばかり選んでると、私の見方ばかり見える気がするんだ。まず二人でやってから、興味のある子がいたら声をかけたい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は汐風から持ってこられる素材を考えた。先に自分の意見を聞かせると、見る人の目がそこに向きそうだった。どんな人に見せるにしても、最初の説明を短くしようと提案した。柚羽は試しに、手元の映像を二人が別々に頭から見られるようにした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "見る時に何かメモする？　秒数だけ残して、言葉ではどう見たかその場で説明するのも面白そう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は自分のメモを読み返した。前に書いたものには「いい返球」としかなく、どの球かさえ分かりにくかった。今度は相手に伝わるようにしてみたいと思い、柚羽にやり方を提案した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "秒数と画面の場所をまず控える",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "うん。私がどこを見たか手で示すから、その時に映像を止めてもらえる？",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "見えたことまで一文で控える",
+          "response_lines": [
+            {
+              "speaker_id": "C20",
+              "text": "じゃあ先に書き終わるまで待ち合おう。読み上げる順は、次は高瀬くんからね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C20_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C20_BUDDY_03",
+      "owner_id": "C20",
+      "title": "最後まで残す",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C20"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C20"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C20"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r41",
+        "r42"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "友チョコの箱には、柚羽が書いた「今度は長く残せるほうが勝ち」という札が入っていた。一毅が通話で箱を見せると、柚羽は小さな練習動画を開いた。長いラリーでも、どこかで見るのをやめてしまう人がいるという。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "どこを削るかの勝負もできるけど、今回は長いままで渡して、最後まで見たくなる説明をつける。いいほうを互いに選ぼうよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は冒頭に強打のことを書こうとして、消した。途中で足の位置が変わるところを見てほしいと思ったからだ。柚羽の文章は逆に、球が戻ってきた時の選手の目線を指した。二人は相手の説明で同じ映像を見直し、見えたことを話した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C20",
+          "text": "来年度は、自分の打った球も最後まで見返す。決めた球だけ編集して満足してたら、戻るのが遅れた時の足が見えないもんね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も、来年度は練習が終わる前に選手自身が見たい場面を聞いておくと言った。コーチがいいと思ったところと違っても、まず本人の理由を聞く。札の裏に一毅が目標を書くと、柚羽は筑海の机にも同じような札を置くと言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
