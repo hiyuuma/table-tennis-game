@@ -242,13 +242,16 @@ func album_fixture(master) -> void:
 	var event: Dictionary = master.events.ALBUM_YEAR
 	var festival: Dictionary = master.events.EV_SEASON_09
 	var opening: Dictionary = master.events.EV_YOUTH_CALENDAR_INTRO
+	var chained: Dictionary = master.events.EV_C19_R_03
+	state.story.completed[chained.event_id] = {"day": 200, "date": "Y1-10-18"}
 	state.story.completed[festival.event_id] = {"day": 200, "date": "Y1-10-18"}
 	state.story.completed[opening.event_id] = {"day": 0, "date": "Y1-04-01"}
 	# The chain can mark the festival complete and go directly to the chosen route scene.
-	state.event_history = [opening.event_id]
+	state.event_history = [opening.event_id, chained.event_id]
 	var lines := Story.rendered_lines(state, event, master)
-	check(lines.size() == event.lines.size() + 2, "album includes chained completion")
-	check(lines[1].text.ends_with(opening.title) and lines[2].text.ends_with(festival.title), "album uses chronological order")
+	check(lines.size() == event.lines.size() + 3, "album includes chained completion")
+	check(lines[1].text.ends_with(opening.title) and lines[2].text.ends_with(festival.title) and lines[3].text.ends_with(chained.title), "album uses chronological order")
+	print("RUN15 ALBUM FIXTURE entries: ", lines.slice(1, -1).map(func(line): return line.text))
 	check(Profile.valid_lines(lines, event, master), "album accepted by gallery")
 	state.story.completed.ALBUM_YEAR = {"lines": lines}
 	check(Story.rendered_lines(state, event, master) == lines, "album keeps its first rendering")
