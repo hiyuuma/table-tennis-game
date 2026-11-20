@@ -2826,6 +2826,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C19_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "部の子に話す前に電話するって決めたから、聞かれても慌てなかったよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C19_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "あの日二人の間に置いた呼び名、今も通話で聞くのが好き。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C19_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "一枚だけ一緒に開けたから、続きは好きな言葉から読めたよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C19_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "別々に読んでから電話した時、いちばん好きな一枚を聞けてよかった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3465,6 +3547,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C19_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "聞くだけでいいって先に言えるようになって、途中で話すのをやめなくなった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C19_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "紙を出すまで待ってくれた日は、自分で言葉を選べたよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C19_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "二枚の図を並べたら、同じ一球でも指を見てる場所が違ってたね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C19_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C19",
+                  "text": "あとから言い直しても、最初の一言を残したから見返せたよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C19_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3979,6 +4143,12 @@
         },
         {
           "speaker_id": "NARRATOR",
+          "text": "芽依は少し離れて、椅子を引き直した。受話口の近くで聞く名字は試合会場で呼ばれる名字と同じなのに、一毅の返事を待つ間だけ肩の力が抜けるという。一毅は自分が返事をする前に笑っていたことに気づいた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
           "text": "経験のある部員にも知られたら、遠征の際に芽依と話すだけで何か言われるかもしれない。一毅はその場で困る自分を想像した。それから、今まで通り部の話をして、帰宅してからまた名前を呼んでみるところまで考えた。どちらから始めるにしても、芽依に先に話しておきたかった。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "placeholder"
@@ -4109,6 +4279,12 @@
           "text": "私のほうも送ったよ。開けた時の顔、想像はしたけど、実際に見るかは聞いてからにするつもりだったんだ。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "折れた角は、発送前に一毅が紙を取り出した時についたものだった。芽依が指でそこを伸ばしたおかげで、何度も迷ったことまで見えた気がした。一毅がそう話すと、芽依は、だからこのまま取っておく、と封筒を机に戻した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4245,6 +4421,12 @@
           "text": "次に会えたら、行きたい店があるんだ。予定が分かってからその話をしてもいい。でも、店の名前ぐらいは今日覚えててよ。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "店の窓際には二人掛けの席が写っていた。芽依はそこから通りを見てみたいと話した。一毅が店の名前を読み直すと、途中で一字間違えたらしい。芽依はもう一度だけゆっくり言い、今度は一毅が繰り返すのを聞いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4488,6 +4670,12 @@
         },
         {
           "speaker_id": "NARRATOR",
+          "text": "芽依の紙には「先に感想」と小さく書かれていた。今日なら感想もいらないかもしれない、と芽依が言って、その文字を囲んだ。一毅は以前、助言を用意してから電話した時、肝心の質問を一つも聞けなかったことを思い出した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
           "text": "一毅は手元のノートをめくった。自分が説明したつもりで、相手には聞く余地も渡していない欄があった。芽依に見せるなら、そこは空けておこうと思った。相手の言葉を待つ間、次の質問を探さなくてもいい。芽依が紙から手を離したので、一毅は聞き方の提案をした。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "placeholder"
@@ -4618,6 +4806,12 @@
           "text": "私はまず「残る」でやってみる。打った時の話をするけど、練習メニューに入れるかどうかは、それぞれの部で決めよう。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "芽依が折ったところを開くと、二つの欄は少し大きさが違った。広いほうを譲られた一毅は、書きすぎるかもしれないと言った。書ききれない時には紙を足すから、一語で言えてしまう時は長くしないで、と芽依が返した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4754,6 +4948,12 @@
           "text": "来年度は、新しく入る子の言い方を最初に聞く。私が教えてもらった時も、何のことか自分から言うまで待ってほしかったから。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ゲームが終わるまで札は裏返しておくことになった。次の置き方を見て言い方を変えたくなっても、質問の回数は増やせない。一毅がペンを取り上げると、芽依はそれは前の鉛筆より短いか、と大事そうに尋ねた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",

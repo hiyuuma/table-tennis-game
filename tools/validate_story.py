@@ -76,8 +76,13 @@ def main():
             condition(c['requires']); lines(c['response_lines'], eid); effects(c['effects'])
             require(c['next'] == 'complete', 'unsupported next ' + eid)
         for group in e.get('result_variants', []):
-            for variant in group['variants']:
-                condition(variant['requires']); lines(variant['lines'], eid)
+            for index, variant in enumerate(group['variants']):
+                condition(variant['requires'])
+                # Period choices are optional, so their ending insert can fall through without dialogue.
+                if (e['type'] == 'ending' and group.get('group_id', '').startswith('youth_')
+                        and index == len(group['variants']) - 1 and variant == {'requires': {'all': []}, 'lines': []}):
+                    continue
+                lines(variant['lines'], eid)
         for nxt in e['completion']['next_candidates']: require(nxt in events, 'dangling next ' + eid)
         require(e['completion'].get('mark_completed', eid) == eid and not e['completion']['repeatable'], 'completion ' + eid)
         counts[eid] = sum(len(l['text']) for l in e['lines'])

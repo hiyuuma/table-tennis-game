@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-BATCH_OWNERS = ("C02", "C03", "C04", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14")
+BATCH_OWNERS = ("C02", "C03", "C04", *(f"C{n:02}" for n in range(6, 21)))
 
 
 def read(path):
@@ -25,9 +25,12 @@ def main():
     assert [row["id"] for row in destinations] == [f"D{i:02}" for i in range(1, 13)]
     assert all(row["asset_ready"] == (i < 9) for i, row in enumerate(destinations))
     season = read("game/content/story/season.json")["events"]
-    assert {row["event_id"] for row in season} == {f"EV_SEASON_{n:02}" for n in range(1, 12)} | {"EV_YOUTH_CALENDAR_INTRO", "NEWTEAM_START"}
+    assert {row["event_id"] for row in season} == {f"EV_SEASON_{n:02}" for n in range(1, 15)} | {"EV_YOUTH_CALENDAR_INTRO", "NEWTEAM_START", "EV_YOUTH_OUTING_INTRO", "ALBUM_YEAR"}
     occupied = {row["id"]: row for row in read("data/youth_calendar.json")["items"] if row["kind"] == "seasonal"}
     for event in season:
+        if event["event_id"] == "EV_YOUTH_OUTING_INTRO":
+            assert event["slot_cost"] == 0
+            continue
         row = occupied[event["event_id"]]
         assert row["start"] == event["window"]["start"]
         assert row["end"] == event["window"]["end"]
@@ -49,7 +52,7 @@ def main():
             assert [choice["effects"] for choice in event["choices"]] == [choice["effects"] for choice in sample["choices"]]
             if key in ("DATE_R_01", "DATE_F_01"):
                 assert event["destination_id"] == profiles[owner]["first_destination"]
-                assert event["destination_id"] in {"D01", "D02", "D03", "D04", "D05"}
+                assert event["destination_id"] in ({"D09"} if profiles[owner]["group"] == "distant" else {"D01", "D02", "D03", "D04", "D05"})
         additions.extend(events.values())
     for event in additions:
         if event["type"] in {"lover", "buddy"}:

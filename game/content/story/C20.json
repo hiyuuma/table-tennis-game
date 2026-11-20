@@ -2825,6 +2825,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C20_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "聞かれたら自分で話すって決めた後、普段の名字も呼びやすくなった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C20_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "部で聞かなかった呼び名を、通話の時は今も聞けるのがうれしい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C20_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "あの通話で再生した時、映像より一緒に笑った声を覚えてる。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C20_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "別々に再生したのに、同じところを覚えてるって後で分かったね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3465,6 +3547,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C20_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "見る範囲を添えて送るようにしたら、筑海でも聞き直しやすくなった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C20_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "通話で見るだけって先に決めたおかげで、後から慌てずに済んだよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C20_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "同じ秒数でも見る場所は違うって、あの企画で分かった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C20_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C20",
+                  "text": "先に一文ずつ書くと、一緒に見たあとでも最初の感想が残ったね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C20_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3982,6 +4146,12 @@
         },
         {
           "speaker_id": "NARRATOR",
+          "text": "一毅が答える前に、柚羽は自己紹介をチャットから消そうとした。履歴に残してもいいと一毅が言うと、彼女は指を止めた。あの文を読んでから電話するまでに時間がかかったことを、二人とも初めて話した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
           "text": "一毅は選手の話を聞くために柚羽に連絡した日も思い出した。どちらの話で電話をするのか、お互い最初に言っておくことにした。チャット欄の短い自己紹介はまだ消えていない。その後へ書き足すとしたら、誰が読めるところに書くのか、二人で相談しておきたかった。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "placeholder"
@@ -4113,6 +4283,12 @@
           "text": "片方ずつ見てもいいし、続きは別々の時間にしてもいい。私も一人で聞いたら、また違う顔になるかもしれないな。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "柚羽は試しに音量を一段下げた。最初に入っている音が大きいという。一毅の贈り物には冒頭に息を吸う音が残っている。そこから聞いてほしいと思ったので、自分のほうの音量は変えずに、再生時間を柚羽に伝えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4250,6 +4426,12 @@
           "text": "うん。会える日が見つからなくても、今日みたいに話せる日は探せるね。次の時間は、私の帰り道が決まってから送るよ。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "柚羽はカードの角を折らないよう手のひらで持った。あとで筑海の窓から外を見たら、このカードと見比べるのだという。一毅は明かりを動かし、自分の部屋の窓が映るようにした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4496,6 +4678,12 @@
         },
         {
           "speaker_id": "NARRATOR",
+          "text": "柚羽が手元の映像を閉じる音は聞こえなかった。それでも一毅は、さっきまで再生位置をそろえようとしていた手を机から離した。何も見せられない日なら、その日の練習のことを口で話すだけでもいいと柚羽に伝えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
           "text": "一毅にも、自分が撮った動画について部で聞かれたら先に説明する役目がある。誰が見ていいか迷った時に、柚羽が早く答えをくれなくても大丈夫だと伝えた。二人は次に映像を送る前に、何を確かめておけば止めやすいかを考えた。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "placeholder"
@@ -4627,6 +4815,12 @@
           "text": "見る時に何かメモする？　秒数だけ残して、言葉ではどう見たかその場で説明するのも面白そう。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一度試すと、一毅が最初に見たのは打つ前の姿勢で、柚羽が止めたのは打ち終わった後だった。二つの時刻を書き出すと意外に近い。そこを続けて見るだけでも先ほどの説明が変わりそうだと、一毅はもう一度再生を頼んだ。今度は、止める順番も入れ替えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
@@ -4764,6 +4958,12 @@
           "text": "来年度は、自分の打った球も最後まで見返す。決めた球だけ編集して満足してたら、戻るのが遅れた時の足が見えないもんね。",
           "background_id": "BG_CODE_GYM",
           "expression_id": "C20_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "動画を見終わった一毅は、冒頭より最後のほうが同じ選手の調子をよく覚えていると話した。柚羽は自分で編集すると終わりを急ぎたくなると言い、今見た映像を閉じる前に、選手が歩いて台へ戻るところをもう一度流した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
         },
         {
           "speaker_id": "NARRATOR",
