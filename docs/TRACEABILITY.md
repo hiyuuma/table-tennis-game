@@ -309,3 +309,7 @@ C02・C03を追加した時点で validate_story.py は546件PASS。新規イベ
 ## Run 13 C04・C06（検証）
 
 C04・C06追加時点で validate_story.py は566件PASS。
+
+## Run 13 シナリオ量産バッチ1
+
+FR37・AC41 の加算・プレビュー・保存と、個別60本・行事5本の到達を `youth_runner.gd --run13` で確認中。C02・C03 の初回は25/25到達、終了1。原因と証跡は `reports/rc2/run13_delivery.md`。
