@@ -1,0 +1,634 @@
+{
+  "content_version": "b571abfe01a5a20085bdca8fe6c5060947b861ef3fc430e14de9664ba62021b1",
+  "expected_count": 25,
+  "failures": [],
+  "paths": {
+    "C17_friendship": {
+      "album_lines": 36,
+      "command_count": 1977,
+      "commands_sha256": "5e6366746973adde3cdca86492b0ff9e105393169061200b3ea5ac575913fd8c",
+      "date_previews": {
+        "EV_C17_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C17_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C17_END_F",
+        "id": "EN_C17_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C17",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "ALBUM_YEAR": "Y2-03-30",
+        "EV_C17_BUDDY_01": "Y1-11-04",
+        "EV_C17_BUDDY_02": "Y2-01-03",
+        "EV_C17_BUDDY_03": "Y2-02-20",
+        "EV_C17_DATE_F_01": "Y1-05-16",
+        "EV_C17_DATE_F_02": "Y1-09-19",
+        "EV_SEASON_12": "Y2-01-02",
+        "EV_SEASON_13": "Y2-02-14",
+        "EV_SEASON_14": "Y2-03-20",
+        "EV_YOUTH_OUTING_INTRO": "Y1-05-02"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C17_JOY",
+          "speaker_id": "C17",
+          "text": "せっかくだから次は先輩が見たい場所を決めてください。人が増えてきたら、私が後ろから合図します。"
+        }
+      ],
+      "gallery_valid": true,
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C17_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C17_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C17",
+          "pref": "mismatch",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C17_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C17_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C17",
+          "pref": "mismatch",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 0.0,
+            "bond": 4.0,
+            "trust": 2.0
+          },
+          "mode": "friendship",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C17_romance": {
+      "album_lines": 36,
+      "command_count": 1982,
+      "commands_sha256": "1dced41a62badc61fa5e32c73e72a574ff7d41472fbbd3ab6352a5c0e56cb7ff",
+      "date_previews": {
+        "EV_C17_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C17_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C17_END_R",
+        "id": "EN_C17_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C17",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "ALBUM_YEAR": "Y2-03-30",
+        "EV_C17_DATE_R_01": "Y1-05-16",
+        "EV_C17_DATE_R_02": "Y1-09-19",
+        "EV_C17_LOVER_01": "Y1-11-04",
+        "EV_C17_LOVER_02": "Y1-12-25",
+        "EV_C17_LOVER_03": "Y2-03-14",
+        "EV_SEASON_12": "Y2-01-02",
+        "EV_SEASON_13": "Y2-02-14",
+        "EV_SEASON_14": "Y2-03-20",
+        "EV_YOUTH_OUTING_INTRO": "Y1-05-02"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C17_SHY",
+          "speaker_id": "C17",
+          "text": "先輩、光ってる間はまだ帰るって言わないでください。もう少し一緒に見てからなら、私も駅へ行けます。"
+        }
+      ],
+      "gallery_valid": true,
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C17_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C17_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C17",
+          "pref": "mismatch",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C17_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C17_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C17",
+          "pref": "mismatch",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 3.0,
+            "bond": 4.0,
+            "trust": 2.0
+          },
+          "mode": "romance",
+          "owner_id": "C17",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C18_friendship": {
+      "album_lines": 36,
+      "command_count": 1933,
+      "commands_sha256": "f4d46b6934ff864fed0a45eff3e6c3054c88f39c8b18c4b30440b842f50ad5af",
+      "date_previews": {
+        "EV_C18_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C18_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C18_END_F",
+        "id": "EN_C18_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C18",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "ALBUM_YEAR": "Y2-03-30",
+        "EV_C18_BUDDY_01": "Y1-11-04",
+        "EV_C18_BUDDY_02": "Y2-01-03",
+        "EV_C18_BUDDY_03": "Y2-02-20",
+        "EV_C18_DATE_F_01": "Y1-05-16",
+        "EV_C18_DATE_F_02": "Y1-09-19",
+        "EV_SEASON_12": "Y2-01-02",
+        "EV_SEASON_13": "Y2-02-14",
+        "EV_SEASON_14": "Y2-03-20",
+        "EV_YOUTH_OUTING_INTRO": "Y1-05-02"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "人波が引いてから、一毅は川で撮った動画を送り、通話をつないだ。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C18_JOY",
+          "speaker_id": "C18",
+          "text": "動画の音、途中で風に隠れてるね。画面には出てないことを一つずつ言おう。こっちの町では、電車が通ったところ。"
+        }
+      ],
+      "gallery_valid": true,
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C18_romance": {
+      "album_lines": 36,
+      "command_count": 1935,
+      "commands_sha256": "35c649c5e32bc23b6f31b0a73496ba3ebbec1af364b417e846859c8d1299435c",
+      "date_previews": {
+        "EV_C18_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C18_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C18_END_R",
+        "id": "EN_C18_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C18",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "ALBUM_YEAR": "Y2-03-30",
+        "EV_C18_DATE_R_01": "Y1-05-16",
+        "EV_C18_DATE_R_02": "Y1-09-19",
+        "EV_C18_LOVER_01": "Y1-11-04",
+        "EV_C18_LOVER_02": "Y1-12-25",
+        "EV_C18_LOVER_03": "Y2-03-14",
+        "EV_SEASON_12": "Y2-01-02",
+        "EV_SEASON_13": "Y2-02-14",
+        "EV_SEASON_14": "Y2-03-20",
+        "EV_YOUTH_OUTING_INTRO": "Y1-05-02"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "人波が引いてから、一毅は川で撮った動画を送り、通話をつないだ。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C18_SHY",
+          "speaker_id": "C18",
+          "text": "送ってくれた川の写真を開いてた。音は分からないけど、どの一発で手が止まったか、一毅の声で聞きたい。"
+        }
+      ],
+      "gallery_valid": true,
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C18_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C18",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    }
+  },
+  "reached": [
+    "EV_C17_DATE_R_01",
+    "EV_C17_DATE_R_02",
+    "EV_C17_LOVER_01",
+    "EV_C17_LOVER_02",
+    "EV_C17_LOVER_03",
+    "EV_SEASON_12",
+    "EV_SEASON_13",
+    "EV_SEASON_14",
+    "EV_YOUTH_OUTING_INTRO",
+    "ALBUM_YEAR",
+    "EV_C17_DATE_F_01",
+    "EV_C17_DATE_F_02",
+    "EV_C17_BUDDY_01",
+    "EV_C17_BUDDY_02",
+    "EV_C17_BUDDY_03",
+    "EV_C18_DATE_R_01",
+    "EV_C18_DATE_R_02",
+    "EV_C18_LOVER_01",
+    "EV_C18_LOVER_02",
+    "EV_C18_LOVER_03",
+    "EV_C18_DATE_F_01",
+    "EV_C18_DATE_F_02",
+    "EV_C18_BUDDY_01",
+    "EV_C18_BUDDY_02",
+    "EV_C18_BUDDY_03"
+  ]
+}
