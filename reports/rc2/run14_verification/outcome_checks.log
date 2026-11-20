@@ -1,0 +1,16 @@
+PASS C09 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P0 G=reached
+PASS C09 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P0 G=reached
+PASS C10 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P2 G=reached
+PASS C10 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P2 G=reached
+PAIR C09 C10: reached=25/25 content_version=1240a1e77560910ae3d8cb2b383df947e0fdb5a22b0097ec55e6a91613f6c07f
+PASS C11 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P0 G=reached
+PASS C11 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P0 G=reached
+PASS C12 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PASS C12 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PAIR C11 C12: reached=25/25 content_version=86f584a7c905d4e7374be5d911d1a660c0f427a3d33c96f68b6e69267b9c7535
+PASS C13 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PASS C13 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PASS C14 romance: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PASS C14 friendship: dates=10/10 success=true save=true outing_previews=2/2 T=T2 P=P1 G=reached
+PAIR C13 C14: reached=25/25 content_version=8791fe465946dac30753e07a60a04be5f579764f9070d39108c5977be8d2fb2e
+PASS union=65/65; each evidence date is inside the final authored window; final content_version=8791fe465946dac30753e07a60a04be5f579764f9070d39108c5977be8d2fb2e
