@@ -49,9 +49,9 @@ static func validate(profile, master) -> String:
 		if not ending is Dictionary or ending.get("id") != id or not master.events.has(ending.get("event_id","")) or master.events[ending.event_id].type != "ending": return "周回プロフィールの結末が不正です。"
 	return ""
 
-static func valid_lines(lines: Array, event: Dictionary, master) -> bool:
+static func valid_lines(lines: Array, event: Dictionary, master = null) -> bool:
 	if event.event_id == Story.YEAR_ALBUM:
-		return valid_album(lines, event, master)
+		return master != null and valid_album(lines, event, master)
 	if lines.slice(0,event.lines.size()) != event.lines: return false
 	var start: int = event.lines.size()
 	var positions := [start]
