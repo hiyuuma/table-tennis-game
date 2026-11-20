@@ -304,3 +304,8 @@ FR34／AC31・AC35の狭幅表示で、4ルートの立ち絵は演出完了後 
 ## Run 13 C02・C03（検証）
 
 C02・C03を追加した時点で validate_story.py は546件PASS。新規イベントの到達確認は保留。
+
+
+## Run 13 C04・C06（検証）
+
+C04・C06追加時点で validate_story.py は566件PASS。

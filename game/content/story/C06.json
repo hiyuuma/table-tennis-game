@@ -2843,6 +2843,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C06_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "誰に話したいか決まったら、楓子のときみたいに先に二人で確かめよう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C06_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "聞かれたときの返事も、私一人で条件を増やさずに相談する。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C06_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "時計を見て別れたときみたいに、次も帰る時間を聞いてから誘うね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C06_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "入口で話した日みたいに、話を途中にしたまま別れてもいいよね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3484,6 +3554,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C06_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "途中で合図を返す方、来年度もまず試したい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C06_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "練習後に印を見る日は、私も紙に一行持ってくる。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C06_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "図にないコースを選んだ人の説明も、次は聞こう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C06_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C06",
+                  "text": "先に見たことを話すときは、次も図を伏せておいて。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C06_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3782,6 +3922,1086 @@
       },
       "ending_id": "EN_C06_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C06_DATE_R_01",
+      "owner_id": "C06",
+      "title": "盤を片付けるまで",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C06_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C06.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの机につむぎが小さな盤を広げた。説明書は鞄に一冊、手書きの早見表は一毅の側に一枚。最初の手を考えていると、つむぎは駒を一つ拾った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "今日は感想戦なしでもいい？　終わったあとに、ゲームのこと以外も話したいんだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "最後の駒を箱に戻すと、つむぎは席を立たず、一毅が最近よく聴く曲を聞いた。決めていた質問はそれだけだったらしい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C06_DATE_R_02",
+      "owner_id": "C06",
+      "title": "予定にない一言",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C06_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C06.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "寄り道の途中で、つむぎが携帯の予定表を閉じた。帰る時刻は確認したのに、まだ立ち去る気配がない。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "言うことを三通り考えてきたんだけど。今は、また二人で出かけたいって、そのまま言う方がいい気がする。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "うれしいと答えると、つむぎはどの返事を予想したのか教えてくれなかった。その代わり次に会える日を、画面を見ずに一つ挙げた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C06_DATE_F_01",
+      "owner_id": "C06",
+      "title": "初手を交換",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C06_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C06.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎと地区センターで対戦型のボードゲームを始めた。駒を配ると、つむぎは一毅の初手を当てると言って、紙に予想を書いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "予想と違うところに置いたね。どうしてそっちなのか、負けたあとで教えて。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎは予想を外した紙を捨てず、次は立場を逆にしようと言った。こちらが当てられなくても、答えを聞けるなら面白そうだった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D02"
+    },
+    {
+      "event_id": "EV_C06_DATE_F_02",
+      "owner_id": "C06",
+      "title": "わからないまま持ち寄る",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C06_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C06.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎのメモには疑問符が一つだけ残っていた。答えを考えるのをやめたわけではなく、今は保留にしたそうだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "次に会うとき、私がわからないものを一つ、一毅がわからないものを一つ持ってこない？　得意な方が先生になると、片方しか質問できないから。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "メモの端に二人分の欄を作った。埋まったら答えを出すのかと尋ねると、つむぎは、まず話を聞きたい、と言った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C06_LOVER_01",
+      "owner_id": "C06",
+      "title": "呼び方の訂正",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "下校前にノートを返すと、つむぎは「表紙の方」と言った。返したノートの表紙には、日付と一毅の名字が書いてある。部に置くものとは別で、今日見せるために持ってきたのだという。つむぎは文字の途中に指を置いた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "これ、書き直さなくてもいいんだけど。二人でいるときは一毅って呼んでみたい。魚崎って呼ばれると、次にコーチの用件が来ると思って身構えちゃう。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎ、と呼び返すと、前髪をつまんでいた手が止まった。ノートに鉛筆で書き足すように、何度か呼んで慣れることもできる。けれど今聞こえた声まで記録する必要はない気がして、表紙を閉じた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "楓子に話したくなったら、私が言うね。ノートを見せ合う仲だからって、私の予定を聞く必要はないはずだし。話すとしたら、どう話すかは二人で決めたい。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "廊下を通る部員の気配がして、いったん会話を止めた。一毅が練習の記録を渡すのは今までどおりにする。つむぎも、何か聞かれたときにその場で返事を決めたくはない、と言った。ノートはもう鞄にしまってある。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "先に話す日を決めておく？　聞かれたら二人で答える、でもいい。条件を増やすと私が考えすぎるから、今日はそこまでで。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_SHY"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "ノートは置いてきたから、帰りに思いついても今日の返事は書き直さないよ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_SHY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "楓子に話す前に二人で相談する",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "うん。誰にどこまで伝えるかも、先に二人で確かめたい。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "話題に出たら二人で答える",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "そうしよう。もし私が答えに迷ったら、その場で結論を出さずに一毅に話す。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C06_LOVER_02",
+      "owner_id": "C06",
+      "title": "白紙の一マス",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部のクリスマス会で使った箱を片づけていると、つむぎが封筒を手渡した。封筒には縦横の罫線が引いてあり、一マスにだけ丸が描いてある。説明を書いた紙は見当たらなかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "探さなくていいよ。今日は説明書なし。贈り物の中身は、好きな場所に挟めるしおり。丸の隣が白いのは、一緒に書き込めるようにしたかったから。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "封を開けると、罫線を透明な紙に写した細長いしおりが出てきた。ページに置けば、その下の字がうっすら透けて見える。今日の思い出を書いたらどうかと言うと、つむぎは鉛筆を出しかけて、また鞄に入れた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "書くかどうかも、今は決めなくていいか。私も帰ってから書きたいことが出るかもしれない。今埋めたところを、あとで正解にしなくていいよね。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "しおりを渡したあと、つむぎは出口の時計を見た。帰る時間を聞く声が少し早くなったが、一毅が答えるまでは次の予定を口にしなかった。どこに行くかにかかわらず、こうして待ってくれるのがありがたかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "駅まで歩くなら私も行ける。まだ時間があるなら、座って少し話したい。今日中にしたいことがあったらそっちを優先してね。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "次に会ったら、どのページに挟んだかだけ聞いてもいい？　書いたことを読ませてって聞くのはそのあとにする。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_JOY"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "時間を決めて駅まで歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "分かった。ちょうど改札の前で別れられるね。今日はその一つが決まれば十分。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "入口に座って話してから別れる",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "うん。時計が見える席にしよう。帰る時間になったら、話の途中でも言ってね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C06_LOVER_03",
+      "owner_id": "C06",
+      "title": "二人分の空欄",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ホワイトデーの返礼を渡すと、つむぎは細い紐を結んだ袋のまま机の上に置いた。持ち帰るつもりだったらしいが、少し考えて、今一つだけ開けていいかと聞いた。一毅がうなずくと、ようやく袋の口をほどいた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "来年度のこと、私の中ではもう予定がいっぱいになってた。新しいクラスのことも、卓球のことも。でも一毅に何曜日なら会えるって、私だけで決められることじゃないよね。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "練習のない日でも、家の用事や自分の時間がある。会う約束は互いの都合を聞いてからにしたいと答えた。つむぎはノートを開き、毎週と書いてあるところを指でなぞった。そこを消す前に、何なら続けられるか考えていた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "決まった日がなくても、私から誘っていい？　忙しい日には返事はあとで、と一言だけくれたら待てると思う。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "そうしよう、と答えて、部で作戦を考える時間には部員の意見も聞きたいと話した。つむぎが試したいことも、その場で聞かせてほしい。休みの約束と練習の相談は同じノートに書いても、同じ返事にはならない。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "じゃあ新しいページを取っとく。書くのは決まった分だけ。今は、一緒に開けた返礼のお菓子の名前を書こうかな。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_JOY"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "困った作戦も、部のみんなに聞ける場があるといいね。一毅にだけ聞くのは簡単だけど。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C06_JOY"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C06_BUDDY_01",
+      "owner_id": "C06",
+      "title": "未回答の印",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "練習後に回収したノートを見せると、つむぎがあるページを抜き出した。途中で作戦を替える話が、矢印だけで枝分かれしている。その枝の先にもう一つ矢印を足そうとして、つむぎは鉛筆の先を浮かせた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "相棒にお願いしたいのは、迷ったところを見落とさないでいてくれること。最後にどこへ打つかまで決めてもらったら、私の判断は変わらないと思う。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、気づいたことを言葉にするまでは手伝えると答えた。コースを一つ勧める前に、つむぎが何を選ぼうとしていたか聞ける。つむぎはそこで空白の枝を見せた。まだ自分にも何を書くか分からないところだという。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "ここ、わからないって書いて残していいかな。私も一毅の説明でわからなかったところには印を付ける。それで私たちが次に試すことを一つ決められそう。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "今すぐ動きを止めて聞く方法と、練習後にまとめて見る方法がある。どちらにしても、止めていいか先に聞くことにした。選手が考えをまとめている最中に質問すると、別の答えを探させることがあるからだ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "今日はどっちで試す？　どちらもできるようにするのは、今日が終わってから考える。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "印を付け忘れた日は、思い出せることだけ話せばいい。思い出すために答えを作らないでおこう。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C06_FOCUSED"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "迷った箇所が見つかったときに聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "それなら、私も合図を返す。途中の説明でよければ、その場で話すね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "練習が終わってから印を見返す",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "うん。練習のあとで覚えていたことを、先に紙に一行書いておく。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C06_BUDDY_02",
+      "owner_id": "C06",
+      "title": "枝を一つ減らす",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年始の地区センターでつむぎが作戦ノートを広げた。新年の目標を書いた欄の下に、取っておきたい作戦が三つ並ぶ。どれも試し方が長く、読み比べているうちに、一毅がどこまで読んだのか分からなくなった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "今年は、一度決めた作戦を途中で投げ出さないようにしたい。まず試す手を一つだけにしたら、外れたときにも理由を覚えていられるかな。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がやりたいのは、練習後に「なんとなく」と答えが返ってきても、そこで聞くのを止めないことだった。つむぎは今日はちょうど実験にできると言い、ノートから二枚の紙を切り離した。片方にコースの図、片方に聞くことを一文書いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "図ならどこを狙ったか、文なら何を見て決めたかを聞ける。両方を同時に渡すと、相手が私の考えに合わせるかもしれない。どっちから始めるか、一緒に決めよう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "実験と呼んでも、誰かの試合の起用を決めるわけではない。自分たちで紙を見て、言いやすい方を知るだけだ。結果を一つの正解にしないことは、その場で決めた。ノートに残した予定には、あとで見直す日も書ける余白があった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "まず私が読む役ね。次は一毅。その順番まで決めれば、作戦の枝をこれ以上増やさずに帰れそう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "誰に渡すか決めるのは、二人で使ってみてからにしよう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "コースの図を指して答えるところから試す",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "うん。矢印のない場所を選んでもいいって、図の横に書いておこう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "何を見て決めたか先に話す",
+          "response_lines": [
+            {
+              "speaker_id": "C06",
+              "text": "やってみよう。私が言い終わるまでは図を伏せておいてね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C06_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C06_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C06_BUDDY_03",
+      "owner_id": "C06",
+      "title": "一手で始める勝負",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C06"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C06"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "relationship_ids": [
+        "r38"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎが渡してくれた友チョコには、色の違う包みが二つついていた。片方にだけ丸いシールが貼ってあり、それを選んだ人が先手だという。開ける前にルールを聞くと、つむぎは用意していた紙を裏返した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "来年度、どっちが先に自分で決めたことを一つ試せるか。うまくいったら勝ちだと私が考えすぎるから、試したら一手にしよう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "つむぎは自分が作ったサーブの入り方を、練習で途中まででも試したいと話した。一毅は次に練習説明をするとき、上手な選手の例を出す前に、聞いている人から例を一つもらうことにした。同じ日である必要も、同じ場所である必要もない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "話を聞いて、もし危ないと思ったら言っていいよ。そうでなければ、試す前に代わりの案を十個出すのはなし。私も一毅に聞かれるまでは出さない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "十個は多いと指摘すると、つむぎは今持ってきた紙をもう一度裏返した。数えるまでもなく欄がいくつもあった。二人で一つずつ目標を書き、余った欄を折って隠した。開けた友チョコは、今度はシールのない方から取った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "先手を誰にするか、今日決めなくても始められるね。最初の一手を打ったら教えて。私も忘れないうちに話すから。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        },
+        {
+          "speaker_id": "C06",
+          "text": "今度は勝負の紙も一枚でいい。両方の目標を同じ紙に書けるくらい、少なくしておこう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C06_FOCUSED"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
