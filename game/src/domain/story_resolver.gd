@@ -165,11 +165,19 @@ static func rendered_lines(state: Dictionary, event: Dictionary, master = null) 
 				lines.append_array(variant.lines.duplicate(true))
 				break
 	if event.event_id == YEAR_ALBUM and master != null:
-		for id in state.event_history:
-			if id == YEAR_ALBUM: break
-			if not state.story.completed.has(id) or not master.events.has(id): continue
+		var completed: Dictionary = state.story.completed
+		if completed.has(YEAR_ALBUM):
+			return completed[YEAR_ALBUM].lines.duplicate(true)
+		var ids: Array = completed.keys()
+		ids.sort_custom(func(a, b):
+			var left_day: int = completed[a].day
+			var right_day: int = completed[b].day
+			if left_day != right_day: return left_day < right_day
+			return state.event_history.find(a) < state.event_history.find(b))
+		for id in ids:
+			if not master.events.has(id): continue
 			var entry: Dictionary = event.lines[0].duplicate()
-			entry.text = "%s　%s" % [state.story.completed[id].date, master.events[id].title]
+			entry.text = "%s　%s" % [completed[id].date, master.events[id].title]
 			lines.insert(lines.size() - 1, entry)
 	return lines
 

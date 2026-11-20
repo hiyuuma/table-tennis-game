@@ -39,6 +39,9 @@ func run() -> void:
 		annual_swap(master)
 		return
 	var args := OS.get_cmdline_user_args()
+	if "--album-only" in args:
+		album_fixture(master)
+		return
 	if "--run13" in args:
 		run_batch(master, args.slice(args.find("--run13") + 1), RUN13_OWNERS, ["EV_SEASON_01", "EV_SEASON_02", "EV_SEASON_03", "EV_SEASON_04", "EV_SEASON_05"], 13)
 		return
@@ -152,8 +155,8 @@ func run_batch(master, requested: Array, batch_owners: Array, shared: Array, run
 				var album: Dictionary = completed.get("ALBUM_YEAR", {})
 				if not album.is_empty():
 					var history: Array = state.event_history
-					var before: Array = history.slice(0, history.find("ALBUM_YEAR"))
-					check(album.lines.size() == before.filter(func(id): return completed.has(id) and master.events.has(id)).size() + master.events.ALBUM_YEAR.lines.size(), label + " album lists this year's story")
+					var before: Array = completed.keys().filter(func(id): return id != "ALBUM_YEAR" and master.events[id].type != "ending" and completed[id].day <= album.day)
+					check(album.lines.size() == before.size() + master.events.ALBUM_YEAR.lines.size(), label + " album lists this year's story")
 					check(history.find("ALBUM_YEAR") < history.find(state.story.ending.get("event_id", "")), label + " album before ending")
 				var profile_error := Profile.validate(bot.session.profile, master)
 				check(profile_error == "", label + " gallery: " + profile_error)
@@ -233,3 +236,21 @@ func confession_gate(master) -> void:
 	state.relationships.C05.trust = 60
 	state.relationships.C05.affection = 40
 	check(Story.eligible(state, event, master), "ready case opens October 17")
+
+func album_fixture(master) -> void:
+	var state := State.create(master)
+	var event: Dictionary = master.events.ALBUM_YEAR
+	var festival: Dictionary = master.events.EV_SEASON_09
+	var opening: Dictionary = master.events.EV_YOUTH_CALENDAR_INTRO
+	state.story.completed[festival.event_id] = {"day": 200, "date": "Y1-10-18"}
+	state.story.completed[opening.event_id] = {"day": 0, "date": "Y1-04-01"}
+	# The chain can mark the festival complete and go directly to the chosen route scene.
+	state.event_history = [opening.event_id]
+	var lines := Story.rendered_lines(state, event, master)
+	check(lines.size() == event.lines.size() + 2, "album includes chained completion")
+	check(lines[1].text.ends_with(opening.title) and lines[2].text.ends_with(festival.title), "album uses chronological order")
+	check(Profile.valid_lines(lines, event, master), "album accepted by gallery")
+	state.story.completed.ALBUM_YEAR = {"lines": lines}
+	check(Story.rendered_lines(state, event, master) == lines, "album keeps its first rendering")
+	print("RUN15 ALBUM FIXTURE ", "PASS" if failures.is_empty() else "FAIL")
+	quit(0 if failures.is_empty() else 1)
