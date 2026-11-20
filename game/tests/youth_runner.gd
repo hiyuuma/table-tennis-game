@@ -11,6 +11,9 @@ const Story = preload("res://src/domain/story_resolver.gd")
 
 const RUN13_OWNERS := ["C02", "C03", "C04", "C06", "C07", "C08"]
 
+const RUN14_OWNERS := ["C09", "C10", "C11", "C12", "C13", "C14"]
+const RUN14_SHARED := ["EV_SEASON_06", "EV_SEASON_07", "EV_SEASON_10", "EV_YOUTH_CALENDAR_INTRO", "NEWTEAM_START"]
+
 var failures: Array = []
 
 func _initialize() -> void:
@@ -33,7 +36,10 @@ func run() -> void:
 		return
 	var args := OS.get_cmdline_user_args()
 	if "--run13" in args:
-		run13(master, args.slice(args.find("--run13") + 1))
+		run_batch(master, args.slice(args.find("--run13") + 1), RUN13_OWNERS, ["EV_SEASON_01", "EV_SEASON_02", "EV_SEASON_03", "EV_SEASON_04", "EV_SEASON_05"], 13)
+		return
+	if "--run14" in args:
+		run_batch(master, args.slice(args.find("--run14") + 1), RUN14_OWNERS, RUN14_SHARED, 14)
 		return
 	swap_test(master)
 	confession_gate(master)
@@ -72,14 +78,14 @@ func run() -> void:
 	print("YOUTH RESULT ", "PASS" if failures.is_empty() else "FAIL")
 	quit(0 if failures.is_empty() else 1)
 
-func run13(master, requested: Array) -> void:
-	var owners: Array = RUN13_OWNERS if requested.is_empty() else requested
+func run_batch(master, requested: Array, batch_owners: Array, shared: Array, run_number: int) -> void:
+	var owners: Array = batch_owners if requested.is_empty() else requested
 	var results := {}
 	var reached := {}
 	var expected := {}
 	for owner in owners:
-		check(owner in RUN13_OWNERS, "Run 13 owner " + owner)
-		if owner not in RUN13_OWNERS: continue
+		check(owner in batch_owners, "Batch owner " + owner)
+		if owner not in batch_owners: continue
 		for mode in ["romance", "friendship"]:
 			var bot := Bot.new(master, owner, mode)
 			var label: String = owner + "_" + mode
@@ -92,8 +98,7 @@ func run13(master, requested: Array) -> void:
 			var ids: Array = []
 			for suffix in ["DATE_" + letter + "_01", "DATE_" + letter + "_02", period + "_01", period + "_02", period + "_03"]:
 				ids.append("EV_" + owner + "_" + suffix)
-			for number in range(1, 6):
-				ids.append("EV_SEASON_%02d" % number)
+			ids.append_array(shared)
 			var event_dates := {}
 			for id in ids:
 				expected[id] = true
@@ -124,12 +129,12 @@ func run13(master, requested: Array) -> void:
 				"date_previews": bot.date_previews, "preview_mismatch": bot.preview_mismatch,
 				"ending": state.story.ending, "ending_read": state.story.ending_read,
 				"save": decoded.ok, "save_error": decoded.get("error", ""), "error": bot.error}
-			print("RUN13 PATH ", label, " events=", event_dates.size(), " errors=", failures.size() - initial_failures)
+			print("RUN", run_number, " PATH ", label, " events=", event_dates.size(), " errors=", failures.size() - initial_failures)
 	var suffix := "_".join(requested) if not requested.is_empty() else "all"
-	var file := FileAccess.open("res://../reports/rc2/run13_verification/youth_%s.json" % suffix, FileAccess.WRITE)
+	var file := FileAccess.open("res://../reports/rc2/run%d_verification/youth_%s.json" % [run_number, suffix], FileAccess.WRITE)
 	file.store_string(JSON.stringify({"paths": results, "reached": reached.keys(), "expected_count": expected.size(),
 		"content_version": master.manifest.content_version, "failures": failures}, "  ") + "\n")
-	print("YOUTH RUN13 ", "PASS" if failures.is_empty() else "FAIL", " reached=", reached.size(), "/", expected.size())
+	print("YOUTH RUN", run_number, " ", "PASS" if failures.is_empty() else "FAIL", " reached=", reached.size(), "/", expected.size())
 	quit(0 if failures.is_empty() else 1)
 
 func swap_test(master) -> void:

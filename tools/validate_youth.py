@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-RUN13_OWNERS = ("C02", "C03", "C04", "C06", "C07", "C08")
+BATCH_OWNERS = ("C02", "C03", "C04", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14")
 
 
 def read(path):
@@ -25,7 +25,7 @@ def main():
     assert [row["id"] for row in destinations] == [f"D{i:02}" for i in range(1, 13)]
     assert all(row["asset_ready"] == (i < 9) for i, row in enumerate(destinations))
     season = read("game/content/story/season.json")["events"]
-    assert {row["event_id"] for row in season} == {f"EV_SEASON_{n:02}" for n in (1, 2, 3, 4, 5, 8, 9, 11)}
+    assert {row["event_id"] for row in season} == {f"EV_SEASON_{n:02}" for n in range(1, 12)} | {"EV_YOUTH_CALENDAR_INTRO", "NEWTEAM_START"}
     occupied = {row["id"]: row for row in read("data/youth_calendar.json")["items"] if row["kind"] == "seasonal"}
     for event in season:
         row = occupied[event["event_id"]]
@@ -37,7 +37,7 @@ def main():
     prototype = {event["event_id"][7:]: event for event in additions}
     assert len(prototype) == 10 and all(event["content_status"] == "draft" for event in additions)
     profiles = {row["id"]: row for row in read("data/outing_profiles.json")["items"]}
-    for owner in RUN13_OWNERS:
+    for owner in BATCH_OWNERS:
         document = read(f"game/content/story/{owner}.json")
         events = {event["event_id"][7:]: event for event in document["events"] if event["type"] in types}
         assert events.keys() == prototype.keys(), owner

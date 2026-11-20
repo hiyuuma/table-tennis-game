@@ -158,3 +158,7 @@ Godot 4.7.2.stable.official.ed1daf0bf、Web単一スレッド・Linux・Windows�
 ### Run 13 第4回再開（到達検証）
 
 ヘッドレス試験は `/home/hatch/.local/bin/godot`（実体 `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`）、`4.7.2.stable.official.ed1daf0bf` を使用。 `~/.local/share/godot/export_templates/4.7.2.stable/` で同版の Web 単一スレッド・Linux x86_64・Windows x86_64 の release テンプレートの実在を確認。 `/opt/meta-chromium/chrome --version` は Muse Browser 157.0.8103.81。今回はブラウザの版確認まで。
+
+### Run 14（シナリオ到達検証）
+
+Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`、版は `4.7.2.stable.official.ed1daf0bf`。同版のエクスポートテンプレート `web_nothreads_release.zip`、`linux_release.x86_64`、`windows_release_x86_64.exe` と、`/opt/meta-chromium/chrome` の Muse Browser 157.0.8103.81 を確認した。

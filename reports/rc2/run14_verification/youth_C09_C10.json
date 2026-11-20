@@ -1,0 +1,610 @@
+{
+  "content_version": "1240a1e77560910ae3d8cb2b383df947e0fdb5a22b0097ec55e6a91613f6c07f",
+  "expected_count": 25,
+  "failures": [],
+  "paths": {
+    "C09_friendship": {
+      "command_count": 1822,
+      "commands_sha256": "8585aa88dfb5dc658da53a64ab15fdff9b57eda73024b5d375e285cd37282213",
+      "date_previews": {
+        "EV_C09_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C09_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C09_END_F",
+        "id": "EN_C09_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C09",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C09_BUDDY_01": "Y1-11-04",
+        "EV_C09_BUDDY_02": "Y2-01-03",
+        "EV_C09_BUDDY_03": "Y2-02-20",
+        "EV_C09_DATE_F_01": "Y1-05-16",
+        "EV_C09_DATE_F_02": "Y1-09-19",
+        "EV_SEASON_06": "Y1-08-22",
+        "EV_SEASON_07": "Y1-09-26",
+        "EV_SEASON_10": "Y1-11-05",
+        "EV_YOUTH_CALENDAR_INTRO": "Y1-04-01",
+        "NEWTEAM_START": "Y1-09-05"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C09_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C09_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C09_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C09_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 0.0,
+            "bond": 2.0,
+            "trust": 2.0
+          },
+          "mode": "friendship",
+          "owner_id": "C09",
+          "pref": "mismatch",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C09_romance": {
+      "command_count": 1826,
+      "commands_sha256": "8d18255954f7ee8ad4a30d85690e4914aaa3cd9b7a6424eecd24123aa95a3abe",
+      "date_previews": {
+        "EV_C09_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C09_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C09_END_R",
+        "id": "EN_C09_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C09",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C09_DATE_R_01": "Y1-05-16",
+        "EV_C09_DATE_R_02": "Y1-09-19",
+        "EV_C09_LOVER_01": "Y1-11-04",
+        "EV_C09_LOVER_02": "Y1-12-25",
+        "EV_C09_LOVER_03": "Y2-03-14",
+        "EV_SEASON_06": "Y1-08-22",
+        "EV_SEASON_07": "Y1-09-26",
+        "EV_SEASON_10": "Y1-11-05",
+        "EV_YOUTH_CALENDAR_INTRO": "Y1-04-01",
+        "NEWTEAM_START": "Y1-09-05"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C09_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C09_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D03",
+          "event_id": "EV_C09_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C09_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C09",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 3.0,
+            "bond": 2.0,
+            "trust": 2.0
+          },
+          "mode": "romance",
+          "owner_id": "C09",
+          "pref": "mismatch",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C10_friendship": {
+      "command_count": 1861,
+      "commands_sha256": "93746c9b4c1f4170939ca5c1745b3d27586cf6b35e11985558ad1db548a550a8",
+      "date_previews": {
+        "EV_C10_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C10_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C10_END_F",
+        "id": "EN_C10_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C10",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C10_BUDDY_01": "Y1-11-04",
+        "EV_C10_BUDDY_02": "Y2-01-03",
+        "EV_C10_BUDDY_03": "Y2-02-20",
+        "EV_C10_DATE_F_01": "Y1-05-16",
+        "EV_C10_DATE_F_02": "Y1-09-19",
+        "EV_SEASON_06": "Y1-08-22",
+        "EV_SEASON_07": "Y1-09-26",
+        "EV_SEASON_10": "Y1-11-05",
+        "EV_YOUTH_CALENDAR_INTRO": "Y1-04-01",
+        "NEWTEAM_START": "Y1-09-05"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D04",
+          "event_id": "EV_C10_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C10_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D04",
+          "event_id": "EV_C10_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C10_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 2.0
+          },
+          "mode": "friendship",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C10_romance": {
+      "command_count": 1861,
+      "commands_sha256": "7d45d304fae65e8ce8cec26b6adf707298ef834f3e72116642f824dfcad37e35",
+      "date_previews": {
+        "EV_C10_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C10_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-25",
+        "event_id": "EV_C10_END_R",
+        "id": "EN_C10_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C10",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C10_DATE_R_01": "Y1-05-16",
+        "EV_C10_DATE_R_02": "Y1-09-19",
+        "EV_C10_LOVER_01": "Y1-11-04",
+        "EV_C10_LOVER_02": "Y1-12-25",
+        "EV_C10_LOVER_03": "Y2-03-14",
+        "EV_SEASON_06": "Y1-08-22",
+        "EV_SEASON_07": "Y1-09-26",
+        "EV_SEASON_10": "Y1-11-05",
+        "EV_YOUTH_CALENDAR_INTRO": "Y1-04-01",
+        "NEWTEAM_START": "Y1-09-05"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D04",
+          "event_id": "EV_C10_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C10_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D04",
+          "event_id": "EV_C10_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D01",
+          "event_id": "EV_C10_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 179,
+          "destination_id": "D04",
+          "event_id": "",
+          "gain": {
+            "affection": 3.0,
+            "bond": 3.0,
+            "trust": 2.0
+          },
+          "mode": "romance",
+          "owner_id": "C10",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    }
+  },
+  "reached": [
+    "EV_C09_DATE_R_01",
+    "EV_C09_DATE_R_02",
+    "EV_C09_LOVER_01",
+    "EV_C09_LOVER_02",
+    "EV_C09_LOVER_03",
+    "EV_SEASON_06",
+    "EV_SEASON_07",
+    "EV_SEASON_10",
+    "EV_YOUTH_CALENDAR_INTRO",
+    "NEWTEAM_START",
+    "EV_C09_DATE_F_01",
+    "EV_C09_DATE_F_02",
+    "EV_C09_BUDDY_01",
+    "EV_C09_BUDDY_02",
+    "EV_C09_BUDDY_03",
+    "EV_C10_DATE_R_01",
+    "EV_C10_DATE_R_02",
+    "EV_C10_LOVER_01",
+    "EV_C10_LOVER_02",
+    "EV_C10_LOVER_03",
+    "EV_C10_DATE_F_01",
+    "EV_C10_DATE_F_02",
+    "EV_C10_BUDDY_01",
+    "EV_C10_BUDDY_02",
+    "EV_C10_BUDDY_03"
+  ]
+}

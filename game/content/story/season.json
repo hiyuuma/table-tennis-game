@@ -1,9 +1,86 @@
 {
   "schema_version": 1,
   "source_document": "docs/DESIGN_V2.md",
-  "status": "rc2_batch_1",
+  "status": "rc2_batch_2",
   "owner_id": "",
   "events": [
+    {
+      "event_id": "EV_YOUTH_CALENDAR_INTRO",
+      "owner_id": "",
+      "title": "体育館の予定表",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-04-01",
+        "end": "Y1-04-01",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C26"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "体育館の掲示板に、篠宮 真琴が四月から翌年三月までの予定を貼った。新しい画鋲は右上だけ色が違い、一毅はそこを押さえながら、下の角が浮かないように手を添えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "今日から、高瀬くんには学生コーチとして練習の提案を頼みます。選手の希望を聞いて、練習や起用の案を持ってきてください。学校への連絡と引率は私が引き受けます。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder",
+          "cg_id": "CG01"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "骨折してから、体育館へ来てもラケットを取りにいけなかった。今日は予定の前で、次に誰に声をかけるかを決められる。一毅が掲示板から手を離すと、端が少し持ち上がった。篠宮先生がもう一つ画鋲を渡した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "大会のほかに、体育祭や文化祭も載せておきました。書き足す予定があったら早めに相談しましょう。部の予定と、高瀬くん自身が何をするかも、それぞれ時間を作って考えてください。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は余った画鋲を右下に押し、部員の方を向いた。最初の練習で試したいことがある人、と聞くと、台を並べていた御影 澪の手が上がった。予定表の四月には、まだ書ける場所がたくさんあった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 0
+    },
     {
       "event_id": "EV_SEASON_01",
       "owner_id": "",
@@ -479,6 +556,392 @@
       "slot_cost": 1
     },
     {
+      "event_id": "EV_SEASON_06",
+      "owner_id": "",
+      "title": "夏祭り・花火",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-08-22",
+        "end": "Y1-08-22",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夏の全国大会が終わり、川沿いに祭りの屋台が並んだ。一毅が先に着くと、卓球部の集合場所にしていた橋のたもとは、人で埋まっていた。部員は端へ寄り、あとから来た人が見つけられるよう提灯の下で手を振った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "試合の振り返りは部で時間を取ろう。話したいことがある人は聞くよ。今日はここに集まれただけでもうれしい。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "花火を待つあいだに、誰かが配った袋の飴が一つ残った。御影 澪は袋を開けたまま欄干の方を振り向いた。待ち合わせの時間を過ぎていたが、橋の向こうから走ってくる足音がした。飴は到着した手に渡り、すぐに包みが開いた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "先に川面が光り、遅れて胸に響く音が来た。一毅は耳をふさいでいた後輩が、次の一発では指を離すのを見た。帰りの人波が動くまではここで見ようと決め、橋の足元の白い線まで全員で一歩下がった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group_id": "entry",
+          "variants": [
+            {
+              "requires": {
+                "fact": "entry.C03",
+                "op": "in",
+                "value": [
+                  "not_entered",
+                  "absent",
+                  "bench"
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C03",
+                  "text": "部で聞いた話を、あとで整理してみる。今日は花火を見よう。",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "placeholder"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C03",
+                "op": "eq",
+                "value": "walkover"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C03",
+                  "text": "記録を読むときは、打った試合と分けて見ようと思う。今日はその話は置いとく。",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "placeholder"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "entry.C03",
+                "op": "eq",
+                "value": "withdrawn"
+              },
+              "lines": [
+                {
+                  "speaker_id": "C03",
+                  "text": "途中で終わった日のことは、話せるときに聞いてくれる？",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "placeholder"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": [
+                {
+                  "speaker_id": "C03",
+                  "text": "試合のこと、見直すなら最初の一球から思い出したい。花火が終わったら、帰りに少しだけ聞いて。",
+                  "background_id": "BG_SCHOOLROAD",
+                  "expression_id": "placeholder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1,
+      "cameos": {
+        "C09": {
+          "romance": [
+            {
+              "speaker_id": "C09",
+              "text": "次が上がるまで、隣にいていい？　人が多くて、さっきから呼んでも聞こえなかったから、ここならちゃんと言える。先に帰るなら橋の向こうまで送る。次が間に合いそうなら、一緒に見てから歩こう。どっちでも、ちゃんと横で話したい。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C09_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C09",
+              "text": "音と光の差、帰りにどれくらいだったか教えて。私は数えようとしたら拍手して忘れた。別の場所で聞いた人にも数えてもらったら面白いよね。呼んだ声も届かないくらいだから、あとでみんなに聞く。次は私も最初の音まで数える。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C09_JOY"
+            }
+          ]
+        },
+        "C10": {
+          "romance": [
+            {
+              "speaker_id": "C10",
+              "text": "時間を調べて来たけど、最後までいるかは一緒に決めたくなった。もう少し見られる？帰りの時間が決まってたら教えて。全部は見られなくても、同じ一発を覚えて帰れたらいいなと思う。思い出したら、どんな色だったか聞かせて。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C10_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C10",
+              "text": "みんながどこを見てたか聞きたい。同じ場所でも見つけたものが違うの、面白そうだから。光を見てた人と音を聞いてた人で、合図にしたものが違うかもしれない。一人ずつ聞いてから帰ろう。答えをまとめるのは、最後の一人に聞いてから。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C10_JOY"
+            }
+          ]
+        },
+        "C11": {
+          "romance": [
+            {
+              "speaker_id": "C11",
+              "text": "花火はもう一枚撮ったから、次は一緒に見たいです。あとでどんな色だったか教えてください。先輩の見えた方を聞いたら、次に撮るとき同じ場所から見てみたいです。今日はカメラをしまっておきますね。先輩も一緒に見てください。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C11_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C11",
+              "text": "橋の灯りも写しました。帰ってから一枚ずつ見て、どこで立ち止まったか一緒に思い出してくれますか。私が撮ってる間に先輩が見つけたところも聞きたいです。帰りは歩きながらでいいので、見えた順に教えてください。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C11_JOY"
+            }
+          ]
+        },
+        "C12": {
+          "romance": [
+            {
+              "speaker_id": "C12",
+              "text": "次はどんな形か当てようよ。当たりでも外れでも、二人とも言うまでは答え合わせしないから。あとから見た色が違っても、今日は当たった数を競わなくていいや。近くで同じ音を聞けた方がうれしいかも。ほら、次が来るまでここにいよう。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C12_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C12",
+              "text": "次は合図してから橋の端へ行こう。花火の見え方を比べるなら、二人ともちゃんと見えるところがいい。先に場所を取ったら手を上げるね。先輩が止まったら、私もいったん戻る。橋の上だと声が届きにくいから。見えたら手を振って。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C12_JOY"
+            }
+          ]
+        },
+        "C13": {
+          "romance": [
+            {
+              "speaker_id": "C13",
+              "text": "人が通り過ぎたら、ここに戻ってきて。隣、空けとく。花火が終わってもすぐには帰らない。今は顔がよく見えるから、次に光ったとき少ししゃべってもいい？　人が後ろに来たら二人で端へ寄ろう。私の声は、そっちまで届くと思う。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C13_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C13",
+              "text": "チョークで地面に印を付けたいくらいはぐれるね。次は橋の欄干の切れ目で会おう。一人で覚えると向こうとこっちを逆にしそう。どっちが駅側か、あとでいっしょに見てから場所を決めたい。次にはぐれたときは私がそこで待つ。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C13_JOY"
+            }
+          ]
+        },
+        "C14": {
+          "romance": [
+            {
+              "speaker_id": "C14",
+              "text": "駅までの道なら夕凪の私にも分かる。花火のあと、遠回りできるなら二人で帰りたいな。部の連絡はもう済んでるから、歩ける時間だけ聞いていい？　どっちの制服でも通る道くらいは、二人で決めたい。私は次の電車でも帰れるよ。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C14_SHY"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C14",
+              "text": "夕凪の子とは橋の向こうで待ち合わせた。汐風の集合場所も教えて。帰りに誰か迷ったら案内できるから。でも、先に一毅が見つけた道ならそっちも知りたい。一度歩いて確かめておけば、次はお互いの友達を案内できるよ。",
+              "background_id": "BG_SCHOOLROAD",
+              "expression_id": "C14_JOY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "NEWTEAM_START",
+      "owner_id": "",
+      "title": "新体制の始まり",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-09-05",
+        "end": "Y1-09-05",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C26"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "三年生が引退してから最初の新体制の集まりに、御影 澪たち三人が来た。澪の手には練習表があり、端に体育館の鍵を受け取る場所が書き足されていた。澪は練習表を一毅へ渡し、青木 桜が机の横に椅子を出した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder",
+          "cg_id": "CG05"
+        },
+        {
+          "speaker_id": "C02",
+          "text": "去年まで私たちが使ってた表。鍵の受け取り先だけは同じだけど、ほかは今の部員に合わせて書いていいよ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "土曜の片付けは、最初の一回だけ担当を決めて試そう。やりにくかったら次に変えたい。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C26",
+          "text": "決めたことは部員に確認してから掲示しましょう。新しい当番で困ったら、次の集まりまで待たずに私にも声をかけてください。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は古い表の下に白紙を敷き、新しい当番を書く場所を指でなぞった。先輩から教わったことを、次の部員が口に出して確認できるように空欄を残す。桜は最初の行に片付け、と書き、誰が何を持つかは台のところまで行って相談しようと言った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_SEASON_07",
+      "owner_id": "",
+      "title": "体育祭",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-09-26",
+        "end": "Y1-09-26",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "体育祭の綱引きが終わると、校庭の放送席のそばに、クラスの違う卓球部員が集まった。ひなたの靴に白線の粉が付いていて、なぎさが靴の裏を見せるように頼んだ。ひなたがそのままケンケンを始めたので、近くの部員が笑った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C12",
+          "text": "綱引きの並び、終わってから写真を見ると面白いね。合図は聞こえたのに、引いた向きはみんな少しずつ違ってた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "片付けの綱は持つ場所を決めてから運ぼう。向こう側を持つ人、今度は先に声かけて。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "誰が声を出すか一年生同士で決めるまで、一毅は綱に手をかけて待った。部の集まりでも後ろにいた部員が、今日は先頭で歩き出した。その声を聞いて全員が持ち上げると、砂の上の太い跡が途中で途切れた。片付けの終わりを知らせに、一毅は放送席まで一緒に歩いた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
       "event_id": "EV_SEASON_08",
       "owner_id": "",
       "title": "文化祭1日目",
@@ -605,6 +1068,69 @@
         "R_03",
         "F_03"
       ]
+    },
+    {
+      "event_id": "EV_SEASON_10",
+      "owner_id": "",
+      "title": "京都の修学旅行",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-11-05",
+        "end": "Y1-11-05",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C24"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "京都の修学旅行で、汐風の二年生は班ごとに地図を持って歩いた。集合場所の軒先に戻ると、千歌音が歩数を教えに来た。途中で地図を裏返して持っていた一毅とは、同じ班でも歩いた数が違った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C09",
+          "text": "寄り道した分、私の方が多いね。さっき花篝の制服を見かけたよ。ここだとあっちが普段の通学路なんだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次に会ったらおすすめの道を聞いてみたい。今日は集合時刻までここにいましょう。班の最後の人がまだ来ていないから。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が石段の端へ鞄を下ろすと、桜たちも隣へ来た。集合してから撮るはずの写真を前もって試し、何人まで入るか確認した。足元まで全部入れるには一歩ずつ譲る必要があった。最後の班が戻ってきたとき、もう一度全員で並び直した。今日の写真は旅行に来た二年生で持ち帰り、部には次に会ったとき土産話をすることにした。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
     },
     {
       "event_id": "EV_SEASON_11",
