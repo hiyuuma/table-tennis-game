@@ -2818,6 +2818,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C11_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "ほのかには私の言葉で話せました。少し待ってくれてありがとう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C11_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "聞かれたとき、隣にいてくれると思えただけで声が出ました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C11_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "あの日、歩きながら選んだ写真の角がまだ少し浮いています。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C11_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "窓の写真は飾りと二人の影が一枚に写っていて、よく眺めています。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3474,6 +3544,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C11_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "一問ずつ聞いてくれたから、写真の中で私が見たものを最後まで話せました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C11_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "裏に残した一行を見たら、また二人で座って話したくなりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C11_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "同じ机を見ていたのに別のものが残った、あの二枚をまた見たいです。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C11_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C11",
+                  "text": "入口を両側から撮ったら、来る人と帰る人で見るところが違うと分かりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C11_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3766,6 +3906,1014 @@
       },
       "ending_id": "EN_C11_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C11_DATE_R_01",
+      "owner_id": "C11",
+      "title": "水面に二人",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C11_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C11.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "海沿いの遊歩道で、こはるは水面を撮ろうと低い欄干の前にしゃがんだ。画面の端に一毅の影が入ると、カメラを動かす手が止まった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "そのままでいてくれますか。今日は景色だけ撮って帰ったら、あとで足りなくなる気がします。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "次の一枚には二人の靴の先も入った。こはるは撮り直すか迷って、残す方を選んだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D01"
+    },
+    {
+      "event_id": "EV_C11_DATE_R_02",
+      "owner_id": "C11",
+      "title": "先に見る",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C11_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C11.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "こはるが差し出した写真には、以前二人で寄った道が写っていた。人の姿はなく、すぐ近くに立つと見えない低いところから撮ってあった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "一毅先輩に見せたいと思って撮ったんです。誰かに褒めてほしくて撮るときと、同じ場所でも少し違って見えました。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がまた見たいと言うと、こはるは返された写真を鞄へしまわず両手で持った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C11_DATE_F_01",
+      "owner_id": "C11",
+      "title": "同じ角を二枚",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C11_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C11.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "海沿いの道で、こはるが同じ角を二度撮った。片方は歩き出す前、もう片方は一毅が立ち止まったところから。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "私は手すりを見てました。先輩からは何が見えてたんですか？",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "見ていたものを言い合って三枚目を撮った。写す場所を決めたのはこはるで、角を見つけたのは一毅だった。次は順番を交代してみることにした。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D01"
+    },
+    {
+      "event_id": "EV_C11_DATE_F_02",
+      "owner_id": "C11",
+      "title": "写真の裏に鉛筆",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C11_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C11.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "帰り道に写真を一枚ずつ交換した。こはるの写真にはフェンスの隙間の草が写っていた。目立つものを撮らないと感想が出にくいかと思った、とこはるが言った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "でも、見た人が違う場所を指したら、そのあと話が続きますね。裏に気づいたことを一つ書いて交換しませんか。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は草の隣にあった、小石でできた線のことを書いた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C11_LOVER_01",
+      "owner_id": "C11",
+      "title": "隣にいるとき",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの閲覧席で、こはるは小さな写真入れを開いた。海の写真の次に、写真を差す透明な袋が一つ空いていた。そこにもう一枚並べようと思うと、何を撮っても違うような気がしたという。一毅は今日ここに来るまでの道を思い出しながら、次の言葉を待った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "ここでは一毅先輩って呼んでもいいですか。部で呼ぶ高瀬先輩も好きなんですけど、一緒に帰ったときのことを話すと、名前の方が言いやすい気がして。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が名前で呼び返すと、こはるは写真入れの角を指でならした。同じ名前でも互いに顔を見るだけで聞こえる声なら、部で呼ぶときよりゆっくり言えた。二人の写真を並べるのは、それからでもいいと思ったらしい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "ほのかには写真のことをよく話すんです。二人のことも、私から少し話せたらと思います。聞いてびっくりさせたいわけじゃないから、急がなくてもいいです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は写真を人に見せる日は二人で決めようと答えた。言葉で話すだけでも、こはるが話したい分は伝わる。こはるは写真入れを閉じたあと、また開いて空いている袋を見せた。今日はそこへレシートを入れてみた。あとで見ると何を買ったか思い出せるからだという。二人の呼び方も、少しずつ聞き慣れていけばいいと思い、一毅はもう一度名前を呼んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "ほのかと話す時間を相談する",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "写真を見せるのは、当日私が聞いてからにします。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "聞かれたら二人で話す",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "一人で全部答えようとしなくてもいいんですね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C11_LOVER_02",
+      "owner_id": "C11",
+      "title": "透明な角",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部のクリスマス会で撮った写真を持って、こはるが地区センターへ来た。写真には飾りを持ち上げる手が何本も写っている。こはるは一毅の手がどれか当ててと言った。袖の端しか見えていなかったが、輪が落ちてきたときに受け止めたことを覚えていた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "これは部のみんなに渡す分。こっちは先輩へ。透明な角を貼れば、好きな紙に好きな写真を留められます。初めから台紙に貼ると、置く場所を私が決めちゃうので。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "包みには写真を留める小さな角がいくつも入っていた。一毅は一つ持ってみて、はがす紙をすぐに捨てず机へ置いた。どの写真から留めたいかと聞かれ、まだ撮っていない写真かもしれないと答えた。こはるはうなずいて、残りを箱に戻した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "今日の写真を撮ってもいいです。歩いた先で見つけたものでも、窓から見えるところでも。顔を撮るなら、撮っていいか聞いてからにします。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "窓には二人の影が並び、奥にクリスマスの飾りが映っていた。写真を撮らずに帰る日もあるだろうと思ったが、こはるがレンズの蓋を手のひらに持って待っているのを見て、一毅は何を撮りたいか聞き返した。こはるは、自分が先に選ぶとまた全部を決めてしまうと思ったらしく笑った。席を立つか座っているかだけ、先に決めようと言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "駅まで歩いて一枚撮る",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "駅へ行く前に、手すりが切れるところを見たいです。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "窓に映った景色を一緒に見る",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "ここからなら、飾りの光も重ねて撮れそうです。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C11_LOVER_03",
+      "owner_id": "C11",
+      "title": "撮らない時間",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はホワイトデーの返礼を渡す前に、包みがつぶれていないか手さげの中をのぞいた。こはるは少し離れた欄干のところにいて、カメラを下ろして待っていた。もらった菓子の袋を手にしたあと、何を撮ろうとしたのか一毅に聞かれた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "渡す前に先輩が袋を見てたところです。撮りたくなったけど、先にありがとうって言う方がいいと思って。写真に撮らなくても、今日のことは覚えていられそうです。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "来年度に部で何を続けたいかと話すと、こはるは最初の答えを言いかけて考え直した。試合の写真を撮るのも好きだが、自分が台に立ちたいという気持ちも言っておきたい。どちらかを話したことで、もう片方を引き受けたと思われたら困るという。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "先輩が新しい予定で忙しくなっても、写真を送って返事を待つだけにはしたくないです。私も自分の練習があるので、会える日に会いたいって言います。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C11_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、練習の相談を部でする時間と、帰りに二人で話す時間を両方取ろうと答えた。予定が食い違ったときまで、今日の約束を守ろうとして無理に会う必要はない。こはるは菓子の包みを開けて、そこで初めて中身を見た。写真にする代わりに、まず一口食べて味を教えてくれた。残った菓子は帰って一人でも食べると言いながら、袋を丸めず丁寧に畳んだ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C11_BUDDY_01",
+      "owner_id": "C11",
+      "title": "人のいない写真",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターにこはるが持ってきた写真は、卓球台の下だけを撮ったものだった。球が床に落ち、見る人の足が左右から入り込んでいた。どの人がよく動けたかは分からないが、片方の靴が動いてからもう片方が踏み出すまでが写っている。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "先輩に任せたいのは、私の上手なところを指さすことより、私が何を見ようとしたか聞くことです。私が分からないって答えても、代わりに答えを決めないでほしいです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は台の下を撮った理由を聞いた。打球を追うとまた入ったか外れたかだけを見てしまうので、足の位置を見ようと決めたらしい。こはるは、今度一毅が見たいものを撮るときは、先に何を見たいか聞く側になりたいと言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "話しながらなら、もう少し拡大して見て気づくこともあります。後で見る方が落ち着くなら、いったん裏に私の見たところだけ書いておきます。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "写真を指すと隠れてしまうので、一毅は隣へ座って同じ向きから見た。こはるは見てほしいところを全部示すつもりでいたが、最初の一か所で言葉を止めた。二人がそれぞれ見つけたものを一枚で比べるなら、片方がしばらく黙っている時間もいると思ったからだ。どちらが先に話すか決めようとして、一毅はこはるが写真を離すまで待った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "見ながら一問ずつ聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "自分で言えるところまで、私から話してみます。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "裏に一言書いて渡し合う",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "裏だけ読んで当てなくていいですよ。あとで一緒に見ますから。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C11_BUDDY_02",
+      "owner_id": "C11",
+      "title": "二枚で一組",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "初詣で願い事をしたあと、こはるは自分で始められる目標に書き直してきた。紙には「一枚だけ選ぶ」とある。上達したと説明できる写真を何枚も持つより、まず自分で気に入ったところを話せる一枚がほしいと思った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "一毅先輩も一枚選んで、私は違うところが写ったもう一枚を撮ります。それを二枚で一組にするんです。今度は私から先に撮って、先輩にもう一枚頼む。順番を交代なら続けられそうです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は手元にある紙を裏返して、説明を書かずに二枚だけ並べてみた。先に目を引く方と、あとから見つける方が違う。こはるが一人で選ぶときにも、そのどちらかを見落としていることがあると言った。説明は見た人の言葉を聞いてから書くことにした。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "部でやるなら、写っていいかは先に本人に聞きます。人が写らない一組なら今からでも試せますよ。机の上か、入口の方か、どっちを撮ってみますか？",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は年が明けても時間の使い方が急に変わるとは思っていなかったが、試したことを一回ずつ残すなら始められると言った。こはるは新しい頁の端へ自分の日付を入れ、一毅には空けた下半分を渡した。そこに何を書くかは本人に任せる。次に持ってくる日時だけを確認してから、こはるはカメラの蓋を外し、机の上へ静かに置いた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "机に残ったものを撮る",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "私が使った鉛筆を撮ります。先輩は、別のものを探してみてください。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "入口の見え方を撮る",
+          "response_lines": [
+            {
+              "speaker_id": "C11",
+              "text": "先に外から撮ります。中からの一枚を先輩にお願いします。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C11_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C11_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C11_BUDDY_03",
+      "owner_id": "C11",
+      "title": "次の一枚",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C11"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C11"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C11"
+      ],
+      "relationship_ids": [
+        "r25"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "こはるは友チョコを渡すと、四つ折りの紙を一毅に開いてほしいと言った。中には日付だけが書かれ、写真の大きさに角を折った空欄があった。次の写真をここへ入れると決めてしまうと、何が面白かったかより先に大きさを気にしてしまいそうだという。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "だから最初に選んだ写真じゃなくて、あとで自分が選び直した一枚を入れます。来年度、月に一回どうでしょう。私は、自分が変わったと思ったところを撮ります。選び直せた月が多い方が勝ちです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は自分なら部の練習を見て、前は見えていなかったことを一つ書いてから写真を選ぶと答えた。同じ対象に決めなくていいので、別々の場所へ行った週にも持ち寄れる。こはるは、忘れた日付を書き直すときだけは紙を無理にきれいにしないと笑った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C11",
+          "text": "誰かがもっと早くできたって思ったら、最初に自分が撮った方を先に見ます。先輩がいない日に見ても、自分でどこまで来たか分かるようにしたいです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C11_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がチョコを一つ開けると、包みが予想より大きな音を立てた。こはるはその手へカメラを向けそうになり、まず自分の分を一つ受け取った。次に会った日、撮らなかったものも覚えていたら話そうと言って、白い紙をもう一度折った。紙には今日の日付があったので、一毅は自分の手帳に同じ日付を書き入れた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
