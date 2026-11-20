@@ -111,7 +111,7 @@ static func eligible(state: Dictionary, event: Dictionary, master) -> bool:
 	if today < event.window.start: return false
 	if event.event_id == OUTING_INTRO:
 		if state.story.route_history.is_empty(): return false
-		var selected_day: int = state.story.route_history.back().day
+		var selected_day: int = state.story.route_history.front().day
 		var weekday: int = master.tables.calendar[selected_day].weekday
 		var first_weekend := selected_day + maxi(0, 5 - weekday)
 		if state.day < first_weekend or state.day > first_weekend + (0 if weekday == 6 else 1): return false
@@ -202,6 +202,7 @@ static func queue_fixed(state: Dictionary, master) -> void:
 				fixed = (event.slot == "fixed" or today == event.get("guarantee_day", "")) and not state.phase in ["match_ready", "match", "tournament_ready"]
 		if fixed and eligible(state, event, master) and event.event_id not in state.pending_events:
 			state.pending_events.append(event.event_id)
+		if event.event_id == OUTING_INTRO: continue
 		if event.window.on_expire != "notify_and_skip" or state.story.completed.has(event.event_id): continue
 		if event.event_id in state.youth.seasonal.skipped_by_migration: continue
 		var deadline: String = event.get("guarantee_day", event.window.end)
