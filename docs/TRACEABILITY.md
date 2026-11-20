@@ -312,4 +312,4 @@ C04・C06追加時点で validate_story.py は566件PASS。
 
 ## Run 13 シナリオ量産バッチ1
 
-FR37・AC41 の加算・プレビュー・保存と、個別60本・行事5本の到達を `youth_runner.gd --run13` で確認中。C02・C03 の初回は25/25到達、終了1。原因と証跡は `reports/rc2/run13_delivery.md`。
+FR37・AC41 の加算・プレビュー・保存と、個別60本・行事5本の到達を `youth_runner.gd --run13` で確認。3ペアとも25/25・終了0。共有行事を一度ずつ数えた到達は65/65本で、12パスすべて終章読了・保存往復に成功。原因と証跡は `reports/rc2/run13_delivery.md`。

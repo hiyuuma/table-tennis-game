@@ -33,7 +33,15 @@
 
 ### 修正後の到達検証
 
-修正後のペア試験を実行中。
+Godot 4.7.2 のヘッドレス実行で、各ペアを1本ずつ実行した。各人物の恋愛・友情を新規開始から年度末まで通常コマンドで進め、イベントの読了日、デートのプレビューと適用値、終章読了、保存のエンコード・デコードを確認した。各ペアの25本には共有行事5本を含む。
+
+| ペア | 結果 | 到達 | 終了コード | 証跡 | 節目コミット |
+|---|---|---|---|---|---|
+| C02・C03 | PASS | 25/25 | 0 | [ログ](run13_verification/youth_C02_C03.log)・[JSON](run13_verification/youth_C02_C03.json) | `57c4f20` |
+| C04・C06 | PASS | 25/25 | 0 | [ログ](run13_verification/youth_C04_C06.log)・[JSON](run13_verification/youth_C04_C06.json) | `28bb4eb` |
+| C07・C08 | PASS | 25/25 | 0 | [ログ](run13_verification/youth_C07_C08.log)・[JSON](run13_verification/youth_C07_C08.json) | `ce0a7de` |
+
+3ペアの和集合は65/65本で、全12パスで終章読了、成功結末、保存の復号、プレビューと適用値の一致を確認した。C02・C03 は修正前後で4パスの対象イベント読了日と結末データが一致した。
 
 ## 時期表現
 
@@ -45,3 +53,10 @@
 
 - C02 L3・L66、C03 L3・L10、C04 L3。 [C02](run13_verification/yomiyasu_C02.log)・[C03](run13_verification/yomiyasu_C03.log)・[C04](run13_verification/yomiyasu_C04.log)
 - C06 L21・L65、C07 L79、C08 L99、行事 L17・L33。 [C06](run13_verification/yomiyasu_C06.log)・[C07](run13_verification/yomiyasu_C07.log)・[C08](run13_verification/yomiyasu_C08.log)・[行事](run13_verification/yomiyasu_season.log)
+
+
+## 検証範囲と残件
+
+- 65本の到達・保存に未達はない。到達証跡は固定シードによる各ルート1パス。全選択肢・全成績分岐、実機タッチ、ブラウザ上の描画・保存永続性、RC2全体の回帰試験は今回の未検証範囲。
+- 通常のおでかけ専用短編は現行データでは C05 向け。新規6名には今回の固有デート本文があり、以後の通常のおでかけは関係値と履歴を処理する。
+- 対象6名の既存 R_03／F_03 は現行データで11月1日開始。今回は前倒しを想定した文面を照合し、現行日程で到達を確認した。
