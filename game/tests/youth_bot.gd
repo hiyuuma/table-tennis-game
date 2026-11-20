@@ -36,7 +36,9 @@ func step() -> bool:
 			if Youth.preview(s, owner, destination, master).error == "":
 				return send("plan_actions", {"actions": [action, "visit_" + owner], "outing_destination_id": destination, "night": "prepare"})
 		elif count >= 1 and count < visits.size() and today >= "Y1-09-19" and today <= "Y1-10-16":
-			for destination in [visits[count]] if owner == "C05" else ["D01", "D04"]:
+			var group: String = master.find("outing_profiles", owner).group
+			var destinations := [visits[count]] if owner == "C05" else (["D09"] if group == "distant" else ["D01", "D04"])
+			for destination in destinations:
 				if Youth.preview(s, owner, destination, master).error == "":
 					return send("plan_actions", {"actions": [action, "visit_" + owner], "outing_destination_id": destination, "night": "prepare"})
 	if s.phase == "planning" and s.plan.training.size() > 0 and not s.plan.night.is_empty():

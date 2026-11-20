@@ -1,4 +1,5 @@
 extends RefCounted
+const Story = preload("res://src/domain/story_resolver.gd")
 ## Viewing data is separate from the current year's state and random streams.
 static func create(master) -> Dictionary:
 	return {"profile_schema":1,"content_version":master.manifest.content_version,"memories":{},"segments":{},"skills":{},"endings":{}}
@@ -33,7 +34,7 @@ static func validate(profile, master) -> String:
 		if not memory is Dictionary or not master.events.has(memory.get("event_id", "")) or not memory.get("choice_id") is String or not memory.get("context") is Dictionary or memory.context.get("T") not in [null,"T0","T1","T2","T3"] or memory.context.get("P") not in [null,"P0","P1","P2"] or not memory.get("lines") is Array or not memory.get("response_lines") is Array: return "回想の記録が不正です。"
 		if key != JSON.stringify(memory,"",true,true).sha256_text(): return "回想の本文ハッシュが一致しません。"
 		var event: Dictionary = master.events[memory.event_id]
-		if not valid_lines(memory.lines,event): return "回想に原稿外の本文があります。"
+		if not valid_lines(memory.lines,event,master): return "回想に原稿外の本文があります。"
 		if memory.choice_id != "":
 			var choices: Array = event.choices.filter(func(c): return c.choice_id == memory.choice_id)
 			if choices.size() != 1 or memory.response_lines != choices[0].response_lines: return "回想の返答が一致しません。"
@@ -48,7 +49,9 @@ static func validate(profile, master) -> String:
 		if not ending is Dictionary or ending.get("id") != id or not master.events.has(ending.get("event_id","")) or master.events[ending.event_id].type != "ending": return "周回プロフィールの結末が不正です。"
 	return ""
 
-static func valid_lines(lines: Array, event: Dictionary) -> bool:
+static func valid_lines(lines: Array, event: Dictionary, master) -> bool:
+	if event.event_id == Story.YEAR_ALBUM:
+		return valid_album(lines, event, master)
 	if lines.slice(0,event.lines.size()) != event.lines: return false
 	var start: int = event.lines.size()
 	var positions := [start]
@@ -65,3 +68,19 @@ static func valid_lines(lines: Array, event: Dictionary) -> bool:
 					ends.append(end)
 		positions = ends
 	return lines.size() in positions
+
+static func valid_album(lines: Array, event: Dictionary, master) -> bool:
+	if lines.size() < event.lines.size() or lines.front() != event.lines.front() or lines.back() != event.lines.back():
+		return false
+	var titles := {}
+	for entry in master.events.values():
+		titles[entry.title] = true
+	for line in lines.slice(1, lines.size() - 1):
+		if not line is Dictionary or not line.get("text") is String: return false
+		var pieces: PackedStringArray = line.text.split("　", true, 1)
+		if pieces.size() != 2 or master.find("calendar", pieces[0]).is_empty() or not titles.has(pieces[1]):
+			return false
+		var expected: Dictionary = event.lines[0].duplicate()
+		expected.text = line.text
+		if line != expected: return false
+	return true

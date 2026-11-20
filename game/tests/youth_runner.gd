@@ -7,12 +7,16 @@ const Save = preload("res://src/infrastructure/save_repository.gd")
 const State = preload("res://src/domain/game_state.gd")
 const Codec = preload("res://src/domain/deterministic_json.gd")
 const Daily = preload("res://src/domain/daily_resolver.gd")
+const Profile = preload("res://src/domain/profile_service.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 
 const RUN13_OWNERS := ["C02", "C03", "C04", "C06", "C07", "C08"]
 
 const RUN14_OWNERS := ["C09", "C10", "C11", "C12", "C13", "C14"]
 const RUN14_SHARED := ["EV_SEASON_06", "EV_SEASON_07", "EV_SEASON_10", "EV_YOUTH_CALENDAR_INTRO", "NEWTEAM_START"]
+
+const RUN15_OWNERS := ["C15", "C16", "C17", "C18", "C19", "C20"]
+const RUN15_SHARED := ["EV_SEASON_12", "EV_SEASON_13", "EV_SEASON_14", "EV_YOUTH_OUTING_INTRO", "ALBUM_YEAR"]
 
 var failures: Array = []
 
@@ -40,6 +44,9 @@ func run() -> void:
 		return
 	if "--run14" in args:
 		run_batch(master, args.slice(args.find("--run14") + 1), RUN14_OWNERS, RUN14_SHARED, 14)
+		return
+	if "--run15" in args:
+		run_batch(master, args.slice(args.find("--run15") + 1), RUN15_OWNERS, RUN15_SHARED, 15)
 		return
 	swap_test(master)
 	confession_gate(master)
@@ -129,6 +136,30 @@ func run_batch(master, requested: Array, batch_owners: Array, shared: Array, run
 				"date_previews": bot.date_previews, "preview_mismatch": bot.preview_mismatch,
 				"ending": state.story.ending, "ending_read": state.story.ending_read,
 				"save": decoded.ok, "save_error": decoded.get("error", ""), "error": bot.error}
+			if run_number == 15:
+				var festival: Dictionary = completed.get("EV_SEASON_06", {})
+				var festival_event: Dictionary = master.events.EV_SEASON_06
+				var cameo: Array = festival_event.cameos[owner][mode]
+				var first_line: int = festival_event.lines.size()
+				var actual_cameo: Array = festival.get("lines", []).slice(first_line, first_line + cameo.size())
+				check(actual_cameo == cameo, label + " summer festival cameo")
+				check(state.youth.outing.log.any(func(entry): return entry.owner_id == owner and entry.day < festival.get("day", -1)), label + " outing before summer festival")
+				var intro: Dictionary = completed.get("EV_YOUTH_OUTING_INTRO", {})
+				if not intro.is_empty():
+					var selected: int = state.story.route_history[0].day
+					var weekday: int = master.tables.calendar[selected].weekday
+					check(int(intro.day) == selected + maxi(0, 5 - weekday), label + " intro on first weekend")
+				var album: Dictionary = completed.get("ALBUM_YEAR", {})
+				if not album.is_empty():
+					var history: Array = state.event_history
+					var before: Array = history.slice(0, history.find("ALBUM_YEAR"))
+					check(album.lines.size() == before.filter(func(id): return completed.has(id) and master.events.has(id)).size() + master.events.ALBUM_YEAR.lines.size(), label + " album lists this year's story")
+					check(history.find("ALBUM_YEAR") < history.find(state.story.ending.get("event_id", "")), label + " album before ending")
+				var profile_error := Profile.validate(bot.session.profile, master)
+				check(profile_error == "", label + " gallery: " + profile_error)
+				results[label]["gallery_valid"] = profile_error == ""
+				results[label]["festival_cameo"] = actual_cameo
+				results[label]["album_lines"] = album.get("lines", []).size()
 			print("RUN", run_number, " PATH ", label, " events=", event_dates.size(), " errors=", failures.size() - initial_failures)
 	var suffix := "_".join(requested) if not requested.is_empty() else "all"
 	var file := FileAccess.open("res://../reports/rc2/run%d_verification/youth_%s.json" % [run_number, suffix], FileAccess.WRITE)
