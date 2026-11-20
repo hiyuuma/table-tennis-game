@@ -418,7 +418,7 @@ func annual_path(policy: String, seed_value: int = 20261111) -> void:
 	if stored.ok: check(canonical(repo.read("manual1").state) == canonical(s),policy + " entire final state+RNG")
 	for memory in bot.session.profile.memories.values():
 		var event: Dictionary = master.events[memory.event_id]
-		if not Profile.valid_lines(memory.lines, event):
+		if not Profile.valid_lines(memory.lines, event, master):
 			print("M3 INVALID MEMORY ", memory.event_id, " lines=", memory.lines.size(), " base=", event.lines.size(), " cameos=", event.get("cameos", {}).keys())
 	check(Profile.validate(bot.session.profile,master) == "",policy + " all completed result variants valid for recollection")
 	var profile_repo := ProfileRepo.new(master,"user://m3_annual_profile_" + policy + ".json")
