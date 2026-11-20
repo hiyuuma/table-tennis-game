@@ -3757,6 +3757,1024 @@
       },
       "ending_id": "EN_C19_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C19_DATE_R_01",
+      "owner_id": "C19",
+      "title": "声だけでは足りない",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C19_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C19.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "画面の端に、翠嶺の制服の青緑が映った。芽依は同じ二年生なのに、会うたびに一毅を「コーチ」と紹介する。今日は二人だけの通話だ。机の下から紙を出すと、何の音か当てて、と言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "ほら、これ。私がさっき笑った理由。顔を見ないで当てられたら、次は高瀬くんの番ね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "紙を丸める音がした。さっぱり分からないと答えたら、芽依は紙を広げた。通話の開始時刻を間違えて、十五分も前から待っていたらしい。一毅も机に置いた時計を画面へ向けた。針を合わせてから電話をかけたことは、言うつもりがなかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C19_DATE_R_02",
+      "owner_id": "C19",
+      "title": "切らずに待つ",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C19_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C19.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "芽依が通話の終了ボタンを押しかけて手を止めた。一毅は机の上に片付けたはずのノートをまた開いた。もう少し声を聞きたいだけだが、理由を尋ねられたら練習の話をしてしまいそうだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "話すことができるまで待つのもあり？　私、画面を閉じてから浮かぶ言葉のほうが多いんだ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はノートを閉じた。向こうで椅子が鳴り、こちらでは時計が進む。話題が見つからないまま、一毅は次に電話をかける日を尋ねた。芽依はすぐ答えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C19_LOVER_01",
+      "owner_id": "C19",
+      "title": "紹介するなら",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "翠嶺から帰った芽依が通話をつないだ。画面の外で鞄が倒れ、床に散らばったものを拾う音がする。一毅がいつものように「小鳥遊」と呼ぶと、返事の前に、机へ鍵を置く小さな音がした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "高瀬くんに名字で呼ばれるのも好き。でも今日は芽依って呼んでみて。返事が遅かったら、聞こえなかったんじゃなくて、喜んでるから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "言われたとおりに呼ぶと、芽依は一度口を開けてからうなずいた。画面越しでも返事を待つ時間は長かった。練習で会う人に向かって同じ声が出せるかは分からない。一毅がそう話すと、芽依は拾った鍵を指で回した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "部の子に聞かれたら、私は自分で話せるよ。話す相手は選びたいけど。高瀬くんの部ではどうする？　私が先に言ったからって合わせなくていいよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "経験のある部員にも知られたら、遠征の際に芽依と話すだけで何か言われるかもしれない。一毅はその場で困る自分を想像した。それから、今まで通り部の話をして、帰宅してからまた名前を呼んでみるところまで考えた。どちらから始めるにしても、芽依に先に話しておきたかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "聞かれたら伝える",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "私も聞かれた相手には自分の口で話すね。誰に話したかは教え合おう。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "二人の間に置いておく",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "分かった。言いたくなったら先に電話する。今日はもう一度、芽依って呼んで。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C19_LOVER_02",
+      "owner_id": "C19",
+      "title": "封を切るところ",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "贈り物の封筒はクリスマスに間に合った。一毅が通話をかけると、芽依は封を切らず、宛名を眺めていた。普段は急いで中を見そうなのに、隅の折れまで指で伸ばしている。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "開けるところ、見たい？　高瀬くんが贈ってくれたんだから、見せたい気もするんだけど。私、一人で読みたい気もする。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が送ったのは、台から離れたところで芽依と話していて覚えていた言葉を、カードに書いたものだった。その言葉を忘れていたらどうしようと思い、出す前に何度も封筒へ出し入れした。どう読んでほしいかまではカードに書かなかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "私のほうも送ったよ。開けた時の顔、想像はしたけど、実際に見るかは聞いてからにするつもりだったんだ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "机に届いていた小包のことだと気づいた。一毅が宛名を確かめると、差出人の欄には芽依の名前があった。二人とも自分の手元ばかりを見て、しばらく相手の反応が分からなかった。一毅は封筒を照らせるように机の明かりを動かし、芽依の返事を待った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "せっかくだから一緒に開けたい",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "うん、最初の一枚だけ見せる。残りは読んでから何が好きだったか言うね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "それぞれ好きなときに開けよう",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "じゃあ通話が終わってから読む。そのあとまた私からかけてもいい？",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C19_LOVER_03",
+      "owner_id": "C19",
+      "title": "届く日",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ホワイトデーの返礼が芽依に届いた。小さな焼き菓子を通話の向こうで割ると、袋に欠片が落ちる音がした。一毅も自分の机の上で同じ袋を開けた。二人で食べられる日にと、電話で決めていたものだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "進級したら、家に帰る時間が変わるかもしれない。通話できる日が減るかどうかは、まだ分からないよ。先に言っておこうと思って。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、予定の欄に書きかけた曜日を消した。新年度は部の練習時間も決まっていない。自分の時間割だけでも決まればと言いかけて、結局二人分がそろうまで待つしかないと気づいた。芽依は画面からはみ出した袋を戻し、欠片を一つつまんだ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "次に会えたら、行きたい店があるんだ。予定が分かってからその話をしてもいい。でも、店の名前ぐらいは今日覚えててよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "検索してみると、入り口までの道の写真が何枚か出た。一毅は駅から歩く道を声に出し、芽依は地図を開いて途中の曲がり角を教えた。競技の日程が出てから決めることは多い。それでも話しながら、次に会う時に何をしたいかは二人とも迷わずに言えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C19_DATE_F_01",
+      "owner_id": "C19",
+      "title": "同じ音を探す",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C19_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C19.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "翠嶺の制服姿で画面に現れた芽依は、一毅に机を軽く打ってほしいと言った。隣の部屋に聞こえないくらいに、と付け足す。二人とも練習の時間は終わっている。今日は道具を使わず、互いの説明だけで音をそろえられるか試す。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "私が二回叩くから、二回目だけ真似して。違ってたら私の説明も変える。どっちが先に伝わるかやってみよう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の音が途切れ、二回目は無音だった。一毅は指の動きだけで真似をした。芽依は画面へ手を近づけ、自分の指が滑ったところを確かめて笑った。次は一毅が出題する番だ。机に手を置く前に、二回目だけは聞こえるようにと言われた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C19_DATE_F_02",
+      "owner_id": "C19",
+      "title": "図の余白",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C19_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C19.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "芽依が通話に持ってきた絵には、球の軌跡の隣に大きな空白があった。一毅はそこに何を書くのか尋ねた。芽依は消しゴムを見せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "同じ球を描いてもらう場所だったんだけど、先に私が書くと引っ張られるでしょ。次は空白の紙を二枚持ってこようよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も別の紙を引き寄せた。この前の通話では、芽依の言葉を一毅が自分の表現に直していた。同じ出来事が二枚の図で違って見えたら、どこで見方が分かれたかまで話せる。今日はまだ約束をするつもりはなかったが、次に持ってくる紙の大きさは二人でそろえた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C19_BUDDY_01",
+      "owner_id": "C19",
+      "title": "聞いてほしい日",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の向こうで、芽依が紙の端を折っている。一毅は以前なら、彼女が言葉につかえたところですぐ代わりの表現を考えた。相棒になろうと約束してからは、芽依が何を頼んでくるのか少し待つようになった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "練習の答えを出してほしい日と、気になったことを聞いてほしい日がある。今日は後ろのほう。言葉にできたら、それで一回終わっていい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅にも、渡した練習案を今すぐ直したいわけではない時があった。感想を頼むとすぐ赤い字が返ってくると思い込んで、見せること自体をやめたことがある。芽依が折り目を伸ばす間に、その話をしてみた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "じゃあ高瀬くんも、聞くだけでいいって言ってよ。何か言ってほしい時は、どう言ってくれたら受け取りやすいかも教えて。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は手元のノートをめくった。自分が説明したつもりで、相手には聞く余地も渡していない欄があった。芽依に見せるなら、そこは空けておこうと思った。相手の言葉を待つ間、次の質問を探さなくてもいい。芽依が紙から手を離したので、一毅は聞き方の提案をした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "声に出して最初に頼む",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "うん。今日は聞いて、って私からもちゃんと言う。途中で気が変わったらその時に頼み直すね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "紙を見せてから本人に聞く",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "紙を出したほうから始めよう。出ない日は机の上を勝手にのぞかない、でどう？",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C19_BUDDY_02",
+      "owner_id": "C19",
+      "title": "一語ずつ持ち寄る",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "新年の目標を聞く通話で、芽依は大きな用紙の上に「すっと」と書いた。去年も同じ言葉で二人の手が止まったことがある。一毅が自分ならどの場面で使うか話すと、芽依は横に日付を書いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "今年、一度使った言葉を二人で拾ってみたい。意味を統一するより、何を見た時にその言葉が出たか並べるの。部に出すなら、見せていい分だけ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "いくつも集めてから使い方を決めるのでは、いつ始まるか分からない。一毅はまず一語を持ち寄り、二人の意味が通じたか確かめようと言った。芽依は用紙を二つに折って、それぞれの欄を作った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "私はまず「残る」でやってみる。打った時の話をするけど、練習メニューに入れるかどうかは、それぞれの部で決めよう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は机にあった紙に、自分なら何を残ると呼ぶか書こうとして手を止めた。言葉の意味から書くと、きれいな説明を作ることに時間をかけそうだった。芽依の欄もまだ空いていたので、どんな形なら二人とも出しやすいか聞くことにした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "手が動いた順に図を描く",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "じゃあ絵を入れ替えて見よう。言葉を書くのは、見たままを互いに話してからね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "その場で口にした一言を控える",
+          "response_lines": [
+            {
+              "speaker_id": "C19",
+              "text": "言ったとおりに残そう。後でうまい言い方が出ても、最初のは消さずに並べるね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C19_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C19_BUDDY_03",
+      "owner_id": "C19",
+      "title": "説明は一回ずつ",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C19"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C19"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C19"
+      ],
+      "relationship_ids": [
+        "r37",
+        "r39"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "バレンタインに届いた友チョコの包みを、一毅は机に置いていた。添えてあった紙に、次は説明の勝負、と書かれていた。何の説明かは書いていない。通話をつなぐと芽依が、二本の鉛筆を持ち上げた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "一人が机の上に物を置く。名前だけで置き方を伝えて、もう片方が同じように並べる。質問は一回ずつ。それで遊んでから、来年度の目標を言わない？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "最初の説明で一毅は鉛筆を縦に置いた。芽依は椅子に座った自分から見て縦と言ったが、鉛筆の先をどちらへ向けるかは言わなかった。二人で答えを見せ合うと、向きが逆で、距離も違った。一毅は笑って鉛筆を持ち直した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C19",
+          "text": "来年度は、新しく入る子の言い方を最初に聞く。私が教えてもらった時も、何のことか自分から言うまで待ってほしかったから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C19_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、練習の説明を一回したら一人にやり直してもらう、と言った。間違っていた所を見つける前に、どんなふうに聞こえたか本人に尋ねる。芽依はそれも先に練習しておこうと、二本目の鉛筆を一毅から見えないところへ移した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
