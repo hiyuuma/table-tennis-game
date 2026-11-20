@@ -3177,6 +3177,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C14_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "結衣に私から話せてよかった。汐風への返事も一毅自身の言葉で聞けたし。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C14_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "聞かれるまで急がなかったから、制服が違っても並んで帰れた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C14_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "あのライトで足元だけ照らして歩いた道は、次に会うときも覚えてる。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C14_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "机の上の小さい光、二人で同じ方向から見たのが好きだった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -3966,6 +4036,76 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C14_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "誰に聞いたか尋ねてくれたから、私も夕凪で声をかけ直せた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C14_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "あとで紙を見せ合ったら、思い込んでたことを別々に直せた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C14_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "二人で読んだ受付案内に、次は来た人の声も聞いて足したい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C14_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C14",
+                  "text": "貸し方の違うところを残したから、次に説明するとき役に立ちそう。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C14_JOY"
+                }
+              ]
+            }
+          ]
         }
       ],
       "completion": {
@@ -4343,6 +4483,1014 @@
       },
       "ending_id": "EN_C14_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C14_DATE_R_01",
+      "owner_id": "C14",
+      "title": "校名のない台",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C14_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C14.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの卓球室で、茜は夕凪の赤みがかった練習着の袖をまくった。汐風との合同練習なら別々に球を集めるが、借りた台の籠は一つだけだった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "今日は夕凪の主将からの申し込みじゃないよ。桐谷茜が、高瀬一毅と遊びに来たんです。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が自分の名を言い返すと、茜は先に笑って球を一つ渡した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D03"
+    },
+    {
+      "event_id": "EV_C14_DATE_R_02",
+      "owner_id": "C14",
+      "title": "曲がる前に",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C14_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C14.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "駅の手前で制服の色が違う二人を見て、街の人が別々の改札を指した。茜は礼を言い、一毅の方へついてきた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "この時間なら反対側でも帰れる。夕凪の近道は知ってるけど、今日は一毅と次の角まで行きたい。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がどちらの角か聞くと、茜はそこで初めて行き先を考えた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C14_DATE_F_01",
+      "owner_id": "C14",
+      "title": "一つの籠",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C14_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C14.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "地区センターの卓球室で、茜は夕凪でいつも使う速いテンポを試しかけて、ラケットを下ろした。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "片方がやりやすい速さに決めたら早いけど、初めて来た人が入れないよね。今日は私たちも二回ずつ交代でルールを出そう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が最初の提案をすると、茜は口を挟まず最後まで聞き、遊びが終わると同じ籠に球を戻した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D03"
+    },
+    {
+      "event_id": "EV_C14_DATE_F_02",
+      "owner_id": "C14",
+      "title": "それぞれの門",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C14_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C14.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "茜は帰り道で夕凪の当番の話をした。汐風なら誰が声をかけるか聞かれ、一毅は学年によって違うと答えた。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "うちのやり方に合わせてもらう話じゃなくて、困ったときに自分のところを説明できる相手がほしい。話したら、私が持ち帰って夕凪で考える。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "別れ道に差しかかり、一毅も自分の学校で聞いてみたいことを一つ話した。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C14_LOVER_01",
+      "owner_id": "C14",
+      "title": "制服の袖",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "放課後の地区センターで、夕凪の制服の茜は、椅子を引くときにいつもの癖で袖をまくった。一毅が汐風の制服の上から腕時計を確かめると、茜にも集合時刻を聞きたくなった。どちらの部の当番にも間に合う時間を選んで会うのが、まだ二人とも少し難しかった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "部の話なら、高瀬コーチの方が通じる人もいる。でもここで呼ぶなら一毅がいいな。私も茜って呼ばれたい。夕凪にいるときは、わざわざ呼び方を練習する相手もいないし。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は名前を口にしてみた。茜がすぐ返事をしたので、何か用事を続けなければと考えた。茜は顔を上げたまま、何も用事がなければ隣に座っていいと笑った。鞄を机の下へ入れると、二人の制服の袖は少し離れて並んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "結衣には、私が話したいと決めたら私から言う。汐風に伝えるかは、一毅とそっちの人の話。合同練習の連絡に混ぜて伝えることはしたくない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、先に話したい人がいるなら二人で相談し、聞かれるまで静かにしていてもいいと答えた。茜は片方だけまくった袖を戻し、今日の集合時間を決めたときのように二人の予定を見直そうと言った。今度見るのは練習表ではなく、誰と話す時間を取るかだった。時計はまだ帰りの時刻を示していなかったので、一毅は鞄に手を伸ばさず隣に残った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "結衣に話す時間を相談する",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "夕凪で私から言うよ。どこまで話すかは今決めておこう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "聞かれたときに答える",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "分かった。二人で話せるときに、聞かれた分だけ伝えよう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C14_LOVER_02",
+      "owner_id": "C14",
+      "title": "二校の帰り道",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "汐風のクリスマス会が終わってから、茜と地区センターで会った。茜は夕凪の制服の上にコートを着て、胸ポケットから細い箱を出した。部の交換会とは別に自分で選んだと言い、箱を机に置いてから自分の手を引いた。箱の中には小さな携帯用のライトがあった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "夕凪の帰り道は橋に灯りがあるけど、汐風の道は暗い角があるって聞いたから。使い道が違ったら好きにして。みんなの前で私からだって言う必要もない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は箱を開けたまま、手のひらの上でライトを回した。スイッチを押すと机だけが照らされ、二人の手の間に小さな丸ができた。部の飾りを片付けたとき、照明を先に消して困った話をすると、茜も夕凪で似たことがあったと言った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "一緒に駅まで歩いて試す？　暗い道に入るなら広い通りを行こう。まだここで見てたいなら座ってよ。私は次の電車でも間に合う。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、贈り物を受け取ってから何か返さなくてはいけない気がしていたと話した。茜は、自分も返事を急いで聞こうとする癖があるので、今日はこちらから一歩引いて待つと言った。机の光を消すと室内の飾りがまた目に入った。誰の学校でもない場所で、もう少し二人で過ごせる時間がある。一毅はライトを箱へ戻し、帰り方を自分から選んだ。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "駅まで広い通りを歩く",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "学校の名前のない道、歩いてたら話すことが出てきそう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "机で話してから別れる",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "駅には行けるから大丈夫。最後にもう一回、光を見せて。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C14_LOVER_03",
+      "owner_id": "C14",
+      "title": "反対のホーム",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ホワイトデーの返礼を渡すと、茜は夕凪の校章が見えないように鞄を直しかけて、そのままにした。一毅の汐風の制服と並べば、学校が違うことはすぐ分かる。茜は菓子を一つ取ったあと、帰るホームが反対側だと話した。今度の電車にはまだ時間があった。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "来年度も夕凪でやりたいことがある。主将の役を引き受けたからには、私がいない日にも回る部にしたい。会えなくなる週もあるけど、先に私から今日みたいに誘いたい。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、汐風の予定を決めるときに夕凪の予定まで当てにしないと答えた。合同練習があっても、それは学校同士で決めた用事になる。そこから帰りに十分座れる日がありそうなら、そのとき改めて本人に聞こうと思った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "あっちのホームへは私一人で行ける。来年度またここで会うなら、二人ともちゃんと自分の方から来ようよ。どっちかの部が休みだからって、もう片方まで勝手に休みにしないでさ。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "C14_SHY"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、難しい日は難しいと先に話す方が安心できると伝えた。茜は菓子の残りを閉じ、今なら次の電車まで駅の外にいられると時刻を読み直した。二人はベンチから少し先にある路線図を見に行った。反対方向の駅を確かめたあとで、茜は次に会うとき、今日とは違う場所を一つ提案する、と笑った。",
+          "background_id": "BG_SCHOOLROAD",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C14_BUDDY_01",
+      "owner_id": "C14",
+      "title": "持ち帰る係",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "夕凪の制服のまま地区センターに来た茜は、練習開始前に部員を待たせてしまった話をした。全部の手順を自分で説明するまで始められず、来たばかりの一年生がそばで立ち尽くしていたという。一緒に考えてほしいと言い、部の予定表は鞄に戻した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "夕凪で誰に何を頼むかは私たちの話。でも、私が一人で引き受けたところは、自分で話しても見落とす。相棒にそこを聞き返してもらいたい。私も汐風の事情を聞くときは、話を持ち帰って勝手に決めたりしない。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、何を頼んだか先に聞いてから、待っている人に選べることがなかったか尋ねた。茜は、渡してよかった道具があったかもしれないと思い出した。そこまで話してから、次に夕凪で確かめる時間を決めた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "一毅が困ったときも、返事より先に聞く役をやる。自分の学校のことは、自分で仲間に話す。私ができるのは、話を聞いて、その人にも聞いたか確かめるくらい。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、話の途中で合図すると考えを忘れてしまうときがあると言った。茜にも同じことがあるらしく、別々の紙に言葉を残す案が出た。窓から夕凪へ向かうバスが出ていくのが見えた。それに乗る前に、どこまで聞いてほしかったかをもう一度伝える。二人は次からどの方法で始めるか相談した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "その場で誰に聞いたか尋ねる",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "答えられないところがあったら私が覚えて帰るね。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "話し終えてから紙を照らし合わせる",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "じゃあ誰の言葉か、私も忘れないうちに書いておく。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C14_BUDDY_02",
+      "owner_id": "C14",
+      "title": "学校を入れ替えずに",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "初詣が済んだ年始に、茜は地区センターへ封筒を二つ持ってきた。自分の目標を相手の学校のやり方で全部置き換えないよう、封筒は本人が持ち帰ることにしたかったという。一毅が開けると、自分の分には題名を書く場所だけあった。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "私は、夕凪で一人に当番を頼む前に、何をやってみたいか聞く。一毅が汐風でやりたいことも聞きたい。二校で一緒に決められるのは、別々に試したことを話す順番とか、見学に来た人への案内とかだと思う。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、受付で困っている人が最初に何を尋ねたか覚えると書いた。合宿や合同練習の案内を考えるなら、どちらの学校の人が読んでも伝わる言葉を先に試せそうだった。茜は主将として決めるのはそのあと、まず結衣にも読んでもらうと答えた。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "受付の紙を二人で一枚作るのもいいし、道具の貸し方を別々に書いて比べるのもいい。部の決まりにする前に、どこで読む手が止まるか教え合おう。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、行き先を知らない人のつもりで机を入口に見立てた。茜はいつもの癖で先に案内しようとして、まだ紙を読んでもらっていないと気づいた。自分の案をまとめるのは後でできる。まず一回、二人が互いの学校の受付に立ったつもりで確かめることにして、一毅は机の上の紙と封筒を取りやすい向きへ回した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "初めて来る人向けの受付案内を作る",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "夕凪の言い方でしか分からないところ、遠慮しないで教えて。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "道具の手順を別々に書いて比べる",
+          "response_lines": [
+            {
+              "speaker_id": "C14",
+              "text": "違いがあったら、そのまま線を引いておこう。",
+              "background_id": "BG_COMMUNITY_HALL",
+              "expression_id": "C14_JOY"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C14_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C14_BUDDY_03",
+      "owner_id": "C14",
+      "title": "自分の校名で",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C14"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C14"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C14"
+      ],
+      "relationship_ids": [
+        "r10"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "茜が地区センターへ持ってきた友チョコには、夕凪の後輩と行った店の紙袋が付いていた。一毅は袋を受け取り、選んだ味が三種類あると聞いた。茜が一粒自分で開けて難しい顔をしたので、一毅は、味を聞く前に自分でも同じ袋から取った。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "来年度は、夕凪で私以外の人が進め方を決めた日を数えたい。私はそこにいても口を挟まなかった回を覚える。一毅も汐風で一つ決めて、月の終わりに持ち寄ろう。続けた方が勝ちね。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、部員の提案にまず一問だけ返すと決めた。採用した数は勝負の点にしない。茜は、そっちで何が通ったか当てる遊びにならなくていい、と答えた。合同練習で会っても人前で成績を並べず、別に落ち着いて話せる時間を作る。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C14",
+          "text": "何も数えられなかった日も、自分の学校に返さなきゃいけない話は聞くよ。次にどうするかは自分で決める。でも、同じつまずきなら、一緒に笑えると思う。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "C14_FOCUSED"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が選んだチョコは包みから想像したより苦かった。茜も隣でうなずいたが、口の中に残った味は少し違ったらしい。二人は紙袋を折り、違ったところも後で話せるよう、目標の紙とは別のポケットへ入れた。茜は夕凪の制服の袖を戻してから、外へ出たら反対側の通りを歩くと手で示した。",
+          "background_id": "BG_COMMUNITY_HALL",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
