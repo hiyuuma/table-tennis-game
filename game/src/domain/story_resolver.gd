@@ -173,7 +173,9 @@ static func rendered_lines(state: Dictionary, event: Dictionary, master = null) 
 			var left_day: int = completed[a].day
 			var right_day: int = completed[b].day
 			if left_day != right_day: return left_day < right_day
-			return state.event_history.find(a) < state.event_history.find(b))
+			var left_order: int = state.event_history.find(a)
+			var right_order: int = state.event_history.find(b)
+			return a < b if left_order == right_order else left_order < right_order)
 		for id in ids:
 			if not master.events.has(id): continue
 			var entry: Dictionary = event.lines[0].duplicate()
