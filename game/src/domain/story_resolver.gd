@@ -1,5 +1,7 @@
 extends RefCounted
 const Youth = preload("res://src/domain/youth_service.gd")
+const OUTING_INTRO := "EV_YOUTH_OUTING_INTRO"
+const YEAR_ALBUM := "ALBUM_YEAR"
 const Skill = preload("res://src/domain/skill_service.gd")
 ## Declarative facts and allowlisted effects. Text is never executable.
 
@@ -107,6 +109,12 @@ static func eligible(state: Dictionary, event: Dictionary, master) -> bool:
 	if state.story.completed.has(event.event_id) and event.type != "outing_scene": return false
 	var today := date(state, master)
 	if today < event.window.start: return false
+	if event.event_id == OUTING_INTRO:
+		if state.story.route_history.is_empty(): return false
+		var selected_day: int = state.story.route_history.back().day
+		var weekday: int = master.tables.calendar[selected_day].weekday
+		var first_weekend := selected_day + maxi(0, 5 - weekday)
+		if state.day < first_weekend or state.day > first_weekend + (0 if weekday == 6 else 1): return false
 	var guarantee: String = event.get("guarantee_day", "")
 	if today > event.window.end and today != guarantee and event.window.on_expire != "reschedule_equivalent": return false
 	if event.type == "seasonal" and event.event_id in state.youth.seasonal.skipped_by_migration: return false
@@ -146,7 +154,7 @@ static func reserve_visit(state: Dictionary, owner: String, master) -> void:
 		state.relationships[owner].trust = minf(100, state.relationships[owner].trust + 1)
 		state.event_history.append(id)
 
-static func rendered_lines(state: Dictionary, event: Dictionary) -> Array:
+static func rendered_lines(state: Dictionary, event: Dictionary, master = null) -> Array:
 	var lines: Array = event.lines.duplicate(true)
 	var cameo: Dictionary = event.get("cameos", {}).get(state.focus_character_id, {})
 	lines.append_array(cameo.get(state.route_mode, []).duplicate(true))
@@ -156,6 +164,13 @@ static func rendered_lines(state: Dictionary, event: Dictionary) -> Array:
 			if matches(state, variant.requires):
 				lines.append_array(variant.lines.duplicate(true))
 				break
+	if event.event_id == YEAR_ALBUM and master != null:
+		for id in state.event_history:
+			if id == YEAR_ALBUM: break
+			if not state.story.completed.has(id) or not master.events.has(id): continue
+			var entry: Dictionary = event.lines[0].duplicate()
+			entry.text = "%s　%s" % [state.story.completed[id].date, master.events[id].title]
+			lines.insert(lines.size() - 1, entry)
 	return lines
 
 static func begin_pending(state: Dictionary, master) -> void:
@@ -172,16 +187,17 @@ static func begin_pending(state: Dictionary, master) -> void:
 			state.story.deferrals.append({"event_id": id, "day": state.day, "reason": "条件を再確認し、次の交流で再提示"})
 			continue
 		state.story.resume_phase = state.phase
-		state.story.active = {"event_id": id, "stage": "lines", "index": 0, "choice_id": "", "lines": rendered_lines(state, event)}
+		state.story.active = {"event_id": id, "stage": "lines", "index": 0, "choice_id": "", "lines": rendered_lines(state, event, master)}
 		state.phase = "event"
 		return
 
 static func queue_fixed(state: Dictionary, master) -> void:
 	var today := date(state, master)
+	var album: Dictionary = master.events.get(YEAR_ALBUM, {})
 	for event in master.events.values():
 		var fixed := false
 		match event.type:
-			"ending": fixed = state.story.ending.is_empty()
+			"ending": fixed = state.story.ending.is_empty() and (album.is_empty() or today >= album.window.start)
 			"seasonal", "lover", "buddy":
 				fixed = (event.slot == "fixed" or today == event.get("guarantee_day", "")) and not state.phase in ["match_ready", "match", "tournament_ready"]
 		if fixed and eligible(state, event, master) and event.event_id not in state.pending_events:
@@ -261,7 +277,7 @@ static func complete(state: Dictionary, event: Dictionary, master) -> String:
 	var response: Array = []
 	for choice in event.choices:
 		if choice.choice_id == active.choice_id: response = choice.response_lines.duplicate(true)
-	state.story.completed[event.event_id] = {"day": state.day, "date": date(state, master), "choice_id": active.choice_id, "lines":rendered_lines(state, event), "response_lines":response,"view_context":{"T":state.summer.T,"P":state.summer.personal[event.owner_id].P if event.owner_id != "" else null}}
+	state.story.completed[event.event_id] = {"day": state.day, "date": date(state, master), "choice_id": active.choice_id, "lines":rendered_lines(state, event, master), "response_lines":response,"view_context":{"T":state.summer.T,"P":state.summer.personal[event.owner_id].P if event.owner_id != "" else null}}
 	if event.type in ["lover", "buddy"]:
 		state.youth[event.type].events_read.append(event.event_id)
 		for stat in Youth.STATS:
@@ -273,7 +289,7 @@ static func complete(state: Dictionary, event: Dictionary, master) -> String:
 			var chained: Dictionary = master.events.get("EV_" + state.focus_character_id + "_" + suffix, {})
 			if not chained.is_empty() and eligible(state, chained, master):
 				state.pending_events.erase(chained.event_id)
-				state.story.active = {"event_id": chained.event_id, "stage": "lines", "index": 0, "choice_id": "", "lines": rendered_lines(state, chained)}
+				state.story.active = {"event_id": chained.event_id, "stage": "lines", "index": 0, "choice_id": "", "lines": rendered_lines(state, chained, master)}
 				return ""
 	if event.event_id not in state.event_history:
 		state.event_history.append(event.event_id)

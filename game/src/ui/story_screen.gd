@@ -19,7 +19,7 @@ static func build(app, body: VBoxContainer) -> void:
 	var index: int = active.lines.size() - 1 if selecting else int(active.index)
 	var history: Array = active.lines.slice(0, index + 1)
 	if active.stage == "response":
-		history = Story.rendered_lines(state, event) + history
+		history = Story.rendered_lines(state, event, app.master) + history
 	var line: Dictionary = active.lines[index]
 	var background := "BG_CODE_GYM"
 	for seen in history:

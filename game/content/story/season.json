@@ -1193,6 +1193,637 @@
           ]
         }
       }
+    },
+    {
+      "event_id": "EV_SEASON_12",
+      "owner_id": "",
+      "title": "境内で聞いたこと",
+      "type": "seasonal",
+      "window": {
+        "start": "Y2-01-02",
+        "end": "Y2-01-02",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "初詣に来た部員たちは、参道を歩きながら新年の目標を一つずつ話した。列が進むたびに順番が入れ替わり、一毅の番だけなかなか来なかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "言えそうになったら教えて。私は、誰かの目標を聞いてから自分のを決める癖をやめたい。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "石段の下で列が途切れた。一毅は、部員が考え終わるまで質問を足さずに待てるようになりたいと答えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 0,
+      "cameos": {
+        "C05": {
+          "romance": [
+            {
+              "speaker_id": "C05",
+              "text": "お参りが済んだら、もう少し二人で歩いていかない？",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C05",
+              "text": "次は私が聞く番。練習のことでもいいから、一つ具体的に教えて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_NEUTRAL"
+            }
+          ]
+        },
+        "C15": {
+          "romance": [
+            {
+              "speaker_id": "C15",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C15_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C15",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C15_NEUTRAL"
+            }
+          ]
+        },
+        "C16": {
+          "romance": [
+            {
+              "speaker_id": "C16",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C16_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C16",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C16_NEUTRAL"
+            }
+          ]
+        },
+        "C17": {
+          "romance": [
+            {
+              "speaker_id": "C17",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C17_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C17",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C17_NEUTRAL"
+            }
+          ]
+        },
+        "C18": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C18",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C18_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C18",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C18_NEUTRAL"
+            }
+          ]
+        },
+        "C19": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C19",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C19",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C19_NEUTRAL"
+            }
+          ]
+        },
+        "C20": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C20",
+              "text": "二人で話す時間も作りたいってお願いした。都合のいい日が分かったら教えて。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "C20",
+              "text": "新年の目標、今度は一つずつ聞き合おう。考えてから持ってくるね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C20_NEUTRAL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "EV_SEASON_13",
+      "owner_id": "",
+      "title": "箱に書く名前",
+      "type": "seasonal",
+      "window": {
+        "start": "Y2-02-14",
+        "end": "Y2-02-14",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "バレンタインの練習が終わると、部員たちは机の上で小さな菓子を交換した。名前を書き忘れた箱の持ち主を捜す間に、片付けの当番が先に机を拭いた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "渡しそびれた人は、帰る前に声かけてね。入口に置いてあるのはみんなで分ける分。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は机の端を空けた。袋を受け取った子たちが、包装の内側に書いた言葉を順に読んでいた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1,
+      "cameos": {
+        "C05": {
+          "romance": [
+            {
+              "speaker_id": "C05",
+              "text": "これは一毅に渡したくて選んだの。箱は、帰ってから二人で話せるときに開けて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C05",
+              "text": "友チョコ。箱の中の札に次の勝負を書いたから、都合のいい日に返事ちょうだい。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C05_NEUTRAL"
+            }
+          ]
+        },
+        "C15": {
+          "romance": [
+            {
+              "speaker_id": "C15",
+              "text": "これ、一毅に渡したくて選んだ。あとで二人で話せる時に開けてほしい。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C15_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C15",
+              "text": "友チョコ、受け取って。中に次の勝負を書いたから、返事は今度聞かせて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C15_NEUTRAL"
+            }
+          ]
+        },
+        "C16": {
+          "romance": [
+            {
+              "speaker_id": "C16",
+              "text": "これ、一毅に渡したくて選んだ。あとで二人で話せる時に開けてほしい。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C16_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C16",
+              "text": "友チョコ、受け取って。中に次の勝負を書いたから、返事は今度聞かせて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C16_NEUTRAL"
+            }
+          ]
+        },
+        "C17": {
+          "romance": [
+            {
+              "speaker_id": "C17",
+              "text": "これ、一毅に渡したくて選んだ。あとで二人で話せる時に開けてほしい。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C17_NEUTRAL"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "C17",
+              "text": "友チョコ、受け取って。中に次の勝負を書いたから、返事は今度聞かせて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C17_NEUTRAL"
+            }
+          ]
+        },
+        "C18": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話で、相手から一毅宛ての包みが届くと聞いた。開けたら二人で話すことにした。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話の向こうで、友チョコの箱には次の勝負を書いた札が入っていると教えられた。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ]
+        },
+        "C19": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話で、相手から一毅宛ての包みが届くと聞いた。開けたら二人で話すことにした。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話の向こうで、友チョコの箱には次の勝負を書いた札が入っていると教えられた。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ]
+        },
+        "C20": {
+          "romance": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話で、相手から一毅宛ての包みが届くと聞いた。開けたら二人で話すことにした。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ],
+          "friendship": [
+            {
+              "speaker_id": "NARRATOR",
+              "text": "一毅は帰宅してから通話をつないだ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            },
+            {
+              "speaker_id": "NARRATOR",
+              "text": "通話の向こうで、友チョコの箱には次の勝負を書いた札が入っていると教えられた。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "placeholder"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "EV_SEASON_14",
+      "owner_id": "",
+      "title": "倉庫の札",
+      "type": "seasonal",
+      "window": {
+        "start": "Y2-03-20",
+        "end": "Y2-03-20",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C05"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "年度末の体育館で、部員たちは古い当番表を掲示板から外した。紙の下から前に使っていた画鋲の穴が出た。新学期の表を貼る位置を決めるため、一毅は少し離れて壁を見た。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C05",
+          "text": "この鍵の札、字が薄くなってる。次の子に渡す前に書き直そうか。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C05_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は札を裏返した。前にこの鍵を預かっていた先輩の字がまだ読めた。新しい札を切り出して並べると、澪が古いほうを部誌に挟んだ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 1
+    },
+    {
+      "event_id": "EV_YOUTH_OUTING_INTRO",
+      "owner_id": "",
+      "title": "休日の約束",
+      "type": "seasonal",
+      "window": {
+        "start": "Y1-05-01",
+        "end": "Y1-10-04",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 85,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01",
+        "C30"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "佳乃は一毅の予定表を横から見て、休日の欄を指した。今週の部の予定を聞くために来たのだと思って、一毅は鉛筆を取った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C30",
+          "text": "休日は出かけてきなよ。会える場所を二人で決めて、遠くて会えないなら通話でもいい。相手が都合のいい日を聞いてから、予定に入れたら？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [
+        {
+          "group_id": "outing_mode",
+          "variants": [
+            {
+              "requires": {
+                "all": [
+                  {
+                    "fact": "route.mode",
+                    "op": "eq",
+                    "value": "romance"
+                  }
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C30",
+                  "text": "気になる人なら、二人で会ってみたいって言っていいと思うよ。返事が来るまでは、何をしようか考えておけば？",
+                  "background_id": "BG_SHIOKAZE_GYM_EVENING",
+                  "expression_id": "placeholder"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": [
+                  {
+                    "fact": "route.mode",
+                    "op": "eq",
+                    "value": "friendship"
+                  }
+                ]
+              },
+              "lines": [
+                {
+                  "speaker_id": "C30",
+                  "text": "友達と出かけるなら、お互い一つずつやりたいことを出してみたら？",
+                  "background_id": "BG_SHIOKAZE_GYM_EVENING",
+                  "expression_id": "placeholder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 0
+    },
+    {
+      "event_id": "ALBUM_YEAR",
+      "owner_id": "",
+      "title": "この一年に読んだ場面",
+      "type": "seasonal",
+      "window": {
+        "start": "Y2-03-30",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 101,
+      "requires": {
+        "all": []
+      },
+      "characters": [
+        "C01"
+      ],
+      "relationship_ids": [],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "部誌を閉じたあと、一毅はこの一年に出会った場面を順に並べた。話し終わらないまま残していたことも、題名を見ていくと思い出せる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一年の目次を残した。場面をもう一度読みたいときは、ギャラリーの回想から開ける。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "slot_cost": 0
     }
   ]
 }

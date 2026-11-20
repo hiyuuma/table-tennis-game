@@ -34,7 +34,7 @@ static func validate(s: Dictionary, master) -> String:
 		if not master.events.has(active.get("event_id", "")) or story.completed.has(active.event_id): return "会話のイベントIDが不正です。"
 		var event: Dictionary = master.events[active.event_id]
 		if active.get("stage") not in ["lines", "choices", "response"] or not active.get("lines") is Array or not active.get("choice_id") is String: return "会話段階が不正です。"
-		var expected: Array = Story.rendered_lines(s, event)
+		var expected: Array = Story.rendered_lines(s, event, master)
 		if active.stage == "response":
 			var choices: Array = event.choices.filter(func(c): return c.choice_id == active.choice_id)
 			if choices.size() != 1: return "会話の選択肢が不正です。"
