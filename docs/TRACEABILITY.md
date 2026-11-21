@@ -379,3 +379,8 @@ FR38の適用対象はC02〜C25。時期照合は reports/rc2/run16_5_verificati
 ## Run 16.5 — 管理ラベル
 
 収録・発動の経路と旧検査の参照は reports/rc2/run16_5_verification/draft.md。
+
+
+## Run 16.5 — 静的検証
+
+reports/rc2/run16_5_verification/static.log と font.log に記録。

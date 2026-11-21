@@ -170,3 +170,7 @@ Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/god
 ## RC2 Run 16
 
 ヘッドレス到達検証は /home/hatch/.local/bin/godot（実体 /home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64）、4.7.2.stable.official.ed1daf0bf。4.7.2.stable の Web 単一スレッド、Linux x86_64、Windows x86_64 の release テンプレートは実在を確認。Muse Browser 157.0.8103.81 は版を確認した。
+
+## RC2 Run 16.5
+
+到達検証は `/home/hatch/.local/bin/godot`（実体は `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`）、版は `4.7.2.stable.official.ed1daf0bf`。同版のWeb単一スレッド・Linux x86_64・Windows x86_64のreleaseテンプレートの実在と、Muse Browser 157.0.8103.81の版を確認した。
