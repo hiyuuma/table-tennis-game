@@ -437,3 +437,5 @@ FR43／AC47に対し、指定11画面を3解像度で実描画。FR41／AC45とF
 FR25／AC25の追加証跡としてT0/P0のC14友情（汐風・夕凪の全国不出場、および県個人戦敗退）を確認。AC52のWindows ZIPはCRCとSHA-256を記録。Webの実行は空白画面でFAIL、保存操作はBLOCKED。ローカルのHTTP取得とWebGL起動はログに保持した。
 
 追加のFR25／AC25証跡はC06恋愛のT2／P2。全国出場と県個人戦の目標達成を通常コマンドで通過した。
+
+Run 18最終証跡：全48系統の一覧は run18_verification/annual_routes.json（verified 48、pending 0）。CG差し替え後の素材検査は art_runner_final.log（1,741項目PASS）。AC52の最終ZIPはSHA-256 `2ab0f8ee2f7a1a34937974e0fcbd6e1683a049115bd16c3d8e459526a08f440c`、配置後の再照合は windows_sha256_check.log でOK。
