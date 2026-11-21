@@ -76,7 +76,7 @@ def main():
             assert event["content_status"] == "integrated", (owner, key)
             if owner in {f"C{n}" for n in range(21, 26)} and event["choices"]:
                 ending = next(row for row in document["events"] if row["event_id"] == f'EV_{owner}_END_{"R" if event["type"] == "lover" else "F"}')
-                group = next(group for group in ending["result_variants"] if group["group_id"] == "youth_" + key)
+                group = next(group for group in ending["result_variants"] if group.get("group_id") == "youth_" + key)
                 assert [variant["requires"]["fact"] for variant in group["variants"][:-1]] == [
                     "flag." + choice["effects"][0]["key"] for choice in event["choices"]]
                 assert all(choice["response_lines"] for choice in event["choices"])

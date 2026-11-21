@@ -1,0 +1,15 @@
+$ python3 tools/validate_story.py
+PASS 773 events; 0 errors
+$ python3 tools/validate_youth.py
+PASS: youth masters, authored anchors and competition references
+$ python3 tools/sync_data.py --check
+CHECK PASS: 21 files, content 9ff5cb1c32732a91c117362b3966918b76fef3af830e40b99bbea08dcd17855c
+$ python3 /tmp/run16_audit.py
+PASS baseline=721, addition=52, total=773
+PASS RC1=513 individual=240 {'buddy': 72, 'date': 96, 'lover': 72} shared=20
+PASS prior event IDs retained, edits limited to 10 ending inserts and the 24 new festival branches
+PASS festival=24 owners × 2 branches, existing 24 preserved
+PASS short IDs=54, legacy variations retained=10, included in authored count=0
+PASS font cmap characters in story and shorts=1275 missing=0
+NOTICE body/choice lengths [('EV_YOUTH_BUDDY_NOTICE', 198, 90), ('EV_YOUTH_LOVER_NOTICE', 198, 83)]
+Period lengths [('C21', 527, 568), ('C22', 521, 539), ('C23', 504, 570), ('C24', 502, 545), ('C25', 514, 559)]
