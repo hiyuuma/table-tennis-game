@@ -215,7 +215,7 @@ static func validate_youth(s: Dictionary, template: Dictionary, master) -> Strin
 			if counts[bucket] > rules.limits[bucket.get_slice(":", 0)]: return error
 		Youth.record(rebuilt, entry)
 		prior = int(entry.day)
-		if rebuilt.count_by_owner[owner] > rules.limits.year or rebuilt.count_by_destination[key] > rules.limits.destination: return error
+		if rebuilt.count_by_owner[owner] > rules.limits.year or rebuilt.count_by_destination[key] > Youth.destination_limit(place, rules): return error
 		for stat in Youth.STATS:
 			if rebuilt.gain_by_owner[owner][stat] > rules.caps[stat]: return error
 	if daily_outings.size() != actual.log.size() or Codec.encode(actual) != Codec.encode(rebuilt): return error

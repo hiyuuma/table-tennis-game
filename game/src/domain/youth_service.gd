@@ -90,7 +90,7 @@ static func unavailable(state: Dictionary, owner: String, destination: String, m
 	var key := owner + "|" + destination
 	var limits: Dictionary = rules.limits
 	if outing.count_by_owner[owner] >= limits.year: return "年間の回数上限に達しました。"
-	if outing.count_by_destination[key] >= limits.destination: return "同じ行き先の年間上限に達しました。"
+	if outing.count_by_destination[key] >= destination_limit(place, rules): return "同じ行き先の年間上限に達しました。"
 	var previous: int = outing.last_day_by_destination[key]
 	if previous >= 0 and state.day - previous < limits.cooldown: return "前回の訪問から%d日あけてください。" % int(limits.cooldown)
 	var remaining := remaining_counts(state, owner, master)
@@ -98,6 +98,9 @@ static func unavailable(state: Dictionary, owner: String, destination: String, m
 	if remaining.week <= 0: return "今週はおでかけ済みです。"
 	if remaining.month <= 0: return "今月の回数上限に達しました。"
 	return ""
+
+static func destination_limit(place: Dictionary, rules: Dictionary) -> int:
+	return int(place.get("year_limit", rules.limits.destination))
 
 static func remaining_counts(state: Dictionary, owner: String, master) -> Dictionary:
 	var day: Dictionary = master.tables.calendar[mini(int(state.day), 364)]

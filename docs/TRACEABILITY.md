@@ -369,3 +369,8 @@ DESIGN_V2 §b・§cおよびFR18／AC18を補足。RC1の513、個別240、共�
 ## Run 16.5 — 成立窓
 
 FR38の適用対象はC02〜C25。時期照合は reports/rc2/run16_5_verification/timing.md。
+
+
+## Run 16.5 — 遠方枠
+
+遠方の固有おでかけと短景の競合は reports/rc2/run16_5_verification/outing_decision.md。
