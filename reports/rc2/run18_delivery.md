@@ -1,6 +1,6 @@
-# 卓球部育成ADV RC2 Run 18 検収記録（年度実行中）
+# 卓球部育成ADV RC2 Run 18 納品報告
 
-本編のソース版は `bb04e9b`、コンテンツ版は `f216edf53b795a00533cb0b63e456712752d8e54bf9650627f54ea8e1f9bc654`。Run 18 のゲーム変更は共通CGの表示と回想への接続。原稿と進行マスターの差分はなく、773イベントを維持した。 [静的検査の証跡](run18_verification/)
+本編のソース版は `2335b06`（CG01・CG05の差し替えを含む）、コンテンツ版は `f216edf53b795a00533cb0b63e456712752d8e54bf9650627f54ea8e1f9bc654`。Run 18 のゲーム変更は共通CGの表示と回想への接続。原稿と進行マスターの差分はなく、773イベントを維持した。 [静的検査の証跡](run18_verification/)
 
 ## 共通CG
 
@@ -16,13 +16,13 @@
 - CG01は体育館での就任挨拶を維持。候補は人物と背景の輪郭が明瞭で、制服の影がフラットになった。左が既存版、右が候補。 [実画面比較](run18_verification/CG01_comparison.png)
 - CG05は新体制で書類を渡す構図を維持。候補は腕と書類の境界が読みやすく、色と影の処理が立ち絵に近い。左が既存版、右が候補。 [実画面比較](run18_verification/CG05_comparison.png)
 
-組み込み画像生成で制作した候補2点は検収フォルダーへ格納した。RC2では既存のCG01・CG05を使用する。採用判断は司令塔検収に委ねる。 [CG01候補](run18_verification/CG01_anime_candidate.png)・[CG05候補](run18_verification/CG05_anime_candidate.png)
+組み込み画像生成で制作した候補2点は検収フォルダーへ格納した。司令塔検収（2026-11-22）で候補2点を採用し、CG01・CG05を新テイスト版へ差し替えた。構図は同一で、輪郭と影の処理が新テイストの立ち絵にそろった。差し替え後に素材ランナー1,741項目を再実行しPASS、Windows版も再梱包した。旧版はGit履歴に保持する。 [CG01候補](run18_verification/CG01_anime_candidate.png)・[CG05候補](run18_verification/CG05_anime_candidate.png)・[差し替え後の素材検査](run18_verification/art_runner_final.log)
 
 ## 到達と保存
 
-中断前の6ログは開始行のみ。固定シード20261111で新規実行し、C02〜C17の恋愛・友情、計32系統が成功終章に到達し保存検証にも通過。全48系統の通過まで年度の検収は未完。 [C02](run18_verification/annual_C02.log)・[C03](run18_verification/annual_C03.log)・[C04](run18_verification/annual_C04.log)・[C05](run18_verification/annual_C05.log)
+固定シード20261111で、C02〜C25の各恋愛・友情を通常コマンドで通年実行した。全48系統で期間イベントの到達、成功終章の読了と年度完了、終端状態の保存形式への変換と読み戻しを確認。各系統のコマンド数は1,852〜2,022。中断前の6ログは開始行のみで、新規実行の集計には入れていない。 [48系統の一覧と個別ログ名](run18_verification/annual_routes.json)
 
-追加の通常操作ポリシーでは、汐風・夕凪がともに全国大会へ進めず、C14も県個人戦で2–3で敗退した。T0／P0から友情の成功終章 `EN_C14_F_SUCCESS_T0_P0` に到達し、実ファイルの保存・復元を含む31項目がPASS。 [全国不出場ログ](run18_verification/results_both_absent.log) また、C06の恋愛はT2／P2で成功終章に到達。汐風の全国団体出場、C06の県個人戦で1勝以上かつベスト16以上の分岐を通過した。 [全国出場・個人目標達成ログ](run18_verification/annual_C06.log)
+追加の通常操作ポリシーでは、汐風・夕凪がともに全国大会へ進めず、C14も県個人戦で2–3で敗退した。T0／P0から友情の成功終章 `EN_C14_F_SUCCESS_T0_P0` に到達し、実ファイルの保存・復元を含む31項目がPASS。 [全国不出場ログ](run18_verification/results_both_absent.log) C06の恋愛はT2／P2で成功終章へ到達。汐風の全国団体出場と、C06の県個人戦1勝以上かつベスト16以上の分岐を確認した。 [全国出場・個人目標達成ログ](run18_verification/annual_C06.log)
 
 Web書き出しは完了。ローカルHTTP上で Chromium 158 がWASM・PCKを取得してWebGL 2.0の初期化まで進んだ。最終ビルドは180秒待っても画面が空白で、操作可能なホームに到達しなかった。描画はこの環境でFAIL、保存の永続性はBLOCKED。 [Web書き出し](run18_verification/web_export_final.log)・[HTTP](run18_verification/browser_http_final.log)・[Chromium](run18_verification/browser_save_final.log)・[停止画面](run18_verification/web_startup_timeout.png)
 
@@ -42,8 +42,8 @@ yomiyasu-check: executed via=verify run=20261121T163736Z-b96f8198 attempt=1 fina
 
 ## Windows x86_64
 
-- 成果物は `release/table-tennis-rc2-windows.zip`（1,234,616,259 bytes）。`unzip -t` は全6ファイルPASS。
-- SHA-256 `eefd5ec2aeb686bb12ca087121edfae321167a6508e0dbf3c37eeae664d1c325`。ZIP本体は作業ツリーの `release/` に配置し、ハッシュをGitで管理する。 [チェックサム](../../release/SHA256SUMS-rc2-windows.txt)・[梱包ログ](run18_verification/windows_package.log)
+- 成果物は `release/table-tennis-rc2-windows.zip`（1,233,784,006 bytes）。`unzip -t` は全6ファイルPASS。
+- SHA-256 `2ab0f8ee2f7a1a34937974e0fcbd6e1683a049115bd16c3d8e459526a08f440c`。ZIP本体は作業ツリーの `release/` に配置し、ハッシュをGitで管理する。 [チェックサム](../../release/SHA256SUMS-rc2-windows.txt)・[梱包ログ](run18_verification/windows_package.log)・[配置後のSHA再照合](run18_verification/windows_sha256_check.log)
 
 Godot 4.7.2 stable と同版の Windows x86_64 release テンプレートで書き出した。ZIPには実行ファイル、PCK、起動と操作・保存の説明、フォントライセンス、既存・v2素材台帳を収録。Windows実機での起動は未検証。 [環境](../../docs/ENVIRONMENT.md)・[書き出し](run18_verification/windows_export_final.log)
 
@@ -78,3 +78,7 @@ godot --headless --path game --export-release 'Windows Desktop' "$PWD/build/rc2/
 godot --headless --path game --export-release Web "$PWD/build/rc2/run18/final/web/index.html"
 (cd release && sha256sum -c SHA256SUMS-rc2-windows.txt)
 ```
+
+## 実施経緯
+
+初回セッションはVMのランタイム入れ替わりで終了し、自動復旧の番人（muse-watchdog）が継続セッションを再投入した。再投入後のセッションは到達検証40系統まで進んだ後、ネットワーク再接続ループに入り実作業が止まったため、司令塔がセッションを停止し、残り8系統（C22〜C25の恋愛・友情）の検証、CG01・CG05の採用判断と差し替え、Windows版の再梱包を直接実施して完走させた。検証方法と合格形式は他の系統と同一。
