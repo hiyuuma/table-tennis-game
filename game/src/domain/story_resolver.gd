@@ -115,6 +115,13 @@ static func eligible(state: Dictionary, event: Dictionary, master) -> bool:
 		var weekday: int = master.tables.calendar[selected_day].weekday
 		var first_weekend := selected_day + maxi(0, 5 - weekday)
 		if state.day < first_weekend or state.day > first_weekend + (0 if weekday == 6 else 1): return false
+	var notice: Dictionary = event.get("commitment_notice", {})
+	if not notice.is_empty():
+		var period: Dictionary = state.youth[notice.period]
+		var start: int = period.get("accepted_day", period.get("promised_day", -1))
+		if start < 0 or period.owner_id != state.focus_character_id: return false
+		var elapsed: int = state.day - start
+		if elapsed < notice.min_days or elapsed > notice.max_days: return false
 	var guarantee: String = event.get("guarantee_day", "")
 	if today > event.window.end and today != guarantee and event.window.on_expire != "reschedule_equivalent": return false
 	if event.type == "seasonal" and event.event_id in state.youth.seasonal.skipped_by_migration: return false
