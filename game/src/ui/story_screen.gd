@@ -24,8 +24,12 @@ static func build(app, body: VBoxContainer) -> void:
 	var background := "BG_CODE_GYM"
 	for seen in history:
 		background = seen.get("background_id", background)
-	var cg_id: String = line.get("cg_id", "")
-	var was_shown := history.slice(0, -1).any(func(earlier): return earlier.get("cg_id", "") == cg_id)
+	var cg_id := Art.cg_for_line(event.event_id, line, history.size() - 1)
+	var was_shown := false
+	for i in history.size() - 1:
+		if Art.cg_for_line(event.event_id, history[i], i) == cg_id:
+			was_shown = true
+			break
 	var cg_key := "%s:%s:%d" % [event.event_id, active.stage, index]
 	var cg := Art.cg("" if was_shown or selecting or app.dismissed_cg == cg_key else cg_id, event.event_id)
 	app.show_story_background(background, cg)
@@ -53,7 +57,12 @@ static func build(app, body: VBoxContainer) -> void:
 		if owner == "NARRATOR" : continue
 		if not cast.has(owner) and cast.size() >= 3: cast.erase(cast.keys()[0])
 		cast[owner] = seen.get("expression_id", cast.get(owner, ""))
-	build_cast(app, stage, cast if cg == null else {}, line.speaker_id, event.event_id)
+	var month: int = app.master.tables.calendar[mini(int(state.day), 364)].month
+	if replay:
+		var start: String = event.get("window", {}).get("start", "Y1-04-01")
+		month = int(start.get_slice("-", 1))
+	var outfit := Art.outfit_for(event, month)
+	build_cast(app, stage, cast if cg == null else {}, line.speaker_id, event.event_id, outfit)
 
 	if cg != null and not app.story_hidden and not app.story_log:
 		var artwork := panel_at(stage, "StoryArtwork", Vector2(0, 1), Vector2(1, 1))
@@ -173,7 +182,7 @@ static func build_log(app, stage: Control, history: Array, active: Dictionary, r
 		UI.label(entries, item.text, 18, Color.WHITE)
 	scroll.set_deferred("scroll_vertical", 2147483647)
 
-static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, event_id: String) -> void:
+static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, event_id: String, outfit := "") -> void:
 	var old: Dictionary = app.story_cast if event_id == app.story_event_id else {}
 	var current := {}
 	var positions: Array = [[0.5], [0.29, 0.71], [0.19, 0.5, 0.81]]
@@ -181,9 +190,9 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 	for owner in cast:
 		var x: float = positions[cast.size() - 1][index]
 		index += 1
-		var texture := Art.cutout(owner, cast[owner])
+		var texture := Art.cutout(owner, cast[owner], outfit)
 		var cutout := texture != null
-		if not cutout: texture = Art.expression(owner, cast[owner])
+		if not cutout: texture = Art.expression(owner, cast[owner], outfit)
 		if texture == null:
 			var fallback := preload("res://src/ui/story_portrait.gd").new()
 			fallback.character_id = owner

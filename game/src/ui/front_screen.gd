@@ -151,13 +151,15 @@ static func gallery(app, body: VBoxContainer) -> void:
 	if app.gallery_tab == "cg":
 		var unlocked := {}
 		for memory in app.session.profile.memories.values():
-			for line in memory.lines + memory.response_lines:
-				var id: String = line.get("cg_id", "")
+			var lines: Array = memory.lines + memory.response_lines
+			for i in lines.size():
+				var id := Art.cg_for_line(memory.event_id, lines[i], i)
 				if id != "" and Art.cg(id, memory.event_id) != null: unlocked[id] = memory.event_id
 		app.gallery_cgs = unlocked
-		for i in range(1, 7):
-			var id := "CG%02d" % i
-			var button := UI.button(grid, ("CG %02d" % i) if unlocked.has(id) else "？？？", "GalleryCG_" + id, func():
+		var ids := Art.cg_ids()
+		for i in ids.size():
+			var id: String = ids[i]
+			var button := UI.button(grid, ("CG %02d" % (i + 1)) if unlocked.has(id) else "？？？", "GalleryCG_" + id, func():
 				app.gallery_image = id
 				app.navigate("cg_view"))
 			button.disabled = not unlocked.has(id)

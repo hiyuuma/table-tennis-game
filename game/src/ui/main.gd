@@ -516,7 +516,14 @@ func show_story_background(id: String, cg: Texture2D = null) -> void:
 	story_background = TextureRect.new()
 	story_background.texture = texture
 	story_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	story_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	story_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if cg == null else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if cg != null:
+		var matte := ColorRect.new()
+		matte.color = UI.NAVY_950
+		matte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		matte.show_behind_parent = true
+		story_background.add_child(matte)
+		matte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	story_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	story_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(story_background)

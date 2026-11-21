@@ -399,3 +399,7 @@ reports/rc2/run16_5_verification/static.log と font.log に記録。
 ## Run 16.5 — 到達検証の完走
 
 筑海・星鳳・汐風・C05の証跡は reports/rc2/run16_5_verification/youth_C20_C21.log、youth_C22_C23.log、youth_C02_C03.log、youth_C05.log に記録。全グループで CONTENT ハッシュが一致し、RUN16.5 PASS failures=0。
+
+## Run 17 — 素材統合着手
+
+FR30・AC33の v2 検証は Run 17 の個別証跡へ記録する。

@@ -16,7 +16,7 @@ func _ready() -> void:
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if not match_mode:
-		background_texture = Art.texture(Art.GYM)
+		background_texture = Art.background("BG_SHIOKAZE_GYM")
 		portrait_texture = Art.portrait(character_id)
 	resized.connect(queue_redraw)
 
