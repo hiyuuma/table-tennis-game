@@ -2823,6 +2823,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C21_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "一毅先輩。今なら、紙を見なくても呼べます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C21_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "瀬戸って呼ばれたら、これからも先輩の方を見ます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C21_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "あの箱は二つ目も覚えてます。折る手が、最初よりゆっくりでした。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C21_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "折らずに取っておいた紙、何になっても私に見せてくださいね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3469,6 +3551,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C21_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "あの店の写真を送れなかった日も、一言送ったら話が早かったですね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C21_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "次まで待てる用があると思うと、前より気軽に頼めます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C21_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "空けておいた欄に、駅で買ったパンの名前を書きました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C21_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C21",
+                  "text": "予備の行き先まで決めたら、雨の予報でも予定表を閉じずに済みました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C21_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3761,6 +3925,1166 @@
       },
       "ending_id": "EN_C21_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C21_DATE_R_01",
+      "owner_id": "C21",
+      "title": "夕飯の前に",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C21_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C21.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話がつながると、奈穂が耳にかけた髪をもう一度押さえた。イヤホンの線が耳からずれないよう、洗濯ばさみで襟に留めている。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "今日は私から誘いました。先輩に教えてほしいことがあったわけじゃなくて、夕飯まで声を聞きたかったんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が冷蔵庫に何があるか話すと、奈穂は家で卵焼きを任された時の話をした。二人とも甘くする派だったが、入れる砂糖の量がずいぶん違った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "次は私の分量を送ります。作らなくてもいいです。先輩がどのくらい甘くするか、もう少し詳しく聞きたいので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C21_DATE_R_02",
+      "owner_id": "C21",
+      "title": "先に切る人",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C21_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C21.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "電話をかける前、一毅は奈穂から届いた短い文を二度読んだ。今日は長く話せない、とあり、その下に五分なら、と付け足されていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "五分って書いたら、かけにくかったですか。声を聞けないよりはいいと思って、私の方から頼みました。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、長く話せる日まで待たなくていいと答えた。五分では話し切れないことがあるかと聞くと、奈穂は少し考えてから五分で足りる話を始めた。帰り道で、同じ形の雲を二つ見たらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "もう五分ですね。今日は私が先に切ります。でも次、もう一度かけていいですか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C21_LOVER_01",
+      "owner_id": "C21",
+      "title": "二人で決める呼び方",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂が切符の裏のような細い紙をカメラに近づけた。横書きで高瀬先輩とあり、その下に一毅先輩と書いてある。下の方だけ消しかけて、紙が毛羽立っていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "書く時はすぐ決まりました。言うとなると変です。今までの呼び方で振り向いてもらった場面の方が多いから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は画面の隅に自分の顔が映っているのを見た。問いかけるつもりで口を開いたのに、名前を呼ばれる側になった途端、どう答えるか分からなくなった。奈穂が紙をテーブルに戻すと、画面から白いものが消えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "試合会場で見かけたら高瀬先輩って呼びます。そっちだと他の人が聞いてもすぐ分かるし。今みたいな時だけ、変えてもいいですか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂は早口で言い終えたあと、机に両手を置いた。一毅がうなずくまで黙っていたが、先に自分から聞いたのだから、と言って紙をもう一度拾った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "その代わり、私の呼び方も決めたいです。今までどおり瀬戸でも、奈穂でも。どっちで呼ばれても振り向きます。返事が違うかは、たぶん分かりますけど。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、名前一つにこれだけ時間をかけたのは初めてだと伝えた。奈穂は小さく笑って、紙を裏返した。裏には何も書いていなかった。一毅が何を選んでも、これから書ける余白があった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "じゃあ今、先輩の声で聞かせてください。書いたものを見て決めるより、その方が早そうです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "二人の時は奈穂と呼ぶ",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "はい。私もかけ直した時に、最初の一言で呼んでみます。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "今の呼び方を使う",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "分かりました。いつもの声で瀬戸って呼ばれるのも好きです。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C21_LOVER_02",
+      "owner_id": "C21",
+      "title": "折り目の先",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "封筒を開くと、茶色の紙が二枚入っていた。片方には奈穂の字で、線のところまで折ってくださいと書かれている。一毅が端を合わせていると、電話が鳴った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "そっちの封筒、開きましたか。こっちにも同じ紙があるので、分かりづらいところがあったら言ってください。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "図では折る向きが表と裏で一度入れ替わった。よく見ようとして一毅が顔を寄せると、画面には額ばかりが映った。奈穂は笑いかけて、先に自分の手元を映した。折り目を爪で押す音が短く入った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "後輩に折り方を聞いたんです。口だけで教わった時は全然できなくて、やってみせてもらいました。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "できた所を開くと、紙は小さな箱になった。一毅は机の上の消しゴムを入れた。奈穂は入れるものも送ればよかったと言ったが、一毅が自分で使い道を決めたいと答えると、すぐに了解した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "じゃあ、私は昨日なくしたと思ったボタンを入れます。見つかった時、まっすぐ先輩に見せたくなったので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は消しゴムを取り出し、箱を空にした。特別なものが手元にあったわけではない。ただ、しまうものを決める時間ごと奈穂にもらった気がした。もう一枚の紙をどうするか聞くと、奈穂は端から少しちぎって穴をふさぐ試作品を見せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "そっちは好きにしていいです。今ここで折ってもいいし、しまっておいてもいい。私に返す分まで作らないで平気ですよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "もう一つ、その場で折り直す",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "画面はこの向きで置いておきます。先輩が先に折ってみてください。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "二枚目はそのまま取っておく",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "はい。折り方を忘れた頃に聞いても、また教えますよ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C21_LOVER_03",
+      "owner_id": "C21",
+      "title": "空いた席",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "車窓の写真が届いた。隣の席に置いた鞄が窓に反射して、外の景色よりはっきり写っている。何を撮ったのか尋ねると、奈穂から帰宅後に電話が来た。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "あの席に座ってるところを想像しました。先輩が。前に通った時は景色の話をしたのに、今日はそっちばかり考えてました。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、そこで何を話したかと聞いた。奈穂はまだ話していないと言い、想像の中では二人とも黙っていたと付け足した。聞こえるのは車輪の音で、次の駅までどちらも立たない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "試合で隣に座る先輩なら、何を言うかすぐ考えつくんです。帰りに座ってる先輩には、話したいことが思いつくまで待ってもらってもいいですか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、奈穂が黙っている間に自分が話すこともあるだろうと答えた。黙っていることを許してもらうのに、わざわざ了解を取る必要があるかと笑うと、奈穂も笑った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "そうですね。まず、二人で乗れる日を決めないと。どっちも用事がない日をカレンダーで探します。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は帰りの時刻を先に決めようと言った。限られた時間を延ばす話なら、会ったあとでできる。奈穂は乗り換えを一つ調べ、別の路線なら二人がそれぞれ来やすいと答えた。その声が電話口で近く聞こえた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "連絡が来る前に決めておきたくて、いつも私が急ぐんですけど。今日は、一緒に探せてよかったです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C21_DATE_F_01",
+      "owner_id": "C21",
+      "title": "左の持ち手",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C21_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C21.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話を始めた奈穂は、机の端に二種類のエコバッグを広げた。利き手で持ったまま買い物の会計ができるのはどちらか、家で試しているところだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "右手でやった時も見たいです。先輩の方ではどうなりますか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が手近な鞄でまねると、持ち替えるたびに持ち手がねじれた。奈穂は笑って、途中で置く場所があれば楽だと二人の結論を言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "最初からそれに気づけばよかったですね。こういうくだらない実験、またやりましょう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C21_DATE_F_02",
+      "owner_id": "C21",
+      "title": "二人分の札",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C21_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C21.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂が二枚の札を出した。頼む、と書いた札と、引き受ける、と書いた札だった。用件がある時どちらの札を出すか、二人で交代して遊ぶことにした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "じゃあ頼みます。先輩の町で、一人でも立ち寄れる場所を教えてください。今度行く用事があったら入りたいです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は店をいくつか思い浮かべ、昼でも並ばず入れた小さな店を挙げた。次は一毅が尋ねる番だった。筑海の近くで雨宿りするならどこかと聞くと、答えは店ではなく駅の待合室だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "座れますし、外までよく見えます。先輩が来るなら、こっちから迎えに出ますよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C21_BUDDY_01",
+      "owner_id": "C21",
+      "title": "一枚ずつ出す",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の画面に奈穂の指が映った。頼む、の札を横向きに持っていた。以前見せた時より字が太くなって、机に置いても読める。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "頼む、ばかり使う相棒でもいいですか。何かしてもらった分を、すぐに別のことで返そうとすると、用があっても言い出せなくなります。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は手元にあった厚紙を一枚取り出した。自分にも同じ札があれば、奈穂に頼む機会が増えるかもしれない。先に思いついたのは、よく行く店で買ったお茶の名前を確認してほしいという用だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "いいですよ。帰り道の店なら見てきます。写真だけでも足りますか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "実物はいらないと答えると、奈穂は手帳に店の名前だけを書いた。最後の一文字は、教えてもらったとおりに直した。一毅が写真で十分だと言った時の方が、頼み事そのものよりうれしそうだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "引き受けても、ほかの用ができて寄れない日があります。そういう時はそのまま言います。先輩も、できない時は言ってください。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "机に戻った札は、たしかにどちらが先に使ってもいい。二人で決めるなら、断る時の言い方も揃えてみるかと一毅が聞いた。奈穂は紙の裏へ視線を落とし、書き始める前に手を止めた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "書いてある方が言いやすい気もするけど、毎回同じことを言うのも変ですよね。先輩なら、何て言ってもらうのがいいですか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "行けないと分かった時に一言ほしい",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "そうします。理由から考えると遅くなるので、行けないと先に送ります。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "次に話す時に教えてほしい",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "じゃあ札を裏向きに置いておきます。次に話す時、忘れずに伝えます。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C21_BUDDY_02",
+      "owner_id": "C21",
+      "title": "欄を一つ増やす",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂は机の上に学校でもらった紙を広げていた。書き損じた一枚で、隅に印刷された枠の形が使えそうだと言っていた。二人で次にやりたいことを一つずつ書くなら、という話だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "私の分は、昼の駅前で何か食べる。前に乗り換えで通った時、朝で店が開いてなかったんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は自分の分を言う前に、一人だけでできそうなことも書くかと聞いた。二人で行く日が決まらないまま紙だけが残ると、待つことが宿題になりそうだった。奈穂は鉛筆を寝かせて枠を延ばした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "そうですね。先に一人で見てきたら、次に行く時は一つ詳しく案内できます。それなら先を越されても平気です。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "ただし食べたものを同じにする必要はない。一毅が店で迷ったら好きに頼むと言うと、奈穂は自分だって同じものは二度頼まないかもしれないと言って笑った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "写真を撮るのを忘れたら、帰ってから覚えている味を教えてください。外れてもいいので、私が店で同じものを探します。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "紙を広げ直すと、延ばした欄の下にも空きがあった。一毅がそこへ線を引くなら、行かなかった時の代わりも決められる。奈穂は消しゴムを置き、何か書き足す前に一毅に紙を見せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "ここ、予備に使えます。予定を決めて書いてもいいし、終わってから書く場所にしてもいい。先輩の分は、先輩が決めてください。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "行った日のことを後から書く",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "私も余った欄はそのままにします。頼んだものの名前が分かったら書きますね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "雨の日の行き先を書いておく",
+          "response_lines": [
+            {
+              "speaker_id": "C21",
+              "text": "それなら天気を気にせず誘えますね。待合室の場所も書いておきます。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C21_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C21_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C21_BUDDY_03",
+      "owner_id": "C21",
+      "title": "先に言う練習",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C21"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C21"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C21"
+      ],
+      "relationship_ids": [
+        "r40",
+        "r43",
+        "r44"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "奈穂から電話が来た。座って話す時間が取れないからと、家へ着くまで歩きながら話していた。靴音が途切れたところで、ペアで話し合った時のことを切り出した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "聞かれるまで待ったら、また答えだけ出して帰ると思いました。今度は私から、先に一つやりたいことを言います。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は結論を急がず、その言葉が誰に向けたものかだけ尋ねた。柚羽先輩にも、自分に向けても、と返ってきた。声が一度遠くなったので聞き返すと、奈穂は止まって同じことを言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "私はどうしたいかって聞かれてた時は、先輩の方がやりたい形を先に考えてました。助かったと言われるのはうれしいです。でもそれで私の答えまで決まると、あとで腹が立ちます。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅には似た覚えがあった。相談を受けるうちに自分ならどうするかを話し始め、相手が話し終えていないことに気づかなかった日がある。奈穂にそう言うと、相手から先に言いたいことがある場合も考えようと返された。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "早い者勝ちにしたいわけじゃないです。聞いてる間に自分の答えが消えないよう、先に心の中で決めておきたいんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "歩き出した靴音がまた聞こえた。もう家が近いらしい。今日の電話も練習だったかと一毅が聞くと、奈穂は少し間を置いて笑った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C21",
+          "text": "相棒に話す時は本番です。だから今、良かったところより、聞き取りにくかったところを教えてください。また歩いて電話すると思うので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }

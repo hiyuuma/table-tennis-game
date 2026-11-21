@@ -3284,6 +3284,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C22_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "短い連絡でも、返事が来るともう声が聞こえる気がした。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C22_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "あれから何度か、何も決めずに電話をかけられた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C22_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "会う日を書いて留めた紙、外すのが少し惜しくなった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C22_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "そっちの星も台所のものを留めてた時は笑ったよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -4130,6 +4212,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C22_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "最初の一枚を見せてから、撮るものが一つ増えた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C22_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "三枚を見せ合った時、同じ駅でも私たちの見てる所が違ったね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C22_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "普段の道でも階段の前で振り返ると、案内に足す言葉があったね。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C22_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C22",
+                  "text": "駅から描いた案内、今度は私が初めての町で試してみたい。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C22_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -4522,6 +4686,1182 @@
       },
       "ending_id": "EN_C22_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C22_DATE_R_01",
+      "owner_id": "C22",
+      "title": "選手紹介の外",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C22_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C22.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧との通話で、一毅は背後の棚を片づけ忘れたことに気づいた。古い大会の札の手前に、焼きすぎたトーストがある。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "そっち、朝に食べ損ねたの？　画面を切る前に水を飲んで食べた方がいいよ。私も今食べるところ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "電話を置かずに、二人で別々の皿を持ってきた。以前見た試合のことを話すかと思っていた一毅は、皿を傾けて焦げた端を見せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "映像で知ってた高瀬くんは、焦げたところまで食べる人かどうか分からなかった。今日は分かった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C22_DATE_R_02",
+      "owner_id": "C22",
+      "title": "窓の高さ",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C22_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C22.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧は通話をつなぐと、いつもと違う窓を見せた。夕方の光がガラスに映ると、外の景色は見えず、碧の顔が小さく重なった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "今日はそっちからこっちが見えるんだと思うと、窓の暗さが気にならない。顔だけでも見せてくれる？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は照明を一つつけた。碧は画面を見たまま、その電気を普段どの時間につけるか聞いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "その時間にいつもかけられるわけじゃないけど、思い出せるものがあるといいね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C22_LOVER_01",
+      "owner_id": "C22",
+      "title": "路地を曲がるまで",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧が窓枠に携帯を立てかけた。カメラの外へ出ていた手が戻り、小さな鍵を机に置いた。家へ着いたところらしく、上着はまだ椅子に掛けていない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "高瀬くんにかけようと思ってから、何から話すか決める癖があるの。今日は何も決まらないまま路地を曲がって、もう玄関だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、かけるまでは何を考えていたのか尋ねた。碧は角の家の犬がいなかったと答えた。その言い方が妙に真面目だったので、犬の大きさを聞くと、それから先はしばらく犬の話になった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "こういうことならいくらでも言えるね。言うつもりだった話は、声を聞いた途端に後でいいやって思った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "鍵を机に置く音がした。実は会う予定を聞きたかったのだと碧が言い、一毅は手帳を持ってきた。ところが碧の学校の予定がまだ出ていない。開いたページはどちらからも埋められなかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "日が決まってから連絡する方が話は早い。でも今日は、会いたいって言うところまで聞いてほしかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は手帳を閉じた。予定を聞いてもすぐには答えられない日はある。その前に、声だけ聞きたい日もある。碧が机の鍵を指で遠くへ押しやったので、一毅は画面から消えるまでそれを見ていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私からかける時、先に短い連絡を入れてもいいし、電話に出られる時だけ取ってくれてもいい。どっちが気楽？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "短い連絡を先に送ってほしい",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "じゃあ、話せる？　だけ送る。会いたいかどうかは電話で言うよ。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "出られる時に電話を取る",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "分かった。出なかったら、今は取り込み中だと思っておく。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C22_LOVER_02",
+      "owner_id": "C22",
+      "title": "磁石のついた星",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "机に黄色い星が二つ並んだ。片方は磁石が少し曲がって貼られている。碧が文具店で見つけ、もう一つを一毅に送ってきたものだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "冷蔵庫に付けたら、扉が閉まるたび少しずつ横にずれるの。そっちも曲がってる？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は机の脚につけてみた。星が思っていたより強く吸いつく。外すには爪を少し入れなければならず、碧は自分のはそんなに強くないと言って指で弾いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "同じのを選んだつもりだったのにね。そっちの方がしっかりしてるなら、取っておきたい紙があったら挟めるよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅にはすぐに挟みたい紙が思いつかなかった。碧の星には買い忘れた品を記した紙がある。大事なことを書く場所にするつもりだったが、最初の一週間で台所の伝言板になったという。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "家ではその方が見てもらえるみたい。牛乳が切れてるって、昨日はちゃんと伝わった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が星を外して表をカメラに向けると、端に指の跡が見えた。碧は袖で拭こうとして、思い直して手を止めた。届いた日に一毅が見たのもこの跡だったかと尋ねたので、一毅は初めて気づいたと答えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は星の付いた方へ椅子を寄せた。いつもの席からも、黄色ならよく見えた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私たちが同じ所に置く必要はないんだね。それでもたまに、そっちで何を留めてるか教えてもらえたらうれしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "次に会う日のメモを留める",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "日が決まったら私も書く。字の大きさは気にしなくていいからね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "普段使うものを留める",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "うん。何を挟んでるか、少し経ってから聞くね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C22_LOVER_03",
+      "owner_id": "C22",
+      "title": "昼の待合室",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧は人と会う時に使う駅を紙に書き出していた。最短の乗り換えを書いたあと、消して隣の駅を書いた。そちらには待合室があるという。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "遠征なら速い方を選ぶよ。でも、帰る前に座って話したい。電車が出るまで五分しかない場所は、今度はやめたいな。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、帰りの電車を先に決めれば安心して待てると答えた。碧は時刻を探し始め、一番遅いものから一つずつ印をつけた。最後の一本は、帰宅してから翌日の用意をするには遅すぎた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "こうやって決めると、一緒にいられる時間が先に分かるね。会ったら惜しくなるだろうけど、帰る時間はそのままにしておきたい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧は紙の端に小さく丸をつけた。そこで一毅に聞きたいことがあるらしい。聞き出そうとしても、碧はその日まで取っておくと言い、紙を四つに折った。折り方が雑で、上の端だけが外に出ていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "予定はもう一つ聞いてもいい？　会えなかった時にかける電話の時間。会えなくなってから探すと、決まるまで変に落ち着かないから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は二人の休日を順番に見て、夕食前の一枠を挙げた。碧はそこには書き込みをせず、その時間なら少し歩きながらでも出られると言った。待合室の話をした時より、軽い声だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "会う方の予定は紙に書いた。電話の方は今の声で覚えておく。忘れたら、そっちからまた聞いてくれる？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C22_DATE_F_01",
+      "owner_id": "C22",
+      "title": "途中までの地図",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C22_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C22.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧は家の近くの地図を手書きして、通話のカメラに出した。知り合いを案内するならどこまで詳しく描くか、一毅に試してほしかったという。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "駅からここまで見て。店の名前を伏せたら分からなくなる？　私なら看板の色だけで着けると思ったんだけど。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は何を目印にしたか話し、碧は角を一つ足した。続けて一毅にも自宅の最寄り駅から道を描いてみてほしいと頼んだ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "勝敗がある遊びじゃないから、迷った所を先に言ってくれた方が楽しいね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C22_DATE_F_02",
+      "owner_id": "C22",
+      "title": "聞こえた音を当てる",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C22_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C22.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の前に碧から音声が一つ届いた。中身は数秒で、何かが厚い紙の上を転がる音がする。東西のどちらの町で録ったかさえ書いていない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "一番近い音だけ当ててみて。私には音の正体が分かってるから、聞き直しても別のものには聞こえない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が鉛筆だと答えると、碧は乾電池だったと言い、今度は一毅に録音を頼んだ。机で録るか外で録るかは任せると言う。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私の答えが外れたら、すぐに教えずにもう一回だけ聞かせて。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C22_BUDDY_01",
+      "owner_id": "C22",
+      "title": "返事は途中でも",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧は通話の始めに二枚の紙を見せた。一枚は細かく項目を分けた写真の一覧で、もう一枚には写真が三つ貼ってある。次の休みに一緒に見るものを決めるつもりだったらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "送るなら上の方が見やすいと思う。でも下の紙を作ってる時の方が、どれを見せたいか私には分かりやすかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は三つの写真を順に見た。駅のベンチ、塗り直したばかりの手すり、券売機の隣に残る古いポスター。どれも立ち止まらなければ見ない場所だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私が先に全部決めたら楽だと思ってた。高瀬くんから一枚もらってから決めても、間に合う話だったね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "次の休みでなくても、その次がある。一毅は自分が見せたいものが一枚あると答え、翌日持ってくると言った。碧は一覧を折りたたみ、手前にあった三枚だけを机に残した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "相棒って呼ぶと、お互い早く答えを出せるようになる気がしてた。途中のままで話せる相手って考えた方が、私にはいいかも。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅がどこまでできたら見せるか迷うと言うと、碧は途中なら途中だと言ってくれと答えた。判断を求めているのか、一緒に見てほしいのか。それが聞ければ、碧も自分の感想を出す順番を決められる。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "今度から、どの段階で送ろうか。私の方は何か一枚あれば送れるけど、届いた人が次にどうしたいかも知っておきたい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "一枚目ができたら送り合う",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "いいね。その時は決まってない所も書いて添える。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "まず自分で三枚選んでから見せる",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "了解。選んだ理由は見せた後で話そう。当てる遊びにできるね。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C22_BUDDY_02",
+      "owner_id": "C22",
+      "title": "裏から読む",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧が厚い冊子を開いた。商店街でもらった地図で、表の店名よりも裏に書かれた注意事項が面白いという。自転車を止めていい場所が何度も書き直されていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "手書きの訂正があるでしょう。印刷した人と後から書いた人で、どっち側から来る人を考えてるか違うんじゃないかな。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅には、地図の向きを変えても同じ注意で済むように見えた。碧が角を右に曲がった所を指し、そこから来るなら最初に階段が見えると教えた。地図を回してみると、思っていたより道が狭かった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "前にもここで同じ方向から来た人が迷ったんだって。教えてもらって初めて、地図を裏返して読む人がいるって気づいた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、自分なら読みにくいものに出会った時、本人が悪いと片づけてしまうことがあると話した。碧は自分もすぐには気づかなかったと答え、紙を引き寄せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "相棒に見てもらえる時は見せたい。読めなくて止まった所を、お互いに隠さないで済むから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は、地図を描き直す代わりに、曲がり角へ着いた時に読む短い案内を試作することにした。碧はどの方角から来た人を先に想像するか一毅に聞いた。試すのは一つからで十分だと言って、まだ何も書いていない紙を手前へ引いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私がよく通る方からでもいいし、初めて来る人が多いって聞いた駅からでもいい。最初はどっちでやってみる？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "碧が普段通る方から描く",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "じゃあ途中の階段から。私がいつも飛ばしてた説明も入れてみる。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "初めて来る人が多い駅から描く",
+          "response_lines": [
+            {
+              "speaker_id": "C22",
+              "text": "駅の出口を二つ書こう。そこで間違えたら曲がり角まで来られない。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C22_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C22_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C22_BUDDY_03",
+      "owner_id": "C22",
+      "title": "その場で聞く",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C22"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C22"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C22"
+      ],
+      "relationship_ids": [
+        "r12",
+        "r45",
+        "r46",
+        "r49"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話がつながった時、碧は紙の袋を机に置いた。中身は店で買ったパンで、その店への道を人に尋ねてみたという。地図を先に見る癖があるから、道を聞くのは久しぶりだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私が曲がると思ってた道より、一本先を教わった。少し回るけど信号がある。相手の人が私の鞄を見て、横断しやすい方を考えてくれたらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も、部で手順を教える時に、つい一番早い順を言うことがある。その場で何が見えるのかを聞いた方がいい時もあるだろう。そう話すと、碧は机の紙袋を横へずらした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "私なら早い順を勧めてたよ。それで通れる人もいるし。でも相手が自分で選ぶなら、信号がある話もできるといい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "碧が買ったのは丸いパンで、袋を開けるまで中に豆が入っていると知らなかった。半分に割って見せながら、次は店で中身も聞いてみると言った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "部のことだって聞ける時に聞くよ。今持ってる答えを人に見せたら、変えたくなるところが見つかるかもしれないから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、尋ねる方が困った時だけ連絡するのではなく、うまく聞けた時の話もしたいと答えた。碧は半分のパンを皿に戻し、近いうちにまた話す日を決めた。今回は手帳を探さずに、帰宅してすぐ出られる時間を二人で思い出した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C22",
+          "text": "次は高瀬くんの番。誰に聞いたかより、どんな言い方なら聞けたかを私に教えて。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
