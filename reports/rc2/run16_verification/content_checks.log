@@ -3,7 +3,7 @@ PASS 773 events; 0 errors
 $ python3 tools/validate_youth.py
 PASS: youth masters, authored anchors and competition references
 $ python3 tools/sync_data.py --check
-CHECK PASS: 21 files, content 0abc5cb17515afabcf26d29872f3d13984b144c1f479545f55cfbb713ae1f5da
+CHECK PASS: 21 files, content 2f4b39cc70e667812752797ff2192ea38e592787afeee729a229be4ed624828f
 $ python3 reports/rc2/run16_verification/audit.py
 PASS baseline=721, addition=52, total=773
 PASS RC1=513 individual=240 {'buddy': 72, 'date': 96, 'lover': 72} shared=20
