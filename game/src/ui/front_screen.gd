@@ -153,7 +153,7 @@ static func gallery(app, body: VBoxContainer) -> void:
 		for memory in app.session.profile.memories.values():
 			var lines: Array = memory.lines + memory.response_lines
 			for i in lines.size():
-				var id := Art.cg_for_line(memory.event_id, lines[i], i)
+				var id := Art.cg_for_line(memory.event_id, lines[i], i, memory.get("context", {}).get("T"))
 				if id != "" and Art.cg(id, memory.event_id) != null: unlocked[id] = memory.event_id
 		app.gallery_cgs = unlocked
 		var ids := Art.cg_ids()

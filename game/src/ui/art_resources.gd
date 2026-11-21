@@ -114,10 +114,13 @@ static func background(id: String) -> Texture2D:
 	if using_v2() and id != "BG_SHIOKAZE_GYM": return background("BG_SHIOKAZE_GYM")
 	return texture(GYM)
 
-static func cg_for_line(event_id: String, line: Dictionary, index: int) -> String:
+static func cg_for_line(event_id: String, line: Dictionary, index: int, team_result: Variant = null) -> String:
 	var authored: String = line.get("cg_id", "")
 	if authored != "" or not using_v2(): return authored
-	return v2_manifest().get("cg_by_line", {}).get(event_id, {}).get(str(index), "")
+	var catalog := v2_manifest()
+	var id: String = catalog.get("cg_by_line", {}).get(event_id, {}).get(str(index), "")
+	var allowed: Array = catalog.get("cg_requires_team_result", {}).get(id, [])
+	return id if allowed.is_empty() or team_result in allowed else ""
 
 static func cg_ids() -> Array:
 	if using_v2():

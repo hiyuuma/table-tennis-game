@@ -7,8 +7,10 @@ static func build(app, body: VBoxContainer) -> void:
 	var replay: bool = app.page == "replay"
 	var state: Dictionary = app.session.state
 	var active: Dictionary = state.story.active
+	var team_result: Variant = state.summer.T
 	if replay:
 		var memory: Dictionary = app.session.profile.memories[app.memory_key]
+		team_result = memory.get("context", {}).get("T")
 		active = {"event_id": memory.event_id, "index": app.memory_index, "stage": "replay",
 			"lines": memory.lines + memory.response_lines, "choice_id": memory.choice_id}
 	if active.is_empty():
@@ -24,10 +26,10 @@ static func build(app, body: VBoxContainer) -> void:
 	var background := "BG_CODE_GYM"
 	for seen in history:
 		background = seen.get("background_id", background)
-	var cg_id := Art.cg_for_line(event.event_id, line, history.size() - 1)
+	var cg_id := Art.cg_for_line(event.event_id, line, history.size() - 1, team_result)
 	var was_shown := false
 	for i in history.size() - 1:
-		if Art.cg_for_line(event.event_id, history[i], i) == cg_id:
+		if Art.cg_for_line(event.event_id, history[i], i, team_result) == cg_id:
 			was_shown = true
 			break
 	var cg_key := "%s:%s:%d" % [event.event_id, active.stage, index]

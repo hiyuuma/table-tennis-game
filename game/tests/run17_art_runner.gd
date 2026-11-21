@@ -76,7 +76,7 @@ func run() -> void:
 			var lines: Array = event.get("lines", [])
 			check(int(index) < lines.size(), event_id + " cue points to a real line")
 			if int(index) < lines.size():
-				check(Art.cg_for_line(event_id, lines[int(index)], int(index)) == id, id + " injected only for presentation")
+				check(Art.cg_for_line(event_id, lines[int(index)], int(index), "T2") == id, id + " injected only for presentation")
 			verify_cg(id, event_id, assigned)
 	for id in catalog.unassigned_cgs:
 		check(id in catalog.cgs and not assigned.has(id), id + " explicitly unassigned")
@@ -88,10 +88,18 @@ func run() -> void:
 	app.render()
 	check(not app.gallery_cgs.has("CG_COMMON_02") and not app.gallery_cgs.has("CG_COMMON_05"), "new common CGs require viewing history")
 	app.session.profile.memories["run17_festival"] = {
-		"event_id": festival.event_id, "lines": festival.lines, "response_lines": []
+		"event_id": festival.event_id, "lines": festival.lines, "response_lines": [],
+		"context": {"T": "T1"}
 	}
 	app.render()
 	check(app.gallery_cgs.get("CG_SAMPLE_FESTIVAL") == festival.event_id, "completed festival unlocks the injected CG")
+	check(not app.gallery_cgs.has("CG_COMMON_05"), "unqualified festival history cannot unlock the national photo")
+	for outcome in [null, "T0", "T1", "T2", "T3"]:
+		var expected := "CG_COMMON_05" if outcome in ["T2", "T3"] else ""
+		check(Art.cg_for_line(festival.event_id, festival.lines[1], 1, outcome) == expected,
+			"national photo result gate " + str(outcome))
+	app.session.profile.memories.run17_festival.context.T = "T2"
+	app.render()
 	check(app.gallery_cgs.get("CG_COMMON_05") == festival.event_id, "festival history unlocks the national retrospective CG")
 	var celebration: Dictionary = app.master.events.EV_SEASON_05
 	app.session.profile.memories["run18_celebration"] = {

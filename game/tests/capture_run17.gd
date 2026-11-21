@@ -22,13 +22,14 @@ func fixture(day := 0):
 	session.state.route_mode = "romance"
 	return session
 
-func authored_event(id: String, day: int, cg_id: String):
+func authored_event(id: String, day: int, cg_id: String, team_result: Variant = null):
 	var session = fixture(day)
 	var state: Dictionary = session.state
+	state.summer.T = team_result
 	var event: Dictionary = app.master.events[id]
 	var lines := Story.rendered_lines(state, event, app.master)
 	var index := 0
-	while index < lines.size() and Art.cg_for_line(id, lines[index], index) != cg_id:
+	while index < lines.size() and Art.cg_for_line(id, lines[index], index, team_result) != cg_id:
 		index += 1
 	if index >= lines.size():
 		failures.append(id + ": CG cue missing")
