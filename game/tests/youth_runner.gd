@@ -108,7 +108,13 @@ func run_batch(master, requested: Array, batch_owners: Array, shared: Array, run
 			var batch_ids := shared.duplicate()
 			if run_number == 16 and owner == "C25":
 				batch_ids.append(RUN16_NOTICES[mode])
-				if mode == "friendship": bot.overrides[RUN16_NOTICES[mode]] = "quiet"
+				if mode == "romance":
+					bot.overrides.EV_C25_LOVER_01 = "quiet"
+					bot.overrides.EV_C25_LOVER_02 = "stay"
+				else:
+					bot.overrides[RUN16_NOTICES[mode]] = "quiet"
+					bot.overrides.EV_C25_BUDDY_01 = "wait"
+					bot.overrides.EV_C25_BUDDY_02 = "words"
 			var initial_failures := failures.size()
 			check(bot.until(func(state): return state.phase == "year_complete"), label + " " + bot.error)
 			var state: Dictionary = bot.session.state
@@ -253,8 +259,9 @@ func run16_shorts(master) -> Dictionary:
 			if place.get("requires_commitment", false):
 				state.relationships[owner]["romance_status" if row.mode == "romance" else "friendship_status"] = "accepted" if row.mode == "romance" else "promised"
 			var day: Dictionary = {}
+			var earliest := "Y1-11-02" if place.get("requires_commitment", false) else "Y1-09-20"
 			for candidate in master.tables.calendar:
-				if candidate.id < "Y1-09-20": continue
+				if candidate.id < earliest: continue
 				state.day = candidate.index
 				if Youth.preview(state, owner, row.destination_id, master).error == "" and Youth.short_scene(state, owner, row.destination_id, master) == row.id:
 					day = candidate
