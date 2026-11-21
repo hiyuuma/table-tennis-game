@@ -341,3 +341,7 @@ Run 15 継続発注の本文、時期照合、yomiyasu、到達証跡、納品�
 ## Run 17 — 音声仕様
 
 BGM 8曲・SE 6点の制作仕様を reports/rc2/run17_bgm_requirements.md に記録。
+
+## Run 17 — 背景・CG
+
+背景および会話 CG の割り当てを実装。CG01／CG05の両サイズの画面検証を行う。

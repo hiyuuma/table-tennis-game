@@ -1,4 +1,5 @@
 extends RefCounted
+const Art = preload("res://src/ui/art_resources.gd")
 const Icon = preload("res://src/ui/youth_icon.gd")
 const UI = preload("res://src/ui/ui_theme.gd")
 const Youth = preload("res://src/domain/youth_service.gd")
@@ -33,6 +34,8 @@ static func build(app, body: VBoxContainer) -> void:
 				flag.kind = "flag"
 				entry_row.add_child(flag)
 				UI.label(entry_row, entry.label, 19)
+				var backdrop := Art.context_backdrop(entry.id)
+				if backdrop != null: body.add_child(backdrop)
 		elif entry.start == "Y1-10-17" and day.id == "Y1-10-16":
 			UI.label(body, "明日から文化祭。条件が揃うと告白・友情の約束の機会が開きます。", 16)
 	var area: Container = UI.row(body) if app.wide else UI.column(body)

@@ -1,4 +1,5 @@
 extends RefCounted
+const Art = preload("res://src/ui/art_resources.gd")
 const UI = preload("res://src/ui/ui_theme.gd")
 const Skill = preload("res://src/domain/skill_service.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
@@ -7,6 +8,9 @@ const Story = preload("res://src/domain/story_resolver.gd")
 static func tournament(app, body: VBoxContainer) -> void:
 	var s: Dictionary = app.session.state
 	UI.label(body,"大会の登録とオーダー",28)
+	if s.phase == "tournament_ready":
+		var backdrop := Art.context_backdrop(s.tournament.get("id", ""))
+		if backdrop != null: body.add_child(backdrop)
 	var area: Container = UI.row(body) if app.wide else UI.column(body)
 	var registration := UI.column(area)
 	var orders := UI.column(area)

@@ -32,7 +32,7 @@ static func build(app, body: VBoxContainer) -> void:
 			break
 	var cg_key := "%s:%s:%d" % [event.event_id, active.stage, index]
 	var cg := Art.cg("" if was_shown or selecting or app.dismissed_cg == cg_key else cg_id, event.event_id)
-	app.show_story_background(background, cg)
+	app.show_story_background(Art.scene_background(event.event_id, background), cg)
 
 	var stage := Control.new()
 	stage.name = "StoryStage"

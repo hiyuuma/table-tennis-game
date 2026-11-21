@@ -17,7 +17,8 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if not match_mode:
 		background_texture = Art.background("BG_SHIOKAZE_GYM")
-		portrait_texture = Art.portrait(character_id)
+		if Art.using_v2(): portrait_texture = Art.cutout(character_id, "")
+		if portrait_texture == null: portrait_texture = Art.portrait(character_id)
 	resized.connect(queue_redraw)
 
 func _process(delta: float) -> void:

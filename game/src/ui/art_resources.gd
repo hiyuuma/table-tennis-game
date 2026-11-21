@@ -84,6 +84,24 @@ static func outfit_for(event: Dictionary, month: int) -> String:
 		return "CASUAL_" + season + str(1 + posmod(event.event_id.hash(), 3))
 	return "UNIFORM"
 
+static func scene_background(event_id: String, background_id: String) -> String:
+	if using_v2() and background_id == "BG_CODE_GYM":
+		return v2_manifest().get("background_by_event", {}).get(event_id, background_id)
+	return background_id
+
+static func context_backdrop(context: String) -> TextureRect:
+	if not using_v2(): return null
+	var id: String = v2_manifest().get("background_by_context", {}).get(context, "")
+	if id == "": return null
+	var backdrop := TextureRect.new()
+	backdrop.name = "VenueBackdrop"
+	backdrop.texture = background(id)
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.custom_minimum_size.y = 132
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return backdrop
+
 static func background(id: String) -> Texture2D:
 	if id == "BG_CODE_GYM": id = "BG_SHIOKAZE_GYM"
 	if using_v2() and id in v2_manifest().get("backgrounds", []):
@@ -126,10 +144,12 @@ static func cg(id: String, event_id: String) -> Texture2D:
 	return null
 
 static func expression_file(owner: String, id: String, outfit: String) -> String:
-	if not id.begins_with(owner + "_") or outfit not in ["", "UNIFORM", "UNIFORM_FRONT"]: return ""
+	if not id.begins_with(owner + "_"): return ""
+	var worn := portrait_id(owner, outfit).trim_prefix(owner + "_")
+	if worn not in ["UNIFORM", "UNIFORM_FRONT"]: return ""
 	var ids: Array = v2_manifest().get("expressions", [])
 	var front := id + "_FRONT"
-	if outfit == "UNIFORM_FRONT" and front in ids: return front
+	if worn == "UNIFORM_FRONT": return front if front in ids else ""
 	return id if id in ids else ""
 
 static func expression(owner: String, id: String, outfit := "") -> Texture2D:
