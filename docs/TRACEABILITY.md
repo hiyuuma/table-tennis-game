@@ -419,3 +419,7 @@ FR30・AC33。マスクの透過率と原寸維持を cutouts.json、描画時�
 ## Run 17 — 描画証跡
 
 FR30・AC33 と Run 12 境界回帰は reports/rc2/run17_verification/rendering.json と PNG で確認。
+
+## Run 17 — 表情インポート
+
+表情250点の Godot インポートは reports/rc2/run17_verification/import_expressions.log に記録。
