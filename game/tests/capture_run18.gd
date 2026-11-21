@@ -3,6 +3,7 @@ extends "res://tests/capture_run17.gd"
 func _initialize() -> void:
 	output_dir = "res://../reports/rc2/run18_verification"
 	capture_sizes.push_front(Vector2i(1920, 1080))
+	resume_capture = "--resume" in OS.get_cmdline_user_args()
 	super._initialize()
 
 func extra_captures() -> void:
@@ -19,7 +20,9 @@ func extra_captures() -> void:
 		var id: String = scene[2]
 		var path := Art.V2 + "cg/" + id + ".png"
 		var candidate := Image.load_from_file(output_dir.path_join(id + "_anime_candidate.png"))
-		if candidate == null or candidate.is_empty(): continue
+		if candidate == null or candidate.is_empty():
+			failures.append(id + ": comparison candidate could not be loaded")
+			continue
 		var texture := ImageTexture.create_from_image(candidate)
 		texture.resource_path = path
 		Art.textures[path] = texture

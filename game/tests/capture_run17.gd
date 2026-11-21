@@ -5,6 +5,7 @@ const Art = preload("res://src/ui/art_resources.gd")
 const Tournament = preload("res://src/domain/tournament_service.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
 var output_dir := "res://../reports/rc2/run17_verification"
+var resume_capture := false
 var capture_sizes := [Vector2i(1280, 720), Vector2i(390, 844)]
 var app
 var view: SubViewport
@@ -51,6 +52,14 @@ func ensemble():
 	return session
 
 func capture(label: String, page: String, session, expected_cg := "", cast_count := 0) -> void:
+	var name := "%s_%dx%d" % [label, view.size.x, view.size.y]
+	var path := output_dir.path_join(name + ".png")
+	if resume_capture and FileAccess.file_exists(path):
+		var previous := Image.load_from_file(path)
+		if previous != null and previous.get_size() == view.size:
+			captures.append({"name": name, "png": name + ".png", "width": view.size.x,
+				"height": view.size.y, "sha256": FileAccess.get_sha256(path), "resumed": true})
+			return
 	app.session = session
 	app.reset_drafts()
 	app.page = page
@@ -85,9 +94,7 @@ func capture(label: String, page: String, session, expected_cg := "", cast_count
 			issues.append("CG crops the source")
 		if app.content.find_child("AdvanceEvent", true, false) == null:
 			issues.append("CG return affordance missing")
-	var name := "%s_%dx%d" % [label, view.size.x, view.size.y]
 	var image := view.get_texture().get_image()
-	var path := output_dir.path_join(name + ".png")
 	if image == null or image.get_size() != view.size or image.save_png(path) != OK:
 		issues.append("PNG capture failed")
 	captures.append({

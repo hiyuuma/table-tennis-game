@@ -103,6 +103,8 @@ func path(master, owner: String, mode: String, baseline: bool) -> void:
 			for id in shorts[destination]: distinct[id] = true
 			check(distinct.size() == shorts[destination].size(), label + " " + destination + " distinct shorts")
 	print("PATH ", label, " ", JSON.stringify({"dates": dates, "notice": notice.get("date"),
+		"T": state.summer.T, "P": state.summer.personal[owner].P,
+		"G": state.relationships[owner].growth_status,
 		"outings": outings, "save": saved.ok, "ending": state.story.ending.get("event_id"),
 		"seed": bot.input_seed, "commands": bot.commands.size()}))
 
