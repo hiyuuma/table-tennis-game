@@ -52,7 +52,7 @@ def main():
     types = {"date", "lover", "buddy"}
     additions = [event for event in read("game/content/story/C05.json")["events"] if event["type"] in types]
     prototype = {event["event_id"][7:]: event for event in additions}
-    assert len(prototype) == 10 and all(event["content_status"] == "draft" for event in additions)
+    assert len(prototype) == 10 and all(event["content_status"] == "integrated" for event in additions)
     profiles = {row["id"]: row for row in read("data/outing_profiles.json")["items"]}
     assert set(profiles) == owners
     shorts = {row["id"]: row for row in read("data/outing_dialogue.json")["items"]}
