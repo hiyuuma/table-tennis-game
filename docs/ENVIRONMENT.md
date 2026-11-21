@@ -174,3 +174,9 @@ Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/god
 ## RC2 Run 16.5
 
 到達検証は `/home/hatch/.local/bin/godot`（実体は `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`）、版は `4.7.2.stable.official.ed1daf0bf`。同版のWeb単一スレッド・Linux x86_64・Windows x86_64のreleaseテンプレートの実在と、Muse Browser 157.0.8103.81の版を確認した。
+
+## Run 17 — 素材統合
+
+- Godot 実体は `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`、版は `4.7.2.stable.official.ed1daf0bf`。同版の Web・Linux・Windows export templates の配置を確認した。
+- ブラウザ実行ファイルは `~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome`、版は Chrome for Testing 158.0.8127.18。Run 17 の画面検証は Linux の Xvfb／Compatibility レンダラーを使用する。
+- 切り抜き処理は `~/workspace/.venv-tools/bin/python`、rembg 2.0.87、ONNX Runtime 1.32.0、CPU、isnet-anime。取得ファイルの MD5 は rembg に設定された `6f184e756bb3bd901c8849220a83e38e` と一致した。

@@ -8,12 +8,12 @@ from rembg import remove, new_session
 from PIL import Image
 
 _session = None
-def cutout(src, dst):
+def cutout(src, dst, **save_options):
     global _session
     if _session is None:
         _session = new_session("isnet-anime")
     out = remove(Image.open(src).convert("RGB"), session=_session)
-    out.save(dst)
+    out.save(dst, **save_options)
     print("wrote", dst)
 
 if __name__ == "__main__":
