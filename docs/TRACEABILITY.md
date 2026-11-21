@@ -296,6 +296,11 @@ C02冬私服の素材確認先は `game/assets/v2/portraits/C02_CASUAL_WIN2.png`
 `game/assets/v2/portraits/C03_CASUAL_SUM2.png`（1,530,215バイト）と `game/assets/v2/portraits/C03_CASUAL_SUM3.png`（1,575,786バイト）の衣装・全身構図を目視し、PNGのデコードを確認した。ゲーム内の受入確認は未実施。
 
 
+## C03 秋私服 AUT1〜AUT3（2026-11-19）
+
+`game/assets/v2/portraits/C03_CASUAL_AUT{1,2,3}.png` は各1024×1536のPNG。サイズは順に1,602,929、1,524,880、1,621,946バイト。画像を目視し、デコードを確認した。ゲーム内表示は未検証。
+
+
 ## Run 13 表示修正（検証）
 
 FR34／AC31・AC35の狭幅表示で、4ルートの立ち絵は演出完了後 x=55.6 px。4段階の結果は reports/rc2/run13_verification/m4_retry.json。
@@ -389,3 +394,8 @@ reports/rc2/run16_5_verification/static.log と font.log に記録。
 ## Run 16.5 — 翠嶺の到達検証
 
 変更前のC18二経路と変更後のC18・C19四経路は reports/rc2/run16_5_verification のログに記録。
+
+
+## Run 16.5 — 到達検証の完走
+
+筑海・星鳳・汐風・C05の証跡は reports/rc2/run16_5_verification/youth_C20_C21.log、youth_C22_C23.log、youth_C02_C03.log、youth_C05.log に記録。全グループで CONTENT ハッシュが一致し、RUN16.5 PASS failures=0。
