@@ -67,7 +67,21 @@ func measure(label: String) -> void:
 	layouts.append({"screen":label,"size":[viewport.size.x,viewport.size.y],"horizontal_overflow":overs,
 		"small_targets":small,"min_font_size":min_font,"button_count":controls,"large_text":app.large_text})
 
+func finish_open_story() -> void:
+	for i in range(128):
+		if app.page != "event": return
+		if app.content.find_child("AdvanceEvent", true, false) != null:
+			await click("AdvanceEvent")
+		else:
+			var options: Array[Node] = app.content.find_children("Choice_*", "Button", true, false)
+			var index := options.find_custom(func(option): return not option.disabled)
+			check(index >= 0, "advance event or choose an available response")
+			if index < 0: return
+			await click(str(options[index].name))
+	check(false, "story traversal within 128 clicks")
+
 func run() -> void:
+	var args := OS.get_cmdline_user_args()
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(390,844)
 	viewport.gui_disable_input = false
@@ -109,6 +123,7 @@ func run() -> void:
 		await click("ConfirmTraining")
 		await click("ResolveDay")
 		check(app.session.state.day == day, "resolved day index")
+		await finish_open_story()
 		if day == 0: day_result = app.session.state.duplicate(true)
 		if day == 6:
 			match_ready = app.session.state.duplicate(true)
@@ -122,10 +137,14 @@ func run() -> void:
 			app.finish_without_cheers()
 			await settle()
 			check(app.session.state.phase == "match_result", "automatic match finishes through UI controller")
+		await finish_open_story()
 		await click("NextDay")
 	check(app.session.state.phase == "planning", "pointer path completes seven days; year continues")
 	var final_state: Dictionary = app.session.state.duplicate(true)
-	for dimensions in [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(699,720),Vector2i(700,720),Vector2i(1280,720),Vector2i(1920,1080),Vector2i(844,390)]:
+	var resolutions := [Vector2i(360,800),Vector2i(390,844),Vector2i(430,932),Vector2i(699,720),Vector2i(700,720),Vector2i(1280,720),Vector2i(1920,1080),Vector2i(844,390)]
+	if "--requested-sizes" in args:
+		resolutions = [Vector2i(390,844), Vector2i(1280,720)]
+	for dimensions in resolutions:
 		viewport.size = dimensions
 		for enlarge in [false,true]:
 			app.large_text = enlarge
@@ -150,7 +169,8 @@ func run() -> void:
 			measure("week_complete")
 	var report := {"status":"PASS" if failures.is_empty() else "FAIL","scope":"Godot headless Control geometry and synthetic pointer input; no rendered-pixel or actual-device verification",
 		"engine":Engine.get_version_info().string,"assertions":checks,"failures":failures,"layouts":layouts,"pointer_path":click_path}
-	var file := FileAccess.open(ProjectSettings.globalize_path("res://../reports/ui_tests.json"),FileAccess.WRITE)
+	var output := args[0] if not args.is_empty() else "res://../reports/ui_tests.json"
+	var file := FileAccess.open(output, FileAccess.WRITE)
 	if file == null: quit(2); return
 	file.store_string(JSON.stringify(report,"\t",true,true))
 	file.close()

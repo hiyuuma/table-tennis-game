@@ -47,3 +47,5 @@
 - ADV は [春の就任直後の会話](run17_verification/ADV_spring_dialogue_390x844.png) と [夕景・3人・表情・メッセージ窓](run17_verification/ADV_ensemble_1280x720.png) を確認。3人の矩形は通常演出の移動完了後と演出簡略時の両サイズでビューポート内に収まった。 [390×844 の3人表示](run17_verification/ADV_ensemble_390x844.png)
 - CG01 は一毅、顧問、部員の位置関係を、CG05 は書類を受け渡す手元と左右の人物を確認。390×844 は上下に余白を置いて構図全体を表示する。「会話に戻る」の押下で両CGとも会話表示に戻った。 [CG01 1280×720](run17_verification/CG01_spring_1280x720.png)・[CG01 390×844](run17_verification/CG01_spring_390x844.png)・[CG05 1280×720](run17_verification/CG05_new_team_1280x720.png)・[CG05 390×844](run17_verification/CG05_new_team_390x844.png)
 - [30名の基準切り抜き一覧](run17_verification/cutouts_base_review.png) で輪郭を目視確認した。
+- [指定2サイズのUIランナー](run17_verification/ui_runner.log) は61レイアウト・453項目 PASS。春のCGと会話を通過してから、日次と試合の操作を検査するようランナーを更新した。従来の8サイズ指定は360秒で時間切れ。 [実行記録](run17_verification/ui_runner_all_sizes_timeout.log)
+- [旧素材ランナー](run17_verification/legacy_art_runner.log) は125項目 PASS。[原画台帳・字形検査](run17_verification/validate_art.log) も PASS、欠字0。
