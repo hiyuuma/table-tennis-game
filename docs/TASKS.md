@@ -365,3 +365,5 @@ BGM 8曲・SE 6点の制作仕様を reports/rc2/run17_bgm_requirements.md に�
 ## Run 18 — 中断からの再開
 
 到達検収48系統を再開し、続けて共通CGの回想、比較候補、残りの解像度、Web保存復帰、Windows ZIP整合性を確認する。証跡は `reports/rc2/run18_verification/` に集約する。
+
+実描画と候補CGの比較は完了。画像・矩形の一覧をコミット済み。全国CGの条件追加後、同版テンプレートでリリースを再出力する。

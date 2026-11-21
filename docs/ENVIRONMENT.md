@@ -180,3 +180,9 @@ Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/god
 - Godot 実体は `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`、版は `4.7.2.stable.official.ed1daf0bf`。同版の Web・Linux・Windows export templates の配置を確認した。
 - ブラウザ実行ファイルは `~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome`、版は Chrome for Testing 158.0.8127.18。Run 17 の画面検証は Linux の Xvfb／Compatibility レンダラーを使用する。
 - 切り抜き処理は `~/workspace/.venv-tools/bin/python`、rembg 2.0.87、ONNX Runtime 1.32.0、CPU、isnet-anime。取得ファイルの MD5 は rembg に設定された `6f184e756bb3bd901c8849220a83e38e` と一致した。
+
+## Run 18
+
+- Godot は `/home/hatch/.local/bin/godot`（実体 `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`）、`4.7.2.stable.official.ed1daf0bf`。同版の `web_nothreads_release.zip` と `windows_release_x86_64.exe` を使用。
+- Linux 7.0.0-44-generic 上でヘッドレス検査と Xvfb 実描画を実施。描画は Compatibility／OpenGL 4.5／Mesa 25.2.8 llvmpipe、音声は Dummy。キャプチャは1920×1080、1280×720、390×844。
+- ブラウザは `/home/hatch/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome`、Google Chrome for Testing 158.0.8127.18。Playwright 1.65.2、loopback HTTP、WebGL 2.0で検査。ブラウザと書き出しのログは `reports/rc2/run18_verification/`。Windows実機とスマートフォン実機は未検証。
