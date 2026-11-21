@@ -1,0 +1,617 @@
+{
+  "content_version": "9ff5cb1c32732a91c117362b3966918b76fef3af830e40b99bbea08dcd17855c",
+  "expected_count": 20,
+  "failures": [],
+  "paths": {
+    "C21_friendship": {
+      "album_lines": 37,
+      "command_count": 1998,
+      "commands_sha256": "e45dc31859fb6995a472a8d1ade23964c645e80edbfcb1ed642a520ac8e5e635",
+      "date_previews": {
+        "EV_C21_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C21_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C21_END_F",
+        "id": "EN_C21_F_SUCCESS_T2_P0",
+        "mode": "friendship",
+        "owner_id": "C21",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C21_BUDDY_01": "Y1-11-04",
+        "EV_C21_BUDDY_02": "Y2-01-03",
+        "EV_C21_BUDDY_03": "Y2-02-20",
+        "EV_C21_DATE_F_01": "Y1-05-16",
+        "EV_C21_DATE_F_02": "Y1-09-19"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "奈穂に動画を送ると、映っていない方には何があったか尋ねられた。人が帰る列を一毅が説明すると、奈穂は紙に橋を描いた。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_JOY",
+          "speaker_id": "C21",
+          "text": "先輩が撮ったのはこっちで、帰った人は反対ですね。今度私が撮ったら、写さなかった方を先輩に説明します。そこまで入れたら一つの話です。"
+        }
+      ],
+      "gallery_valid": true,
+      "notice": {
+        "choice": "tell",
+        "date": "Y1-11-02",
+        "elapsed": 1,
+        "id": "EV_YOUTH_BUDDY_NOTICE"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C21_romance": {
+      "album_lines": 37,
+      "command_count": 1996,
+      "commands_sha256": "6bfbd6bbf6579e0fd02082ff1f18ed66b8e50e168899ad2d802ed34d3d4584c9",
+      "date_previews": {
+        "EV_C21_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C21_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P0",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C21_END_R",
+        "id": "EN_C21_R_SUCCESS_T2_P0",
+        "mode": "romance",
+        "owner_id": "C21",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C21_DATE_R_01": "Y1-05-16",
+        "EV_C21_DATE_R_02": "Y1-09-19",
+        "EV_C21_LOVER_01": "Y1-11-04",
+        "EV_C21_LOVER_02": "Y1-12-25",
+        "EV_C21_LOVER_03": "Y2-03-14"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "一毅が橋から帰ったあとで通話した。奈穂は花火の音が入りきらなかった動画を最後まで見て、一毅に聞き返した。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C21_SHY",
+          "speaker_id": "C21",
+          "text": "どの音のあとで先輩が笑ったんですか。花火はもう見ました。笑ったところは画面に映ってなかったし、今、先輩の声で聞きたいです。"
+        }
+      ],
+      "gallery_valid": true,
+      "notice": {
+        "choice": "tell",
+        "date": "Y1-11-02",
+        "elapsed": 1,
+        "id": "EV_YOUTH_LOVER_NOTICE"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C21_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C21",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C22_friendship": {
+      "album_lines": 37,
+      "command_count": 1888,
+      "commands_sha256": "863563ab3ad1e82c15fab3e2243a8d94d77ec827682c113f46083af859549641",
+      "date_previews": {
+        "EV_C22_DATE_F_01": {
+          "before": {
+            "affection": 0.0,
+            "bond": 60.0,
+            "trust": 65.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C22_DATE_F_02": {
+          "before": {
+            "affection": 0.0,
+            "bond": 78.0,
+            "trust": 80.0
+          },
+          "outing_total": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C22_END_F",
+        "id": "EN_C22_F_SUCCESS_T2_P2",
+        "mode": "friendship",
+        "owner_id": "C22",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C22_BUDDY_01": "Y1-11-04",
+        "EV_C22_BUDDY_02": "Y2-01-03",
+        "EV_C22_BUDDY_03": "Y2-02-20",
+        "EV_C22_DATE_F_01": "Y1-05-16",
+        "EV_C22_DATE_F_02": "Y1-09-19"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "碧は届いた花火の動画を音を消して見てから、今度は音だけ聞いた。一毅には、二回目だけ手が止まったように見えた。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_JOY",
+          "speaker_id": "C22",
+          "text": "水が映っていたのに、音だけだと人の方が近いね。次は私がそっちに音を送る。どこに立って録ったか、当てなくてもいいから想像してみて。"
+        }
+      ],
+      "gallery_valid": true,
+      "notice": {
+        "choice": "tell",
+        "date": "Y1-11-02",
+        "elapsed": 1,
+        "id": "EV_YOUTH_BUDDY_NOTICE"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_F_01",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_F_02",
+          "gain": {
+            "affection": 0.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "friendship",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    },
+    "C22_romance": {
+      "album_lines": 37,
+      "command_count": 1896,
+      "commands_sha256": "62699e112e7eb3ebae8da51e07971e43dd6f50668b7e57e43a5fa493860564f4",
+      "date_previews": {
+        "EV_C22_DATE_R_01": {
+          "before": {
+            "affection": 30.0,
+            "bond": 60.0,
+            "trust": 61.0
+          },
+          "outing_total": {
+            "affection": 0,
+            "bond": 0,
+            "trust": 0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        },
+        "EV_C22_DATE_R_02": {
+          "before": {
+            "affection": 55.0,
+            "bond": 78.0,
+            "trust": 76.0
+          },
+          "outing_total": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "preview": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          }
+        }
+      },
+      "ending": {
+        "G": "reached",
+        "P": "P2",
+        "T": "T2",
+        "choice_id": "",
+        "date": "Y2-03-30",
+        "event_id": "EV_C22_END_R",
+        "id": "EN_C22_R_SUCCESS_T2_P2",
+        "mode": "romance",
+        "owner_id": "C22",
+        "success": true
+      },
+      "ending_read": true,
+      "error": "",
+      "event_dates": {
+        "EV_C22_DATE_R_01": "Y1-05-16",
+        "EV_C22_DATE_R_02": "Y1-09-19",
+        "EV_C22_LOVER_01": "Y1-11-04",
+        "EV_C22_LOVER_02": "Y1-12-25",
+        "EV_C22_LOVER_03": "Y2-03-14"
+      },
+      "festival_cameo": [
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder",
+          "speaker_id": "NARRATOR",
+          "text": "通話で碧に花火の動画を見せた。碧は止まった画面の上に指を近づけ、端に映った窓の明かりを尋ねた。"
+        },
+        {
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C22_SHY",
+          "speaker_id": "C22",
+          "text": "高瀬くんなら、どの窓を見て帰った？　会場がよく映ってるから、そっちの話も聞きたい。隣にいたら帰りに聞くと思うんだ。"
+        }
+      ],
+      "gallery_valid": true,
+      "notice": {
+        "choice": "tell",
+        "date": "Y1-11-02",
+        "elapsed": 1,
+        "id": "EV_YOUTH_LOVER_NOTICE"
+      },
+      "outing": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "outing_log": [
+        {
+          "day": 45,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_R_01",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        },
+        {
+          "day": 171,
+          "destination_id": "D09",
+          "event_id": "EV_C22_DATE_R_02",
+          "gain": {
+            "affection": 5.0,
+            "bond": 3.0,
+            "trust": 3.0
+          },
+          "mode": "romance",
+          "owner_id": "C22",
+          "pref": "match",
+          "slots": 1
+        }
+      ],
+      "preview_mismatch": false,
+      "save": true,
+      "save_error": "",
+      "seed": 20261111
+    }
+  },
+  "reached": [
+    "EV_C21_DATE_R_01",
+    "EV_C21_DATE_R_02",
+    "EV_C21_LOVER_01",
+    "EV_C21_LOVER_02",
+    "EV_C21_LOVER_03",
+    "EV_C21_DATE_F_01",
+    "EV_C21_DATE_F_02",
+    "EV_C21_BUDDY_01",
+    "EV_C21_BUDDY_02",
+    "EV_C21_BUDDY_03",
+    "EV_C22_DATE_R_01",
+    "EV_C22_DATE_R_02",
+    "EV_C22_LOVER_01",
+    "EV_C22_LOVER_02",
+    "EV_C22_LOVER_03",
+    "EV_C22_DATE_F_01",
+    "EV_C22_DATE_F_02",
+    "EV_C22_BUDDY_01",
+    "EV_C22_BUDDY_02",
+    "EV_C22_BUDDY_03"
+  ]
+}
