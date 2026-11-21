@@ -15,6 +15,7 @@ func check(ok: bool, message: String) -> void:
 		printerr("ART FAIL: ", message)
 
 func run() -> void:
+	ProjectSettings.set_setting("presentation/use_v2_art", false)
 	for i in range(1, 32):
 		var path := Art.portrait_path("C%02d" % i) if i <= 30 else Art.GYM
 		var texture := Art.texture(path)
@@ -67,7 +68,9 @@ func run() -> void:
 	check(match_court.background_texture == null and match_court.portrait_texture == null, "match retains procedural presentation")
 	await process_frame
 	var report := {"status":"PASS" if failures.is_empty() else "FAIL","assertions":checks,"textures":loaded,"manifest_sha256":FileAccess.get_sha256("res://assets/ASSET_MANIFEST.json"),"failures":failures,"scope":"Godot resource loading/decoded images and fallback selection; headless is not rendered pixel evidence"}
-	file = FileAccess.open("res://../reports/art_tests.json",FileAccess.WRITE)
+	var args := OS.get_cmdline_user_args()
+	var output := args[0] if not args.is_empty() else "res://../reports/art_tests.json"
+	file = FileAccess.open(output, FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  ",true,true)+"\n")
 	print("ART RESULT ",report.status," ",checks," checks; ",loaded.size()," textures")
 	quit(0 if failures.is_empty() else 1)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the supplied production art, import settings, ledger and font without mutation."""
+import argparse
 from pathlib import Path
 import datetime
 import hashlib
@@ -11,14 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "reports/art_validation.json")
+    output = parser.parse_args().output
     errors, records = [], []
     manifest = json.loads((ROOT/'game/assets/ASSET_MANIFEST.json').read_text())
     people = json.loads((ROOT/'data/characters.json').read_text())['items']
     expected = {f'game/assets/portraits/{p["id"]}.png': p['id'] for p in people}
     expected['game/assets/backgrounds/gym.png'] = None
     production = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') in expected]
-    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected and x.get('kind') != 'cutout' and x.get('scope') != 'run13']
+    prototype = [x for x in manifest['items'] if x['status'] == 'production' and x.get('path') not in expected and x.get('kind') != 'cutout' and x.get('scope') is None]
     run13 = [x for x in manifest['items'] if x.get('scope') == 'run13']
+    run14 = [x for x in manifest['items'] if x.get('scope') == 'run14']
+    if {x['id'] for x in run14} != {'CG01', 'CG05'}:
+        errors.append('Expected Run 14 appointment and new team CGs.')
     if {x['id'] for x in run13} != {'BG_SCHOOLGATE_SPRING', 'CG02'}:
         errors.append('Expected Run 13 spring background and joint practice CG.')
     if len(prototype) != 15 or any(x.get('kind') not in ('expression', 'background') for x in prototype):
@@ -33,7 +40,7 @@ def main():
     if len(cutouts) != 6 or any(x.get('character_id') != 'C05' for x in cutouts):
         errors.append('Expected six Sakura cutout states.')
     if actual != set(expected) | {x["path"] for x in prototype + cutouts}: errors.append('PNG set differs from the ledger.')
-    for item in production + prototype + cutouts + run13:
+    for item in production + prototype + cutouts + run13 + run14:
         name = item.get('path', '')
         path = ROOT/name
         if not path.is_file():
@@ -54,7 +61,10 @@ def main():
             errors.append('Missing production provenance '+name)
         config = path.with_suffix('.png.import')
         settings = config.read_text() if config.is_file() else ''
-        for required in ['importer="texture"', 'compress/mode=0', 'mipmaps/generate=true', 'process/size_limit=0']:
+        required_settings = ['importer="texture"', 'compress/mode=0', 'process/size_limit=0']
+        if not name.startswith('game/assets/v2/'):
+            required_settings.append('mipmaps/generate=true')
+        for required in required_settings:
             if required not in settings: errors.append('Import setting '+required+': '+name)
         records.append({'path': name, 'character_id': item.get('character_id'),
                         'sha256': digest, 'dimensions': dimensions, 'bytes': len(raw)})
@@ -72,7 +82,7 @@ def main():
               'manifest_sha256': hashlib.sha256((ROOT/'game/assets/ASSET_MANIFEST.json').read_bytes()).hexdigest(),
               'font': {'sha256': hashlib.sha256(font_path.read_bytes()).hexdigest(), 'required_characters': len(chars), 'missing_glyphs': missing},
               'scope': 'Source PNG/ledger/import/font checks; Godot texture decoding and rendered pixels are separate.', 'errors': errors}
-    (ROOT/'reports/art_validation.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     print(result['status'], 'production assets', len(records), 'missing glyphs', len(missing), errors)
     return bool(errors)
 
