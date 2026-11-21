@@ -142,6 +142,11 @@ static func short_scene(state: Dictionary, owner: String, destination: String, m
 		if entry.owner_id != owner: continue
 		var previous := ids.find(entry.event_id)
 		if previous >= 0: return ids[(previous + 1) % ids.size()]
-	# D06 can only be visited once per year. Vary the initial scene with the visit date.
-	var first := posmod(int(state.day) + owner.substr(1).to_int(), ids.size()) if owner != "C05" else 0
+	# Keep the original first scene for C05 at destinations that already had one.
+	if owner == "C05" and master.events[ids[0]].lines.is_empty(): return ids[0]
+	var profile: Dictionary = master.find("outing_profiles", owner)
+	var place: Dictionary = master.find("outing_destinations", destination)
+	var matches_preference: bool = profile.tags.any(func(tag): return tag in place.tags)
+	# A seasonal destination may only be visited once per year. Its first scene can still vary.
+	var first := posmod(int(state.day) + owner.substr(1).to_int() + int(matches_preference), ids.size())
 	return ids[first]

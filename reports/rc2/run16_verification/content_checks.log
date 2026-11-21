@@ -3,8 +3,8 @@ PASS 773 events; 0 errors
 $ python3 tools/validate_youth.py
 PASS: youth masters, authored anchors and competition references
 $ python3 tools/sync_data.py --check
-CHECK PASS: 21 files, content 9ff5cb1c32732a91c117362b3966918b76fef3af830e40b99bbea08dcd17855c
-$ python3 /tmp/run16_audit.py
+CHECK PASS: 21 files, content 0abc5cb17515afabcf26d29872f3d13984b144c1f479545f55cfbb713ae1f5da
+$ python3 reports/rc2/run16_verification/audit.py
 PASS baseline=721, addition=52, total=773
 PASS RC1=513 individual=240 {'buddy': 72, 'date': 96, 'lover': 72} shared=20
 PASS prior event IDs retained, edits limited to 10 ending inserts and the 24 new festival branches

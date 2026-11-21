@@ -48,7 +48,7 @@ def main():
         assert row["start"] == event["window"]["start"]
         assert row["end"] == event["window"]["end"]
         assert row["slots"] == event["slot_cost"]
-    assert max(notice_lengths) - min(notice_lengths) <= 10
+    assert len(set(notice_lengths)) == 1
     types = {"date", "lover", "buddy"}
     additions = [event for event in read("game/content/story/C05.json")["events"] if event["type"] in types]
     prototype = {event["event_id"][7:]: event for event in additions}
@@ -63,6 +63,7 @@ def main():
             for suffix in ("", "_02", "_03"):
                 row = shorts[f'OUT_{place["id"]}_{mode}{suffix}']
                 assert row["destination_id"] == place["id"] and row["mode"] == mode
+                assert 3 <= len(row["lines"]) <= 6
                 assert 100 <= sum(len(line["text"]) for line in row["lines"]) <= 220
                 assert all(line["speaker_id"] == "NARRATOR" and line["expression_id"] == "placeholder" for line in row["lines"])
     for owner in BATCH_OWNERS:
