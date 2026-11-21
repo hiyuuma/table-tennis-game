@@ -3293,6 +3293,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C23_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "あの写真を見て返事をくれた時、急がず話せました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C23_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "短い文で届いてると分かったら、話し始めるのが楽になりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C23_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "あの箱に入りきらなかった先輩の話、もう二つ覚えてます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C23_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "最後に引いた紙、入れた時より大事なものになりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -4158,6 +4240,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C23_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "最初の一行を読んでから、自分の話をもう一行足せました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C23_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "見せ合った紙、先輩の方も私の方も名前から読んだのを覚えてます。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C23_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "昼休みの答えを聞いて、そっちの学校の窓まで見たくなりました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C23_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C23",
+                  "text": "家に着いてすぐの話、聞くまで私の行動と同じだと思ってました。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C23_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -4550,6 +4714,1176 @@
       },
       "ending_id": "EN_C23_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C23_DATE_R_01",
+      "owner_id": "C23",
+      "title": "ピンの留め直し",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C23_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C23.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話がつながるより先に、蓮花の髪留めが机に落ちた。拾い上げた蓮花はカメラを鏡の代わりにして、斜めに留め直した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "今のは見なかったことにしてもらえます？　いや、やっぱり見てて。先輩に見せたくて選んだ色なので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が留める前も見ていたと答えると、蓮花は机に顔を伏せた。それでもすぐに起き上がって、もう一度ピンを見せた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "次は似合うか一言で言ってください。考えてる間の顔まで見えると、こっちが困ります。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C23_DATE_R_02",
+      "owner_id": "C23",
+      "title": "六秒だけ",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C23_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C23.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花は通話の最初に六秒黙った。切れたかと一毅が聞いたところで、ようやく声がした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "黙ってても先輩が待つか試しました。すみません。本当は話すことが浮かばないのに、声が聞きたくなって。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は何も思いつかないなら六秒一緒に黙ろうと言った。今度は蓮花が三秒ほどで笑った。話すことは早くも見つかったらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "今のを毎回やったら、たぶん毎回笑います。話を用意してない時も、またかけていいですか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C23_LOVER_01",
+      "owner_id": "C23",
+      "title": "うまく言えない日の合図",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花が送ってきた写真には、伏せた湯飲みが写っていた。何の写真かと一毅が聞くと、答えを打つ代わりに電話が鳴った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "考えてるうちに変なことを言いそうで、先に写真だけ送りました。先輩、何を見せられたと思いました？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "湯飲みだと伝えると、蓮花はよかったと言った。写真を撮る時に角度を変えていたら、意図があるように見えたかもしれないという。家に帰って机に座り、声を聞きたくなった。話はそれだけだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "こういう時にも笑わせてから本題に入る癖があります。前に先輩が真面目に返してくれた時、笑うまで言い足そうとして途中でやめたんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は覚えていた。画面の中の蓮花が、言いかけた次の言葉を飲み込んで水を飲んでいた。笑うべきだったかと聞くと、蓮花は首を振った。何を言うか迷っていたと伝えるには、短い言葉の方がよかったらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "笑ってもいいです。待ってもらえると分かってれば、私が後からちゃんと言うので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は湯飲みの写真を開き直した。何も書かずに送るなら、写真が合図になる。蓮花はひっくり返した理由が今できたと言って、起こした湯飲みに水を注いだ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "次も言葉が浮かばなかったら、何を送れば先輩に伝わりますか。湯飲みでも、短い文でも、どっちでもできます。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "湯飲みの写真を送って",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "分かりました。洗って伏せてある時に撮るので、急ぎの時はちゃんと電話します。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "話したい、とだけ書いて",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "それなら書けそうです。面白い文章にするのは、たまににします。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C23_LOVER_02",
+      "owner_id": "C23",
+      "title": "箱の底の紙",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花から届いた小さな箱には、細い紙が何枚も入っていた。どれも同じ幅で切られ、裏に短い文が一つずつ書いてある。読む順番は書いていない。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "当たりも外れもないですよ。心配だったら曲がってるやつから引いてください。それが一番先に書いた紙です。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が曲がった紙を開くと、帰りの駅で聞こえた声、とあった。蓮花は何の声か思い出すまで待っていたが、一毅には心当たりがいくつかあって、一つに決められなかった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "電話で、帰ったらまた聞くよって言われた時です。駅の方がうるさかったのに、その一言だけ聞こえたのが面白くて。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、自分なら駅名と時間を書いたかもしれないと思った。蓮花は箱の底を見てほしいと言った。端に残った紙には、会いたい日があればそこに書き込めるよう、横線が二本だけ引いてあった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "今決めなくてもいいです。その上の紙は、私が思い出したいことを書いただけだから。先輩が覚えてるか確かめたかったんじゃないです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は横線を撫でてから箱の蓋を閉じた。紙を引くたびに前のことが少し違う順番で出てくる。蓮花は、今度はそっちが一つ入れてくれるとうれしいと言った。箱を返す必要はなく、画面で見せるだけでもいいと付け足した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "もう一枚引きます？　それとも、先輩が今覚えてる方を聞いてからにします？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "自分の覚えている声を先に話す",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "はい。手を止めるので、聞こえた時のことから教えて。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "箱からもう一枚引く",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "どうぞ。曲がってない紙にも私の字で書いてあります。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C23_LOVER_03",
+      "owner_id": "C23",
+      "title": "迎えに出る道",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "駅から家までの地図を見せるというので、一毅は蓮花が紙を用意するのを待った。送られてきたのは地図の代わりに、道の途中にある黄色い壁の写真だった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "もし来る日に私が駅へ出られなかったら、この壁を右へ。先輩が方向を間違えるって決めつけてるわけじゃないです。私が迎えに出たいと思って調べたんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "そう言ってから、蓮花はその町で一緒に見たいものを教えた。駅前の店でも学校の施設でもなく、駅から少し歩いた先にある、小さな公園だった。椅子が二つ向かい合わせに置いてある。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "そこで何を話すかは決めてません。決めたら、それをうまく言えるか考えながら待つと思うので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は道を覚えた上で、できれば駅で待ちたいと伝えた。写真のとおりにたどり着くのも楽しそうだが、最初の曲がり角を一緒に見つけるのもいい。蓮花は画面の外をしばらく見てから、駅のどちらの出口を使うか聞いた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "公園の場所を先に説明して得意になるつもりだったのに、駅で先輩を待つところを考えたらそれでいっぱいになりました。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "日付はまだ決まらない。一毅が連絡できる日を二つ出すと、蓮花は翌日に学校の予定を見て返すと言った。写真の黄色い壁は画面の下へ流れていき、二人の話は翌日の予定へ移った。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "返事が来るまで写真は消さないでください。道を覚えるためじゃなくて、私のとこに来る話をしたって、覚えててほしいです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C23_DATE_F_01",
+      "owner_id": "C23",
+      "title": "見破ったところまで",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C23_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C23.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花が目を閉じて、画面の外で一毅が鳴らした物の名前を当てた。二度目は消しゴムと答えたが、実際は鉛筆のキャップだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "外れたのは分かりました。でも、机の上で転がらないってところは当たってましたよね？",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はそこまで当たりだと認めた。蓮花は今度は自分が出すと言って、机の下に手を隠した。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "先輩も途中まで当てて。全部分かるまで黙ってるの、今日はなしです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D09"
+    },
+    {
+      "event_id": "EV_C23_DATE_F_02",
+      "owner_id": "C23",
+      "title": "五文字の見出し",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C23_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C23.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花が通話で四枚の写真を見せた。写っているのは、いずれも帰り道の標識だった。落ち葉で矢印が隠れたものだけを残して、ほかを机からどけた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "五文字でこの写真に題をつけます。私が先に言うと引っぱられるなら、同時に出しましょう。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅の紙には遠回りの字があり、蓮花の紙には近道の字があった。蓮花は二枚を重ねず、見比べるために横へ並べた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "同じ写真の話がこんなに長くなるとは思いませんでした。次は先輩が撮ってきてください。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C23_BUDDY_01",
+      "owner_id": "C23",
+      "title": "名前の下に書く",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花は、部で書いた自己紹介の下書きをカメラに出した。名前の下で行が一つ空いている。そこには何をするか一言で書くことになっていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "書き方の例を見て、その人みたいなことを書きそうになりました。私の名前だけ替えて出したら、誰の話か分からなくなりますよね。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は紙を近づけて見せてほしいと頼んだ。空白の脇には消した跡がある。蓮花はそこに、決めた球を選んだ時の話を書こうとしていたらしい。誰に見せるかを考えると、何度も書き出しが変わった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "碧先輩の次、って言われると話がすぐ終わります。だから名乗る所から先へ進めたいんです。読む人の口から知ってる名前が出る前に。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、紹介の文を上手にする手伝いならできるが、最初に何を置くかは蓮花が選ぶのを見たいと言った。蓮花は紙を引っ込めて、横向きに置き直した。画面の下から鉛筆の音だけが聞こえた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "先輩にも自分の紹介を書いてもらおうかな。私が一方的に見せると、添削してもらうだけで終わりそうだから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "書いてから見せ合うなら一毅にもできる。何の話から書くか尋ねると、蓮花は書く前に相談するやり方もありだと言った。一毅がうなずくより早く、二通りのやり方を声に出して並べた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "今ここで一行目を読み上げますか。それとも、できた紙を次に見せ合いますか。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "一行目を声に出してみる",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "はい。変だと思っても、最後の言葉が出るまで聞いてください。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "仕上がった紙を次に交換する",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "了解です。先輩の紹介、次にカメラへ出すまで想像して待ちます。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C23_BUDDY_02",
+      "owner_id": "C23",
+      "title": "当たらない予想",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花が封筒を二枚用意した。表には、今日の答えと、次の答え、と書いてある。一毅の考えを予想してから、本人に理由を聞く遊びだという。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "先輩がどんな顔をするかは当たる時があるけど、何を考えたかまで当たった気になると、私の答えしか残らないんですよ。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "最初の問いは、休みの朝に十分空いたら何をするかだった。蓮花は散歩と書いていた。一毅は机を片づけると答えた。蓮花が鉛筆を持ち替えて、その場で散歩を消そうとした。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "消さない方がいい？　外したって分かると、ちょっと恥ずかしいです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、自分も蓮花の答えは散歩だと思ったと打ち明けた。蓮花は布団を干すつもりだったと笑った。お互いに思いついた理由を話すと、どちらも自分の習慣を相手の答えにしていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "次の答えは、当てるところまでで終わらせたくないです。できれば、なんでそう考えたかまで聞いてから封筒に戻したい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二枚目には質問がまだ入っていなかった。一毅が朝以外から選ぼうと提案すると、蓮花は昼休みか帰宅後を候補にした。どちらも別の用で流れることがあるから、気楽に答えられると考えたらしい。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "どっちの方が先輩の予想は外れそうですか。選んでください。外れた時の話からちゃんと聞きたいので。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "昼休みの使い方",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "じゃあ、私の方は先に書いておきます。いつも何をするかもあとで言います。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "帰宅後にすること",
+          "response_lines": [
+            {
+              "speaker_id": "C23",
+              "text": "いいですね。家へ帰ったところから、何をするか順に聞きます。",
+              "background_id": "BG_CODE_GYM",
+              "expression_id": "C23_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C23_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C23_BUDDY_03",
+      "owner_id": "C23",
+      "title": "返ってきた声",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C23"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C23"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C23"
+      ],
+      "relationship_ids": [
+        "r45",
+        "r47",
+        "r48",
+        "r50"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "蓮花が名前を呼ばれた時の話をした。会場の掲示を見ていた人が、いつもとは違う呼び方で、蓮花の名前だけを言ったらしい。知り合いではなかったが、振り向くまでの間は短かったと言う。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "誰かに似てるか聞かれると思ってました。でも、何を狙ってあの球を打ったのかって。説明が下手で、二度も言い直したんです。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は話した時の言葉を尋ねた。蓮花は覚えている順に言い、途中で相手が何を見ていたか聞き返したと続けた。自分で意識したところと、客席から見えたところには違いがあった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "聞き返してよかったです。知らないまま帰ったら、名前を呼ばれた所だけ覚えて、次も同じ説明をしてたかもしれないから。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が、最初の紹介文に何を足すか考えたかと聞くと、蓮花は一行も足さないつもりだと答えた。誰かに聞かれた時に、その人の見たものから話したい。書いた答えを先に出してしまうと、また一方から話すだけになりそうだった。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "だから先輩にも、今度は先に聞きます。私が何を話すと思ってたか、最初から当てなくていいです。私の話が一つ終わったら、先輩の順番です。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "通話の時計を見た一毅は、もう少し時間があると伝えた。蓮花が下を向いたまま笑い、机の上の紙をまとめ始めた。その音が収まっても電話はつながっていた。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C23",
+          "text": "今日も最後まで聞いてもらったので、次は私が聞きます。長くなっても、途中で答えを当てたりしません。",
+          "background_id": "BG_CODE_GYM",
+          "expression_id": "C23_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }

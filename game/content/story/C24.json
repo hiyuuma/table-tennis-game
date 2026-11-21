@@ -2760,6 +2760,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_LOVER_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C24_LOVER_01_tell",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "赤信号って書いた頁を開くと、隣にいた時の声まで思い出す。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C24_LOVER_01_quiet",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "一枚目が空いてるのを見るたび、二人でそうしたんだったと思う。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_LOVER_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C24_LOVER_02_walk",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "あの日、飲み終えてからも席を立たないでくれたのがうれしかった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C24_LOVER_02_stay",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "歩いて帰ったらすぐ冷めたけど、私の手はしばらく温かかった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3344,6 +3426,88 @@
               ]
             }
           ]
+        },
+        {
+          "group_id": "youth_BUDDY_01",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C24_BUDDY_01_ask",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "立ち位置を残したら、見えていなかったものを人に尋ねやすくなった。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C24_BUDDY_01_wait",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "空欄のまま渡した紙に、本人が言い分を書き足してくれた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
+        },
+        {
+          "group_id": "youth_BUDDY_02",
+          "variants": [
+            {
+              "requires": {
+                "fact": "flag.C24_BUDDY_02_map",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "目の前で聞き返してもらったら、置き場所を言う順が変わったよ。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "fact": "flag.C24_BUDDY_02_words",
+                "op": "eq",
+                "value": true
+              },
+              "lines": [
+                {
+                  "speaker_id": "C24",
+                  "text": "書き置きの横に別の人が線を足して、次の人も使えた。",
+                  "background_id": "BG_CODE_GYM",
+                  "expression_id": "C24_NEUTRAL"
+                }
+              ]
+            },
+            {
+              "requires": {
+                "all": []
+              },
+              "lines": []
+            }
+          ]
         }
       ],
       "completion": {
@@ -3621,6 +3785,1172 @@
       },
       "ending_id": "EN_C24_F_OPEN",
       "success": false
+    },
+    {
+      "event_id": "EV_C24_DATE_R_01",
+      "owner_id": "C24",
+      "title": "閉じたノート",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C24_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C24.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "休日の教室で、楓子は一毅の解答用紙を見直した。最後の一問に丸をつけ、問題集を閉じると、まだ帰る時刻ではないと言った。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次に何を勉強するか考えていたけど、今日はもういい。窓を開けてもいいかな。高瀬くんが話してた鳥の声、ここから聞こえるかもしれない。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "窓の外では車の音が近く、一毅にも鳥は聞こえなかった。楓子は何の鳥だったか問い返さず、しばらく待ってから椅子を窓辺に移した。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "今度聞こえた時も、名前を調べる前に呼んで。声を一緒に聞きたい。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "destination_id": "D04"
+    },
+    {
+      "event_id": "EV_C24_DATE_R_02",
+      "owner_id": "C24",
+      "title": "時計を伏せて",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "completed.EV_C24_DATE_R_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C24.romance_status",
+            "op": "eq",
+            "value": "not_confessed"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子が机に時計を置くと、文字盤を下にした。一毅が理由を聞くと、帰りに話せる時間を先に計算しないためだった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "待たせたら悪いと思って、いつも用事を一つ足してた。今日は、何もしない時間があっても会ってほしかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は窓の外を見て、動く雲の端を指した。二人がさっきまで見ていた形から、両端だけが変わった。楓子は振り向かずに尋ねた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次に帰る時まで、もう一回くらい形が変わると思う？　見ていたいから、時計はそのままで。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance"
+    },
+    {
+      "event_id": "EV_C24_LOVER_01",
+      "owner_id": "C24",
+      "title": "印をつけないページ",
+      "type": "lover",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子は新品のノートを開いて、最初の見開きを一毅の方へ向けた。段ごとに薄く線が引いてある。何かの記録を始めるにしては見出しがなく、どの欄も広かった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "放課後に話したことを、後からここに書こうと思って買った。でも、何を書くか決めたら話しながら気をつけるようになる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、覚えていたことを家で書けばいいと答えた。楓子はそれならできそうだとうなずいたが、鉛筆を取ると手が止まった。二人で歩いて帰った日のことを思い出しても、最初に浮かんだのが信号の色だったからだという。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "赤で止まった。そのあと高瀬くんが話したことを思い出した。でも順番を逆にして書いたら、その方が自分らしいみたいに見えるでしょう。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、最初に赤信号だけ書いてもおかしくないと言った。止まったから話せたことがあったかもしれない。楓子は何も書かず、開いたノートを手で押さえた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "全部書いたら残るわけじゃないね。今みたいに席を並べて座ったことも、次に同じところに来るまで忘れてるかもしれない。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が椅子を引き寄せると、筆箱が少し押された。楓子は机の縁でそれを受け止め、ノートを閉じかけてまた開いた。書き始めるなら、最初の一言だけ一緒に決めてほしいという。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "今日のことなら、どこから書こうか。何も書かない選択でもいいよ。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "tell",
+          "label": "赤信号から書こう",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "じゃあ、どっち向きに渡ったか思い出させて。そこから話が続きそう。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_LOVER_01_tell",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "quiet",
+          "label": "最初の頁は空けよう",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "うん。次に開いた時、書きたかったかどうかもう一度聞く。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_LOVER_01_quiet",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C24_LOVER_02",
+      "owner_id": "C24",
+      "title": "あたたかいうちに",
+      "type": "lover",
+      "window": {
+        "start": "Y1-12-25",
+        "end": "Y1-12-27",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子は蓋のついた二つのカップを机に置いた。売店の飲み物で、自分の分には何も入れていない。紙の袋を出して、その中に砂糖があると一毅に教えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "会う時は温かい方がいいと思って買った。飲んでほしい味までは決めてない。足りなかったら言って。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が蓋の飲み口を開けると、湯気が先に頬に当たった。楓子は自分のカップを両手で包み込み、しばらく飲まなかった。手を温めたかったのだと気づいた一毅が、同じように持ってみた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "小学生の時は、温かい飲み物って早く飲まないと損だと思ってた。冷める間に何をするかまで考えたことがなかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "机のそばで掃除を終えた人たちの声が聞こえた。二人は通り道を空けるよう椅子を引いた。並んで壁を向く形になったが、互いのカップが前よりよく見えた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "外へ出る前にここで飲み切ってもいいし、歩きながらでもいい。今日は急いで合わせなくていい時間にした。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は砂糖を一袋だけ開けた。折った紙をゴミにする前に、楓子は中身が残っていないか机の上で確かめた。小さな音がして、一粒がカップに入った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子は残った砂糖を袋ごと畳んで、二人の間に置いた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "今まで一緒に何かする日ばかり決めてた。二人で同じ所にいるだけの日なら、帰る時間までに何をしたい？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "walk",
+          "label": "ここで飲み終えるまで話す",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "うん。話が途中なら、音がしなくなるまでカップを持ってる。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_LOVER_02_walk",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "stay",
+          "label": "外の空気を吸いに出る",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "少しだけ遠回りしよう。温かいうちに着けるところまで。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_LOVER_02_stay",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y1-12-25",
+        "grace_days": 2
+      }
+    },
+    {
+      "event_id": "EV_C24_LOVER_03",
+      "owner_id": "C24",
+      "title": "窓を開ける番",
+      "type": "lover",
+      "window": {
+        "start": "Y2-03-14",
+        "end": "Y2-03-19",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "romance"
+          },
+          {
+            "fact": "youth.lover.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子が机の上を片づけようとして、窓の鍵を見た。一毅が開けようかと聞くと、今日は自分でやると言って立ち上がった。窓は固く、指をかけ直したら急に開いた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "こういう時、言う前に手伝ってくれたら楽なこともある。でも、次から言うまで待ってほしいことを、ちゃんと伝えようと思ってた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は机を元の場所へ戻してから、楓子が続きを話すのを待った。部で困っていた時には、もう一人に見てほしいことをすぐ言える。二人で帰る日を決めたい時は、その日でいいか何度も考えるうち、聞きたいことが違う用事に変わるのだという。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "忙しいかを聞いて、その答えで会えるか分かった気になったら、会いたいことを言わないままになる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅も用件がない時は誘いにくいと言った。楓子が机へ戻り、手のひらを開いた。窓にかけた指のあとが赤くなっている。一毅が何も言わずに見ていると、楓子は笑って手を引っ込めた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "今度は、私が先に聞く日と、高瀬くんから聞いてくれる日があるといい。どっちも空いてない日は、たぶんそのまま別々に帰る。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は窓を少しだけ閉じた。外の音を全部締め出さないよう隙間を残した。帰る時にどちらが鍵をかけるかは、まだ決めなくていい。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "今日は私から聞くね。このあと、時間が余ったらもう一つ先の信号まで歩ける？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "romance",
+      "anchor": {
+        "date": "Y2-03-14",
+        "grace_days": 5
+      }
+    },
+    {
+      "event_id": "EV_C24_DATE_F_01",
+      "owner_id": "C24",
+      "title": "消し跡を残す",
+      "type": "date",
+      "window": {
+        "start": "Y1-05-16",
+        "end": "Y2-03-30",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C24_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C24.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子が教室で一毅のノートを借りた。斜めから紙を見て、途中で消した式を指で追った。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "答えは合ってるよ。気になるのは、その前にどこで止まったか。見せてもいいと思う所から教えて。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が書き直す前の手順を説明すると、楓子も自分の紙を出した。迷った箇所は二人で別だった。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次は消す前に並べよう。考えてたことが見える方が、私も違うやり方を出しやすい。",
+          "background_id": "BG_CLASSROOM",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "destination_id": "D04"
+    },
+    {
+      "event_id": "EV_C24_DATE_F_02",
+      "owner_id": "C24",
+      "title": "同じ窓から",
+      "type": "date",
+      "window": {
+        "start": "Y1-09-19",
+        "end": "Y1-10-16",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "outing",
+      "priority": 40,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "completed.EV_C24_DATE_F_01",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "relation.C24.friendship_status",
+            "op": "eq",
+            "value": "not_promised"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子と一毅は同じ吹き抜けを見て、通る人がどこで止まるか別々に書いた。紙を突き合わせると、一毅が見ていた自動扉を楓子は一度も書いていなかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "私は案内板ばかり見てた。扉の前で迷う人がいたなら、そこでもう読むものを探してたのかもしれない。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "二人は座る位置を取り替えた。気づいたものを教える前に、相手の席から一つ見つけることにした。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次に見せ合う時は、見えなかった方も書いておこう。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship"
+    },
+    {
+      "event_id": "EV_C24_BUDDY_01",
+      "owner_id": "C24",
+      "title": "記録の外にあった声",
+      "type": "buddy",
+      "window": {
+        "start": "Y1-10-20",
+        "end": "Y1-12-10",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "major",
+      "priority": 30,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子は机に色分けした紙を三枚出した。用具の並び方を見直した日のメモで、待った人数は一番右に書いてあった。鉛筆で加えた矢印がどこにもつながっていない。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "ここが分からない。先に通った人が待っていた人に何か言ったのは見えた。声までは聞こえなかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅はその時、用具を置く人が別の場所を指したのを覚えていた。どいてくれと言ったのか、手伝うと言ったのかは分からない。楓子は記録から推測していた言葉を一度消し、紙の端を折った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "分からない場所を残すと、作業が終わってないみたいに見える。でも本人に聞けることまで埋めたら、次の人は聞かないかもしれない。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は紙を手に取り、記録用の線の外にもう一つ欄を作ろうと提案した。楓子が何を書こうとしていたか聞くと、空いた道を早く通りたかったと仮に考えていたという。急いだ理由は記録だけでは決められない。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "相棒なら、私が見てないことを思い出した時に言って。それから、覚えてない時もそのまま言ってくれると助かる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "紙の端なら書き足す場所がある。一毅が鉛筆を渡すと、楓子は受け取ったまま、まだ紙に触れなかった。何を聞くための欄にするか、先に二人で考えることにした。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "見えなかった動作と、聞けなかった理由。次のメモに入れるなら、どちらから始める？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ask",
+          "label": "見えなかった動作から",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "私と高瀬くんがどこにいたかも、欄の脇に書こう。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_BUDDY_01_ask",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "wait",
+          "label": "聞けなかった理由から",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "うん。質問する前に、私は何を勝手に決めていたか書いておく。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_BUDDY_01_wait",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "guarantee_day": "Y1-12-11"
+    },
+    {
+      "event_id": "EV_C24_BUDDY_02",
+      "owner_id": "C24",
+      "title": "先に片づけるのは",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-01-03",
+        "end": "Y2-01-09",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子と一毅は机の両側に立った。紙が広がっていて、二人が次に座るにはどちらかが先に片づける必要がある。その手順を違う順番で試すために、わざと散らかしたのだった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "私は厚いものから積む。紙を先に集めたら速いかもしれないけど、途中で下の用紙を見たくなった時に分け直す。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は読む必要のない紙を手前から集めた。途中で楓子が手を挙げ、まだ読みたい紙があると止めた。片づける時間は短かったが、楓子は選んだ順では使いにくいと言った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "私が使いやすい机を考えてただけかもしれない。私が別の所へ行っている間に使うのは、高瀬くんだよね。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "いったん紙を戻し、二人は今度は相手の手順をまねた。まねてみて初めて、一毅は束を横から拾うと角が崩れることに気づいた。楓子は逆に、机に広げたままの方が紙に書いた順が分かると知った。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "すぐ片づけられる方に一度決めようと思ってた。何を次にするかで、残す紙が違うんだね。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が次の人に引き継ぐなら、机の配置を覚えてもらえばいいのかと聞いた。楓子は紙の位置を見回し、その日使った紙を一枚だけ指した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "全部を覚えなくても、これをどこに置くか伝わればできるかも。次の人には、口で言う？　机の方に短く書いておく？",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "map",
+          "label": "先に口で伝えて試す",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "じゃあ私が聞く方をやる。途中で聞き返しても続けて。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_BUDDY_02_map",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        },
+        {
+          "choice_id": "words",
+          "label": "机の上に短く書き置く",
+          "response_lines": [
+            {
+              "speaker_id": "C24",
+              "text": "分かった。私が帰ってきたつもりで、その一枚だけ見てやってみる。",
+              "background_id": "BG_SHIOKAZE_GYM_EVENING",
+              "expression_id": "C24_NEUTRAL"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "C24_BUDDY_02_words",
+              "value": true
+            }
+          ],
+          "requires": {
+            "all": []
+          },
+          "next": "complete",
+          "unavailable": ""
+        }
+      ],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-01-03",
+        "grace_days": 6
+      }
+    },
+    {
+      "event_id": "EV_C24_BUDDY_03",
+      "owner_id": "C24",
+      "title": "鉛筆を置く位置",
+      "type": "buddy",
+      "window": {
+        "start": "Y2-02-20",
+        "end": "Y2-02-24",
+        "on_expire": "notify_and_skip"
+      },
+      "slot": "fixed",
+      "priority": 80,
+      "requires": {
+        "all": [
+          {
+            "fact": "route.owner",
+            "op": "eq",
+            "value": "C24"
+          },
+          {
+            "fact": "route.mode",
+            "op": "eq",
+            "value": "friendship"
+          },
+          {
+            "fact": "youth.buddy.owner",
+            "op": "eq",
+            "value": "C24"
+          }
+        ]
+      },
+      "characters": [
+        "C01",
+        "C24"
+      ],
+      "relationship_ids": [
+        "r04",
+        "r19",
+        "r28"
+      ],
+      "locale": "ja",
+      "content_status": "integrated",
+      "lines": [
+        {
+          "speaker_id": "NARRATOR",
+          "text": "楓子は記録帳の脇に鉛筆を置いて待っていた。以前は説明しながら気づいた数字を書き留めていたが、この日は先に相手の言葉を聞きたかったらしい。一毅は机の端に椅子を寄せた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "書こうとしたことはある。でも自分が決めかけた答えを先に出すと、高瀬くんがよく考えてから言う話を聞けなくなる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅が、今日は相談したいことはあるのか尋ねると、楓子は今使っている記録の紙を見せた。以前の欄には残り時間だけが書いてあった。新しい紙では、選んだ人から聞いたことがその下に二行ある。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "本人が覚えていたことを聞いた。待った時間と、待ってる間に考えたことは、別に書けた方がよかった。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は数字の記録を消すことも考えたか聞いた。楓子は数字があれば人によって話が違った時に同じ時刻を探せるから、と答えた。そのうえで、自分が見たものを先に全部説明しない方が聞けることもある、と紙を机に戻した。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "次は誰かの話を聞く時、私に気づいたことがあっても、一回止めてほしい。どこで止めるかは高瀬くんに任せる。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        },
+        {
+          "speaker_id": "NARRATOR",
+          "text": "一毅は、自分の言葉が止まらない時は同じようにしてほしいと頼んだ。二人は机の真ん中に鉛筆を置いた。書くために伸ばした手が相手から見えたら、その時に声を掛けると決めた。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "placeholder"
+        },
+        {
+          "speaker_id": "C24",
+          "text": "難しかったらその場で直そう。今の約束も、私一人で守らせるものじゃないから。",
+          "background_id": "BG_SHIOKAZE_GYM_EVENING",
+          "expression_id": "C24_NEUTRAL"
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "result_variants": [],
+      "completion": {
+        "repeatable": false,
+        "on_unavailable": "defer_with_reason",
+        "next_candidates": []
+      },
+      "mode_scope": "friendship",
+      "anchor": {
+        "date": "Y2-02-20",
+        "grace_days": 4
+      }
     }
   ]
 }
