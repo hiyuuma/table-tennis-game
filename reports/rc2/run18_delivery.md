@@ -20,7 +20,7 @@
 
 ## 到達と保存
 
-中断前の6ログは開始行のみ。固定シード20261111で新規実行し、C02〜C09の恋愛・友情、計16系統が成功終章に到達し保存検証にも通過。全48系統の通過まで年度の検収は未完。 [C02](run18_verification/annual_C02.log)・[C03](run18_verification/annual_C03.log)・[C04](run18_verification/annual_C04.log)・[C05](run18_verification/annual_C05.log)
+中断前の6ログは開始行のみ。固定シード20261111で新規実行し、C02〜C13の恋愛・友情、計24系統が成功終章に到達し保存検証にも通過。全48系統の通過まで年度の検収は未完。 [C02](run18_verification/annual_C02.log)・[C03](run18_verification/annual_C03.log)・[C04](run18_verification/annual_C04.log)・[C05](run18_verification/annual_C05.log)
 
 追加の通常操作ポリシーでは、汐風・夕凪がともに全国大会へ進めず、C14も県個人戦で2–3で敗退した。T0／P0から友情の成功終章 `EN_C14_F_SUCCESS_T0_P0` に到達し、実ファイルの保存・復元を含む31項目がPASS。 [全国不出場ログ](run18_verification/results_both_absent.log) また、C06の恋愛はT2／P2で成功終章に到達。汐風の全国団体出場、C06の県個人戦で1勝以上かつベスト16以上の分岐を通過した。 [全国出場・個人目標達成ログ](run18_verification/annual_C06.log)
 
