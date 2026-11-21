@@ -6,6 +6,7 @@ var balance: Dictionary
 var rules: Dictionary
 var manifest: Dictionary
 var events: Dictionary = {}
+var outing_scenes: Dictionary = {}
 var annual: Dictionary
 
 func load_all() -> String:
@@ -43,10 +44,21 @@ func load_all() -> String:
 		var place := find("outing_destinations", scene.destination_id)
 		var lines: Array = scene.lines.duplicate(true)
 		for line in lines: line.background_id = place.background_id
-		events[scene.id] = {"event_id": scene.id, "type": "outing_scene", "owner_id": "C05", "title": place.label,
+		var variants: Array = []
+		if scene.has("legacy_c05_lines"):
+			var legacy: Array = scene.legacy_c05_lines.duplicate(true)
+			for line in legacy: line.background_id = place.background_id
+			variants.append({"variants": [
+				{"requires": {"fact": "route.owner", "op": "eq", "value": "C05"}, "lines": legacy},
+				{"requires": {"all": []}, "lines": lines}]})
+			lines = []
+		events[scene.id] = {"event_id": scene.id, "type": "outing_scene", "owner_id": "", "title": place.label,
 			"window": {"start": "Y1-04-01", "end": "Y2-03-31", "on_expire": "defer_with_reason"},
 			"requires": {"all": []}, "slot": "outing", "mode_scope": scene.mode, "priority": 40,
-			"lines": lines, "choices": [], "effects": []}
+			"destination_id": scene.destination_id, "lines": lines, "result_variants": variants, "choices": [], "effects": []}
+		var key := "%s|%s" % [scene.destination_id, scene.mode]
+		if not outing_scenes.has(key): outing_scenes[key] = []
+		outing_scenes[key].append(scene.id)
 	return ""
 
 func find(table: String, id: String) -> Dictionary:

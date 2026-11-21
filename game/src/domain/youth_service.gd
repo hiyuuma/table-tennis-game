@@ -126,9 +126,22 @@ static func resolve(state: Dictionary, owner: String, destination: String, maste
 	var entry := {"day": state.day, "owner_id": owner, "destination_id": destination, "slots": result.slots,
 		"mode": state.route_mode, "pref": result.pref, "gain": result.gain, "event_id": result.event_id}
 	for stat in STATS: state.relationships[owner][stat] += result.gain[stat]
-	var short_id := "OUT_%s_%s" % [destination, state.route_mode]
-	if entry.event_id == "" and master.events.get(short_id, {}).get("owner_id") == owner:
-		entry.event_id = short_id
+	if entry.event_id == "":
+		entry.event_id = short_scene(state, owner, destination, master)
 	record(state.youth.outing, entry)
 	if entry.event_id != "": state.pending_events.append(entry.event_id)
 	return result
+
+
+static func short_scene(state: Dictionary, owner: String, destination: String, master) -> String:
+	var ids: Array = master.outing_scenes.get("%s|%s" % [destination, state.route_mode], [])
+	if ids.is_empty(): return ""
+	var log: Array = state.youth.outing.log
+	for i in range(log.size() - 1, -1, -1):
+		var entry: Dictionary = log[i]
+		if entry.owner_id != owner: continue
+		var previous := ids.find(entry.event_id)
+		if previous >= 0: return ids[(previous + 1) % ids.size()]
+	# D06 can only be visited once per year. Vary the initial scene with the visit date.
+	var first := posmod(int(state.day) + owner.substr(1).to_int(), ids.size()) if owner != "C05" else 0
+	return ids[first]

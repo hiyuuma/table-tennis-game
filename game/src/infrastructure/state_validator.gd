@@ -200,7 +200,13 @@ static func validate_youth(s: Dictionary, template: Dictionary, master) -> Strin
 		if daily_outings.get(int(entry.day)) != "outing_%s:%s" % [owner, destination]: return error
 		if entry.event_id != "":
 			var event: Dictionary = master.events.get(entry.event_id, {})
-			if event.get("owner_id") != owner or event.get("mode_scope") != entry.mode or event.get("type") not in ["date", "outing_scene"]: return error
+			if event.get("mode_scope") != entry.mode: return error
+			match event.get("type"):
+				"date":
+					if event.owner_id != owner: return error
+				"outing_scene":
+					if event.destination_id != destination or master.find("outing_profiles", owner).get("group") not in place.groups: return error
+				_: return error
 		var key: String = owner + "|" + destination
 		var previous: int = rebuilt.last_day_by_destination[key]
 		if previous >= 0 and entry.day - previous < rules.limits.cooldown: return error
