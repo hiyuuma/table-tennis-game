@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Authored content contract. This is not a reachability test."""
+import argparse
 from pathlib import Path
 import hashlib
 import json
@@ -11,6 +12,9 @@ def read(path):
     return json.loads((ROOT / path).read_text())
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "reports/story_validation.json")
+    output = parser.parse_args().output
     owners = read('data/annual_rules.json')['items'][0]['owners']
     allowed_owners = {f'C{i:02}' for i in range(2,26)}
     profiles = {x['id']:x for x in read('data/characters.json')['items']}
@@ -121,7 +125,7 @@ def main():
     ledger = read('reports/content_ledger.json')['routes']
     require(len(ledger) == 48 and sum(x['status']=='integrated' for x in ledger) == 2*len(owners), '48 ledger / authored owners')
     result = {'status':'FAIL' if errors else 'PASS','scope':'content/reference/schema checks, not playthroughs','event_count':len(events),'integrated_routes':2*len(owners),'remaining_outline_routes':48-2*len(owners),'files':files,'base_text_characters':counts,'relationship_ids_used':sorted(set(r for e in events.values() for r in e['relationship_ids'])),'errors':errors}
-    (ROOT/'reports/story_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(result['status'],len(events),'events;',len(errors),'errors')
     for error in errors: print(error)
     return bool(errors)
