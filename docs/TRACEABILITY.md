@@ -384,3 +384,8 @@ FR38の適用対象はC02〜C25。時期照合は reports/rc2/run16_5_verificati
 ## Run 16.5 — 静的検証
 
 reports/rc2/run16_5_verification/static.log と font.log に記録。
+
+
+## Run 16.5 — 翠嶺の到達検証
+
+変更前のC18二経路と変更後のC18・C19四経路は reports/rc2/run16_5_verification のログに記録。
