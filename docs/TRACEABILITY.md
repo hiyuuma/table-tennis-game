@@ -402,7 +402,7 @@ reports/rc2/run16_5_verification/static.log と font.log に記録。
 
 ## Run 17 — 素材統合着手
 
-FR30・AC33の v2 検証は Run 17 の個別証跡へ記録する。
+v2 素材の検証は Run 17 の個別証跡へ記録する。
 
 ## Run 17 — 音声
 
@@ -410,16 +410,20 @@ FR30・AC33の v2 検証は Run 17 の個別証跡へ記録する。
 
 ## Run 17 — CG 表示
 
-FR30・AC33の CG 証跡には CG01／CG05の実描画、アスペクト比を保持した表示、回想からの再生を記録する。
+FR30・AC30に関係する CG と回想の証跡には CG01／CG05の実描画、アスペクト比を保持した表示、回想からの再生を記録する。
 
 ## Run 17 — 透過スプライト
 
-FR30・AC33。マスクの透過率と原寸維持を cutouts.json、描画時の切り抜き利用を rendering.json に記録する。
+マスクの透過率と原寸維持を cutouts.json、描画時の切り抜き利用を rendering.json に記録する。
 
 ## Run 17 — 描画証跡
 
-FR30・AC33 と Run 12 境界回帰は reports/rc2/run17_verification/rendering.json と PNG で確認。
+FR31・AC31の画面配置と Run 12 境界回帰は reports/rc2/run17_verification/rendering.json と PNG で確認。
 
 ## Run 17 — 表情インポート
 
 表情250点の Godot インポートは reports/rc2/run17_verification/import_expressions.log に記録。
+
+## Run 17 — 最終証跡
+
+FR30・AC30のCG解放とFR31・AC31の指定サイズの画面配置を、素材ランナー・UIランナー・実描画で確認。FR35・AC35に関係する音声設定とファイル未配置時のキュー動作を確認。実音とWeb・スマートフォン実機は未検証。既存の年度進行・到達証跡は維持。

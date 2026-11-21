@@ -49,3 +49,21 @@
 - [30名の基準切り抜き一覧](run17_verification/cutouts_base_review.png) で輪郭を目視確認した。
 - [指定2サイズのUIランナー](run17_verification/ui_runner.log) は61レイアウト・453項目 PASS。春のCGと会話を通過してから、日次と試合の操作を検査するようランナーを更新した。従来の8サイズ指定は360秒で時間切れ。 [実行記録](run17_verification/ui_runner_all_sizes_timeout.log)
 - [旧素材ランナー](run17_verification/legacy_art_runner.log) は125項目 PASS。[原画台帳・字形検査](run17_verification/validate_art.log) も PASS、欠字0。
+- isnet-anime で立ち絵406点・表情250点の計656点を原寸のRGBA PNGとして生成。モデルの透過率と形式の自動検査は要確認0件。基準30点と、衣装・ポーズ・表情から選んだ16点を目視で確認した。全差分の細部までの個別目視は未実施。 [全点の検査](run17_verification/cutouts.json)・[衣装・表情の目視サンプル](run17_verification/cutouts_costume_review.png)
+- Godot 4.7.2で原画680点・切り抜き656点をインポートし、各 `.import` をコミット。v2 の素材解決、CGのイベント制限と解放、衣装の表示、無音時のキュー、v1への切り戻しを検査し、1,725項目 PASS。 [インポート](run17_verification/import_cutouts.log)・[素材ランナー](run17_verification/art_runner.log)・[最終照合](run17_verification/delivery_inventory.log)
+
+## 残件と範囲
+
+- 発注書との差は、着手時に存在した立ち絵の `.import` 8件とCGの `.import` 2件の件数に一致する。納品数はPNG原画だけを計上した。CG 4点の場面割り当てと他衣装の表情制作は司令塔判断に残した。
+- 音源は未制作。音質、ループ接続、実機での音量は音源納入後の検証範囲。Web書き出し、ブラウザ描画と実機タッチは今回未検証。
+
+## 再現コマンド
+
+以下はリポジトリのルートで実行する。切り抜きは既存の出力を再利用する。元画像と派生画像の一覧・品質検査だけを再実行する場合は `cutout_v2.py --check` を使う。
+
+```sh
+OMP_NUM_THREADS=2 ~/workspace/.venv-tools/bin/python tools/art/cutout_v2.py
+godot --headless --path game --editor --import
+godot --headless --path game --script res://tests/run17_art_runner.gd -- res://../reports/rc2/run17_verification/art_runner.json
+XDG_DATA_HOME="$(mktemp -d)" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1280x900x24' godot --path game --display-driver x11 --audio-driver Dummy --script res://tests/capture_run17.gd
+```

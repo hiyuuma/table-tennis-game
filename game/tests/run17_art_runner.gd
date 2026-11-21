@@ -82,6 +82,18 @@ func run() -> void:
 		check(id in catalog.cgs and not assigned.has(id), id + " explicitly unassigned")
 	check(assigned.size() + catalog.unassigned_cgs.size() == catalog.cgs.size(), "all CGs accounted for")
 	check(Art.cg_ids().size() == assigned.size(), "gallery exposes only assigned CG slots")
+	var festival: Dictionary = app.master.events.EV_SEASON_06
+	app.session.profile.memories["run17_festival"] = {
+		"event_id": festival.event_id, "lines": festival.lines, "response_lines": []
+	}
+	app.gallery_tab = "cg"
+	app.page = "gallery"
+	app.render()
+	check(app.gallery_cgs.get("CG_SAMPLE_FESTIVAL") == festival.event_id, "completed festival unlocks the injected CG")
+	check(not app.gallery_cgs.has("CG_COMMON_05"), "gallery excludes unassigned tournament art")
+	check(Art.outfit_for({"event_id": "EV_C05_DATE_R_01", "type": "date"}, 8).begins_with("CASUAL_SUM"),
+		"summer outing resolves to summer casual")
+	check(Art.outfit_for(festival, 8) == "YUKATA", "festival resolves to yukata")
 	check(Art.scene_background("EV_C11_END_F", "BG_CODE_GYM") == "BG_CLUBROOM", "club room scene")
 	for context in catalog.background_by_context:
 		var backdrop := Art.context_backdrop(context)
