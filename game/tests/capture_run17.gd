@@ -4,7 +4,8 @@ const Main = preload("res://scenes/main.tscn")
 const Art = preload("res://src/ui/art_resources.gd")
 const Tournament = preload("res://src/domain/tournament_service.gd")
 const Story = preload("res://src/domain/story_resolver.gd")
-const OUT := "res://../reports/rc2/run17_verification"
+var output_dir := "res://../reports/rc2/run17_verification"
+var capture_sizes := [Vector2i(1280, 720), Vector2i(390, 844)]
 var app
 var view: SubViewport
 var captures: Array = []
@@ -86,7 +87,7 @@ func capture(label: String, page: String, session, expected_cg := "", cast_count
 			issues.append("CG return affordance missing")
 	var name := "%s_%dx%d" % [label, view.size.x, view.size.y]
 	var image := view.get_texture().get_image()
-	var path := OUT.path_join(name + ".png")
+	var path := output_dir.path_join(name + ".png")
 	if image == null or image.get_size() != view.size or image.save_png(path) != OK:
 		issues.append("PNG capture failed")
 	captures.append({
@@ -114,7 +115,7 @@ func run() -> void:
 	await process_frame
 	app.reduced_motion = false
 	app.text_delay = 0
-	for resolution in [Vector2i(1280, 720), Vector2i(390, 844)]:
+	for resolution in capture_sizes:
 		view.size = resolution
 		for i in range(4): await process_frame
 		var session = fixture(199)
@@ -150,7 +151,11 @@ func run() -> void:
 		app.reduced_motion = true
 		await capture("ADV_reduced_motion", "event", ensemble(), "", 3)
 		app.reduced_motion = false
-	var report := FileAccess.open(OUT.path_join("rendering.json"), FileAccess.WRITE)
+		await extra_captures()
+	var report := FileAccess.open(output_dir.path_join("rendering.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify({"captures": captures, "failures": failures}, "  ") + "\n")
 	print("RUN17 CAPTURE ", "PASS" if failures.is_empty() else "FAIL", " ", captures.size(), " captures ", failures)
 	quit(0 if failures.is_empty() else 1)
+
+func extra_captures() -> void:
+	pass
