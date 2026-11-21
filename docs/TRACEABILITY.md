@@ -415,3 +415,7 @@ FR30・AC33の CG 証跡には CG01／CG05の実描画、アスペクト比を�
 ## Run 17 — 透過スプライト
 
 FR30・AC33。マスクの透過率と原寸維持を cutouts.json、描画時の切り抜き利用を rendering.json に記録する。
+
+## Run 17 — 描画証跡
+
+FR30・AC33 と Run 12 境界回帰は reports/rc2/run17_verification/rendering.json と PNG で確認。
