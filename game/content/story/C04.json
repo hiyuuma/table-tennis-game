@@ -1445,7 +1445,7 @@
       "title": "鉛筆を置いて",
       "type": "romance",
       "window": {
-        "start": "Y1-11-01",
+        "start": "Y1-10-17",
         "end": "Y1-12-31",
         "on_expire": "reschedule_equivalent"
       },
@@ -1467,6 +1467,34 @@
             "fact": "route.mode",
             "op": "eq",
             "value": "romance"
+          },
+          {
+            "any": [
+              {
+                "fact": "calendar.day",
+                "op": "gte",
+                "value": 214
+              },
+              {
+                "all": [
+                  {
+                    "fact": "flag.C04_R_key",
+                    "op": "eq",
+                    "value": true
+                  },
+                  {
+                    "fact": "relation.C04.trust",
+                    "op": "gte",
+                    "value": 60
+                  },
+                  {
+                    "fact": "relation.C04.affection",
+                    "op": "gte",
+                    "value": 40
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -2130,7 +2158,7 @@
       "title": "九葉からの余白",
       "type": "friendship",
       "window": {
-        "start": "Y1-11-01",
+        "start": "Y1-10-17",
         "end": "Y2-03-30",
         "on_expire": "reschedule_equivalent"
       },
