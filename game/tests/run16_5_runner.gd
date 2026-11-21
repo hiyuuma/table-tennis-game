@@ -118,9 +118,18 @@ func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	gates(master)
 	print("CONTENT ", master.manifest.content_version)
+	var modes := ["romance", "friendship"]
+	for argument in args:
+		if argument.begins_with("--mode="):
+			var mode := argument.trim_prefix("--mode=")
+			if not mode in modes:
+				printerr("Invalid route mode: ", mode)
+				quit(1)
+				return
+			modes = [mode]
 	for owner in args:
-		if owner == "--baseline": continue
-		for mode in ["romance", "friendship"]:
+		if owner.begins_with("--"): continue
+		for mode in modes:
 			path(master, owner, mode, "--baseline" in args)
 	print("RUN16.5 ", "PASS" if failures == 0 else "FAIL", " failures=", failures)
 	quit(0 if failures == 0 else 1)

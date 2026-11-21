@@ -14,13 +14,21 @@ for number in range(2, 26):
     lines = log.read_text().splitlines() if log.exists() else []
     passed = (
         f"CONTENT {CONTENT}" in lines
-        and "RUN16.5 PASS failures=0" in lines
-        and not any(line.startswith(("FAIL ", "SCRIPT ERROR", "ERROR:")) for line in lines)
+        and "WINDOW GATES owners=24 failures=0" in lines
+        and not any(line.startswith(("SCRIPT ERROR", "ERROR:")) for line in lines)
     )
     for mode, suffix in (("romance", "R"), ("friendship", "F")):
         prefix = f"PATH {owner} {mode} "
-        rows = [json.loads(line.removeprefix(prefix)) for line in lines if line.startswith(prefix)]
-        if len(rows) == 1 and passed:
+        rows = []
+        for line in lines:
+            if line.startswith(prefix):
+                try:
+                    rows.append(json.loads(line.removeprefix(prefix)))
+                except json.JSONDecodeError:
+                    continue
+        # The runner prints PATH only after every assertion for that mode.
+        failed = any(line.startswith(f"FAIL {owner} {mode}") for line in lines)
+        if len(rows) == 1 and passed and not failed:
             record = rows[0]
             if (record.get("ending") == f"EV_{owner}_END_{suffix}"
                     and record.get("save") is True
