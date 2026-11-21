@@ -243,15 +243,10 @@ func send(cmd: Dictionary, destination: String = "") -> void:
 		if cmd.kind in ["advance_event", "choose_event", "skip_read", "resolve_day", "learn_skill"]:
 			var viewed: Dictionary = profile_repo.save(session.profile)
 			if not viewed.ok: notice = viewed.error
+		audio.signal_effect(cmd.kind)
 		match cmd.kind:
-			"point": audio.effect("SE_POINT")
-			"skill":
-				audio.effect("SE_SKILL_CUE")
-				show_skill_cutin.call_deferred(str(cmd.payload.get("owner_id", "")))
-			"learn_skill": audio.effect("SE_LEARN")
-			"next_day":
-				audio.effect("SE_DAY_ADVANCE")
-				reset_drafts()
+			"skill": show_skill_cutin.call_deferred(str(cmd.payload.get("owner_id", "")))
+			"next_day": reset_drafts()
 		if destination != "": page = destination
 		if session.state.phase in ["daily_result", "match_result"]: page = "result"
 		if session.state.phase in ["match_ready", "match"]: page = "match"
@@ -567,7 +562,7 @@ func advance_story() -> void:
 		return
 	revealed_line = ""
 	dismissed_cg = ""
-	audio.effect("SE_OK")
+	audio.signal_effect("ok")
 	if page == "replay":
 		var memory: Dictionary = session.profile.memories[memory_key]
 		memory_index += 1
@@ -612,15 +607,19 @@ func tick_story() -> void:
 
 func update_music() -> void:
 	if not audio_unlocked: return
-	var cues := {"title":"BGM_TITLE", "match":"BGM_MATCH", "event":"BGM_TALK", "replay":"BGM_TALK", "gallery":"BGM_TITLE", "result":"BGM_REFLECT", "training":"BGM_TRAINING"}
-	var cue: String = cues.get(page, "BGM_DAILY")
+	var state := ""
+	var event_id := ""
 	if page == "match" and session.state.phase == "match":
 		var match_state: Dictionary = session.state.match
 		if mini(match_state.points[0], match_state.points[1]) >= 10 or (match_state.games == [2, 2] and mini(match_state.points[0], match_state.points[1]) >= 8):
-			cue = "BGM_MATCH_CLOSE"
+			state = "match_close"
 	elif session.state.phase == "year_complete" and page == "home":
-		cue = "BGM_YEAR_END"
-	audio.cue(cue, reduced_motion)
+		state = "year_end"
+	elif page == "event":
+		event_id = session.state.story.active.get("event_id", "")
+	elif page == "replay":
+		event_id = session.profile.memories.get(memory_key, {}).get("event_id", "")
+	audio.scene(page, state, event_id, reduced_motion)
 
 func read_settings() -> void:
 	var raw = JSON.parse_string(FileAccess.get_file_as_string("user://settings.json")) if FileAccess.file_exists("user://settings.json") else null

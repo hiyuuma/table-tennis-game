@@ -88,7 +88,7 @@ static func settings(app, body: VBoxContainer) -> void:
 	slider(app, sound, "BGM", "bgm_volume", 1.0, 0.05)
 	slider(app, sound, "効果音", "se_volume", 1.0, 0.05)
 	switch(app, sound, "ミュート", "muted")
-	UI.button(sound, "効果音を試す", "SampleSE", func(): app.audio.effect("SE_OK"))
+	UI.button(sound, "効果音を試す", "SampleSE", func(): app.audio.signal_effect("ok"))
 	UI.label(display, "文字と演出", 22)
 	slider(app, display, "文字送り（1文字あたり）", "text_delay", 0.08, 0.005)
 	switch(app, display, "大きい文字", "large_text")

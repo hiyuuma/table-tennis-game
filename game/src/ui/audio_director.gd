@@ -6,8 +6,12 @@ var incoming := AudioStreamPlayer.new()
 var effects := AudioStreamPlayer.new()
 var transition: Tween
 var current := ""
+var current_event_key := ""
+var cues: Dictionary = {}
 
 func _ready() -> void:
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://assets/AUDIO_CUES.json"))
+	if parsed is Dictionary: cues = parsed
 	for bus_name in ["BGM", "SE"]:
 		if AudioServer.get_bus_index(bus_name) < 0:
 			AudioServer.add_bus()
@@ -25,7 +29,24 @@ func levels(bgm: float, se: float, muted: bool) -> void:
 		AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(pair[1], 0.0001)))
 		AudioServer.set_bus_mute(bus, muted or pair[1] == 0)
 
+func music_id(page: String, state: String, event_id: String) -> String:
+	var bgm: Dictionary = cues.get("bgm", {})
+	var event_music: String = bgm.get("events", {}).get(event_id, "")
+	if event_music != "": return event_music
+	return bgm.get("states", {}).get(state, bgm.get("pages", {}).get(page, bgm.get("default", "")))
+
+func scene(page: String, state: String, event_id: String, instant: bool) -> void:
+	cue(music_id(page, state, event_id), instant)
+	var key := "" if event_id == "" else page + ":" + event_id
+	if key == current_event_key: return
+	current_event_key = key
+	effect(cues.get("se", {}).get("event_entry", {}).get(event_id, ""))
+
+func signal_effect(signal_id: String) -> void:
+	effect(cues.get("se", {}).get("signals", {}).get(signal_id, ""))
+
 func stream(id: String) -> AudioStream:
+	if id.is_empty() or not id.is_valid_identifier(): return null
 	for extension in [".ogg", ".wav", ".mp3"]:
 		var path: String = ROOT + id + extension
 		if ResourceLoader.exists(path, "AudioStream"): return load(path) as AudioStream

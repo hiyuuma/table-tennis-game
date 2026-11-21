@@ -403,3 +403,7 @@ reports/rc2/run16_5_verification/static.log と font.log に記録。
 ## Run 17 — 素材統合着手
 
 FR30・AC33の v2 検証は Run 17 の個別証跡へ記録する。
+
+## Run 17 — 音声
+
+音声設定と再生指定を接続。音源の聴取は素材納入後。
