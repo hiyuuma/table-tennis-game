@@ -89,7 +89,7 @@ func run() -> void:
 	check(not app.gallery_cgs.has("CG_COMMON_02") and not app.gallery_cgs.has("CG_COMMON_05"), "new common CGs require viewing history")
 	app.session.profile.memories["run17_festival"] = {
 		"event_id": festival.event_id, "lines": festival.lines, "response_lines": [],
-		"context": {"T": "T1"}
+		"context": {"T": "T1"}, "choice_id": ""
 	}
 	app.render()
 	check(app.gallery_cgs.get("CG_SAMPLE_FESTIVAL") == festival.event_id, "completed festival unlocks the injected CG")
@@ -107,6 +107,19 @@ func run() -> void:
 	}
 	app.render()
 	check(app.gallery_cgs.get("CG_COMMON_02") == celebration.event_id, "celebration history unlocks the camp CG")
+	app.page = "replay"
+	app.memory_key = "run17_festival"
+	app.memory_index = 1
+	app.session.state.summer.T = "T1"
+	app.render()
+	check(app.story_background.texture.resource_path.ends_with("/CG_COMMON_05.png"),
+		"replay uses a qualifying memory even when the current year did not qualify")
+	app.session.profile.memories.run17_festival.context.T = "T1"
+	app.session.state.summer.T = "T2"
+	app.render()
+	check(not app.story_background.texture.resource_path.ends_with("/CG_COMMON_05.png"),
+		"replay does not show a national photo from a nonqualifying memory")
+
 	check(Art.outfit_for({"event_id": "EV_C05_DATE_R_01", "type": "date"}, 8).begins_with("CASUAL_SUM"),
 		"summer outing resolves to summer casual")
 	check(Art.outfit_for(festival, 8) == "YUKATA", "festival resolves to yukata")
