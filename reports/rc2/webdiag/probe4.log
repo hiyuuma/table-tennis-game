@@ -1,0 +1,17 @@
+[22:19:07] serving on http://127.0.0.1:8202/
+127.0.0.1 - - [24/Nov/2026 22:19:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Nov/2026 22:19:08] "GET /index.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Nov/2026 22:19:08] "GET /index.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Nov/2026 22:19:08] code 404, message File not found
+127.0.0.1 - - [24/Nov/2026 22:19:08] "GET /favicon.ico HTTP/1.1" 404 -
+[22:19:13] console.error: Error
+The following features required to run Godot projects on the Web are missing:
+WebGL2 - Check web browser configuration and hardware support
+[22:19:13] console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+[22:22:28] engine started (status overlay gone)
+[22:22:31] fps: 60.666666666666664
+Traceback (most recent call last):
+  File "/home/hatch/workspace/table-tennis-game/reports/rc2/webdiag/probe_web4.py", line 69, in <module>
+    page.wait_for_timeout(10_000 if target == 10 else (target - prev) * 1000)
+                                                                ^^^^
+NameError: name 'prev' is not defined
