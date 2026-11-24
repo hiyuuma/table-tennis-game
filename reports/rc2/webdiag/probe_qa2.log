@@ -1,0 +1,20 @@
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /?qa HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /index.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /index.js HTTP/1.1" 200 -
+[08:08:21] direct JS check: True
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /index.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /index.pck HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 08:08:21] code 404, message File not found
+127.0.0.1 - - [25/Nov/2026 08:08:21] "GET /favicon.ico HTTP/1.1" 404 -
+[08:08:26] console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+[08:08:27] console.log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[08:08:28] console.log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+[08:08:28] console.log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+[08:08:31] console.warning: [.WebGL-0x26640d4c9c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+127.0.0.1 - - [25/Nov/2026 08:08:31] "GET /index.audio.worklet.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 08:08:31] "GET /index.audio.position.worklet.js HTTP/1.1" 200 -
+[08:08:31] console.warning: [.WebGL-0x26640d4c9c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[08:08:31] console.warning: [.WebGL-0x26640d4c9c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[08:08:31] console.warning: [.WebGL-0x26640d4c9c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[08:08:51] __TT_QA__ type: object
+[08:08:52] done

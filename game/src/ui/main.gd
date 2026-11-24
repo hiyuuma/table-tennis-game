@@ -102,7 +102,10 @@ func _ready() -> void:
 	resized.connect(_on_resize)
 	qa_enabled = "--ui-test" in OS.get_cmdline_user_args()
 	if OS.has_feature("web"):
-		qa_enabled = JavaScriptBridge.eval("new URLSearchParams(location.search).has('qa')") == true
+		# JavaScriptBridge.eval を _ready 内で同期的に呼ぶと、単一スレッドの
+		# Web ビルドではエンジン初回反復前にデッドロックし、画面が描画されない
+		# （2026-11-25 実測で特定）。QA 判定は初回フレーム後に遅延実行する。
+		_detect_web_qa.call_deferred()
 	add_child(story_timer)
 	story_timer.one_shot = true
 	story_timer.timeout.connect(tick_story)
@@ -112,6 +115,14 @@ func _ready() -> void:
 	if qa_enabled: page = "home"
 	reset_drafts()
 	render()
+
+func _detect_web_qa() -> void:
+	# eval の戻り値は真偽値として直接比較できない場合があるため、文字列で受けて判定する。
+	if str(JavaScriptBridge.eval("new URLSearchParams(location.search).has('qa') ? 'yes' : 'no'")) == "yes":
+		qa_enabled = true
+		page = "home"
+		reset_drafts()
+		render()
 
 func reset_drafts() -> void:
 	team_draft = {}

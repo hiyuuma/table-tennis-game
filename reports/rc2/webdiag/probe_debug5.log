@@ -1,0 +1,34 @@
+[07:50:52] serving /home/hatch/workspace/table-tennis-game/build/webdebug on http://127.0.0.1:8208/
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET / HTTP/1.1" 200 -
+[07:50:53] page committed
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET /index.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET /index.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET /index.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET /index.pck HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 07:50:53] code 404, message File not found
+127.0.0.1 - - [25/Nov/2026 07:50:53] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Nov/2026 07:51:03] "GET /index.audio.worklet.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 07:51:03] "GET /index.audio.position.worklet.js HTTP/1.1" 200 -
+[07:51:08] console.error: Failed to load resource: the server responded with a status of 404 (File not found)
+[07:51:08] console.log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[07:51:08] console.log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+[07:51:08] console.log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+[07:51:08] console.log: WEBDBG ready start size=(1280.0, 720.0)
+[07:51:08] console.log: WEBDBG master loaded err=''
+[07:51:08] console.log: WEBDBG profile repo created
+[07:51:08] console.log: WEBDBG profile read ok=true
+[07:51:08] console.log: WEBDBG session created
+[07:51:08] console.log: WEBDBG before JSBridge eval
+[07:51:08] console.warning: [.WebGL-0x2be41c06d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[07:51:08] console.warning: [.WebGL-0x2be41c06d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[07:51:08] console.warning: [.WebGL-0x2be41c06d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[07:51:08] console.warning: [.WebGL-0x2be41c06d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[07:51:08] state: {'statusPresent': False, 'statusText': None, 'canvas': [1280, 720]}
+[07:51:13] STATUS GONE - title screenshot saved
+[07:52:43] LIVENESS BLOCKED/ERR Cannot switch to a different thread
+	Current:  <greenlet.greenlet object at 0x72be9c5caa80 (otid=0x7
+Traceback (most recent call last):
+  File "/home/hatch/workspace/table-tennis-game/reports/rc2/webdiag/probe_debug.py", line 80, in <module>
+    page.screenshot(path=str(SHOT))
+                             ^^^^
+NameError: name 'SHOT' is not defined
