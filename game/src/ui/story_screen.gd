@@ -35,6 +35,8 @@ static func build(app, body: VBoxContainer) -> void:
 	var cg_key := "%s:%s:%d" % [event.event_id, active.stage, index]
 	var cg := Art.cg("" if was_shown or selecting or app.dismissed_cg == cg_key else cg_id, event.event_id)
 	app.show_story_background(Art.scene_background(event.event_id, background), cg)
+	if cg != null and not app.story_hidden and not app.story_log:
+		app.shake_story_cg(cg_key)
 
 	var stage := Control.new()
 	stage.name = "StoryStage"
@@ -211,7 +213,7 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 			fallback.name = "Cast_" + owner
 			place(stage, fallback, x, false, cast.size())
 			continue
-		var bright := 1.0 if owner == speaker or speaker == "NARRATOR" else 0.65
+		var bright := 1.0 if owner == speaker or speaker == "NARRATOR" else 0.78
 		var record := {"texture": texture, "x": x, "bright": bright, "cutout": cutout, "count": cast.size()}
 		current[owner] = record
 		var previous: Dictionary = old.get(owner, {})
@@ -220,6 +222,9 @@ static func build_cast(app, stage: Control, cast: Dictionary, speaker: String, e
 			sprite(stage, previous, x)
 		var figure := sprite(stage, record, x)
 		figure.name = "Cast_" + owner
+		if not app.reduced_motion and not previous.is_empty() and previous.bright != bright:
+			figure.self_modulate = Color(previous.bright, previous.bright, previous.bright)
+			figure.create_tween().tween_property(figure, "self_modulate", Color(bright, bright, bright), 0.15)
 		if not app.reduced_motion and (previous.is_empty() or changed):
 			figure.modulate.a = 0.0
 			if changed:
@@ -262,7 +267,7 @@ static func sprite(stage: Control, record: Dictionary, x: float) -> TextureRect:
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	node.modulate = Color(record.bright, record.bright, record.bright)
+	node.self_modulate = Color(record.bright, record.bright, record.bright)
 	stage.add_child(node)
 	place(stage, node, x, record.cutout, record.count)
 	return node

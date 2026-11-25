@@ -49,6 +49,9 @@ var dialogue_tween: Tween
 var revealed_line := ""
 var current_line := ""
 var dismissed_cg := ""
+var shaken_cg_key := ""
+var scroll_shake: Tween
+var fading_background: TextureRect
 var text_delay := 0.03
 var skip_unread := false
 var skipping := false
@@ -368,7 +371,10 @@ func render() -> void:
 	var page_changed := rendered_page != page
 	var previous_event := story_event_id
 	if page_changed or reduced_motion: clear_title_card()
-	if reduced_motion: clear_transition()
+	if reduced_motion:
+		clear_transition()
+		finish_background_fade()
+		if is_instance_valid(skill_cutin): skill_cutin.queue_free()
 	if page != "match" and is_instance_valid(skill_cutin): skill_cutin.queue_free()
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
@@ -383,7 +389,9 @@ func render() -> void:
 		revealed_line = ""
 		story_timer.stop()
 		story_event_id = ""
+		shaken_cg_key = ""
 		if page not in ["title", "cg_view"] and is_instance_valid(story_background):
+			finish_background_fade()
 			story_background.queue_free()
 			story_background = null
 	timer.stop()
@@ -600,10 +608,30 @@ func restore_profile() -> void:
 		return
 	import_profile(JSON.stringify(checked.profile,"",true,true))
 
+func finish_background_fade() -> void:
+	if background_tween: background_tween.kill()
+	if is_instance_valid(fading_background): fading_background.queue_free()
+	fading_background = null
+	if is_instance_valid(story_background): story_background.modulate.a = 1.0
+
+func shake(node: Control, amplitude: float) -> Tween:
+	node.offset_left = 0
+	node.offset_right = 0
+	var motion := node.create_tween()
+	for offset in [amplitude, -amplitude, amplitude * 0.5, 0.0]:
+		motion.tween_property(node, "offset_left", offset, 0.045)
+		motion.parallel().tween_property(node, "offset_right", offset, 0.045)
+	return motion
+
+func shake_story_cg(key: String) -> void:
+	if key == shaken_cg_key or skipping or reduced_motion: return
+	shaken_cg_key = key
+	shake(story_background, 3.0)
+
 func show_story_background(id: String, cg: Texture2D = null) -> void:
 	var texture := Art.background(id) if cg == null else cg
 	if is_instance_valid(story_background) and story_background.texture == texture: return
-	if background_tween and background_tween.is_valid(): background_tween.custom_step(1.0)
+	finish_background_fade()
 	var previous := story_background
 	story_background = TextureRect.new()
 	story_background.texture = texture
@@ -616,6 +644,8 @@ func show_story_background(id: String, cg: Texture2D = null) -> void:
 		matte.show_behind_parent = true
 		story_background.add_child(matte)
 		matte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		matte.offset_left = -4
+		matte.offset_right = 4
 	story_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	story_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(story_background)
@@ -625,7 +655,8 @@ func show_story_background(id: String, cg: Texture2D = null) -> void:
 		previous.queue_free()
 		return
 	story_background.modulate.a = 0.0
-	background_tween = create_tween()
+	fading_background = previous
+	background_tween = story_background.create_tween()
 	background_tween.tween_property(story_background, "modulate:a", 1.0, 0.32)
 	background_tween.tween_callback(previous.queue_free)
 
@@ -793,6 +824,9 @@ func show_skill_cutin(owner: String) -> void:
 	technique.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tween := cutin.create_tween()
 	if not reduced_motion:
+		if is_instance_valid(scroll):
+			if scroll_shake: scroll_shake.kill()
+			scroll_shake = shake(scroll, 5.0)
 		cutin.modulate.a = 0.0
 		tween.tween_property(cutin, "modulate:a", 1.0, 0.2)
 		tween.tween_interval(0.8)
