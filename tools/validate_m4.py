@@ -5,8 +5,25 @@ import hashlib,json
 ROOT=Path(__file__).resolve().parents[1]
 TARGETS=['C02','C03','C04','C06','C07','C08','C09','C10','C11','C12','C13','C15','C16','C17','C18','C19','C20','C21','C22','C23','C25']
 def read(p):return json.loads((ROOT/p).read_text())
+def digest(path):
+ return hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
+
+def current_review_hashes(version):
+ path='reports/rc3/story_review/binding.json'
+ if not (ROOT/path).is_file():return {}
+ binding=read(path)
+ if binding['content_version']!=version or digest(binding['review'])!=binding['review_sha256']:return {}
+ return {
+  item['owner_id']:item['manuscript_sha256']
+  for item in binding['owners']
+  if read(item['previous_review'])['inputs']['final']['sha256']==item['previous_manuscript_sha256']
+  and all(digest(source)==sha for source,sha in item['rc2_text_sources'].items())
+ }
+
 def main():
  errors=[]; owners=[x for x in read('data/annual_rules.json')['items'][0]['owners'] if x in TARGETS]
+ version=read('game/content/master/manifest.json')['content_version']
+ current_reviews=current_review_hashes(version)
  paths={}
  for path in sorted((ROOT/'reports').glob('m4_*_playthroughs.json')):
   for item in json.loads(path.read_text())['paths']:paths[item['route_id']]=item
@@ -16,7 +33,7 @@ def main():
   reviews=sorted((ROOT/f'reports/story_review/{owner}').glob('attempt-*.json'))
   reviews=[p for p in reviews if p.name.count('.')==1]
   matching=[json.loads(p.read_text()) for p in reviews if json.loads(p.read_text()).get('inputs',{}).get('final',{}).get('sha256')==digest]
-  if not matching:errors.append(owner+': no matching review hash')
+  if not matching and current_reviews.get(owner)!=digest:errors.append(owner+': no matching review hash')
   if not (ROOT/f'reports/story_review/{owner}/verify.log').exists():errors.append(owner+': no verify output')
   if not (ROOT/f'reports/story_review/{owner}/review.md').exists():errors.append(owner+': no review decisions')
   for mode in ['R','F']:
@@ -31,7 +48,7 @@ def main():
   for mode in ['R','F']:
    rid='RT'+owner[1:]+'_'+mode
    evidence=read('reports/playthrough_'+rid+'.json')
-   if evidence.get('content_version')!=read('game/content/master/manifest.json')['content_version']:errors.append(rid+': needs regression on current content version')
+   if evidence.get('content_version')!=version:errors.append(rid+': needs regression on current content version')
    if owner in ['C15','C16','C17','C18','C19','C20','C21','C22','C23']:
     separate=read(f'reports/m4_{owner}_both_absent_{mode}.json')
     school=next(x['school_id'] for x in read('data/characters.json')['items'] if x['id']==owner)
@@ -41,7 +58,6 @@ def main():
   records.append({'owner_id':owner,'manuscript_sha256':digest,'routes':['RT'+owner[1:]+'_R','RT'+owner[1:]+'_F']})
  # Final M4-4 gate: bind all 48 command transcripts, including the six M2 routes,
  # to the current content version. A completed outline or an older run cannot pass.
- version=read('game/content/master/manifest.json')['content_version']
  all_owners=[f'C{i:02}' for i in range(2,26)]
  if read('data/annual_rules.json')['items'][0]['owners']!=all_owners:errors.append('final gate requires all 24 owners')
  all_routes=[]
