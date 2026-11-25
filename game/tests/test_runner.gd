@@ -34,6 +34,11 @@ func send(session, kind: String, payload: Dictionary = {}) -> bool:
 	check(result.ok, "%s: %s" % [kind, result.get("error", "")])
 	return result.ok
 
+func finish_events(session) -> void:
+	var bot = preload("res://tests/calendar_bot.gd").new(master)
+	bot.session = session
+	check(bot.until(func(state): return state.phase != "event", 128), "complete queued daily scenes: " + bot.error)
+
 func canonical(s: Dictionary) -> String:
 	return JSON.stringify(JSON.parse_string(Save.encode(s)), "", true, true)
 
@@ -108,6 +113,7 @@ func run() -> void:
 	check(canonical(session.state) == after, "rejected command is atomic")
 	check(session.state.coach.observation == 3.0, "analysis and night both applied")
 	check(session.state.players.C05.attributes.receive > before.players.C05.attributes.receive, "team grows while coach analyzes")
+	finish_events(session)
 	var next: Dictionary = session.command("next_day")
 	check(session.dispatch(next).ok, "next day")
 	check(session.dispatch(next).get("duplicate", false) and session.state.day == 1, "double next moves just one day")
@@ -143,6 +149,7 @@ func run() -> void:
 	send(session, "resolve_day")
 	check(session.state.players.C05.attributes == base.attributes, "individual rests")
 	check(session.state.players.C06.attributes.receive > master.balance.player_initials[4].attributes.receive, "other players train")
+	finish_events(session)
 	send(session, "next_day")
 	check(session.state.plan.training.rest_ids == ["C05"], "reservation carried forward")
 	plan.rest_ids = []
@@ -323,11 +330,12 @@ func run() -> void:
 		if session.state.phase == "match_ready":
 			send(session,"start_match")
 			run_match(session,4)
+		finish_events(session)
 		days.append({"day":session.state.day,"date":master.tables.calendar[int(session.state.day)].id,"phase":session.state.phase,"transactions":session.state.day_transactions.size()})
 		send(session,"next_day")
 	check(session.state.day == 7 and session.state.phase == "planning", "first seven days completed; year continues")
 	check(session.state.daily_history.size() == 7 and session.state.day_transactions.size() == 7, "exactly seven daily transactions")
-	check(session.state.daily_history[3].actions.size() == 2 and session.state.daily_history[4].actions.size() == 2,"weekend major slots")
+	check(session.state.daily_history.size() >= 5 and session.state.daily_history[3].actions.size() == 2 and session.state.daily_history[4].actions.size() == 2,"weekend major slots")
 	check(repo.decode(Save.encode(session.state)).ok,"week completion saves")
 	evidence["seven_day_path"] = days
 	evidence["seven_day_final"] = session.state
