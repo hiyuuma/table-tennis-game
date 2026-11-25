@@ -6,6 +6,8 @@ const Bot = preload("res://tests/calendar_bot.gd")
 var keyboard_path: Array = []
 
 func key(code: Key, echo: bool = false, target: Viewport = null) -> void:
+	if not echo and app.is_story() and code in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+		await wait_for_story_input()
 	var receiver: Viewport = viewport if target == null else target
 	var popup_input := receiver is PopupMenu
 	for pressed in [true, false]:

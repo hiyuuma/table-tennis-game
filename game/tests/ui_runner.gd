@@ -21,7 +21,13 @@ func check(condition: bool, message: String) -> void:
 func settle() -> void:
 	for i in range(5): await process_frame
 
+func wait_for_story_input() -> void:
+	var remaining: int = 150 - (Time.get_ticks_msec() - app.last_story_input_ms)
+	if remaining > 0:
+		await create_timer((remaining + 5) / 1000.0).timeout
+
 func click(id: String) -> void:
+	if id == "AdvanceEvent": await wait_for_story_input()
 	var target: BaseButton = app.content.find_child(id, true, false)
 	check(target != null, "control exists: " + id)
 	if target == null: return
