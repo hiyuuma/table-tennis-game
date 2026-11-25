@@ -1,6 +1,6 @@
 extends SceneTree
 const Master = preload("res://src/infrastructure/master_data.gd")
-const CalendarBot = preload("res://tests/calendar_bot.gd")
+const YouthBot = preload("res://tests/youth_bot.gd")
 const State = preload("res://src/domain/game_state.gd")
 const Save = preload("res://src/infrastructure/save_repository.gd")
 const Migration = preload("res://src/infrastructure/save_migration.gd")
@@ -41,16 +41,23 @@ func run() -> void:
 		var raw := FileAccess.get_file_as_bytes(original)
 		check(not raw.is_empty() and FileAccess.get_sha256(original) == source.prior_save_hashes[relative], relative + " original hash")
 		records.append(run_case(repo, path, raw, relative))
-	var bot := CalendarBot.new(master, "C05", "romance")
+	var bot := YouthBot.new(master, "C05", "romance")
 	for stage in ["event", "daily_result", "match"]:
 		if not bot.until(func(state): return state.phase == stage):
 			check(false, "fixture " + stage + " " + bot.error)
 			continue
 		records.append(run_case(repo, path, legacy_bytes(bot.session.state), "C05 synthetic " + stage))
 		if stage == "event":
-			var deferred := bot.send("defer_event")
-			check(deferred and not bot.session.state.story.deferrals.is_empty() and not bot.session.state.pending_events.is_empty(), "fixture pending and deferral")
-			if deferred: records.append(run_case(repo, path, legacy_bytes(bot.session.state), "C05 synthetic pending and deferral"))
+			var deferral_bot := YouthBot.new(master, "C05", "romance")
+			var reached := deferral_bot.until(func(state):
+				var active: Dictionary = state.story.active
+				return active.get("stage") == "lines" and active.get("index") == 0 and master.events[active.event_id].type == "common")
+			check(reached, "fixture reaches a deferrable common scene")
+			if reached:
+				var deferred := deferral_bot.send("defer_event")
+				var deferred_state: Dictionary = deferral_bot.session.state
+				check(deferred and not deferred_state.story.deferrals.is_empty() and not deferred_state.pending_events.is_empty(), "fixture pending and deferral")
+				if deferred: records.append(run_case(repo, path, legacy_bytes(deferred_state), "C05 synthetic pending and deferral"))
 	var early := bot.until(func(state): return state.phase == "planning" and state.day == 199)
 	check(early, "C05 October 17 fixture")
 	if early:

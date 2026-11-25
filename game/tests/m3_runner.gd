@@ -438,10 +438,12 @@ func annual_path(policy: String, seed_value: int = 20261111) -> void:
 
 func viewing_tests() -> void:
 	var bot := Bot.new(master,"C05","friendship")
-	check(bot.until(func(s): return s.story.completed.has("EV_C05_COMMON_01")),"read first actual event")
+	var event_id := "EV_C05_COMMON_04"
+	check(bot.until(func(s): return s.story.completed.has(event_id)), "read the authored scene with a choice")
 	var original: Dictionary = bot.session.state.duplicate(true)
 	var profile: Dictionary = bot.session.profile.duplicate(true)
-	check(profile.memories.size() == 1 and Profile.validate(profile,master) == "","memory collected and validated")
+	check(profile.memories.values().any(func(memory): return memory.event_id == event_id)
+		and Profile.validate(profile,master) == "", "memory collected and validated")
 	var repo := ProfileRepo.new(master,"user://m3_profile_test.json")
 	var stored := repo.save(profile)
 	var loaded := repo.read()
@@ -453,12 +455,14 @@ func viewing_tests() -> void:
 	var next := Bot.new(master,"C05","friendship")
 	next.session = Session.new(master,20261111,profile)
 	check(next.session.state.day == 0 and next.session.state.relationships.C05.bond == 0 and not next.session.state.skills.C05.learned,"new run keeps only viewing data")
-	check(next.until(func(s): return s.phase == "event"),"next run reaches read scene normally")
+	check(next.until(func(s): return s.phase == "event" and s.story.active.event_id == event_id),
+		"next run reaches the same read scene normally")
 	var active: Dictionary = next.session.state.story.active
 	check(Profile.can_skip(next.session.profile,active),"same read text skippable")
 	var manual := Session.new(master,20261111,profile)
 	manual.state = next.session.state.duplicate(true)
-	while manual.state.phase == "event" and manual.state.story.active.stage == "lines": manual.dispatch(manual.command("advance_event"))
+	while manual.state.phase == "event" and manual.state.story.active.event_id == event_id and manual.state.story.active.stage == "lines":
+		if not manual.dispatch(manual.command("advance_event")).ok: break
 	check(next.send("skip_read"),"skip text command")
 	check(next.session.state.phase == manual.state.phase and next.session.state.story.active == manual.state.story.active and next.session.state.rng == manual.state.rng and next.session.state.relationships == manual.state.relationships,"skip has identical gameplay effects and stops at choices")
 	if next.session.state.phase == "event" and next.session.state.story.active.stage == "choices": reject(next.session,"skip_read",{},"choice not skipped")

@@ -247,7 +247,7 @@ func encounter_tests(local: Array) -> void:
 		check(Story.fact(s,"encounter.C15.C05")=="not_played","no invented different opponent")
 		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
 			var e: Dictionary=master.events["EV_C15_"+suffix]
-			var group: Dictionary=e.result_variants.filter(func(g):return g.group=="encounter")[0]
+			var group: Dictionary=e.result_variants.filter(func(g):return g.get("group", g.get("group_id", ""))=="encounter")[0]
 			var chosen: Array=group.variants.filter(func(v):return Story.matches(s,v.requires))
 			check(chosen.size()==1 and chosen[0].requires.value==outcome,"C15 encounter one branch "+suffix+" "+outcome)
 			local.append({"owner_id":"C15","event_id":e.event_id,"encounter":outcome,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY actual encounter branch; T/P not injected"})
@@ -277,7 +277,7 @@ func final_batch_rival_branches(owner: String, local: Array) -> void:
 		check(Story.fact(s,"encounter."+owner+"."+opponent)==outcome,owner+" encounter fact "+outcome)
 		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
 			var e: Dictionary = master.events["EV_"+owner+"_"+suffix]
-			var g: Dictionary = e.result_variants.filter(func(v):return v.group=="encounter")[0]
+			var g: Dictionary = e.result_variants.filter(func(v):return v.get("group", v.get("group_id", ""))=="encounter")[0]
 			var chosen: Array = g.variants.filter(func(v):return Story.matches(s,v.requires))
 			check(chosen.size()==1 and chosen[0].requires.value==outcome,owner+" exclusive actual encounter "+suffix+" "+outcome)
 			local.append({"owner_id":owner,"event_id":e.event_id,"encounter":outcome,"opponent_id":opponent,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY actual encounter; no assumed meeting"})
@@ -289,7 +289,7 @@ func final_batch_rival_branches(owner: String, local: Array) -> void:
 		check(Story.fact(s,"school.SCH_E_qualified")==qualified,owner+" independent school result")
 		for suffix in ["COMMON_05","R_02","F_02","END_R","END_F","END_R_OPEN","END_F_OPEN"]:
 			var e: Dictionary = master.events["EV_"+owner+"_"+suffix]
-			var g: Dictionary = e.result_variants.filter(func(v):return v.group=="school")[0]
+			var g: Dictionary = e.result_variants.filter(func(v):return v.get("group", v.get("group_id", ""))=="school")[0]
 			var chosen: Array = g.variants.filter(func(v):return Story.matches(s,v.requires))
 			check(chosen.size()==1 and chosen[0].requires.value==qualified,owner+" exclusive school branch "+suffix)
 			local.append({"owner_id":owner,"event_id":e.event_id,"school_id":"SCH_E","national_qualified":qualified,"lines":chosen[0].lines,"scope":"CONDITION_TEST_ONLY school bracket; not annual reachability"})
@@ -345,7 +345,7 @@ func manager_activity_variants(base: Dictionary, eid: String, local: Array) -> v
 		check(Validator.validate(s,master)=="",eid+" valid work fixture "+case.name+" "+Validator.validate(s,master))
 		check(s.summer.personal.C25.P==case.P,eid+" work-based P "+case.name)
 		check(Story.fact(s,"entry.C25")=="not_entered" and s.competition_records.all(func(r):return r.owner_id!="C25"),eid+" manager no invented playing record")
-		var group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.group=="activity")[0]
+		var group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.get("group", g.get("group_id", ""))=="activity")[0]
 		var chosen: Array = group.variants.filter(func(v):return Story.matches(s,v.requires))
 		check(chosen.size()==1 and chosen[0].requires.value==case.P,eid+" exclusive work branch "+case.name)
 		local.append({"owner_id":"C25","event_id":eid,"activity":case.name,"P":case.P,"entry":"not_entered (manager, not a loss)","operations":records,"lines":Story.rendered_lines(s,master.events[eid]),"scope":"CONDITION_TEST_ONLY work records; not annual reachability"})
@@ -384,7 +384,7 @@ func condition_tests() -> void:
 					Ledger.record_personal_evaluation(s,owner,Annual.evaluation(s,owner,master),master)
 					Ledger.freeze_summer(s,"Y1-08-31",master.annual.evaluation_owners)
 					check(Validator.validate(s,master) == "",eid + " entry fixture valid " + status + ": " + Validator.validate(s,master))
-					var entry_group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.group == "entry")[0]
+					var entry_group: Dictionary = master.events[eid].result_variants.filter(func(g):return g.get("group", g.get("group_id", "")) == "entry")[0]
 					var chosen := -1
 					for i in entry_group.variants.size():
 						if Story.matches(s,entry_group.variants[i].requires): chosen=i;break
@@ -479,7 +479,7 @@ func condition_tests() -> void:
 				fixture.year.students[owner].career=career
 				for key in ["CAREER_01","GRADUATION_01","END_R","END_F"]:
 					var e: Dictionary=master.events["EV_"+owner+"_"+key]
-					var g: Dictionary=e.result_variants.filter(func(x):return x.group=="career")[0]
+					var g: Dictionary=e.result_variants.filter(func(x):return x.get("group", x.get("group_id", ""))=="career")[0]
 					check(g.variants.filter(func(v):return Story.matches(fixture,v.requires)).size()==1,owner+" career exclusive "+career)
 					local.append({"owner_id":owner,"event_id":e.event_id,"career":career,"lines":Story.rendered_lines(fixture,e)})
 		if owner=="C15":encounter_tests(local)

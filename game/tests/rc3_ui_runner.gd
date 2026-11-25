@@ -36,6 +36,15 @@ func run() -> void:
 	await wait_for_story_input()
 	press_at(position)
 	check(app.session.state.story.active.index == 1, "message click advances exactly once")
+	var cg_key := "%s:lines:1" % first_line_state.story.active.event_id
+	check(app.shaken_cg_key == cg_key, "authored CG cue triggers the shake")
+	await create_timer(0.24).timeout
+	check(app.story_background.offset_left == 0 and app.story_background.offset_right == 0,
+		"CG shake restores the background offsets")
+	app.render()
+	await settle()
+	check(app.story_background.offset_left == 0 and app.story_background.offset_right == 0,
+		"rebuilding the same CG does not shake again")
 	app.navigate("home")
 	app.session.state = first_line_state
 	app.navigate("event")
@@ -47,6 +56,9 @@ func run() -> void:
 		app.render()
 		await settle()
 		measure("rc3_dialogue_large_text")
+	app.restore(first_line_state)
+	await settle()
+	check(not is_instance_valid(app.title_card), "restoring an open scene suppresses its title card")
 	app.reduced_motion = true
 	app.render()
 	await settle()
