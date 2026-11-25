@@ -42,6 +42,8 @@ func run() -> void:
 		check(not raw.is_empty() and FileAccess.get_sha256(original) == source.prior_save_hashes[relative], relative + " original hash")
 		records.append(run_case(repo, path, raw, relative))
 	var bot := YouthBot.new(master, "C05", "romance")
+	# Schema 3 had no outings. Dropping youth alone cannot convert an outing journal back to schema 3.
+	bot.use_outings = false
 	for stage in ["event", "daily_result", "match"]:
 		if not bot.until(func(state): return state.phase == stage):
 			check(false, "fixture " + stage + " " + bot.error)
@@ -49,6 +51,7 @@ func run() -> void:
 		records.append(run_case(repo, path, legacy_bytes(bot.session.state), "C05 synthetic " + stage))
 		if stage == "event":
 			var deferral_bot := YouthBot.new(master, "C05", "romance")
+			deferral_bot.use_outings = false
 			var reached := deferral_bot.until(func(state):
 				var active: Dictionary = state.story.active
 				return active.get("stage") == "lines" and active.get("index") == 0 and master.events[active.event_id].type == "common")
