@@ -28,3 +28,10 @@ RC3の実行ランナーに加えて旧版の静的検査を試した。Run 18�
 RC3のUI実装と配布物は保存済み。既存ランナーの全PASSとRC3での年間48系統再実行は確認できていない。旧レビュー・旧素材台帳の検査もFAILのため、完了マーカーは作成していない。
 
 再開時は `build/rc3/verification/` の進行中ログを確認する。年度末到達は `routes48.log` 内の `PATH` と `FAIL` を突き合わせ、残りの所有者またはモードを再開する。進行中のPC・移行ランナーは `pc_runner_retry.log` と `migration_retry.log`、旧版年間ランナーは `m2_runner.log`、`m3_runner.log`、`m4_runner.log`、`youth_runner.log` を確認する。
+
+## 再開時の台帳更新
+
+- 現行CG01・CG05を採用コミット `2335b06` の画像と照合し、旧素材台帳を更新。フォント検査からGDScriptのコメントを除外した。素材56点・欠字0でPASS。[結果JSON](verification/source_art.json)
+- 旧M3のUI抽出359件と現行356件をファイルと文言で照合し、追加0組・削除3組を確認してソース結合を更新。結合検査は356件PASS。[レビュー記録](../system_review/rc3_rebind/review.md)
+- RC2の検収コミット `c8ef68d` と現行ツリーのシナリオ、マスター、ドメイン、コマンド処理、保存処理、年間到達ランナーに差分なし。今回の年間再実行は別途進行中。
+- 現行版の再実行ログは `build/rc3/resume/` に出力。旧M4のレビュー・通年証跡は検証が必要。

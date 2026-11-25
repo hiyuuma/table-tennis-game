@@ -192,3 +192,7 @@ Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/god
 - Godot は `/home/hatch/.local/bin/godot`、`4.7.2.stable.official.ed1daf0bf`。同版の `web_nothreads_release.zip` と `windows_release_x86_64.exe` を使用。
 - 実描画は Linux、Xvfb、Mesa 25.2.8 llvmpipe（Compatibility、OpenGL 4.5）。
 - Web確認には Chrome for Testing 158.0.8127.18 と Playwright 1.65.2 を使用。 [RC3 検証台帳](../reports/rc3/VERIFICATION.md)
+
+## RC3の再検証環境
+
+Godotは `/home/hatch/.local/bin/godot` から `4.7.2.stable.official.ed1daf0bf` を実行した。テンプレートは `~/.local/share/godot/export_templates/4.7.2.stable/` の `web_nothreads_release.zip` と `windows_release_x86_64.exe` を確認した。Linux／Xvfbでネイティブ描画、Chrome for Testing 158でWebのタイトルと会話を検証した。実行結果と証拠は [RC3検証台帳](../reports/rc3/VERIFICATION.md) を参照。
