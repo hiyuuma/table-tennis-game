@@ -18,7 +18,7 @@ static func title(app, body: VBoxContainer, entering: bool) -> void:
 	panel.add_theme_stylebox_override("panel", UI.box(Color(0.043, 0.125, 0.22, 0.94), 12, true))
 	lead.add_child(panel)
 	var menu := UI.column(panel)
-	UI.label(menu, "RC2", 16, UI.MINT_400)
+	UI.label(menu, "RC3", 16, UI.MINT_400)
 	UI.label(menu, "卓球部育成ゲーム", 44 if app.wide else 31, Color.WHITE)
 	var latest := ""
 	var modified := -1
@@ -56,6 +56,9 @@ static func title(app, body: VBoxContainer, entering: bool) -> void:
 		UI.label(summary, description, 18, Color.WHITE)
 
 	if entering and not app.reduced_motion:
+		for surface in ([panel, summary.get_parent()] if app.wide else [panel]):
+			surface.modulate.a = 0.0
+			surface.create_tween().tween_property(surface, "modulate:a", 1.0, 0.35)
 		var index := 0
 		for button in menu.get_children():
 			if not button is Button: continue

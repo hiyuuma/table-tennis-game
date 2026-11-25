@@ -132,7 +132,11 @@ static func build(app, body: VBoxContainer) -> void:
 static func panel_at(stage: Control, id: String, from: Vector2, to: Vector2) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	panel.name = id
-	panel.add_theme_stylebox_override("panel", UI.box(Color(0.043, 0.125, 0.22, 0.93), 10, true))
+	var style := UI.box(Color(0.043, 0.125, 0.22, 0.93), 10, true)
+	if id == "StoryReading":
+		style.shadow_color = Color(0.0, 0.03, 0.09, 0.55)
+		style.shadow_size = 8
+	panel.add_theme_stylebox_override("panel", style)
 	stage.add_child(panel)
 	panel.anchor_left = from.x
 	panel.anchor_top = from.y
@@ -160,11 +164,18 @@ static func build_choices(app, stage: Control, state: Dictionary, event: Diction
 	center.add_child(panel)
 	var options := UI.column(panel)
 	UI.label(options, "返答を選ぶ", 20, Color.WHITE)
+	var animate: bool = not app.reduced_motion and app.animated_choice != event.event_id
+	app.animated_choice = event.event_id
+	var index := 0
 	for choice in event.choices:
 		var cmd: Dictionary = app.session.command("choose_event", {"choice_id": choice.choice_id})
 		var button := UI.button(options, choice.label, "Choice_" + choice.choice_id, func(): app.send(cmd))
 		button.disabled = not Story.matches(state, choice.requires)
 		if button.disabled: UI.label(options, choice.unavailable, 16, Color.WHITE)
+		if animate:
+			button.modulate.a = 0.0
+			button.create_tween().tween_property(button, "modulate:a", 1.0, 0.22).set_delay(index * 0.05)
+		index += 1
 
 static func build_log(app, stage: Control, history: Array, active: Dictionary, replay: bool) -> void:
 	var overlay := PanelContainer.new()

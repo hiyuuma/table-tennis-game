@@ -30,6 +30,14 @@ static func box(color: Color, radius: int = 8, border: bool = false) -> StyleBox
 		style.border_color = LINE
 	return style
 
+static func button_box(color: Color, elevated := false) -> StyleBoxFlat:
+	var style := box(color, 14, true)
+	if elevated:
+		style.shadow_color = Color(0.04, 0.12, 0.21, 0.22)
+		style.shadow_size = 3
+		style.set_expand_margin_all(2)
+	return style
+
 static func create() -> Theme:
 	var theme := Theme.new()
 	theme.default_font = load("res://assets/fonts/ClubSans.otf")
@@ -41,11 +49,11 @@ static func create() -> Theme:
 		theme.set_color("font_hover_color", type, INK)
 		theme.set_color("font_pressed_color", type, INK)
 		theme.set_color("font_disabled_color", type, MUTED)
-		theme.set_stylebox("normal", type, box(WHITE, 8, true))
-		theme.set_stylebox("hover", type, box(SOFT, 8, true))
-		theme.set_stylebox("pressed", type, box(SOFT, 8, true))
-		theme.set_stylebox("disabled", type, box(PAPER, 8, true))
-		var focus := box(Color(0, 0, 0, 0), 8, true)
+		theme.set_stylebox("normal", type, button_box(Color("f5faf8")))
+		theme.set_stylebox("hover", type, button_box(WHITE, true))
+		theme.set_stylebox("pressed", type, button_box(Color("d7ebe5")))
+		theme.set_stylebox("disabled", type, button_box(PAPER))
+		var focus := button_box(Color.TRANSPARENT)
 		focus.border_color = TEAL
 		focus.set_border_width_all(2)
 		theme.set_stylebox("focus", type, focus)
@@ -84,8 +92,9 @@ static func button(parent: Node, text: String, id: String, callback: Callable, p
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if primary:
-		for state in ["normal", "hover", "pressed"]:
-			node.add_theme_stylebox_override(state, box(TEAL if state == "normal" else INK))
+		var colors := {"normal": TEAL, "hover": NAVY_700, "pressed": INK}
+		for state in colors:
+			node.add_theme_stylebox_override(state, button_box(colors[state], state == "hover"))
 			node.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", WHITE)
 	parent.add_child(node)
 	node.pressed.connect(callback)

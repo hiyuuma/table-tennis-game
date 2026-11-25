@@ -34,6 +34,7 @@ var outing_index := -1
 var story_hidden := false
 var story_event_id := ""
 var story_cast := {}
+var animated_choice := ""
 var title_card_shown := {}
 var title_card: ColorRect
 var title_card_tween: Tween
@@ -384,6 +385,7 @@ func render() -> void:
 		skipping = false
 		story_hidden = false
 		story_cast = {}
+		animated_choice = ""
 		story_log = false
 		current_line = ""
 		revealed_line = ""
@@ -413,6 +415,8 @@ func render() -> void:
 		content = VBoxContainer.new()
 		add_child(content)
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if page != "event" or session.state.story.active.get("stage") != "choices":
+			animated_choice = ""
 		StoryScreen.build(self, content)
 		if previous_event != story_event_id: clear_title_card()
 		if page_changed or previous_event != story_event_id: fade_transition()
