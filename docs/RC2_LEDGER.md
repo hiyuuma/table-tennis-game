@@ -82,3 +82,6 @@
 - 検証（修正版 `build/webfixed/`）：タイトル描画、「はじめから」→ホーム遷移・操作、保存→リロード後の永続性（IndexedDB）、`?qa` 経路の復旧、ネイティブ起動無傷。詳細は `reports/rc2/webdiag/DIAGNOSIS.md`。
 - 未検証：実GPUブラウザでの描画、download_buffer を使うJSON書き出し（Web）。
 - Space 直置きは容量のため不可（1.2GB級）。公開するなら外部の静的ホスティング（ヘッダー要件なし）に置き、Space は入口にする形が現実的。ホスティング先の決定はユーザー待ち。
+
+## BGM・SE 配置完了（2026-11-25）
+- Suno 生成（ユーザーの Chrome 経由、BGM 8＋SE 6、全て WAV）を Muse が加工して `game/assets/audio/` へ配置。ループは末尾クロスフェード焼き込み＋director の finished→play で実現。検証：全14点の stream 解決と尺が要件範囲内（コミット 707dd31、加工記録 reports/rc2/audio_processing_report.json）。
