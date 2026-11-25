@@ -34,6 +34,11 @@ var outing_index := -1
 var story_hidden := false
 var story_event_id := ""
 var story_cast := {}
+var title_card_shown := {}
+var title_card: ColorRect
+var title_card_tween: Tween
+var transition_fade: ColorRect
+var transition_tween: Tween
 var story_auto := false
 var story_log := false
 var story_timer := Timer.new()
@@ -170,6 +175,9 @@ func go_back() -> void:
 	render()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(title_card) and event.is_pressed() and not event.is_echo():
+		if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton:
+			dismiss_title_card()
 	if event.is_pressed() and not audio_unlocked:
 		audio_unlocked = true
 		update_music()
@@ -331,6 +339,11 @@ func load_slot(backup: bool = false) -> void:
 func restore(restored: Dictionary, message: String = "保存した状態を復元しました。") -> void:
 	back_stack.clear()
 	session.state = restored
+	clear_title_card()
+	title_card_shown.clear()
+	var active: Dictionary = restored.story.active
+	if not active.is_empty():
+		title_card_shown[active.event_id] = true
 	session.Profile.collect(session.profile, restored, master)
 	reset_drafts()
 	page = "home"
@@ -353,6 +366,9 @@ func render() -> void:
 	render_serial += 1
 	var focused := get_viewport().gui_get_focus_owner()
 	var page_changed := rendered_page != page
+	var previous_event := story_event_id
+	if page_changed or reduced_motion: clear_title_card()
+	if reduced_motion: clear_transition()
 	if page != "match" and is_instance_valid(skill_cutin): skill_cutin.queue_free()
 	var focus_id := str(focused.name) if is_instance_valid(content) and focused != null and content.is_ancestor_of(focused) and rendered_page == page else ""
 	var vertical := scroll.scroll_vertical if is_instance_valid(scroll) and rendered_page == page else 0
@@ -390,6 +406,9 @@ func render() -> void:
 		add_child(content)
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		StoryScreen.build(self, content)
+		if previous_event != story_event_id: clear_title_card()
+		if page_changed or previous_event != story_event_id: fade_transition()
+		maybe_show_title_card()
 		rendering = false
 		restore_focus.call_deferred(focus_id, 0, render_serial)
 		update_music()
@@ -412,6 +431,8 @@ func render() -> void:
 	if page in ["title", "cg_view"]:
 		if page == "title": Front.title(self, content, page_changed)
 		else: Front.cg_view(self, content)
+		if page_changed: fade_transition()
+		if qa_enabled: publish_qa.call_deferred()
 		rendering = false
 		update_music()
 		return
@@ -446,12 +467,73 @@ func render() -> void:
 			scroll.offset_bottom = -76
 			build_planning_footer()
 		"deadlines": Deadlines.build(self, content)
+	if page_changed: fade_transition()
 	rendering = false
 	update_music()
 	restore_focus.call_deferred(focus_id, vertical, render_serial)
 	if auto_play and page == "match" and session.state.phase == "match":
 		timer.start(1.2 / speed)
 	if qa_enabled: publish_qa.call_deferred()
+
+func add_overlay(tint: Color) -> ColorRect:
+	var overlay := ColorRect.new()
+	overlay.color = tint
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return overlay
+
+func clear_transition() -> void:
+	if transition_tween: transition_tween.kill()
+	if is_instance_valid(transition_fade): transition_fade.queue_free()
+	transition_fade = null
+
+func fade_transition() -> void:
+	clear_transition()
+	if reduced_motion: return
+	transition_fade = add_overlay(Color.BLACK)
+	transition_fade.name = "SceneFade"
+	transition_fade.z_index = 10
+	transition_tween = create_tween()
+	transition_tween.tween_property(transition_fade, "modulate:a", 0.0, 0.25)
+	transition_tween.tween_callback(transition_fade.queue_free)
+
+func clear_title_card() -> void:
+	if title_card_tween: title_card_tween.kill()
+	if is_instance_valid(title_card): title_card.queue_free()
+	title_card = null
+
+func dismiss_title_card() -> void:
+	if title_card.is_queued_for_deletion(): return
+	title_card_tween.kill()
+	title_card_tween = create_tween()
+	title_card_tween.tween_property(title_card, "modulate:a", 0.0, 0.12)
+	title_card_tween.tween_callback(title_card.queue_free)
+
+func maybe_show_title_card() -> void:
+	if page != "event" or reduced_motion or skipping or story_auto or story_hidden or story_log: return
+	var active: Dictionary = session.state.story.active
+	if active.is_empty() or active.stage != "lines" or active.index != 0: return
+	if title_card_shown.has(active.event_id): return
+	var title: String = master.events[active.event_id].title
+	if title.is_empty(): return
+	title_card_shown[active.event_id] = true
+	title_card = add_overlay(Color(0.02, 0.05, 0.09, 0.72))
+	title_card.name = "EventTitleCard"
+	title_card.z_index = 9
+	var caption := UI.label(title_card, title, 32 if wide else 24, Color.WHITE)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	caption.offset_left = 24
+	caption.offset_right = -24
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_card.modulate.a = 0.0
+	title_card_tween = create_tween()
+	title_card_tween.tween_property(title_card, "modulate:a", 1.0, 0.4)
+	title_card_tween.tween_interval(1.1)
+	title_card_tween.tween_property(title_card, "modulate:a", 0.0, 0.4)
+	title_card_tween.tween_callback(title_card.queue_free)
 
 func publish_qa() -> void:
 	await get_tree().process_frame
@@ -475,6 +557,8 @@ func new_year() -> void:
 		notice = viewed.error
 		render()
 		return
+	clear_title_card()
+	title_card_shown.clear()
 	session = Session.new(master,20261111,session.profile)
 	back_stack.clear()
 	reset_drafts()
