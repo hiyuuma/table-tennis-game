@@ -26,6 +26,16 @@ func write(path: String, raw: PackedByteArray) -> void:
 	file.store_buffer(raw)
 	file.close()
 
+func legacy_fixture_bot(master) -> YouthBot:
+	var bot := YouthBot.new(master, "C05", "romance")
+	# Exercise current commands with additions unavailable in schema 3 disabled.
+	bot.use_outings = false
+	var youth: Dictionary = bot.session.state.youth
+	youth.migration = {"from_schema": 3, "original_sha256": "0".repeat(64), "migrated": true}
+	for entry in master.tables.youth_calendar:
+		if entry.kind == "seasonal": youth.seasonal.skipped_by_migration.append(entry.id)
+	return bot
+
 func run() -> void:
 	var master := Master.new()
 	if master.load_all() != "":
@@ -41,17 +51,14 @@ func run() -> void:
 		var raw := FileAccess.get_file_as_bytes(original)
 		check(not raw.is_empty() and FileAccess.get_sha256(original) == source.prior_save_hashes[relative], relative + " original hash")
 		records.append(run_case(repo, path, raw, relative))
-	var bot := YouthBot.new(master, "C05", "romance")
-	# Schema 3 had no outings. Dropping youth alone cannot convert an outing journal back to schema 3.
-	bot.use_outings = false
+	var bot := legacy_fixture_bot(master)
 	for stage in ["event", "daily_result", "match"]:
 		if not bot.until(func(state): return state.phase == stage):
 			check(false, "fixture " + stage + " " + bot.error)
 			continue
 		records.append(run_case(repo, path, legacy_bytes(bot.session.state), "C05 synthetic " + stage))
 		if stage == "event":
-			var deferral_bot := YouthBot.new(master, "C05", "romance")
-			deferral_bot.use_outings = false
+			var deferral_bot := legacy_fixture_bot(master)
 			var reached := deferral_bot.until(func(state):
 				var active: Dictionary = state.story.active
 				return active.get("stage") == "lines" and active.get("index") == 0 and master.events[active.event_id].type == "common")
