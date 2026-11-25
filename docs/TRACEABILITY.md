@@ -449,3 +449,5 @@ Run 18最終証跡：全48系統の一覧は run18_verification/annual_routes.js
 | 8〜10 | `story_screen.gd`、`ui_theme.gd`、`front_screen.gd`。選択肢、ホーム、タイトルの実描画を3解像度で取得。 |
 
 [実描画画像](../reports/rc3/captures/)・[検証台帳](../reports/rc3/VERIFICATION.md)
+
+RC3の演出ONで既存UI 241配置・1,149項目、会話の回帰25項目がPASS。Linux実描画15枚とChromiumの会話完走を記録した。原要件の年間到達はRC2の同一データ・ドメインコードの48系統記録を照合し、RC3での再試験は検証台帳で別途集計する。
