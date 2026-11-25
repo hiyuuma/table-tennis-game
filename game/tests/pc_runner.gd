@@ -108,6 +108,11 @@ func run() -> void:
 	check(app.session.state.story.active.index == 1, "Enter advances one line without focus")
 	await key(KEY_ENTER, true)
 	check(app.session.state.story.active.index == 1, "held key echo cannot advance")
+	if app.content.find_child("StoryArtwork", true, false) != null:
+		await focus("AdvanceEvent")
+		await key(KEY_SPACE)
+		check(app.session.state.story.active.index == 1 and app.content.find_child("StoryArtwork", true, false) == null,
+			"Space dismisses the illustrated scene without advancing its line")
 	await focus("AdvanceEvent")
 	await key(KEY_SPACE)
 	check(app.session.state.story.active.index == 2, "Space advances focused button exactly once")
