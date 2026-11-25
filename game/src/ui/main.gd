@@ -38,6 +38,8 @@ var story_auto := false
 var story_log := false
 var story_timer := Timer.new()
 var dialogue: Label
+var story_prompt: Label
+var last_story_input_ms := -150
 var dialogue_tween: Tween
 var revealed_line := ""
 var current_line := ""
@@ -546,30 +548,35 @@ func show_story_background(id: String, cg: Texture2D = null) -> void:
 func is_story() -> bool:
 	return page in ["event", "replay"]
 
-func present_story_line(label: Label, next: Button, key: String) -> void:
+func present_story_line(label: Label, prompt: Label, key: String) -> void:
 	dialogue = label
+	story_prompt = prompt
 	current_line = key
 	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
 	if reduced_motion or text_delay == 0 or revealed_line == key or skipping:
-		finish_story_line(next)
+		finish_story_line()
 		return
 	label.visible_characters = 0
-	next.text = "次へ"
-	dialogue_tween = create_tween()
+	story_prompt.hide()
+	dialogue_tween = label.create_tween()
 	dialogue_tween.tween_property(label, "visible_characters", label.text.length(), text_delay * label.text.length())
-	dialogue_tween.tween_callback(finish_story_line.bind(next))
+	dialogue_tween.tween_callback(finish_story_line)
 
-func finish_story_line(next: Button) -> void:
+func finish_story_line() -> void:
 	dialogue.visible_characters = -1
-	next.text = "次へ  ▼"
+	story_prompt.show()
 	revealed_line = current_line
-	if skipping or story_auto: story_timer.start(0.08 if skipping else 1.25)
+	if skipping or story_auto: story_timer.start(0.08 if skipping else clampf(0.9 + 0.045 * dialogue.text.length(), 1.0, 6.0))
 
-func advance_story() -> void:
+func advance_story(manual := true) -> void:
 	if story_log or story_hidden or not is_instance_valid(dialogue) or not content.is_ancestor_of(dialogue): return
+	if manual:
+		var now := Time.get_ticks_msec()
+		if now - last_story_input_ms < 150: return
+		last_story_input_ms = now
 	if dialogue.visible_characters != -1:
 		if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
-		finish_story_line(content.find_child("AdvanceEvent", true, false))
+		finish_story_line()
 		return
 	revealed_line = ""
 	dismissed_cg = ""
@@ -614,7 +621,7 @@ func tick_story() -> void:
 			render()
 		return
 	var next := content.find_child("AdvanceEvent", true, false)
-	if next != null: advance_story()
+	if next != null: advance_story(false)
 
 func update_music() -> void:
 	if not audio_unlocked: return

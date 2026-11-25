@@ -94,6 +94,7 @@ static func build(app, body: VBoxContainer) -> void:
 		return
 
 	var message := panel_at(stage, "StoryReading", Vector2(0, 1), Vector2(1, 1))
+	message.get_parent().mouse_filter = Control.MOUSE_FILTER_PASS
 	var speaker: String = event.title if line.speaker_id == "NARRATOR" else app.master.display_name(line.speaker_id)
 	var head := UI.row(message)
 	UI.label(head, speaker, 20, UI.MINT_400)
@@ -112,11 +113,19 @@ static func build(app, body: VBoxContainer) -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	if active.index == 0 and active.stage == "lines" and event.type not in ["ending", "date", "outing_scene", "lover", "buddy", "seasonal"]:
 		UI.button(footer, "明日に保留", "DeferEvent", func(): app.send(app.session.command("defer_event")))
-	var next := UI.button(footer, "次へ  ▼", "AdvanceEvent", func(): app.advance_story(), true)
+	var prompt := UI.label(footer, "▼", 16, UI.MINT_400)
+	prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prompt.size_flags_horizontal = Control.SIZE_SHRINK_END
+	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if not app.reduced_motion:
+		var blink := prompt.create_tween().set_loops()
+		blink.tween_property(prompt, "modulate:a", 0.25, 0.45)
+		blink.tween_property(prompt, "modulate:a", 1.0, 0.45)
+	var next := UI.button(footer, "次へ", "AdvanceEvent", func(): app.advance_story(), true)
 	next.size_flags_horizontal = Control.SIZE_SHRINK_END
 	next.custom_minimum_size.x = 100
 	if app.notice != "": UI.label(message, app.notice, 16, Color.WHITE)
-	app.present_story_line(dialogue, next, "%s:%s:%s:%d" % [event.event_id, active.stage, active.choice_id, index])
+	app.present_story_line(dialogue, prompt, "%s:%s:%s:%d" % [event.event_id, active.stage, active.choice_id, index])
 
 static func panel_at(stage: Control, id: String, from: Vector2, to: Vector2) -> VBoxContainer:
 	var panel := PanelContainer.new()
