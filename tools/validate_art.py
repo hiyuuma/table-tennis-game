@@ -5,10 +5,22 @@ from pathlib import Path
 import datetime
 import hashlib
 import json
+import re
 import struct
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
+GDSCRIPT_STRING_OR_COMMENT = re.compile(
+    r'("""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')'
+    r'|#[^\n]*'
+)
+
+
+def font_source(path):
+    source = path.read_text()
+    if path.suffix == '.gd':
+        return GDSCRIPT_STRING_OR_COMMENT.sub(lambda token: token.group(1) or '', source)
+    return source
 
 
 def main():
@@ -72,7 +84,7 @@ def main():
     font_path = ROOT/'game/assets/fonts/ClubSans.otf'
     with TTFont(font_path) as font:
         cmap = font.getBestCmap()
-    texts = [p.read_text() for folder, suffix in [('data', '.json'), ('game/src', '.gd'), ('game/content/story', '.json')]
+    texts = [font_source(p) for folder, suffix in [('data', '.json'), ('game/src', '.gd'), ('game/content/story', '.json')]
              for p in (ROOT/folder).rglob('*'+suffix)]
     chars = set(''.join(texts))
     missing = sorted(c for c in chars if not c.isspace() and ord(c) not in cmap)
