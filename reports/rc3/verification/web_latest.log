@@ -5,3 +5,14 @@ console log Build configuration: Emscripten 4.0.20, single-threaded, no GDExtens
 Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
 startup home
 RC3 WEB PASS clicks=10 final=result
+Starting server 1/1: python3 -m http.server 8194 --bind 127.0.0.1 --directory /home/hatch/workspace/table-tennis-game/build/rc3/resume/package/web
+Waiting for server on port 8194...
+Server ready on port 8194
+
+All 1 server(s) ready
+Running: build/rc3/browser-venv/bin/python reports/rc3/web_probe.py
+
+
+Stopping 1 server(s)...
+Server 1 stopped
+All servers stopped
