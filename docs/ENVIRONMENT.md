@@ -186,3 +186,9 @@ Godot は `/home/hatch/.local/bin/godot`、実体は `/home/hatch/.local/opt/god
 - Godot は `/home/hatch/.local/bin/godot`（実体 `/home/hatch/.local/opt/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`）、`4.7.2.stable.official.ed1daf0bf`。同版の `web_nothreads_release.zip` と `windows_release_x86_64.exe` を使用。
 - Linux 7.0.0-44-generic 上でヘッドレス検査と Xvfb 実描画を実施。描画は Compatibility／OpenGL 4.5／Mesa 25.2.8 llvmpipe、音声は Dummy。キャプチャは1920×1080、1280×720、390×844。
 - ブラウザは `/home/hatch/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome`、Google Chrome for Testing 158.0.8127.18。Playwright 1.65.2、loopback HTTP、WebGL 2.0で検査。ブラウザと書き出しのログは `reports/rc2/run18_verification/`。Windows実機とスマートフォン実機は未検証。
+
+## RC3 確認環境
+
+- Godot は `/home/hatch/.local/bin/godot`、`4.7.2.stable.official.ed1daf0bf`。同版の `web_nothreads_release.zip` と `windows_release_x86_64.exe` を使用。
+- 実描画は Linux、Xvfb、Mesa 25.2.8 llvmpipe（Compatibility、OpenGL 4.5）。
+- Web確認には Chrome for Testing 158.0.8127.18 と Playwright 1.65.2 を使用。 [RC3 検証台帳](../reports/rc3/VERIFICATION.md)

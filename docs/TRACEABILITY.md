@@ -439,3 +439,13 @@ FR25／AC25の追加証跡としてT0/P0のC14友情（汐風・夕凪の全国�
 追加のFR25／AC25証跡はC06恋愛のT2／P2。全国出場と県個人戦の目標達成を通常コマンドで通過した。
 
 Run 18最終証跡：全48系統の一覧は run18_verification/annual_routes.json（verified 48、pending 0）。CG差し替え後の素材検査は art_runner_final.log（1,741項目PASS）。AC52の最終ZIPはSHA-256 `2ab0f8ee2f7a1a34937974e0fcbd6e1683a049115bd16c3d8e459526a08f440c`、配置後の再照合は windows_sha256_check.log でOK。
+
+## RC3 表現層
+
+| 設計項 | 実装・検証 |
+|---|---|
+| 1〜3 | `main.gd`、`story_screen.gd`。入力ガード、本文の▼、全文表示からのオート待機は `rc3_ui_runner.gd` で検証する。 |
+| 4〜7 | `main.gd`、`story_screen.gd`。カードと会話の実描画を3解像度で取得。 |
+| 8〜10 | `story_screen.gd`、`ui_theme.gd`、`front_screen.gd`。選択肢、ホーム、タイトルの実描画を3解像度で取得。 |
+
+[実描画画像](../reports/rc3/captures/)・[検証台帳](../reports/rc3/VERIFICATION.md)
